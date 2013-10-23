@@ -1,5 +1,6 @@
-[最新ReleaseNote](https://github.com/AdGeneration/sdk/wiki/AndroidSDK_ReleaseNote)
 ## 目次
+
+[最新ReleaseNote](https://github.com/AdGeneration/sdk/wiki/AndroidSDK_ReleaseNote)
 
 ### I. SDKインストール手順
 
