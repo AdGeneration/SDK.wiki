@@ -1,1 +1,4 @@
-Welcome to the sdk wiki!
+### AdGeneration 導入ガイド HOME
+各プラットフォーム別導入ガイドはこちら
+* [Android](https://github.com/AdGeneration/sdk/wiki/AndroidSDK導入ガイド)
+* [iOS](https://github.com/AdGeneration/sdk/wiki/iOSSDK導入ガイド)
