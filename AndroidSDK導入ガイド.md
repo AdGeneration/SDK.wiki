@@ -2,14 +2,14 @@
 
 [最新ReleaseNote](https://github.com/AdGeneration/sdk/wiki/AndroidSDK_ReleaseNote)
 
-*I. SDKインストール手順*
+**I. SDKインストール手順**
 
 1. [JARファイルのインストール](./AndroidSDK導入ガイド#1-jarファイルのインストール)
 2. [AndroidManifest.xmlの設定](./AndroidSDK導入ガイド#2-androidmanifestxmlの設定)
 3. [ADGクラスの実装](./AndroidSDK導入ガイド#3-adgクラスの実装)
 4. [proguardの設定](./AndroidSDK導入ガイド#4-proguardの設定)
 
-*II. リスナーの実装*
+**II. リスナーの実装**
 
 1. [利用可能なリスナー](./AndroidSDK導入ガイド#1-利用可能なリスナー)
 2. [リスナーの実装](./AndroidSDK導入ガイド#2-リスナーの実装)
