@@ -57,7 +57,7 @@
 3. AdFrameSizeをセット
 4. startメソッドを呼び出す
 
-##### コード例
+**コード例**
 
 ```
 import com.socdm.d.adgeneration.ADG;
@@ -114,7 +114,7 @@ adg.setAdListener(new AdListener());
 ```
 
 **adBackGroundColor**  
-Colorクラスを使用し任意の色を指定することが出来ます。
+`Color`クラスを使用し任意の色を指定することが出来ます。
 
 ```
 adg.setAdBackGroundColor(Color.BLACK);
@@ -123,7 +123,8 @@ adg.setAdBackGroundColor(Color.BLACK);
 **adFrameSize**
 
 広告のサイズを指定します。  
-AdFrameSizeの定数(SP/TABLET/BIG/RECT/FREE)のいずれかを指定頂けます。
+`AdFrameSize`の定数(`SP`/`TABLET`/`BIG`/`RECT`/`FREE`)のいずれかを指定頂けます。  
+管理画面で設定した広告枠の設定に合わせてご選択下さい。
  
 ```
 adg.setAdFrameSize(AdFrameSize.SP)
@@ -137,8 +138,79 @@ adg.setAdFrameSize(AdFrameSize.FREE.setSize(320, 50));
 
 ### 4. proguardの設定
 
+SDKを導入したアプリを難読化する際は以下の設定値をproguardの設定ファイルに追加して下さい。
+
+```
+-keepclasseswithmembers class com.socdm.d.adgeneration.** { *; }
+```
+
 ## II. リスナーの実装
 
 ### 1. 利用可能なリスナー
 
+**onReceiveAd**  
+
+SDKからの広告リクエストが成功したタイミングで`onReceiveAd`が呼び出されます。  
+また、ローテーションによる広告取得成功の際にも`onReceiveAd`が呼び出されます。
+  
+**onFailedToReceiveAd**  
+
+SDKからの広告リクエストが失敗した場合に、`onFailedToReceiveAd`が呼び出されます。  
+フィラー広告が取得された場合には`onFailedToReceiveAd`は呼び出されませんのでご注意下さい。
+
+**onInternalBrowserOpen**  
+
+アプリ内ブラウザが表示されるときに`onInternalBrowserOpen`が呼び出されます。
+
+**onInternalBrowserClose**  
+
+アプリ内ブラウザが閉じるときに`onInternalBrowserClose`が呼び出されます。
+
+**onVideoPlayerStart**  
+
+アプリ内動画プレーヤーが表示されるときに`onVideoPlayerStart`が呼び出されます。
+
+**onVideoPlayerEnd**  
+
+アプリ内動画プレーヤーが閉じるときに`onVideoPlayerEnd`が呼び出されます。
+
 ### 2. リスナーの実装
+
+**コード例**
+
+`ADGListener`を継承した`AdListener`を宣言し、各リスナーを`@Override`して実装します。
+
+```
+class AdTestListener extends ADGListener {
+	@Override
+	public void onReceiveAd() {
+		Log.d("AdViewActivity", "onReceiveAd");
+	}
+	@Override
+	public void onFailedToReceiveAd() {
+		Log.d("AdViewActivity", "onFailedToReceiveAd");
+	}
+	@Override
+	public void onInternalBrowserOpen() {
+		Log.d("AdViewActivity", "onInternalBrowserOpen");
+	}
+	@Override
+	public void onInternalBrowserClose() {
+		Log.d("AdViewActivity", "onInternalBrowserClose");
+	}
+	@Override
+	public void onInternalBrowserOpen() {
+		Log.d("AdViewActivity", "onInternalBrowserOpen");
+	}
+	@Override
+	public void onInternalBrowserClose() {
+		Log.d("AdViewActivity", "onInternalBrowserClose");
+	}
+}
+```
+
+作成したクラスのインスタンスを`ADG`クラスのインスタンスの`setAdListener`の引数に渡します。
+
+```
+adg.setAdListener(new AdListener());
+```
