@@ -181,7 +181,7 @@ SDKからの広告リクエストが失敗した場合に、`onFailedToReceiveAd
 `ADGListener`を継承した`AdListener`を宣言し、各リスナーを`@Override`して実装します。
 
 ```
-class AdListener extends ADGListener {
+class AdTestListener extends ADGListener {
 	@Override
 	public void onReceiveAd() {
 		Log.d("AdViewActivity", "onReceiveAd");
