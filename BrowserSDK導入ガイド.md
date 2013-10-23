@@ -35,5 +35,5 @@ SDKに設定可能な値は以下のようになります。
 `targetID`が指定されていない場合、広告枠のIDはSDK内で自動的に設定されます。
 
 ```
-js_url += '&targetID=target';
+js_url += '&targetID=containerid';
 ```
