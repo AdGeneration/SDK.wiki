@@ -181,30 +181,31 @@ SDKからの広告リクエストが失敗した場合に、`onFailedToReceiveAd
 `ADGListener`を継承した`AdListener`を宣言し、各リスナーを`@Override`して実装します。
 
 ```
-class AdTestListener extends ADGListener {
+class AdListener extends ADGListener {
+	private static final String _TAG = "ADGListener";
 	@Override
 	public void onReceiveAd() {
-		Log.d("AdViewActivity", "onReceiveAd");
+		Log.d(_TAG, "onReceiveAd");
 	}
 	@Override
 	public void onFailedToReceiveAd() {
-		Log.d("AdViewActivity", "onFailedToReceiveAd");
+		Log.d(_TAG, "onFailedToReceiveAd");
 	}
 	@Override
 	public void onInternalBrowserOpen() {
-		Log.d("AdViewActivity", "onInternalBrowserOpen");
+		Log.d(_TAG, "onInternalBrowserOpen");
 	}
 	@Override
 	public void onInternalBrowserClose() {
-		Log.d("AdViewActivity", "onInternalBrowserClose");
+		Log.d(_TAG, "onInternalBrowserClose");
 	}
 	@Override
 	public void onInternalBrowserOpen() {
-		Log.d("AdViewActivity", "onInternalBrowserOpen");
+		Log.d(_TAG, "onInternalBrowserOpen");
 	}
 	@Override
 	public void onInternalBrowserClose() {
-		Log.d("AdViewActivity", "onInternalBrowserClose");
+		Log.d(_TAG, "onInternalBrowserClose");
 	}
 }
 ```
