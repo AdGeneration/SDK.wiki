@@ -1,23 +1,22 @@
 ## 目次
 
-### I.SDKインストール手順
+### I. SDKインストール手順
 
-1. STEP1 JARファイルのインストール
-2. STEP2 AndroidManifest.xmlの設定
-3. STEP3 ADGクラスの実装
-4. STEP4 proguardの設定
+1. [JARファイルのインストール](./AndroidSDK導入ガイド#1-jarファイルのインストール)
+2. [AndroidManifest.xmlの設定](./AndroidSDK導入ガイド#2-androidmanifestxmlの設定)
+3. [ADGクラスの実装](./AndroidSDK導入ガイド#3-adgクラスの実装)
+4. [proguardの設定](./AndroidSDK導入ガイド#4-proguardの設定)
 
-### II.リスナーの実装
+### II. リスナーの実装
 
-1. 利用可能なリスナー
-2. リスナーの実装
+1. [利用可能なリスナー](./AndroidSDK導入ガイド#1-利用可能なリスナー)
+2. [リスナーの実装](./AndroidSDK導入ガイド#2-リスナーの実装)
 
-
-## SDKインストール手順
+## I. SDKインストール手順
 
 開発環境としてEclipseを利用し、androidアプリケーション開発に必要なライブラリが準備されていることを前提とした手順となります。
 
-### STEP1 JARファイルのインストール
+### 1. JARファイルのインストール
 
 以下の手順でSDKがプロジェクトのビルドパスに追加されます。
 
@@ -28,7 +27,7 @@
 [^1]:Google社が提供するAndroidSDKはADT r17よりjarのインストール手順が変更になっておりますのでご注意下さい。  
 [^2]:ADT r22以前ではAndroid Private LibrariesではなくAndroid Dependenciesにパスが追加されます。
 
-### STEP2 AndroidManifest.xmlの設定
+### 2. AndroidManifest.xmlの設定
 
 以下の設定をAndroidManifest.xmlに追加します。
 
@@ -47,7 +46,7 @@
 <activity android:name="com.socdm.d.adgeneration.ADGVideoView" >
 ```
 
-### STEP3 ADGクラスの実装
+### 3. ADGクラスの実装
 
 #### シンプルな設定
 
@@ -108,7 +107,7 @@ adg.setLocationId("9005")
 ```
 
 **adListener**  
-詳細は後述の II.リスナーの実装を御覧ください。
+詳細は後述のリスナーの実装を御覧ください。
 
 ```
 adg.setAdListener(new AdListener());
@@ -135,3 +134,11 @@ FREEを指定した場合のみ以下の方法で自由なサイズを指定す�
 ```
 adg.setAdFrameSize(AdFrameSize.FREE.setSize(320, 50));
 ```
+
+### 4. proguardの設定
+
+## II. リスナーの実装
+
+### 1. 利用可能なリスナー
+
+### 2. リスナーの実装
