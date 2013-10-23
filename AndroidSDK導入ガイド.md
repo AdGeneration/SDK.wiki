@@ -31,7 +31,7 @@
 
 以下の設定をAndroidManifest.xmlに追加します。
 
-#### permissionの設定
+**permissionの設定**
 
 ```
 <uses-permission android:name="android.permission.INTERNET" />
@@ -39,7 +39,7 @@
 <uses-permission android:name="android.permission.WRITE_EXTERNAL_STORAGE" />
 ```
 
-#### Activityの設定
+**Activityの設定**
 
 ```
 <activity android:name="com.socdm.d.adgeneration.ADGClickWebView" >
