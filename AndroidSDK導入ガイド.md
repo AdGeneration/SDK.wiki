@@ -109,7 +109,7 @@ adg.setLocationId("9005")
 ```
 
 **adListener**  
-詳細は後述の[リスナーの実装](./AndroidSDK導入ガイド#ii-リスナーの実装)を御覧ください。
+詳細は後述の「[II. リスナーの実装](./AndroidSDK導入ガイド#ii-リスナーの実装)」を御覧ください。
 
 ```
 adg.setAdListener(new AdListener());
