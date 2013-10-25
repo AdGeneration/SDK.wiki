@@ -196,12 +196,12 @@ class AdListener extends ADGListener {
 		Log.d(_TAG, "onInternalBrowserClose");
 	}
 	@Override
-	public void onInternalBrowserOpen() {
-		Log.d(_TAG, "onInternalBrowserOpen");
+	public void onVideoPlayerStart() {
+		Log.d(_TAG, "onVideoPlayerStart");
 	}
 	@Override
-	public void onInternalBrowserClose() {
-		Log.d(_TAG, "onInternalBrowserClose");
+	public void onVideoPlayerEnd() {
+		Log.d(_TAG, "onVideoPlayerEnd");
 	}
 }
 ```
