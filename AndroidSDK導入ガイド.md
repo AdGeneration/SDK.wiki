@@ -44,8 +44,12 @@
 **Activityの設定**
 
 ```
-<activity android:name="com.socdm.d.adgeneration.ADGClickWebView" />
-<activity android:name="com.socdm.d.adgeneration.ADGVideoView" />
+<activity
+  android:name="com.socdm.d.adgeneration.ADGClickWebView"
+  android:configChanges="orientation|keyboardHidden" />
+<activity
+  android:name="com.socdm.d.adgeneration.ADGVideoView"
+  android:configChanges="orientation|keyboardHidden" />
 ```
 
 ### 3. ADGクラスの実装
