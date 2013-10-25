@@ -1,7 +1,7 @@
-## 目次
-
 * [最新ReleaseNote](https://github.com/AdGeneration/sdk/wiki/AndroidSDK_ReleaseNote)  
 * 対象OS: Android 2.1以降
+
+## 目次
 
 **I. SDKインストール手順**
 
