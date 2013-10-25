@@ -44,8 +44,8 @@
 **Activityの設定**
 
 ```
-<activity android:name="com.socdm.d.adgeneration.ADGClickWebView" >
-<activity android:name="com.socdm.d.adgeneration.ADGVideoView" >
+<activity android:name="com.socdm.d.adgeneration.ADGClickWebView" />
+<activity android:name="com.socdm.d.adgeneration.ADGVideoView" />
 ```
 
 ### 3. ADGクラスの実装
