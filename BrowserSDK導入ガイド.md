@@ -12,11 +12,11 @@
 管理画面から発行されたアドタグをページ内の広告を表示したい位置に貼り付けて下さい。  
 
     <script language="JavaScript" type="text/javascript">
-      var locs = "9003";
+      var locs = "広告枠ID";
       var displaytype = 1;
       var adtype = "SP";
       var random = new Date();
-      var js_url = 'http://bigman-test.scaleout.jp/sdk/js/adg-script-client.js?id=' +
+      var js_url = 'http://d.socdm.com/sdk/js/adg-script-client.js?id=' +
           locs + '&rnd=' + random.getTime() +
           '&displayid=' + displaytype +
           '&adType=' + adtype;
