@@ -24,8 +24,16 @@
 以下の手順でSDKがプロジェクトのビルドパスに追加されます。
 
 1. libsディレクトリをプロジェクト内に作成 [^1]
-2. libsディレクトリにダウンロードした`ADG-x.x.x.jar`をコピーする
-3. `ADG-x.x.x.jar`がAndroid Private Librariesに追加されるのを確認する[^2]
+2. libsディレクトリにダウンロードしたSDKをコピーする
+3. libsディレクトリ以下の構成は以下のようになります。
+```
+・libs
+├ ・armeabi
+│ └ lib0x000005-KSL-0x01.so
+├ 0x000005-KSL-0x01.jar
+└ ADG-x.x.x.jar
+```
+4. SDKがAndroid Private Librariesに追加されるのを確認する[^2]
 
 [^1]:Google社が提供するAndroidSDKはADT r17よりjarのインストール手順が変更になっておりますのでご注意下さい。  
 [^2]:ADT r22以前ではAndroid Private LibrariesではなくAndroid Dependenciesにパスが追加されます。
@@ -141,6 +149,7 @@ SDKを導入したアプリを難読化する際は以下の設定値をproguard
 
 ```
 -keepclasseswithmembers class com.socdm.d.adgeneration.** { *; }
+-keepclasseswithmembers class com.mediba.jp.** { *; }
 ```
 
 ## II. リスナーの実装
