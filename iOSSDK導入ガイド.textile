@@ -9,7 +9,7 @@ h3. 1.SDKインストール
 Xcodeメニューのファイルから、「ファイルを追加」でダウンロードしたSDKをフォルダ毎選択し、ファイルを追加
 最新のSDKはGitコマンドでダウンロードするか
 "https://github.com/AdGeneration/sdk/archive/master.zip":https://github.com/AdGeneration/sdk/archive/master.zip
-ダウンロードしてください。
+からダウンロードしてください。
 
 Ad Generationで使用されるファイルは以下となります
 
