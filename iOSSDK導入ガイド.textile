@@ -7,10 +7,11 @@ h2. SDKインストール方法
 h3. 1.SDKインストール
 
 Xcodeメニューのファイルから、「ファイルを追加」でダウンロードしたSDKをフォルダ毎選択し、ファイルを追加
-最新のSDKは https://github.com/AdGeneration/sdk/archive/master.zip からダウンロードしてください。
-※Gitコマンドでダウンロードでも可
+最新のSDKはGitコマンドでダウンロードするか
+"ここから":https://github.com/AdGeneration/sdk/archive/master.zip
+ダウンロードしてください。
 
-AdGenerationで使用されるファイルは以下となります
+Ad Generationで使用されるファイルは以下となります
 
 * libADGX.X.X.a（X.X.Xはバージョン番号）
 * ADGManagerViewController.h
