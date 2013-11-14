@@ -23,7 +23,7 @@
 
 以下の手順でSDKがプロジェクトのビルドパスに追加されます。
 
-1. GithubからSDKをダウンロードする（https://github.com/AdGeneration/sdk/archive/master.zip）
+1. GithubからSDKをダウンロードする（ https://github.com/AdGeneration/sdk/archive/master.zip ）
 2. libsディレクトリをプロジェクト内に作成 [^1]
 3. libsディレクトリにダウンロードしたSDKをコピーする
 4. libsディレクトリ以下の構成は以下のようになります。
