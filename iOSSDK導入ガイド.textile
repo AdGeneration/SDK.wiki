@@ -1,6 +1,7 @@
 "最新ReleaseNote":https://github.com/AdGeneration/sdk/wiki/iOSSDK_ReleaseNote
 
 ※ 開発環境としてXcodeを利用し、iOSアプリケーション開発に必要な環境がインストールされていることを前提としています。
+  対象OSバージョン：iOS4.3〜iOS7
 
 h2. SDKインストール方法
 
@@ -21,6 +22,7 @@ Ad Generationで使用されるファイルは以下となります
 * ADGConstants.h
 * ADGUtil.h
 * ADGIndicator.h
+* loading.png
 
 h3. 2.frameworkを追加
 
@@ -34,6 +36,8 @@ h3. 2.frameworkを追加
 * QuartzCore.framework
 * AdSupport.framework
 * CoreGraphics.framework
+
+※ AdSupport.frameworkはOptionalで追加
 
 h3. 3.広告枠の設定
 
