@@ -87,7 +87,7 @@ public class AdDemo extends Activity {
 		setContentView(R.layout.activity_ad_demo);
 		LinearLayout ad_container = (LinearLayout) findViewById(R.id.ad_container);
 		adg = new ADG(this);
-		adg.setLocationId("9005");
+		adg.setLocationId("10724");
 		adg.setAdFrameSize(AdFrameSize.SP);
 		ad_container.addView(adg);
 	}
@@ -117,7 +117,7 @@ SDKに設定可能な値は以下のようになります。
 管理画面から発行されたIDを設定します。
 
 ```
-adg.setLocationId("9005")
+adg.setLocationId("10724")
 ```
 
 ※審査完了前に広告の掲載イメージをご確認頂く際は、locationIdに"10724"を設定してください。
