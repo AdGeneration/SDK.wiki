@@ -117,7 +117,7 @@ h4. クラスファイル
 ※originx / originyについて
 originx / oroginyは広告表示領域となるCGRectクラスのx, yに相当します。
 
-※審査完了前に広告の掲載イメージをご確認頂く際は、locationIdに"10724"を設定してください。
+※審査完了前に広告の掲載イメージをご確認頂く際は、locationIdに"10723"を設定してください。
 
 
 h2. 利用可能なDelegate
