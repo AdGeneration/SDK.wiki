@@ -77,7 +77,7 @@ h4. クラスファイル
 {
     //手順2
      NSDictionary *adgparam = @{
-                                 @"locationid" : @"", //管理画面から払い出された広告枠ID
+                                 @"locationid" : @"10723", //管理画面から払い出された広告枠ID
                                  @"adtype" : @(kADG_AdType_Sp), //管理画面にて入力した枠サイズ(kADG_AdType_Sp：320x50, kADG_AdType_Large:320x100, kADG_AdType_Rect:300x250
                                  @"originx" : @(0), //広告枠設置起点のx座標 ※下記参照
                                  @"originy" : @(0)  //広告枠設置起点のy座標 ※下記参照
@@ -116,6 +116,8 @@ h4. クラスファイル
 
 ※originx / originyについて
 originx / oroginyは広告表示領域となるCGRectクラスのx, yに相当します。
+
+※審査完了前に広告の掲載イメージをご確認頂く際は、locationIdに"10724"を設定してください。
 
 
 h2. 利用可能なDelegate
