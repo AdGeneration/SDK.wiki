@@ -1,7 +1,7 @@
 "最新ReleaseNote":https://github.com/AdGeneration/sdk/wiki/UnityPlugin_ReleaseNote
 
 ※ Unityでの開発に必要な環境がインストールされていることを前提としています。
-  対象対象Unityバージョン：3.5〜4.3
+  対象Unityバージョン：3.5〜4.3
   対象iOSバージョン：4.3〜7
   
 h2. 導入手順
