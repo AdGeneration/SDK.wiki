@@ -1,0 +1,216 @@
+"最新ReleaseNote":https://github.com/AdGeneration/sdk/wiki/UnityPlugin_ReleaseNote
+
+※ Unityでの開発に必要な環境がインストールされていることを前提としています。
+  対象対象Unityバージョン：3.5〜4.3
+  対象iOSバージョン：4.3〜7
+  
+h2. 導入手順
+
+h3. Unityへのインストール
+
+広告表示の対象とするプロジェクトに必要なファイルを導入します。
+
+# 下記URLにてファイルをダウンロードする。
+"https://github.com/AdGeneration/sdk/archive/master.zip":https://github.com/AdGeneration/sdk/archive/master.zip
+# ADG_iOSSDK_UnityPluginフォルダの中のadg_for_unity.unitypackageをインポートする。
+# Assets配下に以下の構成でファイルが格納されます。
+
+<pre>
+・plugins
+├ ADGUnitySDK.cs
+└・iOS
+　└ADGNI.mm
+</pre>
+
+※ 同名のファイルが存在する場合は上書きされます。
+
+次に、ダウンロードしたADG_iOSSDKフォルダの中に入っている以下の全ファイルを、UnityプロジェクトのiOSフォルダ（ADGNI.mmと同階層）に置いてください。
+
+* ADGBrowserViewController.h 
+* ADGConstants.h 
+* ADGIndicatorView.h 
+* ADGManagerViewController.h 
+* ADGMraidController.h 
+* ADGUtil.h 
+* ADGVideoViewController.h 
+* libADGx.x.x.a 
+
+※x.x.xにはiOS向けSDKのバージョン番号が含まれます。
+※libADGx.x.x.aは最新版のみ置いてください。
+
+h3. パラメータ設定
+
+ADGUnitySDK.csを開き、以下の値を設定してください。
+
+<pre>
+const string IOS_LOCATIONID = "";
+const string ADTYPE = "SP";
+const int X = 0;
+const int Y = 0;
+const string MESSAGEOBJNAME = "";
+</pre>
+
+* IOS_LOCATIONID
+
+管理画面から発行されたIDを設定します。
+"10723"を設定すると掲載イメージが確認できます。
+
+* ADTYPE
+
+広告のサイズを指定します。
+管理画面で設定した広告枠の設定に合わせて下さい。
+SP、LARGE、RECTのいずれかの値となります。
+（SP:320x50、LARGE：320x100、RECT：300x250）
+
+* X
+
+広告のx座標です。
+
+* Y
+
+広告のy座標です。
+
+* MESSAGEOBJNAME
+
+イベント発生時にメッセージを受け取るGameObject名を指定します。
+メッセージを受け取らない場合は空のままにしておいてください。
+
+h3. Xcodeでの設定
+
+書き出し後にXcodeにて以下のFrameworkを追加する必要があります。
+
+* AdSupport.framework
+* CoreTelephony.framework
+* Security.framework
+* EventKit.framework
+* SystemConfiguration.framework
+* QuartzCore.framework
+* CoreGraphics.framework
+* MediaPlayer.framework
+
+*AdSupport.frameworkは追加時に必ずoptionalを選択するようにしてください。
+FrameworkによってはUnityからの書き出し時に追加済みのものもあります。*
+
+h3. 広告の表示と終了
+
+ADGUnitySDKクラスのinitADGメソッドを呼び出すと広告の表示が行われます。
+本メソッドを一回呼べば全画面に広告が表示されます。
+本メソッドは一度しか呼ばないようにしてください。
+
+<pre>
+ADGUnitySDK.initADG();
+</pre>
+
+アプリの終了時にはfinishADGメソッドを呼ぶ必要があります。
+アプリ終了時以外には呼び出さないでください。
+
+<pre>
+ADGUnitySDK.finishADG();
+</pre>
+
+広告の表示確認は必ず実機で行ってください。
+
+h3. その他メソッド
+
+* pauseADG
+
+広告の更新を一時停止する。
+
+<pre>
+ADGUnitySDK.pauseADG();
+</pre>
+
+* resumeADG
+
+広告の更新の一時停止を解除する。
+
+<pre>
+ADGUnitySDK.resumeADG();
+</pre>
+
+
+* hideADG
+
+広告を非表示とする。
+
+<pre>
+ADGUnitySDK.hideADG();
+</pre>
+
+* showADG
+
+広告の非表示を解除する。
+
+<pre>
+ADGUnitySDK.showADG();
+</pre>
+
+* changeLocationADG
+
+広告の位置を変更する。
+引数の一つ目がx座標、二つ目がy座標となります。
+
+<pre>
+ADGUnitySDK.changeLocationADG(10 , 300);
+</pre>
+
+* setDefaultLocationADG
+
+広告を初期位置に戻す。
+
+<pre>
+ADGUnitySDK.setDefaultLocationADG();
+</pre>
+
+h3. メッセージの受け取り
+
+MESSAGEOBJNAMEにGameObject名を指定した場合、イベント発生時に以下のメソッドの呼び出しが行われます。
+
+* 広告受信時
+
+<pre>
+void ADGReceiveAd(string msg){
+	//広告受信時の処理を記述する
+}
+</pre>
+
+* 広告受信失敗時
+
+<pre>
+void ADGFailedToReceiveAd(string msg){
+	//広告受信失敗時の処理を記述する
+}
+
+</pre>
+
+* アプリ内ブラウザ表示時
+
+<pre>
+void ADGBrowserShow(string msg){
+	//アプリ内ブラウザ表示時の処理を記述する
+}
+</pre>
+
+* アプリ内ブラウザ表示終了時
+
+<pre>
+void ADGBrowserClose(string msg){
+	//アプリ内ブラウザ表示終了時の処理を記述する
+}
+</pre>
+
+* アプリ内動画プレーヤー表示時
+
+<pre>
+void ADGVideoShow(string msg){
+	//アプリ内動画プレーヤー表示時の処理を記述する
+}
+</pre>
+
+* アプリ内動画プレーヤー表示終了時
+
+<pre>
+void ADGVideoDisappear(string msg){
+	//アプリ内動画プレーヤー表示終了時の処理を記述する
+}
+</pre>
