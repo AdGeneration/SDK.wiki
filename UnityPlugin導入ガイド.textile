@@ -3,6 +3,7 @@
 ※ Unityでの開発に必要な環境がインストールされていることを前提としています。
   対象Unityバージョン：3.5〜4.3
   対象iOSバージョン：4.3〜7
+  対象Android OSバージョン：2.2〜4.4
   
 h2. 導入手順
 
@@ -12,12 +13,15 @@ h3. Unityへのインストール
 
 # 下記URLにてファイルをダウンロードする。
 "https://github.com/AdGeneration/sdk/archive/master.zip":https://github.com/AdGeneration/sdk/archive/master.zip
-# ADG_iOSSDK_UnityPluginフォルダの中のadg_for_unity.unitypackageをインポートする。
+# ADG_UnityPluginフォルダの中のadg_for_unity.unitypackageをインポートする。
 # Assets配下に以下の構成でファイルが格納されます。
 
 <pre>
 ・plugins
 ├ ADGUnitySDK.cs
+├・Android
+│├adgni.jar
+│└AndroidManifest.xml
 └・iOS
 　└ADGNI.mm
 </pre>
@@ -36,7 +40,17 @@ h3. Unityへのインストール
 * libADGx.x.x.a 
 
 ※x.x.xにはiOS向けSDKのバージョン番号が含まれます。
-※libADGx.x.x.aは最新版のみ置いてください。
+※ファイルは最新版のみ置いてください。
+
+また、ダウンロードしたADG_AndroidSDKフォルダの中に入っている以下の全ファイルを、UnityプロジェクトのAndroidフォルダ（adgni.jarと同階層）に置いてください。
+
+* ADG-x.x.x.jar 
+* 0x000005-KSL-0x01.jar 
+* lib0x000005-KSL-0x01.so 
+
+※lib0x000005-KSL-0x01.soはダウンロードしたときarmeabiフォルダに入っていますが、その他ファイルと同階層にしてください。armeabiフォルダは不要です。
+※x.x.xにはAndroid OS向けSDKのバージョン番号が含まれます。
+※ファイルは最新版のみ置いてください。
 
 h3. パラメータ設定
 
@@ -44,40 +58,60 @@ ADGUnitySDK.csを開き、以下の値を設定してください。
 
 <pre>
 const string IOS_LOCATIONID = "";
+const string ANDROID_LOCATIONID = "";
 const string ADTYPE = "SP";
 const int X = 0;
 const int Y = 0;
+const string HORIZONTAL = "";
+const string VERTICAL = "";
 const string MESSAGEOBJNAME = "";
 </pre>
 
 * IOS_LOCATIONID
 
-管理画面から発行されたIDを設定します。
+管理画面から発行されたiOSアプリ向けのIDを設定します。
 "10723"を設定すると掲載イメージが確認できます。
+
+* ANDROID_LOCATIONID
+
+管理画面から発行されたAndroidアプリ向けのIDを設定します。
+"10724"を設定すると掲載イメージが確認できます。
 
 * ADTYPE
 
 広告のサイズを指定します。
-管理画面で設定した広告枠の設定に合わせて下さい。
+管理画面での広告枠の設定に合わせて下さい。
 SP、LARGE、RECTのいずれかの値となります。
 （SP:320x50、LARGE：320x100、RECT：300x250）
 
 * X
 
-広告のx座標です。
+広告のx座標です。iOSのみ有効です。
 
 * Y
 
-広告のy座標です。
+広告のy座標です。iOSのみ有効です。
+
+* HORIZONTAL
+
+広告の横位置です。
+LEFT、CENTER、RIGHTのいずれかの値となります。
+Android OSのみ有効です。
+
+* VERTICAL
+
+広告の縦位置です。
+TOP、BOTTOMのいずれかの値となります。
+Android OSのみ有効です。
 
 * MESSAGEOBJNAME
 
 イベント発生時にメッセージを受け取るGameObject名を指定します。
 メッセージを受け取らない場合は空のままにしておいてください。
 
-h3. Xcodeでの設定
+h3. iOS固有の設定
 
-書き出し後にXcodeにて以下のFrameworkを追加する必要があります。
+iOSアプリでは書き出し後、Xcodeにて以下のFrameworkを追加する必要があります。
 
 * AdSupport.framework
 * CoreTelephony.framework
@@ -90,6 +124,36 @@ h3. Xcodeでの設定
 
 *AdSupport.frameworkは追加時に必ずoptionalを選択するようにしてください。
 FrameworkによってはUnityからの書き出し時に追加済みのものもあります。*
+
+h3. Android OS固有の設定
+
+※他のプラグインを併用しない場合、本手順は不要です。
+
+他のプラグインがAndroidManifest.xmlを含む場合、内容を手動で変更する必要があります。
+本SDKの動作のためには以下の記述が必要となります。
+
+<pre>
+<activity
+    android:name="com.socdm.d.adgeneration.plugin.unity.ADGNativeActivity"
+    android:label="@string/app_name"
+	android:configChanges="fontScale|keyboard|keyboardHidden|locale|mnc|mcc|navigation|orientation|screenLayout|screenSize|smallestScreenSize|uiMode|touchscreen"
+>
+    <intent-filter>
+        <action android:name="android.intent.action.MAIN" />
+        <category android:name="android.intent.category.LAUNCHER" />
+    </intent-filter>
+</activity>
+<activity android:name="com.socdm.d.adgeneration.ADGClickWebView"
+    android:configChanges="orientation|keyboardHidden" />
+<activity android:name="com.socdm.d.adgeneration.ADGVideoView"
+    android:configChanges="orientation|keyboardHidden" />
+</pre>
+
+<pre>
+<uses-permission android:name="android.permission.INTERNET" />
+<uses-permission android:name="android.permission.ACCESS_NETWORK_STATE" />
+<uses-permission android:name="android.permission.WRITE_EXTERNAL_STORAGE" />
+</pre>
 
 h3. 広告の表示と終了
 
@@ -148,10 +212,16 @@ ADGUnitySDK.showADG();
 * changeLocationADG
 
 広告の位置を変更する。
-引数の一つ目がx座標、二つ目がy座標となります。
+引数の一つ目が横位置、二つ目が縦位置となります。
+iOSの場合は座標の数値、Android OSの場合は文字列での指定です。
 
 <pre>
-ADGUnitySDK.changeLocationADG(10 , 300);
+if(Application.platform == RuntimePlatform.IPhonePlayer){//iOS
+	ADGUnitySDK.changeLocationADG( 10 , 300);
+} 
+else if(Application.platform == RuntimePlatform.Android){//Android OS
+	ADGUnitySDK.changeLocationADG("RIGHT" , "BOTTOM");
+}
 </pre>
 
 * setDefaultLocationADG
@@ -164,7 +234,7 @@ ADGUnitySDK.setDefaultLocationADG();
 
 h3. メッセージの受け取り
 
-MESSAGEOBJNAMEにGameObject名を指定した場合、イベント発生時に以下のメソッドの呼び出しが行われます。
+MESSAGEOBJNAMEにGameObject名を指定した場合、イベント発生時に以下のメソッドが呼び出される。
 
 * 広告受信時
 
