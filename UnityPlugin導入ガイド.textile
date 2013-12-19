@@ -7,13 +7,13 @@
   
 h2. 導入手順
 
-h3. Unityへのインストール
+h3. Packageファイルのインポート
 
-広告表示の対象とするプロジェクトに必要なファイルを導入します。
+広告表示の対象とするプロジェクトに必要なファイルをインポートします。
 
 # 下記URLにてファイルをダウンロードする。
 "https://github.com/AdGeneration/sdk/archive/master.zip":https://github.com/AdGeneration/sdk/archive/master.zip
-# ADG_UnityPluginフォルダの中のadg_for_unity.unitypackageをインポートする。
+# ADG_UnityPluginフォルダの中のadg_for_unity.unitypackageをUnityでインポートする。
 # Assets配下に以下の構成でファイルが格納されます。
 
 <pre>
@@ -28,6 +28,8 @@ h3. Unityへのインストール
 
 ※ 同名のファイルが存在する場合は上書きされます。
 
+h3. iOSSDK設置
+
 次に、ダウンロードしたADG_iOSSDKフォルダの中に入っている以下の全ファイルを、UnityプロジェクトのiOSフォルダ（ADGNI.mmと同階層）に置いてください。
 
 * ADGBrowserViewController.h 
@@ -41,6 +43,8 @@ h3. Unityへのインストール
 
 ※x.x.xにはiOS向けSDKのバージョン番号が含まれます。
 ※ファイルは最新版のみ置いてください。
+
+h3. AndroidOSSDK設置
 
 また、ダウンロードしたADG_AndroidSDKフォルダの中に入っている以下の全ファイルを、UnityプロジェクトのAndroidフォルダ（adgni.jarと同階層）に置いてください。
 
@@ -57,13 +61,13 @@ h3. パラメータ設定
 ADGUnitySDK.csを開き、以下の値を設定してください。
 
 <pre>
-const string IOS_LOCATIONID = "";
-const string ANDROID_LOCATIONID = "";
+const string IOS_LOCATIONID = "10723";
+const string ANDROID_LOCATIONID = "10724";
 const string ADTYPE = "SP";
 const int X = 0;
 const int Y = 0;
-const string HORIZONTAL = "";
-const string VERTICAL = "";
+const string HORIZONTAL = "CENTER";
+const string VERTICAL = "TOP";
 const string MESSAGEOBJNAME = "";
 </pre>
 
