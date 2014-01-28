@@ -34,6 +34,7 @@
 ├ 0x000005-KSL-0x01.jar
 └ ADG-x.x.x.jar
 ```
+
 4. SDKがAndroid Private Librariesに追加されるのを確認する[^2]
 
 [^1]:Google社が提供するAndroidSDKはADT r17よりjarのインストール手順が変更になっておりますのでご注意下さい。  
