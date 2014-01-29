@@ -140,7 +140,7 @@ adg.setAdBackGroundColor(Color.BLACK);
 **adFrameSize**
 
 広告のサイズを指定します。  
-`AdFrameSize`の定数(`SP`/`TABLET`/`BIG`/`RECT`)のいずれかを指定頂けます。  
+`AdFrameSize`の定数(`SP`/`TABLET`/`LARGE`/`RECT`)のいずれかを指定頂けます。  
 管理画面で設定した広告枠の設定に合わせてご選択下さい。
  
 ```
