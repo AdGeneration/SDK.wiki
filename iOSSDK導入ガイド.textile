@@ -21,8 +21,7 @@ Ad Generationで使用されるファイルは以下となります
 * ADGMraidController.h
 * ADGConstants.h
 * ADGUtil.h
-* ADGIndicator.h
-* loading.png
+* ADGAdWebView.h
 
 h3. 2.frameworkを追加
 
@@ -64,9 +63,7 @@ h4. クラスファイル
 1.@synthesizeを宣言
 2.広告枠の用意
 3.広告リクエスト
-4.viewDidAppearの実装
-5.viewDidDisappearの実装
-6.インスタンスのメモリ解放
+4.インスタンスのメモリ解放
 
 <pre>
 @implementation TestViewController
@@ -89,24 +86,8 @@ h4. クラスファイル
     [adg_ loadRequest]; //手順3
 }
 
-- (void) viewDidAppear:(BOOL)animated
-{
-    //手順4
-    if (adg_) {
-        [adg_ resumeRefresh];
-    }
-}
-
-- (void) viewDidDisappear:(BOOL)animated
-{
-    //手順5
-    if (adg_) {
-        [adg_ pauseRefresh];
-    }
-}
-
 - (void) dealloc {
-    //手順6
+    //手順4
     [adg_ release];
     adg_ = nil;
     [super dealloc];
@@ -114,11 +95,20 @@ h4. クラスファイル
 
 </pre>
 
-※originx / originyについて
+h4. 注意事項
+
+h5. originx / originyについて
+
 originx / oroginyは広告表示領域となるCGRectクラスのx, yに相当します。
 
-※審査完了前に広告の掲載イメージをご確認頂く際は、locationIdに"10723"を設定してください。
+h5. 審査完了前の稼働確認について
 
+審査完了前に広告の掲載イメージをご確認頂く際は、locationIdに"10723"を設定してください。
+
+h5. 広告ローテーションの再開/停止について
+
+広告ローテーションの再開/停止を行う場合は、resumeRefresh/pauseRefreshをご使用ください。
+また、掲載画面の表示/非表示に従って自動的に広告ローテーションの再開/停止を行いますので、開発者様側で掲載面のviewWillAppearメソッド等の中で上記メソッドを呼び出す必要はございません。
 
 h2. 利用可能なDelegate
 
