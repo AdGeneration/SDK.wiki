@@ -1,7 +1,7 @@
 ADG iOSSDK ReleaseNote
 
 ### 対応内容
-* ver 1.2.0リリース（2013/12/10）
+* ver 1.2.0リリース（2014/1/30）
   * Titanium対応
   * 広告表示の高速化
 
