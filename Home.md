@@ -5,4 +5,5 @@
 * [Android](https://github.com/AdGeneration/sdk/wiki/AndroidSDK導入ガイド)
 * [iOS](https://github.com/AdGeneration/sdk/wiki/iOSSDK導入ガイド)
 * [Browser](https://github.com/AdGeneration/sdk/wiki/BrowserSDK導入ガイド)
-* [UnityPlugin](https://github.com/AdGeneration/sdk/wiki/UnityPlugin導入ガイド)
+* [Unity](https://github.com/AdGeneration/sdk/wiki/UnityPlugin導入ガイド)
+* [Titanium](https://github.com/AdGeneration/sdk/wiki/TitaniumModule導入ガイド)
