@@ -1,5 +1,5 @@
-ADG TitaniumModule ReleaseNote
-
 ### 対応内容
+* ver 1.1.0リリース　（2014/2/13）
+  * Android向け対応
 * ver 1.0.0リリース　（2014/1/30）
   * iOS向け対応
