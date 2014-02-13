@@ -13,7 +13,8 @@ h3. モジュールの用意
 
 # 下記URLにてファイルをダウンロードする。
 "https://github.com/AdGeneration/sdk/archive/master.zip":https://github.com/AdGeneration/sdk/archive/master.zip
-# ADG_AndroidSDKフォルダにあるADG-x.x.x.jarを、ADG_TitaniumPluginフォルダ内のlibフォルダ（階層は下記参照）に格納してください。
+# ADG_AndroidSDKフォルダにあるADG-x.x.x.jarを移動します。
+移動先はADG_TitaniumPluginフォルダ内のlibフォルダとなります（フォルダ作成位置は下記参照）。
 ※ x.x.xにはAndroidSDKのバージョン番号が入ります（例：1.1.0）
 
 <pre>
@@ -24,7 +25,7 @@ h3. モジュールの用意
       └・lib
 </pre>
 
-※ X.X.XにはTitaniumモジュールのバージョンを示す数値が入ります（例：1.0.0）。
+※ X.X.XにはTitaniumモジュールのバージョンを示す数値が入ります（例：1.1.0）。
 
 modulesフォルダ内の構成は以下のようになります。
 
