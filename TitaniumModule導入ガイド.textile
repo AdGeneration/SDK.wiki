@@ -3,6 +3,7 @@
 ※ Titanium Mobileでの開発に必要な環境がインストールされていることを前提としています。
   対象Titanium SDKバージョン：3.0〜3.2
   対象iOSバージョン：4.3〜7.0
+  対象Androidバージョン：2.3.3〜4.4
   
 h2. 導入手順
 
@@ -10,15 +11,49 @@ h3. モジュールの用意
 
 広告表示に必要なモジュールのダウンロードと配置を行います。
 
-* 下記URLにてファイルをダウンロードする。
+# 下記URLにてファイルをダウンロードする。
 "https://github.com/AdGeneration/sdk/archive/master.zip":https://github.com/AdGeneration/sdk/archive/master.zip
-* ADG_TitaniumModuleフォルダ内のmodulesフォルダ配下がTitanium用のモジュールとなります。
+# ADG_AndroidSDKフォルダにあるADG-x.x.x.jarを、ADG_TitaniumPluginフォルダ内のlibフォルダ（階層は下記参照）に格納してください。
+※ x.x.xにはAndroidSDKのバージョン番号が入ります（例：1.1.0）
 
 <pre>
 ・modules
+└・Android
+  └・com.socdm.d.adgeneration.plugin.ti.adgni
+    └・X.X.X
+      └・lib
+</pre>
+
+※ X.X.XにはTitaniumモジュールのバージョンを示す数値が入ります（例：1.0.0）。
+
+modulesフォルダ内の構成は以下のようになります。
+
+<pre>
+・modules
+├・android
+│ └・com.socdm.d.adgeneration.plugin.ti.adgni
+│   └・X.X.X
+│     ├ androidmodule.jar
+│     ├・documentation
+│     │ └ index.html
+│     ├・example
+│     │ └ app.js
+│     ├・lib
+│     │ └ ADG-x.x.x.jar
+│     ├・libs
+│     │ ├・x86
+│     │ │ └ libcom.socdm.d.adgeneration.plugin.ti.adgni.so
+│     │ ├・armeabi
+│     │ │ └ libcom.socdm.d.adgeneration.plugin.ti.adgni.so
+│     │ └・armeabi-v7a
+│     │   └ libcom.socdm.d.adgeneration.plugin.ti.adgni.so
+│     ├ LICENSE
+│     ├ manifest
+│     ├・platform
+│     └ timodule.xml
 └・iphone
 　└・com.socdm.d.adgeneration.plugin.ti.adgni
-　　└・1.0.0
+　　└・X.X.X
           ├ libcom.socdm.d.adgeneration.plugin.ti.adgni.a
           ├ manifest
           ├ module.xcconfig
@@ -27,9 +62,9 @@ h3. モジュールの用意
              └ index.html
 </pre>
 
-* iphoneフォルダ配下のcom.socdm.d.adgeneration.plugin.ti.adgniフォルダを移動します。
-移動先はTitaniumのモジュールインストール用フォルダ配下のiphoneフォルダとなります。
-* Titaniumのモジュールインストール用フォルダはデフォルト環境であれば以下の通りです。
+次に、iphoneとandroidの二つのフォルダの配下にあるcom.socdm.d.adgeneration.plugin.ti.adgniフォルダを移動します。
+移動先は、Titaniumのモジュールインストール用フォルダのiphoneとandroidフォルダです。
+Titaniumのモジュールインストール用フォルダはデフォルト環境であれば以下の通りです。
 
 *Windows*
 
@@ -43,23 +78,35 @@ c:\Users\username\AppData\Roaming\Titanium\modules
 /Users/username/Library/Application Support/Titanium/modules
 </pre>
 
-※ 環境によっては上記フォルダの位置が違う場合もあります。
-※ iphoneフォルダが配下にない場合は新規作成してください。
+※ androidフォルダ／iphoneフォルダがmodulesの配下にない場合は新規作成してください。
 
 h3. モジュールのプロジェクトへの取り込み
 
-導入先プロジェクトのtiapp.xmlに取り込むモジュールを指定する（&lt;modules&gt;〜&lt;/modules&gt;）。
+取り込むモジュールを導入先プロジェクトのtiapp.xmlに指定します（&lt;modules&gt;〜&lt;/modules&gt;）。
 
 <pre>
 <?xml version="1.0" encoding="UTF-8"?>
 <ti:app xmlns:ti="http://ti.appcelerator.org">
     <modules>
         <module platform="iphone">com.socdm.d.adgeneration.plugin.ti.adgni</module>
+        <module platform="android">com.socdm.d.adgeneration.plugin.ti.adgni</module>
     </modules>
 </ti:app>
 </pre>
 
 ※最新のTitanium Studioを使っている場合、tiapp.xmlをダブルクリックするとGUI上で追加できます。
+
+また、Androidを対象とする場合、機種による表示の崩れを防ぐために以下もtiapp.xmlに追加して下さい。
+
+<pre>
+    <android xmlns:android="http://schemas.android.com/apk/res/android">
+        <manifest>
+           <supports-screens android:anyDensity="false" />
+        </manifest>
+    </android>
+</pre>
+
+※こちらは自分で記述（コピーアンドペースト）する必要があります。
 
 h3. 広告表示の実装
 
@@ -75,6 +122,7 @@ var adgni = require('com.socdm.d.adgeneration.plugin.ti.adgni');
 <pre>
 var adgview = adgni.createView({
     iosLocationId:"10723",
+    aosLocationId:"10724",
     width:320,
     height:50,
     top:0,
@@ -87,8 +135,15 @@ var adgview = adgni.createView({
 
 * iosLocationId
 
- 管理画面から発行されたiOSアプリ向けの枠IDを設定します。
+管理画面から発行されたiOSアプリ向けの枠IDを設定します。
 "10723"を設定すると掲載イメージが確認できます。
+iOS向けに書き出さない場合は指定無しで問題ありません。
+
+* aosLocationId
+
+管理画面から発行されたAndroidアプリ向けの枠IDを設定します。
+"10724"を設定すると掲載イメージが確認できます。
+Android向けに書き出さない場合は指定無しで問題ありません。
 
 * width
 
@@ -119,6 +174,8 @@ SP、LARGE、RECTのいずれかの値となります。
 （SP:320x50、LARGE：320x100、RECT：300x250）
 
 
+createViewの戻りとして生成されたViewをWindowにaddすれば、広告が表示されます。
+
 h3. 広告表示サンプルコード
 
 * Windowの生成〜広告のaddまで。
@@ -136,9 +193,10 @@ var adgni = require('com.socdm.d.adgeneration.plugin.ti.adgni');
 
 var adgview = adgni.createView({
     iosLocationId:"10723",
+    aosLocationId:"10724",
     width:320,
-    height:50,
-    top:0,
+    height:0,
+    top:200,
     left:0,
     adtype:"SP"
 });
