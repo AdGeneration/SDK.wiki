@@ -29,9 +29,6 @@
 4. libsディレクトリ以下の構成は以下のようになります。
 ```
 ・libs
-├ ・armeabi
-│ └ lib0x000005-KSL-0x01.so
-├ 0x000005-KSL-0x01.jar
 └ ADG-x.x.x.jar
 ```
 
@@ -49,7 +46,6 @@
 ```
 <uses-permission android:name="android.permission.INTERNET" />
 <uses-permission android:name="android.permission.ACCESS_NETWORK_STATE" />
-<uses-permission android:name="android.permission.WRITE_EXTERNAL_STORAGE" />
 ```
 
 **Activityの設定**
@@ -92,23 +88,11 @@ public class AdDemo extends Activity {
 		adg.setAdFrameSize(AdFrameSize.SP);
 		ad_container.addView(adg);
 	}
-
-	@Override
-	protected void onResume() {
-		adg.start();
-		super.onResume();
-	}
-
-	@Override
-	protected void onPause() {
-		adg.stop();
-		super.onPause();
-	}
 }
 ```
-
-上記の例では`onResume()`内で`adg.start()`を、`onPause()`内で`adg.stop()`を呼び出しています。  
-オフフォーカス状態の不要な広告リクエストを減らすことで広告効果の向上に繋がりますので必ず実装下さい。
+ 
+オン/オフフォーカス状態の場合、自動的に広告リクエストの再開/停止を行いますので、開発者様側で`onResume()`/`onPause()`内で
+`adg.start()`/`adg.stop()`を実装していただく必要はございません。
 
 #### 設定項目
 
