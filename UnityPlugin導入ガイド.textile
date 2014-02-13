@@ -3,7 +3,7 @@
 ※ Unityでの開発に必要な環境がインストールされていることを前提としています。
   対象Unityバージョン：3.5〜4.3
   対象iOSバージョン：4.3〜7
-  対象Android OSバージョン：2.2〜4.4
+  対象Androidバージョン：2.2〜4.4
   
 h2. 導入手順
 
@@ -32,9 +32,9 @@ h3. iOSSDK設置
 
 次に、ダウンロードしたADG_iOSSDKフォルダの中に入っている以下の全ファイルを、UnityプロジェクトのiOSフォルダ（ADGNI.mmと同階層）に置いてください。
 
+* ADGAdWebView.h
 * ADGBrowserViewController.h 
 * ADGConstants.h 
-* ADGIndicatorView.h 
 * ADGManagerViewController.h 
 * ADGMraidController.h 
 * ADGUtil.h 
@@ -44,16 +44,13 @@ h3. iOSSDK設置
 ※x.x.xにはiOS向けSDKのバージョン番号が含まれます。
 ※ファイルは最新版のみ置いてください。
 
-h3. AndroidOSSDK設置
+h3. AndroidSDK設置
 
-また、ダウンロードしたADG_AndroidSDKフォルダの中に入っている以下の全ファイルを、UnityプロジェクトのAndroidフォルダ（adgni.jarと同階層）に置いてください。
+また、ダウンロードしたADG_AndroidSDKフォルダの中に入っている以下のファイルを、UnityプロジェクトのAndroidフォルダ（adgni.jarと同階層）に置いてください。
 
-* ADG-x.x.x.jar 
-* 0x000005-KSL-0x01.jar 
-* lib0x000005-KSL-0x01.so 
+* ADG-x.x.x.jar  
 
-※lib0x000005-KSL-0x01.soはダウンロードしたときarmeabiフォルダに入っていますが、その他ファイルと同階層にしてください。armeabiフォルダは不要です。
-※x.x.xにはAndroid OS向けSDKのバージョン番号が含まれます。
+※x.x.xにはAndroid向けSDKのバージョン番号が含まれます。
 ※ファイルは最新版のみ置いてください。
 
 h3. パラメータ設定
@@ -100,13 +97,13 @@ SP、LARGE、RECTのいずれかの値となります。
 
 広告の横位置です。
 LEFT、CENTER、RIGHTのいずれかの値となります。
-Android OSのみ有効です。
+Androidのみ有効です。
 
 * VERTICAL
 
 広告の縦位置です。
 TOP、BOTTOMのいずれかの値となります。
-Android OSのみ有効です。
+Androidのみ有効です。
 
 * MESSAGEOBJNAME
 
@@ -129,7 +126,7 @@ iOSアプリでは書き出し後、Xcodeにて以下のFrameworkを追加する
 *AdSupport.frameworkは追加時に必ずoptionalを選択するようにしてください。
 FrameworkによってはUnityからの書き出し時に追加済みのものもあります。*
 
-h3. Android OS固有の設定
+h3. Android固有の設定
 
 ※他のプラグインを併用しない場合、本手順は不要です。
 
@@ -156,7 +153,6 @@ h3. Android OS固有の設定
 <pre>
 <uses-permission android:name="android.permission.INTERNET" />
 <uses-permission android:name="android.permission.ACCESS_NETWORK_STATE" />
-<uses-permission android:name="android.permission.WRITE_EXTERNAL_STORAGE" />
 </pre>
 
 h3. 広告の表示と終了
@@ -217,13 +213,13 @@ ADGUnitySDK.showADG();
 
 広告の位置を変更する。
 引数の一つ目が横位置、二つ目が縦位置となります。
-iOSの場合は座標の数値、Android OSの場合は文字列での指定です。
+iOSの場合は座標の数値、Androidの場合は文字列での指定です。
 
 <pre>
 if(Application.platform == RuntimePlatform.IPhonePlayer){//iOS
 	ADGUnitySDK.changeLocationADG( 10 , 300);
 } 
-else if(Application.platform == RuntimePlatform.Android){//Android OS
+else if(Application.platform == RuntimePlatform.Android){//Android
 	ADGUnitySDK.changeLocationADG("RIGHT" , "BOTTOM");
 }
 </pre>
@@ -238,7 +234,7 @@ ADGUnitySDK.setDefaultLocationADG();
 
 h3. メッセージの受け取り
 
-MESSAGEOBJNAMEにGameObject名を指定した場合、イベント発生時に以下のメソッドが呼び出される。
+MESSAGEOBJNAMEにGameObject名を指定した場合、イベント発生時に以下のメソッドが呼び出されます。
 
 * 広告受信時
 
