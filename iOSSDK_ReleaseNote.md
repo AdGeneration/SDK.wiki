@@ -1,6 +1,9 @@
 ADG iOSSDK ReleaseNote
 
 ### 対応内容
+* ver 1.2.2リリース（2014/2/19）
+  * bugfix
+
 * ver 1.2.1リリース（2014/2/13）
   * bugfix
       * 電波状況が悪い場合の表示不具合修正
