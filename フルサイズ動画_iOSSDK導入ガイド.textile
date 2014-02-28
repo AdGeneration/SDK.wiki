@@ -1,0 +1,167 @@
+
+※ 開発環境としてXcodeを利用し、iOSアプリケーション開発に必要な環境がインストールされていることを前提としています。
+  対象OSバージョン：Millenial Media SDK の対象OSに準拠（ver5.1.1はiOS5以上）
+
+h2. SDKインストール方法
+
+h3. 1.SDKインストール
+
+Xcodeメニューのファイルから、「ファイルを追加」でダウンロードしたSDKをフォルダ毎選択し、ファイルを追加
+最新のSDKはGitコマンドでダウンロードするか
+"https://github.com/AdGeneration/sdk/archive/master.zip":https://github.com/AdGeneration/sdk/archive/master.zip
+からダウンロードしてください。
+
+Ad Generationで使用されるファイルは以下となります
+
+* libADGX.X.X.a（X.X.Xはバージョン番号）
+* ADGManagerViewController.h
+* ADGInterstitialManager.h
+* ADGBrowserViewController.h
+* ADGVideoViewController.h
+* ADGMraidController.h
+* ADGConstants.h
+* ADGUtil.h
+* ADGAdWebView.h
+* ADGMMWrapper.framework
+
+* Millenial Media SDK
+
+※ Millenial Media SDKはダウンロードしたファイルには含まれません。動画広告枠の承認後にお渡しする形となります。
+
+h3. 2.frameworkを追加
+
+以下のframeworkをプロジェクトに追加
+
+* SystemConfiguration.framework
+* CoreTelephony.framework
+* MediaPlayer.framework
+* Security.framework
+* EventKit.framework
+* QuartzCore.framework
+* AdSupport.framework
+* CoreGraphics.framework
+* ADGMMWrapper.framework
+* AVFoundation.framework
+* AudioToolBox.framework
+
+※ AdSupport.frameworkはOptionalで追加
+
+h3. 3.広告枠の設定
+
+h4. ヘッダーファイル
+
+1.広告を表示するViewやViewController等のヘッダーファイル内でADGInterstitialManager.hをインポート
+2.ADGInterstitialManager型の変数を宣言
+3.プロパティの宣言
+
+<pre>
+#import <UIKit/UIKit.h>
+#import "ADGInterstitialManager.h" //手順１
+
+@interface TestViewController : UIViewController<ADGInterstitialManagerDelegate>
+{
+    ADGInterstitialManager *adg_; //手順2
+}
+@property (nonatomic, retain) ADGInterstitialManager *adg; //手順3
+@end
+</pre>
+
+h4. クラスファイル
+
+1.@synthesizeを宣言
+2.広告枠の用意
+3.広告リクエスト
+4.インスタンスのメモリ解放
+
+<pre>
+@implementation TestViewController
+
+@synthesize adg = adg_; //手順１
+
+- (void)viewDidLoad
+{
+    ADGInterstitialManager *im = [[ADGInterstitialManager alloc]adgInit:YES];
+    self.adg = im;
+
+    //手順2
+    NSDictionary *params = @{
+                             @"millennialapid" : @"145646"
+                             };
+
+    adg_.settings = [[NSDictionary alloc]initWithDictionary:params];
+    adg_.delegate = self;
+
+    [adg_ loadRequest]; //手順3
+}
+
+- (void) dealloc {
+    //手順4
+    [adg_ release];
+    adg_ = nil;
+    [super dealloc];
+}
+
+</pre>
+
+h4. 補足事項
+
+h5. 初期化メソッドについて
+
+`adgInit`メソッドにて初期化を行います、引数にはGeoLocationを使用するか否かを指定してください。
+
+h5. 広告リクエストメソッドについて
+
+広告リクエストは以下三つのメソッドのいずれかを使用してください。
+
+`loadRequest`
+　：　一般的な広告リクエスト
+`loadRequest:(NSString*)eventName countSpan:(int)span`
+　：　一定間隔で広告表示を管理（`eventName`毎に広告表示を管理）
+
+`loadRequest:(NSString*)eventName countSpan:(int)span doSave:(BOOL)save`
+　：　一定間隔で広告表示を管理（`eventName`毎に広告表示を管理。アプリ起動時、前回の間隔から復帰）
+
+h2. 利用可能なDelegate
+
+h3. 使用方法
+
+1.広告枠を設置するViewControllerのヘッダーファイルにADGInterstitialManagerDelegateを追加
+
+<pre>
+@interface TestViewController : UIViewController<ADGInterstitialManagerDelegate>
+</pre>
+
+2.広告View生成時、ADGInterstitialManagerクラスのインスタンスのdelegateプロパティにselfを指定
+
+<pre>
+adg_.delegate = self;
+</pre>
+
+h4. 各Delegateについて
+
+* 広告読込み成功時
+
+広告読込みが成功した際に呼び出されます。
+
+<pre>
+- (void)ADGInterstitialManagerReceiveAd
+{
+    NSLog(@"%@", @"ADGADGInterstitialManagerDelegateReceiveAd");
+}
+</pre>
+
+* 広告読込み失敗時
+
+広告読込みが失敗した際に呼び出されます。
+※フィラー広告が表示された際に呼び出されるメソッドではありません。
+
+<pre>
+- (void)ADGInterstitialManagerFailedToReceiveAd:(ADGInterstitialADNW)source error:(NSError*)error
+{
+    NSLog(@"ADGADGInterstitialManagerDelegateFailedToReceiveAd  error = %@", error.description);
+}
+</pre>
+
+h3. 注意事項
+
+Millenial Media SDK ver5.1.1　を使用する場合、プロジェクトのArchitecturesを`64-bit`が含まれないものに変更してください。
