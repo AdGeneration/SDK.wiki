@@ -7,12 +7,12 @@
 
 1. [JARファイルのインストール](./フルサイズ動画_AndroidSDK導入ガイド#1-jarファイルのインストール)
 2. [AndroidManifest.xmlの設定](./フルサイズ動画_AndroidSDK導入ガイド#2-androidmanifestxmlの設定)
-3. [ADGクラスの実装](./フルサイズ動画_AndroidSDK導入ガイド導入ガイド#3-adginterstitialクラスの実装)
+3. [ADGInterstitialクラスの実装](./フルサイズ動画_AndroidSDK導入ガイド#3-adginterstitialクラスの実装)
 
 **II. 位置情報の利用**
 
-1. [AndroidManifest.xmlの設定](./フルサイズ動画_AndroidSDK導入ガイド導入ガイド#1-androidmanifest.xmlの設定)
-2. [onPauseとonResumeの実装](./フルサイズ動画_AndroidSDK導入ガイド導入ガイド#2-onpauseとonresumeの実装)
+1. [AndroidManifest.xmlの設定](./フルサイズ動画_AndroidSDK導入ガイド#1-androidmanifest.xmlの設定)
+2. [onPauseとonResumeの実装](./フルサイズ動画_AndroidSDK導入ガイド#2-onpauseとonresumeの実装)
 
 ## I. SDKインストール手順
 
