@@ -1,4 +1,3 @@
-
 ※ 開発環境としてXcodeを利用し、iOSアプリケーション開発に必要な環境がインストールされていることを前提としています。
   対象OSバージョン：Millenial Media SDK の対象OSに準拠（ver5.1.1はiOS5以上）
 
@@ -107,18 +106,19 @@ h4. 補足事項
 
 h5. 初期化メソッドについて
 
-`adgInit`メソッドにて初期化を行います、引数にはGeoLocationを使用するか否かを指定してください。
+adgInitメソッドにて初期化を行います、引数にはGeoLocationを使用するか否かを指定してください。
 
 h5. 広告リクエストメソッドについて
 
 広告リクエストは以下三つのメソッドのいずれかを使用してください。
 
-`loadRequest`
+loadRequest
 　：　一般的な広告リクエスト
-`loadRequest:(NSString*)eventName countSpan:(int)span`
+
+loadRequest:(NSString*)eventName countSpan:(int)span
 　：　一定間隔で広告表示を管理（`eventName`毎に広告表示を管理）
 
-`loadRequest:(NSString*)eventName countSpan:(int)span doSave:(BOOL)save`
+loadRequest:(NSString*)eventName countSpan:(int)span doSave:(BOOL)save
 　：　一定間隔で広告表示を管理（`eventName`毎に広告表示を管理。アプリ起動時、前回の間隔から復帰）
 
 h2. 利用可能なDelegate
@@ -164,4 +164,4 @@ h4. 各Delegateについて
 
 h3. 注意事項
 
-Millenial Media SDK ver5.1.1　を使用する場合、プロジェクトのArchitecturesを`64-bit`が含まれないものに変更してください。
+Millenial Media SDK ver5.1.1　を使用する場合、プロジェクトのArchitecturesを 64-bit が含まれないものに変更してください。
