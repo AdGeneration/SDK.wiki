@@ -66,7 +66,6 @@
 1. ADGクラスのインスタンスを生成
 2. LocationIDをセット
 3. AdFrameSizeをセット
-4. startメソッドを呼び出す
 
 **コード例**
 
