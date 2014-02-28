@@ -44,6 +44,7 @@ h3. 2.frameworkを追加
 * AudioToolBox.framework
 
 ※ AdSupport.frameworkはOptionalで追加
+  また、targetのBuild SettingsにてOther Linker Flags に -ObjC を追加してください
 
 h3. 3.広告枠の設定
 
