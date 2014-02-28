@@ -16,6 +16,7 @@ Ad Generationで使用されるファイルは以下となります
 
 * libADGX.X.X.a（X.X.Xはバージョン番号）
 * ADGManagerViewController.h
+* ADGInterstitialManager.h
 * ADGBrowserViewController.h
 * ADGVideoViewController.h
 * ADGMraidController.h
