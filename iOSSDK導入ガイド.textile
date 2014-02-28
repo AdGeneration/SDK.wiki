@@ -76,7 +76,7 @@ h4. クラスファイル
     //手順2
      NSDictionary *adgparam = @{
                                  @"locationid" : @"10723", //管理画面から払い出された広告枠ID
-                                 @"adtype" : @(kADG_AdType_Sp), //管理画面にて入力した枠サイズ(kADG_AdType_Sp：320x50, kADG_AdType_Large:320x100, kADG_AdType_Rect:300x250
+                                 @"adtype" : @(kADG_AdType_Sp), //管理画面にて入力した枠サイズ(kADG_AdType_Sp：320x50, kADG_AdType_Large:320x100, kADG_AdType_Rect:300x250, kADG_AdType_Tablet:728x90
                                  @"originx" : @(0), //広告枠設置起点のx座標 ※下記参照
                                  @"originy" : @(0)  //広告枠設置起点のy座標 ※下記参照
                              };
