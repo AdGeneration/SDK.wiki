@@ -87,24 +87,26 @@ public class MainActivity extends Activity {
 	protected void onCreate(Bundle savedInstanceState) {
 		super.onCreate(savedInstanceState);
 
-		interadg = new ADGInterstitial(this);
-		HashMap <String, String> settings = new HashMap <String, String>();
-		settings.put("millennialapid", "YOUR_ID");
-		interadg.setSettings(settings);
+		if(interadg == null){
+			interadg = new ADGInterstitial(this);
+			HashMap <String, String> settings = new HashMap <String, String>();
+			settings.put("millennialapid", "YOUR_ID");
+			interadg.setSettings(settings);
 			
-		interadg.setListener(new ADGInterstitialListener() {
-			@Override
-			public void onReceiveInterstitialAd(){
-				//広告表示成功
-			}
-			@Override
-			public void onFailedToReceiveInterstitialAd(String msg , int adnwid){
-				//広告表示失敗
-			}
-		});
-		//interadg.startGettingLocation();
+			interadg.setListener(new ADGInterstitialListener() {
+				@Override
+				public void onReceiveInterstitialAd(){
+					//広告表示成功
+				}
+				@Override
+				public void onFailedToReceiveInterstitialAd(String msg , int adnwid){
+					//広告表示失敗
+				}
+			});
+			//interadg.startGettingLocation();
 			
-		interadg.loadRequest();
+			interadg.loadRequest();
+		}
 	}
 }
 ```
