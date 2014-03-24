@@ -23,18 +23,18 @@
 
 以下の手順でSDKがプロジェクトのビルドパスに追加されます。
 
-1. libsフォルダにADGMillennialWrapper.jarとMMSDK.jarを追加します。  
+1. プロジェクトのlibsフォルダにADGMillennialWrapper.jarとMMSDK.jarを追加します。  
 MMSDK.jarは  
 https://ad-generation.jp/files/MMAndroidSDK.zip  
-よりダウンロードしたファイルのlibs内のものをご利用ください。
-2. libsフォルダの構成は以下のようになります。
+よりダウンロードしたファイルの以下フォルダに格納されています。
+<pre>
+MMAndroidSDK > libs > MMSDK.jar
+</pre>
 
-```
-・libs
-├ ADG-x.x.x.jar
-├ ADGMillennialWrapper.jar
-└ MMSDK.jar
-```
+2. プロジェクトのlibsフォルダには以下の三つのファイルが置かれることになります。  
+・ ADG-x.x.x.jar  
+・ ADGMillennialWrapper.jar  
+・ MMSDK.jar  
 
 3. SDKがAndroid Private Librariesに追加されるのを確認する[^2]
 
