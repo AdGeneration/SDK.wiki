@@ -25,7 +25,10 @@ Ad Generationで使用されるファイルは以下となります
 
 * Millenial Media SDK
 
-※ Millenial Media SDKはダウンロードしたファイルには含まれません。動画広告枠の承認後にお渡しする形となります。
+Millennial Media SDKは
+"https://ad-generation.jp/files/MMiOSSDK.zip":https://ad-generation.jp/files/MMiOSSDK.zip
+よりダウンロードください。
+MMSDKフォルダに含まれるファイル一式が対象となります。
 
 h3. 2.frameworkを追加
 
