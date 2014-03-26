@@ -130,6 +130,15 @@ adg.setAdBackGroundColor(Color.BLACK);
 adg.setAdFrameSize(AdFrameSize.SP)
 ```
 
+アイコン型広告で個数指定する場合は`FREE`とし、サイズ指定(横幅,縦幅)も必要となります。
+
+```
+adg.setAdFrameSize(AdFrameSize.FREE.setSize(57, 57));
+```
+
+・テキストあり：横幅 80 × 個数 ／ 縦幅 80  
+・テキストなし：横幅 57 × 個数 ／ 縦幅 57
+
 ### 4. proguardの設定
 
 SDKを導入したアプリを難読化する際は以下の設定値をproguardの設定ファイルに追加して下さい。
