@@ -168,4 +168,20 @@ h4. 各Delegateについて
 
 h3. 注意事項
 
-Millenial Media SDK ver5.1.1　を使用する場合、プロジェクトのArchitecturesを 64-bit が含まれないものに変更してください。
+* Millenial Media SDK ver5.1.1　を使用する場合、プロジェクトのArchitecturesを 64-bit が含まれないものに変更してください。
+* 動画広告を表示するにはアプリ設定でLandscape（横向き）が許可されている必要があります。
+縦固定のアプリの場合は、以下の例を参考とし、アプリ設定ではなく各画面で縦固定としてください。
+** TARGETS→General→Device OrientationのLandscape LeftとLandscape Rightをチェック。
+** 縦固定とする画面のViewControllerの実装ファイル（.m）に以下を記述する。
+
+<pre>
+- (BOOL)shouldAutorotateToInterfaceOrientation:(UIInterfaceOrientation)interfaceOrientation
+{
+    return interfaceOrientation == UIInterfaceOrientationMaskPortrait;
+}
+
+- (BOOL)shouldAutorotate
+{
+    return NO;
+}
+</pre>
