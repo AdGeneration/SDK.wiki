@@ -171,11 +171,12 @@ Android向けに書き出さない場合は指定無しで問題ありません�
 
 広告のサイズを指定します。
 管理画面での広告枠の設定に合わせて下さい。
-SP、LARGE、RECT、TABLETのいずれかの値となります。
+SP、LARGE、RECT、TABLET、FREEのいずれかの値となります。
 （SP:320x50、LARGE：320x100、RECT：300x250、TABLET:728×90）
 
-
-createViewの戻りとして生成されたViewをWindowにaddすれば、広告が表示されます。
+アイコン型広告で個数を指定する場合はFREEとし、widthとheightは以下の値としてください。
+・テキストあり：width 80 × 個数 ／ height 80
+・テキストなし：width 57 × 個数 ／ height 57
 
 h3. 広告表示サンプルコード
 
