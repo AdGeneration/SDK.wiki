@@ -8,7 +8,8 @@
 1. [JARファイルのインストール](./AndroidSDK導入ガイド#1-jarファイルのインストール)
 2. [AndroidManifest.xmlの設定](./AndroidSDK導入ガイド#2-androidmanifestxmlの設定)
 3. [ADGクラスの実装](./AndroidSDK導入ガイド#3-adgクラスの実装)
-4. [proguardの設定](./AndroidSDK導入ガイド#4-proguardの設定)
+4. [Google Play Serivicesの設定](./AndroidSDK導入ガイド#4-google-play-serivicesの設定)
+5. [proguardの設定](./AndroidSDK導入ガイド#5-proguardの設定)
 
 **II. リスナーの実装**
 
@@ -139,7 +140,48 @@ adg.setAdFrameSize(AdFrameSize.FREE.setSize(57, 57));
 ・テキストあり：横幅 80 × 個数 ／ 縦幅 80  
 ・テキストなし：横幅 57 × 個数 ／ 縦幅 57
 
-### 4. proguardの設定
+### 4. Google Play Serivicesの設定
+
+本SDKでは提携DSPの追跡型広告を表示するためGoogle Advertising IDを使用します。  
+Google Advertising IDを利用するにはAndroid SDKのExtrasでGoogleが提供するGoogle Play Servicesの導入が必要となります。
+
+導入方法は以下の通りです。
+
+#### 共通設定
+
+本手順は開発環境共通で適用されるため、一度行えば以降は必要ありません。  
+（Google Play Servicesのアップデートは適宜行ってください）
+
+1. Android SDK Managerを起動する。  
+起動するには「Window」→「Android SDK Manager」を選択してください。  
+もしくは、Android SDK Managerのボタンをクリックしてください。  
+![](https://ad-generation.jp/files/sdk_img/play_img1.png)
+1. Android SDK ManagerにてExtrasカテゴリのGoogle Play Servicesをインストールする。  
+![](https://ad-generation.jp/files/sdk_img/play_img2.png)
+1. 「File」→「Import」→「Android」→「Existing Android Code into Workspace」の順番に選択し、Google Play Serivicesのプロジェクトをインポートする。  
+Google Play Serivicesのプロジェクトは以下のフォルダです。  
+`
+<android-sdk-home>/extras/google/google_play_services/libproject/google-play-services_lib
+`  
+※ \<android-sdk-home\>には各開発環境でのAndroid SDKのフォルダ位置が入ります。  
+![](https://ad-generation.jp/files/sdk_img/play_img3.png)
+1. インポートしたgoogle-play-services_libのプロパティを表示し「is Library」にチェックが入っていることを確認する。  
+入っていなければチェックを入れる。  
+![](https://ad-generation.jp/files/sdk_img/play_img4.png)
+
+#### アプリ毎の設定
+
+本手順はアプリ毎に実施する必要があります。
+
+1. AdGenerationのSDKを導入するアプリのプロパティを表示し、Addを押してLibraryに「google-play-services_lib」を追加する。  
+※ 追加した場合は次手順のAndroidManifest.xmlへの追加も必ず行ってください。行わないとアプリがクラッシュします。
+![](https://ad-generation.jp/files/sdk_img/play_img5.png)
+1. AndroidManifest.xmlの\<application\>〜\</application\>の間に以下を追加する。
+```
+<meta-data android:name="com.google.android.gms.version" android:value="@integer/google_play_services_version" />
+```
+
+### 5. proguardの設定
 
 SDKを導入したアプリを難読化する際は以下の設定値をproguardの設定ファイルに追加して下さい。
 
