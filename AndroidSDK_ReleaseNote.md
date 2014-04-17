@@ -1,6 +1,10 @@
 ADG AndroidSDK ReleaseNote
 
 ### 対応内容
+* ver 1.4.0リリース　（2014/4/17）
+  * Google Advertising ID
+  * 在庫検知での自動リロード
+
 * ver 1.3.0リリース（2014/2/28）
   * フルサイズ動画対応
 
