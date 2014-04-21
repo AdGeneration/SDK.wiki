@@ -151,7 +151,7 @@ h3. AndroidManifest.xmlの変更
 <uses-permission android:name="android.permission.ACCESS_NETWORK_STATE" />
 </pre>
 
-Unity3系の環境ではメインアクティビティとしてcom.unity3d.player.UnityPlayerProxyActivityではなくcom.socdm.d.adgeneration.plugin.unity.ADGNativeActivityを呼び出す記述に変更の上で動作確認をしてください。
+UnityPlayerProxyActivityに対応していない旧環境の場合はメインアクティビティとしてcom.unity3d.player.UnityPlayerProxyActivityではなくcom.socdm.d.adgeneration.plugin.unity.ADGNativeActivityを呼び出す記述に変更の上で動作確認をしてください。
 
 <pre>
 <activity android:name="com.socdm.d.adgeneration.plugin.unity.ADGNativeActivity"
