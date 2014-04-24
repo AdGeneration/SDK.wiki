@@ -137,6 +137,7 @@ FrameworkによってはUnityからの書き出し時に追加済みのものも
 h3. AndroidManifest.xmlの変更
 
 UnityPlayerProxyActivityに対応していない環境の場合はメインアクティビティとしてUnityPlayerProxyActivityではなくUnityPlayerActivityを呼び出す記述に変更の上で動作確認をしてください。
+*※2014年3月リリースの4.3.4では必ずこの手順を行ってください*
 
 <pre>
 <activity android:name="com.unity3d.player.UnityPlayerActivity"
@@ -144,7 +145,7 @@ UnityPlayerProxyActivityに対応していない環境の場合はメインア�
   android:launchMode="singleTask" android:screenOrientation="sensor" android:configChanges="locale|mcc|mnc|touchscreen|keyboard|keyboardHidden|navigation|orientation|screenLayout|uiMode|screenSize|smallestScreenSize|fontScale">
 </pre>
 
-他のプラグインがAndroidManifest.xmlを含む場合、以下の内容を手動で追記ください。
+使っている他のプラグインがAndroidManifest.xmlを含む場合、以下の内容を手動で追記ください。
 （以下の内容以外はアプリの設定に合わせて自由にカスタマイズしてください）
 
 <pre>
