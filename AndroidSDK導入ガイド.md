@@ -140,6 +140,21 @@ adg.setAdFrameSize(AdFrameSize.FREE.setSize(57, 57));
 ・テキストあり：横幅 80 × 個数 ／ 縦幅 80  
 ・テキストなし：横幅 57 × 個数 ／ 縦幅 57
 
+#### XMLレイアウトの記述例
+
+広告の位置をXML上で指定する場合の記述例です。  
+例では下部中央を指定しています。
+
+```
+<LinearLayout 
+	android:id="@+id/ad_container"  
+	android:layout_width="wrap_content" 
+	android:layout_height="wrap_content" 
+	android:layout_alignParentBottom="true" 
+	android:layout_centerHorizontal="true">
+</LinearLayout>
+```
+
 ### 4. Google Play Serivicesの設定
 
 本SDKでは提携DSPの追跡型広告を表示するためGoogle Advertising IDを使用します。  
