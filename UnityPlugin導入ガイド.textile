@@ -145,8 +145,12 @@ UnityPlayerProxyActivityに対応していない環境の場合はメインア�
   android:launchMode="singleTask" android:screenOrientation="sensor" android:configChanges="locale|mcc|mnc|touchscreen|keyboard|keyboardHidden|navigation|orientation|screenLayout|uiMode|screenSize|smallestScreenSize|fontScale">
 </pre>
 
-使っている他のプラグインがAndroidManifest.xmlを含む場合、以下の内容を手動で追記ください。
+導入している他のプラグインがAndroidManifest.xmlを含む場合、以下の内容を手動で追記ください。
 （以下の内容以外はアプリの設定に合わせて自由にカスタマイズしてください）
+
+<pre>
+<meta-data android:name="unityplayer.ForwardNativeEventsToDalvik" android:value="true" />
+</pre>
 
 <pre>
 <activity android:name="com.socdm.d.adgeneration.ADGClickWebView"
