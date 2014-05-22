@@ -1,7 +1,7 @@
 "最新ReleaseNote":https://github.com/AdGeneration/sdk/wiki/iOSSDK_ReleaseNote
 
 ※ 開発環境としてXcodeを利用し、iOSアプリケーション開発に必要な環境がインストールされていることを前提としています。
-  対象OSバージョン：iOS4.3〜iOS7
+  対象OSバージョン：iOS4.3〜iOS7.1
 
 h2. SDKインストール方法
 
@@ -64,7 +64,8 @@ h4. クラスファイル
 1.@synthesizeを宣言
 2.広告枠の用意
 3.広告リクエスト
-4.インスタンスのメモリ解放
+4.viewDidLoadで広告のローテーション再開を行う。
+5.インスタンスのメモリ解放
 
 <pre>
 @implementation TestViewController
@@ -89,8 +90,17 @@ h4. クラスファイル
     [adg_ loadRequest]; //手順3
 }
 
-- (void) dealloc {
+- (void)viewDidAppear:(BOOL)animated{
+    [super viewDidAppear:animated];
     //手順4
+    if(adg_){
+        [adg_ resumeRefresh];
+    }
+}
+
+- (void) dealloc {
+    //手順5
+    adg_.delegate = nil;
     [adg_ release];
     adg_ = nil;
     [super dealloc];
@@ -125,7 +135,6 @@ h5. 審査完了前の稼働確認について
 h5. 広告ローテーションの再開/停止について
 
 広告ローテーションの再開/停止を行う場合は、resumeRefresh/pauseRefreshをご使用ください。
-また、掲載画面の表示/非表示に従って自動的に広告ローテーションの再開/停止を行いますので、開発者様側で掲載面のviewWillAppearメソッド等の中で上記メソッドを呼び出す必要はございません。
 
 h2. 利用可能なDelegate
 
