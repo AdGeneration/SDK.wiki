@@ -7,7 +7,8 @@
 
 1. [JARファイルのインストール](./フルサイズ動画_AndroidSDK導入ガイド#1-jarファイルのインストール)
 2. [AndroidManifest.xmlの設定](./フルサイズ動画_AndroidSDK導入ガイド#2-androidmanifestxmlの設定)
-3. [ADGInterstitialクラスの実装](./フルサイズ動画_AndroidSDK導入ガイド#3-adginterstitialクラスの実装)
+3. [Google Play Serivicesの設定](./フルサイズ動画_AndroidSDK導入ガイド#3-Google Play Serivicesの設定)
+4. [ADGInterstitialクラスの実装](./フルサイズ動画_AndroidSDK導入ガイド#4-adginterstitialクラスの実装)
 
 **II. 位置情報の利用**
 
@@ -62,7 +63,11 @@ INTERNET並びにACCESS_NETWORK_STATEはバナー広告を実装していれば�
 <uses-permission android:name="android.permission.WRITE_EXTERNAL_STORAGE" />
 ```
 
-### 3. ADGInterstitialクラスの実装
+### 3. Google Play Serivicesの設定
+
+[こちらを参考にGoogle Play Servicesの設定を行ってください。](https://github.com/AdGeneration/sdk/wiki/AndroidSDK%E5%B0%8E%E5%85%A5%E3%82%AC%E3%82%A4%E3%83%89#4-google-play-serivices%E3%81%AE%E8%A8%AD%E5%AE%9A)
+
+### 4. ADGInterstitialクラスの実装
 
 #### シンプルな設定
 
