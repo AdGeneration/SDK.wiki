@@ -33,12 +33,18 @@ h3. iOSSDK設置
 次に、ダウンロードしたADG_iOSSDKフォルダの中に入っている以下の全ファイルを、UnityプロジェクトのiOSフォルダ（ADGNI.mmと同階層）に置いてください。
 
 * ADGAdWebView.h
-* ADGBrowserViewController.h 
-* ADGConstants.h 
-* ADGManagerViewController.h 
-* ADGMraidController.h 
-* ADGUtil.h 
-* ADGVideoViewController.h 
+* ADGBrowserViewController.h
+* ADGConstants.h
+* ADGCookieUtil.h
+* ADGInterstitialManager.h
+* ADGInterstitialWindow.h
+* ADGLibNetwork.h
+* ADGLibString.h
+* ADGManagerViewController.h
+* ADGMraidController.h
+* ADGReachability.h
+* ADGUtil.h
+* ADGVideoViewController.h
 * libADGx.x.x.a 
 
 ※x.x.xにはiOS向けSDKのバージョン番号が含まれます。
