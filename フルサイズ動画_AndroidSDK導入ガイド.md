@@ -75,7 +75,7 @@ INTERNET並びにACCESS_NETWORK_STATEはバナー広告を実装していれば�
 
 1. ADGInterstitialクラスのインスタンスを生成
 2. IDをセット
-3. loadRequestメソッドを呼び出す
+3. loadMillennialRequestメソッドを呼び出す
 
 **コード例**
 
@@ -83,6 +83,8 @@ INTERNET並びにACCESS_NETWORK_STATEはバナー広告を実装していれば�
 import java.util.HashMap;
 import com.socdm.d.adgeneration.ADGInterstitial;
 import com.socdm.d.adgeneration.ADGInterstitialListener;
+import com.socdm.d.adgeneration.ADGConsts.ADGInterstitialADNWID;
+import java.util.HashMap;
 import android.os.Bundle;
 import android.app.Activity;
 
@@ -106,13 +108,13 @@ public class MainActivity extends Activity {
 					//広告表示成功
 				}
 				@Override
-				public void onFailedToReceiveInterstitialAd(String msg , int adnwid){
+				public void onFailedToReceiveInterstitialAd(String msg , ADGInterstitialADNWID adnwid){
 					//広告表示失敗
 				}
 			});
 			//interadg.startGettingLocation();
 			
-			interadg.loadRequest();
+			interadg.loadMillennialRequest();
 		}
 	}
 }
@@ -160,22 +162,22 @@ interadg.startGettingLocation();
 位置情報を取得するにはAndroidManifest.xmlへの追記等が必要となります。
 詳細は後述の「[II. 位置情報の利用](./AndroidSDK導入ガイド#ii-位置情報の利用)」を御覧ください。
 
-**loadRequest**  
+**loadMillennialRequest**  
 
-広告の表示にはloadRequestメソッドを呼び出します。
-
-```
-loadRequest();
-```
-
-loadRequestは以下のようにパラメータを指定して呼び出すことも可能です。
+広告の表示にはloadMillennialRequestメソッドを呼び出します。
 
 ```
-loadRequest("EventName", 3);
+loadMillennialRequest();
+```
+
+loadMillennialRequestは以下のようにパラメータを指定して呼び出すことも可能です。
+
+```
+loadMillennialRequest("EventName", 3);
 ```
 
 ```
-loadRequest("EventName", 3 , false);
+loadMillennialRequest("EventName", 3 , false);
 ```
 
 * 第1引数：枠名称(String)
