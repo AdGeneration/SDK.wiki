@@ -15,14 +15,19 @@ Xcodeメニューのファイルから、「ファイルを追加」でダウン
 Ad Generationで使用されるファイルは以下となります
 
 * libADGX.X.X.a（X.X.Xはバージョン番号）
-* ADGManagerViewController.h
-* ADGInterstitialManager.h
-* ADGBrowserViewController.h
-* ADGVideoViewController.h
-* ADGMraidController.h
-* ADGConstants.h
-* ADGUtil.h
 * ADGAdWebView.h
+* ADGBrowserViewController.h
+* ADGConstants.h
+* ADGCookieUtil.h
+* ADGInterstitialManager.h
+* ADGInterstitialWindow.h
+* ADGLibNetwork.h
+* ADGLibString.h
+* ADGManagerViewController.h
+* ADGMraidController.h
+* ADGReachability.h
+* ADGUtil.h
+* ADGVideoViewController.h
 
 h3. 2.frameworkを追加
 
