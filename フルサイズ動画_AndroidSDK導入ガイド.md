@@ -153,7 +153,7 @@ interadg.setListener(new ADGInterstitialListener() {
 **startGettingLocation**
 
 広告は位置情報を使用することにより、精度を向上が期待されます。
-位置情報を使用する場合はloadRequestより先にstartGettingLocation()を呼び出してください。
+位置情報を使用する場合はloadMillennialRequestより先にstartGettingLocation()を呼び出してください。
 
 <pre>
 interadg.startGettingLocation();
@@ -183,7 +183,7 @@ loadMillennialRequest("EventName", 3 , false);
 * 第1引数：枠名称(String)
 任意の文字列。
 * 第2引数：表示間隔(int)
-たとえば3を指定すると、1度広告を表示してから3回はloadRequestメソッドが無効となります。
+たとえば3を指定すると、1度広告を表示してから3回はloadMillennialRequestメソッドが無効となります。
 この数値は枠名称毎で扱われます。
 * 第3引数：カウント維持(boolean)
 表示間隔のカウントを正確にとるかどうかの指定です。
