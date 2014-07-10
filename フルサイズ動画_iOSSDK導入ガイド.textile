@@ -13,14 +13,19 @@ Xcodeメニューのファイルから、「ファイルを追加」でダウン
 Ad Generationで使用されるファイルは以下となります
 
 * libADGX.X.X.a（X.X.Xはバージョン番号）
-* ADGManagerViewController.h
-* ADGInterstitialManager.h
-* ADGBrowserViewController.h
-* ADGVideoViewController.h
-* ADGMraidController.h
-* ADGConstants.h
-* ADGUtil.h
 * ADGAdWebView.h
+* ADGBrowserViewController.h
+* ADGConstants.h
+* ADGCookieUtil.h
+* ADGInterstitialManager.h
+* ADGInterstitialWindow.h
+* ADGLibNetwork.h
+* ADGLibString.h
+* ADGManagerViewController.h
+* ADGMraidController.h
+* ADGReachability.h
+* ADGUtil.h
+* ADGVideoViewController.h
 * ADGMMWrapper.framework
 
 * Millenial Media SDK
@@ -94,11 +99,12 @@ h4. クラスファイル
     adg_.settings = [[NSDictionary alloc]initWithDictionary:params];
     adg_.delegate = self;
 
-    [adg_ loadRequest]; //手順3
+    [adg_ loadMillennialRequest]; //手順3
 }
 
 - (void) dealloc {
     //手順4
+    adg_.delegate = nil;
     [adg_ release];
     adg_ = nil;
     [super dealloc];
