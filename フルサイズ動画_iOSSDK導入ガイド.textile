@@ -122,13 +122,13 @@ h5. 広告リクエストメソッドについて
 
 広告リクエストは以下三つのメソッドのいずれかを使用してください。
 
-loadRequest
+loadMillennialRequest
 　：　一般的な広告リクエスト
 
-loadRequest:(NSString*)eventName countSpan:(int)span
+loadMillennialRequest:(NSString*)eventName countSpan:(int)span
 　：　一定間隔で広告表示を管理（`eventName`毎に広告表示を管理）
 
-loadRequest:(NSString*)eventName countSpan:(int)span doSave:(BOOL)save
+loadMillennialRequest:(NSString*)eventName countSpan:(int)span doSave:(BOOL)save
 　：　一定間隔で広告表示を管理（`eventName`毎に広告表示を管理。アプリ起動時、前回の間隔から復帰）
 
 h2. 利用可能なDelegate
