@@ -7,4 +7,5 @@
 * [Browser](https://github.com/AdGeneration/sdk/wiki/BrowserSDK導入ガイド)
 * [Unity](https://github.com/AdGeneration/sdk/wiki/UnityPlugin導入ガイド)
 * [Titanium](https://github.com/AdGeneration/sdk/wiki/TitaniumModule導入ガイド)
+* [Cocos2d-x](https://github.com/AdGeneration/sdk/wiki/Cocos2d-xPlugin導入ガイド)
 * [フルサイズ動画](https://github.com/AdGeneration/sdk/wiki/フルサイズ動画_Home)
