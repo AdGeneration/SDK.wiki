@@ -12,22 +12,7 @@ Xcodeメニューのファイルから、「ファイルを追加」でダウン
 "https://github.com/AdGeneration/sdk/archive/master.zip":https://github.com/AdGeneration/sdk/archive/master.zip
 からダウンロードしてください。
 
-Ad Generationで使用されるファイルは以下となります
-
-* libADGX.X.X.a（X.X.Xはバージョン番号）
-* ADGAdWebView.h
-* ADGBrowserViewController.h
-* ADGConstants.h
-* ADGCookieUtil.h
-* ADGInterstitialManager.h
-* ADGInterstitialWindow.h
-* ADGLibNetwork.h
-* ADGLibString.h
-* ADGManagerViewController.h
-* ADGMraidController.h
-* ADGReachability.h
-* ADGUtil.h
-* ADGVideoViewController.h
+Ad GenerationではADG_iOSSDKフォルダの中に入っているADGMMWrapper.framework以外の全ファイルが使用されます。
 
 h3. 2.frameworkを追加
 
