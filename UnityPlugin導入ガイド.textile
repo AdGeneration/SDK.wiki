@@ -19,6 +19,7 @@ h3. Packageファイルのインポート
 <pre>
 ・plugins
 ├ ADGUnitySDK.cs
+├ ADGMonoBehaviour.cs
 ├・Android
 │├adgni.jar
 │└AndroidManifest.xml
@@ -31,50 +32,50 @@ h3. Packageファイルのインポート
 h3. iOSSDK設置
 
 次に、ダウンロードしたADG_iOSSDKフォルダの中に入っているADGMMWrapper.framework以外の全ファイルを、UnityプロジェクトのiOSフォルダ（ADGNI.mmと同階層）に置いてください。
+
 ※ファイルは最新版のみ置いてください。
 
 h3. AndroidSDK設置
 
-また、ダウンロードしたADG_AndroidSDKフォルダの中に入っている以下のファイルを、UnityプロジェクトのAndroidフォルダ（adgni.jarと同階層）に置いてください。
-
-* ADG-x.x.x.jar  
+また、ダウンロードしたADG_AndroidSDKフォルダの中に入っているADG-x.x.x.jarを、UnityプロジェクトのAndroidフォルダ（adgni.jarと同階層）に置いてください。
 
 ※x.x.xにはAndroid向けSDKのバージョン番号が含まれます。
 ※ファイルは最新版のみ置いてください。
 
 h3. パラメータ設定
 
-ADGUnitySDK.csを開き、以下の値を設定してください。
+ADGUnitySDKクラスに各パラメータを設定してください。
 
 <pre>
-const string IOS_LOCATIONID = "10723";
-const string ANDROID_LOCATIONID = "10724";
-const string ADTYPE = "SP";
-const int X = 0;
-const int Y = 0;
-const string HORIZONTAL = "CENTER";
-const string VERTICAL = "TOP";
-const string MESSAGEOBJNAME = "";
+ADGUnitySDK.IOSLocationID = "10723";
+ADGUnitySDK.AndroidLocationID = "10724";
+ADGUnitySDK.AdType = "SP";
+ADGUnitySDK.X = 0;
+ADGUnitySDK.Y = 0;
+ADGUnitySDK.Horizontal = "CENTER";
+ADGUnitySDK.Vertical = "TOP";
+ADGUnitySDK.Margin = new int[]{0,10,0,0};
+ADGUnitySDK.MessageObjName = "MainCamera";
 </pre>
 
-* IOS_LOCATIONID
+* IOSLocationID
 
 管理画面から発行されたiOSアプリ向けのIDを設定します。
 "10723"を設定すると掲載イメージが確認できます。
 
-* ANDROID_LOCATIONID
+* AndroidLocationID
 
 管理画面から発行されたAndroidアプリ向けのIDを設定します。
 "10724"を設定すると掲載イメージが確認できます。
 
-* ADTYPE
+* AdType
 
 広告のサイズを指定します。
 管理画面での広告枠の設定に合わせて下さい。
 SP、LARGE、RECT、TABLET、FREEのいずれかの値となります。
 （SP:320x50、LARGE：320x100、RECT：300x250、TABLET：728×90）
 
-アイコン型広告で個数を指定する場合はFREEとし、WIDTHとHEIGHTの指定が必要となります。
+アイコン型広告で個数を指定する場合はFREEとし、WidthとHeightの指定が必要となります。
 
 * X
 
@@ -84,28 +85,36 @@ SP、LARGE、RECT、TABLET、FREEのいずれかの値となります。
 
 広告のy座標です。iOSのみ有効です。
 
-* HORIZONTAL
+* Horizontal
 
 広告の横位置です。
 LEFT、CENTER、RIGHTのいずれかの値となります。
 Androidのみ有効です。
 
-* VERTICAL
+* Vertical
 
 広告の縦位置です。
 TOP、BOTTOMのいずれかの値となります。
 Androidのみ有効です。
 
-* MESSAGEOBJNAME
+* MessageObjName
 
 イベント発生時にメッセージを受け取るGameObject名を指定します。
 メッセージを受け取らない場合は空のままにしておいてください。
 
-* WIDTH/HEIGHT
+* Margin
+
+広告に余白をpx値で指定します。Androidのみ有効です。
+配列に左、上、右、下の順で格納してください。
+
+画面横幅が「広告横幅＋左右余白」よりも小さいケースで表示の崩れが発生することがあります。
+ご注意ください。
+
+* Width/Height
 
 アイコン型広告で個数を指定する場合のみ指定してください。
-・テキストあり：WIDTH 80 × 個数 ／ HEIGHT 80
-・テキストなし：WIDTH 57 × 個数 ／ HEIGHT 57
+・テキストあり：Width 80 × 個数 ／ Height 80
+・テキストなし：Width 57 × 個数 ／ Height 57
 
 h3. iOS固有の設定
 
@@ -124,15 +133,6 @@ iOSアプリでは書き出し後、Xcodeにて以下のFrameworkを追加する
 FrameworkによってはUnityからの書き出し時に追加済みのものもあります。*
 
 h3. AndroidManifest.xmlの変更
-
-UnityPlayerProxyActivityに対応していない環境の場合はメインアクティビティとしてUnityPlayerProxyActivityではなくUnityPlayerActivityを呼び出す記述に変更の上で動作確認をしてください。
-*※2014年3月リリースの4.3.4では必ずこの手順を行ってください*
-
-<pre>
-<activity android:name="com.unity3d.player.UnityPlayerActivity"
-  android:label="@string/app_name"
-  android:launchMode="singleTask" android:screenOrientation="sensor" android:configChanges="locale|mcc|mnc|touchscreen|keyboard|keyboardHidden|navigation|orientation|screenLayout|uiMode|screenSize|smallestScreenSize|fontScale">
-</pre>
 
 導入している他のプラグインがAndroidManifest.xmlを含む場合、以下の内容を手動で追記ください。
 （以下の内容以外はアプリの設定に合わせて自由にカスタマイズしてください）
@@ -284,4 +284,21 @@ void ADGVideoShow(string msg){
 void ADGVideoDisappear(string msg){
 	//アプリ内動画プレーヤー表示終了時の処理を記述する
 }
+</pre>
+
+h3. 同一アプリ内での複数広告の表示
+
+現在のSDKには複数広告を同時に表示するメソッドは用意されていません。
+
+1アプリ内で複数広告の表示をする場合はお手数ですが以下の手順を踏んでください。
+
+* ADGUnitySDK.csを同一フォルダ内で複製し、適当な名前をつける。
+* 複製したファイルを開いてクラス名をファイル名と合わせる。
+たとえば新しいファイル名がADGUnitySDK2.csの場合は「ADGUnitySDK」を「ADGUnitySDK2」に一括置換する。
+* 新しいクラス名で通常通りに呼び出す。
+
+<pre>
+//パラメータ設定省略
+
+ADGUnitySDK2.initADG();
 </pre>
