@@ -157,8 +157,10 @@ adg.setAdFrameSize(AdFrameSize.FREE.setSize(57, 57));
 
 ### 4. Google Play Serivicesの設定
 
-本SDKでは提携DSPの追跡型広告を表示するためGoogle Advertising IDを使用します。  
-Google Advertising IDを利用するにはAndroid SDKのExtrasでGoogleが提供するGoogle Play Servicesの導入が必要となります。
+本SDKでは提携DSPの追跡型広告を表示するためGoogle Advertising IDを使用します。
+Google Advertising IDを利用するにはGoogle Play Servicesの導入が必須となります。
+
+Google Advertising IDを利用することにより収益の向上が見込まれます。
 
 導入方法は以下の通りです。
 
