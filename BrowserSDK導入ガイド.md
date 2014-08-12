@@ -16,7 +16,7 @@
       var displaytype = 1;
       var adtype = "SP";
       var random = new Date();
-      var js_url = 'http://d.socdm.com/sdk/js/adg-script-client.js?id=' +
+      var js_url = 'http://i.socdm.com/sdk/js/adg-script-client.js?id=' +
           locs + '&rnd=' + random.getTime() +
           '&displayid=' + displaytype +
           '&adType=' + adtype;
