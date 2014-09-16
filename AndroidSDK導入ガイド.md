@@ -165,6 +165,9 @@ Google Advertising IDを利用することにより収益の向上が見込ま�
 
 導入方法は以下の通りです。
 
+※ Unityでの開発の場合はGoogle Play Games plugin for Unityを用いる方法でも可能です。その場合はEclipse用の書き出しが不要となります。  
+[Google Play Games plugin for Unity](https://github.com/playgameservices/play-games-plugin-for-unity) 
+
 #### 共通設定
 
 本手順は開発環境共通で適用されるため、一度行えば以降は必要ありません。  
