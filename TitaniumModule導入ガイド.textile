@@ -111,13 +111,14 @@ h3. モジュールのプロジェクトへの取り込み
 
 h3. 広告表示の実装
 
-モジュールの読み込みを行います。
+*モジュールの読み込み*
 
 <pre>
 var adgni = require('com.socdm.d.adgeneration.plugin.ti.adgni');
 </pre>
 
-読み込んだモジュールのcreateViewメソッドを呼び出します。
+*createViewメソッドの呼び出し*
+
 戻りとして生成されたViewをWindowにaddすれば、広告が表示されます。
 
 <pre>
@@ -178,6 +179,14 @@ SP、LARGE、RECT、TABLET、FREEのいずれかの値となります。
 ・テキストあり：width 80 × 個数 ／ height 80
 ・テキストなし：width 57 × 個数 ／ height 57
 
+*画面切り替え時のローテーション再開*
+
+<pre>
+win.addEventListener('focus',function(e){
+  adgview.resumeADG();
+});
+</pre>
+
 h3. 広告表示サンプルコード
 
 * Windowの生成〜広告のaddまで。
@@ -201,6 +210,10 @@ var adgview = adgni.createView({
     top:200,
     left:0,
     adtype:"SP"
+});
+
+win.addEventListener('focus',function(e){
+  adgview.resumeADG();
 });
 
 win.add(adgview);
@@ -279,4 +292,40 @@ adgview.addEventListener('ADGVideoShow', function(e){
 adgview.addEventListener('ADGVideoDisappear', function(e){
     Ti.API.info(e.message);
 });
+</pre>
+
+h3. Google Play Serivicesの設定
+
+Google Advertising IDを利用することにより収益の向上が見込まれます。
+Google Advertising IDを利用するにはEclipse上でのGoogle Play Servicesの導入が必須となります。
+
+1.Android SDK ManagerにてGoogle Play Servicesをinstallする。
+　Google Play ServicesはExtraカテゴリに含まれます。
+　Android SDKManagerの起動方法は以下の通りです。
+　　Eclipse：「Window」→「Android SDK Manager」
+　　Windows：AndroidSDKのディレクトリ配下のSDKManager.exe
+　　Mac：ターミナルにてAndroidSDKディレクトリ/tools配下に行き、android sdkを実行
+
+2.以下のファイルを、ADGモジュールのlibフォルダに置く（ADG-x.x.x.jarと同じ場所）。
+
+<pre>
+  <android-sdk-home>/extras/google/google_play_services/libproject/google-play-services_lib/libs/google-play-services.jar
+</pre>
+
+3.アプリのプロジェクトに、以下の階層でフォルダを作る。
+
+<pre>
+  platform/android/res/values
+</pre>
+
+4.上記valuesフォルダに、以下のファイルを置く。
+
+<pre>
+  <android-sdk-home>/extras/google/google_play_services/libproject/google-play-services_lib/res/values/version.xml
+</pre>
+
+5.ADGモジュールフォルダのtimodule.xmlの&lt;application&gt;〜&lt;/application&gt;の間に以下を追加する。
+
+<pre>
+  <meta-data android:name="com.google.android.gms.version" android:value="@integer/google_play_services_version" />
 </pre>
