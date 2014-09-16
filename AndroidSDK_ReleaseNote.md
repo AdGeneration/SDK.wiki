@@ -1,6 +1,10 @@
 ADG AndroidSDK ReleaseNote
 
 ### 対応内容
+* ver 1.5.1リリース（2014/9/16）
+  * Google Play Services導入必須化
+  * 細かな不具合の修正
+
 * ver 1.5.0リリース（2014/7/24）
   * サーバへのリクエスト仕様変更
 
