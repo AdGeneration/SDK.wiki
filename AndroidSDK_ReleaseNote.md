@@ -1,6 +1,9 @@
 ADG AndroidSDK ReleaseNote
 
 ### 対応内容
+* ver 1.5.2リリース（2014/11/6）
+  * メモリーリークの解消等、軽微な不具合の修正
+
 * ver 1.5.1リリース（2014/9/16）
   * Google Play Services導入必須化
   * 細かな不具合の修正
