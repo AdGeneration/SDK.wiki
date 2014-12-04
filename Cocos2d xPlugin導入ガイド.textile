@@ -202,8 +202,6 @@ APP/proj.androidフォルダのAndroidManifest.xmlにacitivityを定義する。
 <pre>
 <activity android:name="com.socdm.d.adgeneration.ADGClickWebView"
           android:configChanges="orientation|keyboardHidden" />
-<activity android:name="com.socdm.d.adgeneration.ADGVideoView"
-          android:configChanges="orientation|keyboardHidden" />
 </pre>
 
 権限の追加も行う。
