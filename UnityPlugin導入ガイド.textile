@@ -180,6 +180,15 @@ ADGUnitySDK.finishADG();
 
 h3. その他メソッド
 
+* canCallADG
+
+init処理が正常に完了しているかどうかをtrue/falseで返します。
+falseの場合、ADGUnitySDKクラスへのメソッド呼び出しは無効となります。
+
+<pre>
+ADGUnitySDK.canCallADG();
+</pre>
+
 * pauseADG
 
 広告の更新を一時停止する。
