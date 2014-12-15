@@ -101,7 +101,7 @@ SDKに設定可能な値は以下のようになります。
 管理画面から発行されたIDを設定します。
 
 ```
-adg.setLocationId("10724")
+adg.setLocationId("10724");
 ```
 
 ※審査完了前に広告の掲載イメージをご確認頂く際は、locationIdに"10724"を設定してください。
@@ -127,7 +127,7 @@ adg.setAdBackGroundColor(Color.BLACK);
 管理画面で設定した広告枠の設定に合わせてご選択下さい。
  
 ```
-adg.setAdFrameSize(AdFrameSize.SP)
+adg.setAdFrameSize(AdFrameSize.SP);
 ```
 
 アイコン型広告で個数指定する場合は`FREE`とし、サイズ指定(横幅,縦幅)も必要となります。
