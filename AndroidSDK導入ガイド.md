@@ -139,6 +139,18 @@ adg.setAdFrameSize(AdFrameSize.FREE.setSize(57, 57));
 ・テキストあり：横幅 80 × 個数 ／ 縦幅 80  
 ・テキストなし：横幅 57 × 個数 ／ 縦幅 57
 
+**adScale**
+
+広告の表示倍率を指定します。  
+adFrameSizeとセットでご使用ください。  
+adFrameSizeは表示領域、adScaleは広告自体のサイズの指定となります。
+ 
+```
+//例：横320×縦50の広告を2.0倍に拡大
+adg.setAdFrameSize(AdFrameSize.FREE.setSize(640, 100));
+adg.setAdScale(2.0);
+```
+
 #### XMLレイアウトの記述例
 
 広告の位置をXML上で指定する場合の記述例です。  
