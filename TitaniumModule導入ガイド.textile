@@ -179,7 +179,7 @@ SP、LARGE、RECT、TABLET、FREEのいずれかの値となります。
 ・テキストあり：width 80 × 個数 ／ height 80
 ・テキストなし：width 57 × 個数 ／ height 57
 
-*画面切り替え時のローテーション再開*
+*画面切り替え時の広告動作再開*
 
 <pre>
 win.addEventListener('focus',function(e){
