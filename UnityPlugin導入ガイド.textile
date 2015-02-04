@@ -1,7 +1,7 @@
 "最新ReleaseNote":https://github.com/AdGeneration/sdk/wiki/UnityPlugin_ReleaseNote
 
 ※ Unityでの開発に必要な環境がインストールされていることを前提としています。
-  対象Unityバージョン：3.5〜4.5
+  対象Unityバージョン：3.5〜4.6
   対象iOSバージョン：4.3〜8.0
   対象Androidバージョン：2.2〜4.4
   
@@ -96,6 +96,11 @@ Androidのみ有効です。
 広告の縦位置です。
 TOP、BOTTOMのいずれかの値となります。
 Androidのみ有効です。
+
+* Scale
+
+広告の表示倍率です（1.0：等倍）。
+表示領域自体はAdTypeで指定した値となります。
 
 * MessageObjName
 
