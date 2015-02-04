@@ -1,4 +1,8 @@
 ### 対応内容
+* ver 1.1.0リリース　（2015/2/4）
+  * Android5.0でメソッド呼び出し時にクラッシュするケースの改修
+  * initADGWithScaleメソッドの追加
+  * ADGOpenUrl/ADGNeedConnectionの追加
 * ver 1.0.2リリース　（2014/12/4）
   * AndroidSDK Ver.1.6.0対応
 * ver 1.0.1リリース　（2014/10/10）
