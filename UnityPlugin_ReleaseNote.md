@@ -1,4 +1,7 @@
 ### 対応内容
+* ver 1.3.0リリース　（2015/2/4）
+  * Scaleプロパティの追加
+  * ADGOpenUrl/ADGNeedConnectionの追加
 * ver 1.2.2リリース　（2014/12/4）
   * AndroidSDK Ver.1.6.0対応
 * ver 1.2.1リリース　（2014/9/16）
