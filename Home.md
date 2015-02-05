@@ -8,5 +8,6 @@
 * [Unity](https://github.com/AdGeneration/sdk/wiki/UnityPlugin導入ガイド)
 * [Titanium](https://github.com/AdGeneration/sdk/wiki/TitaniumModule導入ガイド)
 * [Cocos2d-x](https://github.com/AdGeneration/sdk/wiki/Cocos2d-xPlugin導入ガイド)
+* [Monaca](https://github.com/AdGeneration/sdk/wiki/Monaca導入ガイド)
 * [AdMobメディエーション](https://github.com/AdGeneration/sdk/wiki/AdMob%E3%83%A1%E3%83%87%E3%82%A3%E3%82%A8%E3%83%BC%E3%82%B7%E3%83%A7%E3%83%B3%E5%B0%8E%E5%85%A5%E3%82%AC%E3%82%A4%E3%83%89)
 * [フルサイズ動画](https://github.com/AdGeneration/sdk/wiki/フルサイズ動画_Home)
