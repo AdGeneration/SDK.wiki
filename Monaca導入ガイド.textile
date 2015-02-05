@@ -1,0 +1,98 @@
+h2. 公式
+
+"https://ja.monaca.io/":https://ja.monaca.io/
+
+h2. 対応開発環境
+
+* Cordova 3.5 
+※ Cordova 4.1については現在検証中です
+
+h2. 対応動作機種
+
+* iOS 7〜
+* Android 2.3〜
+
+h2. 注意
+
+表示する広告会社が書き出すタグによっては修正が必要なケースもございます。
+無事に動作しないケースがありました場合はご連絡ください。
+
+h2. 設定
+
+設定 -> Cordovaプラグインの管理より、InAppBrowserを有効にしてください。
+
+h2. 実装例
+
+h3. タグ取得
+
+* AdGenerationの管理画面より、該当広告枠のタグを取得する。
+下記はタグのフォーマット例となります。
+※ *広告枠ID*の箇所には数字が入ります。
+
+<pre><code><script type="text/javascript" src="http://i.socdm.com/sdk/js/adg-script-loader.js?id=広告枠ID&adType=SP&displayid=0&targetID=adg_広告枠ID&async=false"></script></code></pre>
+
+h3. 実装
+
+h4. headへの記述
+
+headタグの中に下記コードをそのまま貼付けててください。
+
+<pre><code><script>
+    var timer , adg , count = 0;//変数定義
+
+    document.addEventListener("deviceready", onDeviceReady, false);
+    function onDeviceReady() {
+        //div#adgを取得し、広告のロード確認用のIntervalをセットする
+        adg = document.getElementById("adg");
+        adg.style.display = "none";
+        timer = setInterval('checkAd()',100);
+    }
+
+    //回数制限つきでcheckATagを呼び出す
+    function checkAd(){
+        count++;
+        if(count > 100){
+            clearInterval(timer);
+        }
+        checkATag(adg);
+    }
+
+    //aタグを探す
+    function checkATag(obj){
+        var links = obj.getElementsByTagName("a");
+        var frms = obj.getElementsByTagName("iframe");
+        if(links.length > 0){
+            makeLink(links);
+            return;
+        }
+        for(var i = 0; i < frms.length; i++){
+            checkATag(frms[i].contentWindow.document);
+        }
+    }
+
+    //リンクの生成を行う
+    function makeLink(arr){
+        clearInterval(timer);
+        for(var i = 0; i < arr.length; i++){
+            (function(a) {
+                var href = a.href;
+                a.href = "#";
+                a.onclick = function(){var ref = window.open(href, '_system'); return false;}
+            })(arr[i]);
+        }
+        adg.style.display = "inline";
+    }
+</script></code></pre>
+
+h4. bodyへの記述
+
+広告を表示する位置にidがadgのdivを記述します。
+その中に広告タグを貼付けてください。
+
+下記が記述例となります。
+（広告タグはこのままではなく実際のものに変えてください）
+
+<pre><code><!--div#adgの中に取得済みの広告タグを貼る。-->
+<div id="adg">
+<script type="text/javascript" src="http://i.socdm.com/sdk/js/adg-script-loader.js?id=広告枠ID&adType=SP&displayid=0&targetID=adg_広告枠ID&async=false"></script> 
+</div></code></pre>
