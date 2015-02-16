@@ -23,14 +23,6 @@ h2. 設定
 
 h2. 実装例
 
-h3. タグ取得
-
-* AdGenerationの管理画面より、該当広告枠のタグを取得する。
-下記はタグのフォーマット例となります。
-※ *広告枠ID*の箇所には数字が入ります。
-
-<pre><code><script type="text/javascript" src="http://i.socdm.com/sdk/js/adg-script-loader.js?id=広告枠ID&adType=SP&displayid=0&targetID=adg_広告枠ID&async=false"></script></code></pre>
-
 h3. 実装
 
 h4. headへの記述
@@ -89,8 +81,11 @@ h4. bodyへの記述
 広告を表示する位置にidがadgのdivを記述します。
 その中に広告タグを貼付けてください。
 
+広告タグはAdGenerationの管理画面より取得できます。
+
 下記が記述例となります。
-（広告タグはこのままではなく実際のものに変えてください）
+（広告タグはこのままではなく実際のものに変えてください。  
+*広告枠ID* の箇所には数字が入ります。）
 
 <pre><code><!--div#adgの中に取得済みの広告タグを貼る。-->
 <div id="adg">
