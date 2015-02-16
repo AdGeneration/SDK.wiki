@@ -252,8 +252,6 @@ h3. 4.Swiftでの実装
 
 Swiftでの実装方法について説明します。
 
-Beta版Xcodeでのみ検証を行っているため、正式版での挙動と異なる可能性があることをご了承ください。
-
 1.プロジェクト直下に以下の一行を書いたhファイルを作成する（ここでは名前をHeader.hとする）。
 
 <pre>
@@ -261,8 +259,8 @@ Beta版Xcodeでのみ検証を行っているため、正式版での挙動と�
 </pre>
 
 2.Build Settingsの「SwiftCompiler-Code Generation」内の「Objective-C Bridging Header」にHeader.hと書く。
-3."SDKをプロジェクトに追加する。":https://github.com/AdGeneration/sdk/wiki/iOSSDK%E5%B0%8E%E5%85%A5%E3%82%AC%E3%82%A4%E3%83%89#1sdk%E3%82%A4%E3%83%B3%E3%82%B9%E3%83%88%E3%83%BC%E3%83%AB
-4."フレームワークをプロジェクトに追加する":https://github.com/AdGeneration/sdk/wiki/iOSSDK%E5%B0%8E%E5%85%A5%E3%82%AC%E3%82%A4%E3%83%89#2framework%E3%82%92%E8%BF%BD%E5%8A%A0
+3."SDKをプロジェクトに追加する。":https://github.com/AdGeneration/sdk/wiki/iOSSDK導入ガイド#1sdkインストール
+4."フレームワークをプロジェクトに追加する":https://github.com/AdGeneration/sdk/wiki/iOSSDK導入ガイド#2frameworkを追加
 5.広告の呼び出しを記述する。
 以下コード例です。
 
@@ -281,7 +279,7 @@ class ViewController: UIViewController {
     override func viewDidLoad() {
         super.viewDidLoad()
 
-        adg = ADGManagerViewController(adParams:params , view:self.view) // インスタンス生成
+        adg = ADGManagerViewController(adParams:params , adView:self.view) // インスタンス生成
 
         adg.delegate = self // デリゲート指定
         adg.loadRequest() // 広告リクエスト
