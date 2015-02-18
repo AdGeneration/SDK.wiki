@@ -29,15 +29,9 @@ h3. Packageファイルのインポート
 
 ※ 同名のファイルが存在する場合は上書きされます。
 
-h3. iOSSDK設置
-
-次に、ダウンロードしたADG_iOSSDKフォルダの中に入っているADGMMWrapper.framework以外の全ファイルを、UnityプロジェクトのiOSフォルダ（ADGNI.mmと同階層）に置いてください。
-
-※ファイルは最新版のみ置いてください。
-
 h3. AndroidSDK設置
 
-また、ダウンロードしたADG_AndroidSDKフォルダの中に入っているADG-x.x.x.jarを、UnityプロジェクトのAndroidフォルダ（adgni.jarと同階層）に置いてください。
+ダウンロードしたADG_AndroidSDKフォルダの中に入っているADG-x.x.x.jarを、UnityプロジェクトのAndroidフォルダ（adgni.jarと同階層）に置いてください。
 
 ※x.x.xにはAndroid向けSDKのバージョン番号が含まれます。
 ※ファイルは最新版のみ置いてください。
@@ -122,7 +116,11 @@ Androidのみ有効です。
 
 h3. iOS固有の設定
 
-iOSアプリでは書き出し後、Xcodeにて以下のFrameworkを追加する必要があります。
+iOSアプリでは書き出し後、Xcodeにて以下が必要です。
+
+ダウンロードしたADG_iOSSDKフォルダの中に入っているADG.frameworkをXcodeにて追加してください。
+
+また、下記のFrameworkを追加もしてください。
 
 * AdSupport.framework
 * CoreTelephony.framework
