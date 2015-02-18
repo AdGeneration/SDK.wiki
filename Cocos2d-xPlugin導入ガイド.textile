@@ -32,7 +32,7 @@ SDKのADG_Cocos2dxPlugin/ios/Classesフォルダ内の二つのファイルをAp
 * ADGConnectionForIOS.mm
 
 SDKのios/wrapperフォルダをAPP/proj.ios（3.0以降ではAPP/proj.ios_mac）配下に移動する。  
-SDKのADG_iOSSDKフォルダ内のADGMMWrapper.framework以外の全ファイルをAPP/proj.ios（3.0以降ではAPP/proj.ios_macフォルダ）配下に置く。  
+SDKのADG_iOSSDKフォルダ内のADG.frameworkをAPP/proj.ios（3.0以降ではAPP/proj.ios_macフォルダ）配下に置く。
 ※Xcode上での追加もしてください。
 
 h4. フレームワークの追加
