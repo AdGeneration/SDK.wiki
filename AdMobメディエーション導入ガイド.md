@@ -60,7 +60,7 @@ AdMobバナー広告の導入時点で設定済の場合は追加不要です。
 
 * ADG_AdMobMediation/iOS/libADGAdMobMediationX.X.X.a
 * ADG_AdMobMediation/iOS/ADGAdMobMediation.h
-* ADG_iOSSDKフォルダ内のADGMMWrapper.framework以外の全ファイル
+* ADG_iOSSDKフォルダ内のADG.framework
 
 ※ X.X.XにはAdGenerationのAdMobメディエーション用ファイルのバージョン番号が入ります。
 
