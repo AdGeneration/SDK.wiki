@@ -12,7 +12,7 @@ Xcodeメニューのファイルから、「ファイルを追加」でダウン
 "https://github.com/AdGeneration/sdk/archive/master.zip":https://github.com/AdGeneration/sdk/archive/master.zip
 からダウンロードしてください。
 
-Ad GenerationではADG_iOSSDKフォルダの中に入っているADGMMWrapper.framework以外の全ファイルが使用されます。
+ADG_iOSSDKフォルダの中に入っているADG.frameworkが使用されます。
 
 h3. 2.frameworkを追加
 
@@ -39,7 +39,7 @@ h4. ヘッダーファイル
 
 <pre>
 #import <UIKit/UIKit.h>
-#import "ADGManagerViewController.h" //手順１
+#import <ADG/ADGManagerViewController.h> //手順１
 
 @interface TestViewController : UIViewController<ADGManagerViewControllerDelegate>
 {
@@ -255,7 +255,7 @@ Swiftでの実装方法について説明します。
 1.プロジェクト直下に以下の一行を書いたhファイルを作成する（ここでは名前をHeader.hとする）。
 
 <pre>
-#import "ADGManagerViewController.h" 
+#import <ADG/ADGManagerViewController.h>
 </pre>
 
 2.Build Settingsの「SwiftCompiler-Code Generation」内の「Objective-C Bridging Header」にHeader.hと書く。
