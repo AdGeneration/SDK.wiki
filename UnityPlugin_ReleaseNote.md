@@ -1,4 +1,6 @@
 ### 対応内容
+* ver 1.3.1リリース　（2015/2/18）
+  * iOSSDKがframework形式となったことに伴う変更
 * ver 1.3.0リリース　（2015/2/4）
   * Scaleプロパティの追加
   * ADGOpenUrl/ADGNeedConnectionの追加
