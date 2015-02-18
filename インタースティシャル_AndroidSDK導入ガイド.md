@@ -1,0 +1,245 @@
+* [最新ReleaseNote](https://github.com/AdGeneration/sdk/wiki/AndroidSDK_ReleaseNote)
+* 対象OS: Android 2.1以降
+* 本マニュアルはADT r17以降での導入を前提としています。
+
+## SDKインストール手順
+
+開発環境としてEclipseを利用し、androidアプリケーション開発に必要なライブラリが準備されていることを前提とした手順となります。
+
+### 1. JARファイルのインストール
+
+以下の手順でSDKがプロジェクトのビルドパスに追加されます。
+
+* GithubからSDKをダウンロードする（[https://github.com/AdGeneration/sdk/archive/master.zip](https://github.com/AdGeneration/sdk/archive/master.zip)
+* libsディレクトリをプロジェクト内に作成[^1]
+* libsディレクトリにダウンロードしたSDKをコピーする
+* libsディレクトリ以下の構成は以下のようになります。
+```
+・libs
+└ ADG-x.x.x.jar
+```
+
+* SDKがAndroid Private Librariesに追加されるのを確認する[^2]
+
+[^1]Google社が提供するAndroidSDKはADT r17よりjarのインストール手順が変更になっておりますのでご注意下さい。  
+[^2]ADT r22以前ではAndroid Private LibrariesではなくAndroid Dependenciesにパスが追加されます。
+
+### 2. AndroidManifest.xmlの設定
+
+以下の設定をAndroidManifest.xmlに追加します。
+
+**permissionの設定**
+
+```
+<uses-permission android:name="android.permission.INTERNET" />
+<uses-permission android:name="android.permission.ACCESS_NETWORK_STATE" />
+```
+
+**Activityの設定**
+
+```
+<activity android:name="com.socdm.d.adgeneration.ADGClickWebView"
+          android:configChanges="orientation|keyboardHidden" />
+```
+
+### 3. ADGクラスの実装
+
+#### **シンプルな実装例**
+
+広告を表示する為の最低限の実装例は以下の様になります。
+
+```
+import com.socdm.d.adgeneration.interstitial.ADGInterstitial;
+import com.socdm.d.adgeneration.interstitial.ADGInterstitialListener;
+
+public class AdDemo extends Activity {
+
+  // インスタンス定義
+  private ADGInterstitial adgInterstitial = null;
+
+  @Override
+  protected void onCreate(Bundle savedInstanceState) {
+    super.onCreate(savedInstanceState);
+    setContentView(R.layout.activity_ad_demo);
+    if(adgInterstitial == null){
+      // インスタンス生成
+      adgInterstitial = new ADGInterstitial(this);
+
+      // 広告枠ID設定
+      adgInterstitial.setLocationId("広告枠ID");
+
+      // Listner設定
+      adgInterstitial.setAdListener(new ADGInterstitialListener() {
+        @Override
+        public void onReceiveAd() {
+          Log.d("ADG", "onReceiveAd");
+        }
+        @Override
+        public void onFailedToReceiveAd() {
+          Log.d("ADG", "onFailedToReceiveAd");
+        }
+        @Override
+        public void onCloseInterstitial() {
+          Log.d("ADG", "onCloseInterstitial");
+        }
+      });
+
+      // 表示
+      adgInterstitial.show();
+    }
+  }
+
+  @Override
+  public void onStop(){
+    //キャンセル
+    adgInterstitial.dismiss();
+    super.onStop();
+  }
+}
+```
+
+#### **表示**
+
+```
+adgInterstitial.show();
+```
+
+showで広告のロードと表示が行われます。
+
+```
+adgInterstitial.preload();
+```
+
+広告のロードを先行して行う場合はpreloadを呼び、その後にshowを呼んでください。
+
+広告のロード完了時にはListenerのonReceiveAdが通知されます。
+
+#### **キャンセル**
+
+```
+adgInterstitial.dismiss();
+```
+
+onStop等、広告をキャンセルすべきタイミングで呼び出してください。
+
+#### **設定項目**
+
+**広告枠ID**
+
+```
+adgInterstitial.setLocationId("広告枠ID");
+```
+
+アドジェネレーションの管理画面から取得してください。
+
+**表示間隔（回数指定）**
+
+```
+adgInterstitial.setSpan(2);
+```
+
+たとえば上記指定をした場合、広告のロードは3回に1回（ロード間隔が2）となります。
+
+**表示間隔（パーセント指定）**
+
+```
+adgInterstitial.setSpan(50 , true);
+```
+
+たとえば上記指定をした場合、広告のロードは50%の確率で行われます。
+
+**デザインパーツ**
+
+```
+// 背景の変更
+adgInterstitial.setBackgroundType(3);
+// ボタンの変更
+adgInterstitial.setCloseButtonType(3);
+```
+
+背景やボタンを切り替える場合、その番号を指定します。
+
+[カスタムパーツについて](#5. カスタムパーツ)  
+[デフォルトパーツについて](#6. デフォルトパーツ)
+
+**誤タップ検知**
+
+```
+adgInterstitial.setPreventAccidentalClick(true);
+```
+
+trueを指定した場合、広告をタップした際にブラウザへ遷移するかどうかの確認アラートを表示します。
+
+#### **Listener**
+
+**onReceiveAd**
+
+広告のロードが成功したタイミングで呼び出されます。
+
+**onFailedToReceiveAd**
+
+広告のロードに失敗したタイミングで呼び出されます。
+
+**onCloseInterstitial**
+
+インタースティシャル広告を閉じたタイミングで呼び出されます。
+
+#### 4. Google Play Serivicesの設定
+
+Google Advertising IDを利用することにより収益の向上が見込まれます。  
+Google Advertising IDを利用するにはEclipse上でのGoogle Play Servicesの導入が必須となります。
+
+導入方法は下記リンク先をご参照ください。  
+[Google Play Serivicesの設定](a href="https://github.com/AdGeneration/sdk/wiki/AndroidSDK%E5%B0%8E%E5%85%A5%E3%82%AC%E3%82%A4%E3%83%89#4-google-play-serivices%E3%81%AE%E8%A8%AD%E5%AE%9A")
+
+### 5. カスタムパーツ
+
+オリジナルの画像を適用する場合は下記のルールに従ってください。
+
+**サイズ**
+
+* 閉じるボタン：横300px/縦30px
+* 背景：横315px/縦300px
+
+縦横比率固定であれば高解像度でも問題ありません。
+
+**ファイル名**
+
+* 閉じるボタン：adg_interstitial_close_button_XXX.png
+* 背景：adg_interstitial_background_XXX.png
+
+XXXには100以降の3桁の数を入れてください。  
+この数がパーツ番号となります。
+
+**ファイルの格納場所**
+
+assetsフォルダに格納してください。
+
+**デザインの適用**
+
+```
+adgInterstitial.setBackgroundType(XXX);
+adgInterstitial.setCloseButtonType(XXX);
+```
+
+XXXにはパーツ番号を記入してください。
+
+### 6. デフォルトパーツ
+
+今後追加予定です。
+
+* _0_  
+![](https://ad-generation.jp/files/sdk_img/inter_ss_and_0.png)
+
+* _1_  
+![](https://ad-generation.jp/files/sdk_img/inter_ss_and_1.png)
+
+* _2_  
+![](https://ad-generation.jp/files/sdk_img/inter_ss_and_2.png)
+
+* _3_  
+![](https://ad-generation.jp/files/sdk_img/inter_ss_and_3.png)
+
+* _4_  
+![](https://ad-generation.jp/files/sdk_img/inter_ss_and_4.png)
+
