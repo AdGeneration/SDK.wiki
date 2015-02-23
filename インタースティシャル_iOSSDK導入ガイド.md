@@ -170,7 +170,7 @@ viewWillDisappearやdealloc等、広告をキャンセルすべきタイミン�
 **誤タップ検知**
 
 ```
-[_interstitial setPreventAccidentClick:true];
+[_interstitial setPreventAccidentClick:YES];
 ```
 
 trueを指定した場合、広告をタップした際にブラウザへ遷移するかどうかの確認アラートを表示します。
