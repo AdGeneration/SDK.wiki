@@ -72,6 +72,7 @@ public class AdDemo extends Activity {
       adgInterstitial.setAdListener(new ADGInterstitialListener() {
         @Override
         public void onReceiveAd() {
+          adgInterstitial.show(); //表示
           Log.d("ADG", "onReceiveAd");
         }
         @Override
@@ -84,8 +85,8 @@ public class AdDemo extends Activity {
         }
       });
 
-      // 表示
-      adgInterstitial.show();
+      // ロード
+      adgInterstitial.preload();
     }
   }
 
