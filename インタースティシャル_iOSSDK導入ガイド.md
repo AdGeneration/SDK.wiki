@@ -111,6 +111,7 @@ BOOL res = [_interstitial show];
 
 showで広告のロードと表示が行われます。  
 表示が行われたときはYESを、行われなかったときはNOを返します。
+※ 広告のロードに失敗しても広告枠が表示されればYESとなります。
 
 ```
 [_interstitial preload];
