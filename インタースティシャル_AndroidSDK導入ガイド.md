@@ -106,7 +106,8 @@ boolean res = adgInterstitial.show();
 ```
 
 showで広告のロードと表示が行われます。  
-表示が行われたときはtrueを、行われなかったときはfalseを返します。
+表示が行われたときはtrueを、行われなかったときはfalseを返します。  
+※ 広告のロードに失敗しても広告枠が表示されればtrueとなります。
 
 ```
 adgInterstitial.preload();
