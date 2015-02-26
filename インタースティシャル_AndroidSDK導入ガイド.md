@@ -105,7 +105,7 @@ public class AdDemo extends Activity {
 boolean res = adgInterstitial.show();
 ```
 
-showで広告のロードと表示が行われます。
+showで広告のロードと表示が行われます。  
 表示が行われたときはtrueを、行われなかったときはfalseを返します。
 
 ```
