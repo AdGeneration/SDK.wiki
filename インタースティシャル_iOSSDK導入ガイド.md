@@ -106,10 +106,11 @@ ADG-Resources.bundleはADG.framework/Resourcesにあります。
 #### **表示**
 
 ```
-[_interstitial show];
+BOOL res = [_interstitial show];
 ```
 
-showで広告のロードと表示が行われます。
+showで広告のロードと表示が行われます。  
+表示が行われたときはYESを、行われなかったときはNOを返します。
 
 ```
 [_interstitial preload];
