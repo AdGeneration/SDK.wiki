@@ -125,7 +125,6 @@ iOSアプリでは書き出し後、Xcodeにて以下が必要です。
 * AdSupport.framework
 * CoreTelephony.framework
 * Security.framework
-* EventKit.framework
 * SystemConfiguration.framework
 * QuartzCore.framework
 * CoreGraphics.framework
