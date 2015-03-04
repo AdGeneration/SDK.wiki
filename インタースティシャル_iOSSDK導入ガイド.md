@@ -18,7 +18,6 @@
 * CoreTelephony.framework
 * MediaPlayer.framework
 * Security.framework
-* EventKit.framework
 * QuartzCore.framework
 * AdSupport.framework
 * CoreGraphics.framework
