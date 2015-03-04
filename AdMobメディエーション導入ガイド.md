@@ -73,7 +73,6 @@ AdMobバナー広告の導入時点で設定済の場合は追加不要です。
 * CoreTelephony.framework
 * MediaPlayer.framework
 * Security.framework
-* EventKit.framework
 * QuartzCore.framework
 * AdSupport.framework
 * CoreGraphics.framework
