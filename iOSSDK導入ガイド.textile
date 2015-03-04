@@ -22,7 +22,6 @@ h3. 2.frameworkを追加
 * CoreTelephony.framework
 * MediaPlayer.framework
 * Security.framework
-* EventKit.framework
 * QuartzCore.framework
 * AdSupport.framework
 * CoreGraphics.framework
