@@ -165,7 +165,7 @@ adgInterstitial.setCloseButtonType(3);
 [カスタムパーツについて](#5. カスタムパーツ)  
 [デフォルトパーツについて](#6. デフォルトパーツ)
 
-**誤タップ検知**
+**誤タップ防止**
 
 ```
 adgInterstitial.setPreventAccidentalClick(true);
