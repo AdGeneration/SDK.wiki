@@ -168,7 +168,7 @@ viewWillDisappearやdealloc等、広告をキャンセルすべきタイミン�
 [カスタムパーツについて](#5. カスタムパーツ)  
 [デフォルトパーツについて](#6. デフォルトパーツ)
 
-**誤タップ検知**
+**誤タップ防止**
 
 ```
 [_interstitial setPreventAccidentClick:YES];
