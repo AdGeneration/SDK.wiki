@@ -271,7 +271,7 @@ Swiftでの実装方法について説明します。
 <pre>
 import UIKit
 
-class ViewController: UIViewController {
+class ViewController: UIViewController , ADGInterstitialDelegate {
   var adgInter:ADGInterstitial? = ADGInterstitial()
   let locationID:NSString = "18031" // 広告枠ID
   
@@ -291,7 +291,6 @@ class ViewController: UIViewController {
     // 画面を離れるタイミングで必ず破棄すること
     adgInter?.dismiss()
     adgInter?.delegate = nil
-    adgInter? = nil
 
     super.viewWillDisappear(animated)
   }
