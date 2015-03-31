@@ -1,9 +1,9 @@
 "最新ReleaseNote":https://github.com/AdGeneration/sdk/wiki/UnityPlugin_ReleaseNote
 
 ※ Unityでの開発に必要な環境がインストールされていることを前提としています。
-  対象Unityバージョン：3.5〜4.6
-  対象iOSバージョン：4.3〜8.0
-  対象Androidバージョン：2.2〜4.4
+  対象Unityバージョン：3.5〜
+  対象iOSバージョン：4.3〜
+  対象Androidバージョン：2.2〜
   
 h2. 導入手順
 
@@ -74,22 +74,29 @@ SP、LARGE、RECT、TABLET、FREEのいずれかの値となります。
 * X
 
 広告のx座標です。iOSのみ有効です。
+単位はiOSにおける座標系に従います。
 
 * Y
 
 広告のy座標です。iOSのみ有効です。
+単位はiOSにおける座標系に従います。
+
+* IsIOSEasyPosition
+
+iOSにおいてHorizontal、Verticalでの位置指定を行う場合はこれにtrueを設定してください。
+※iOSのHorizontal、Verticalによる位置指定は「現在の画面向き」での指定のため、回転の際に自動で調整はされません。
 
 * Horizontal
 
 広告の横位置です。
 LEFT、CENTER、RIGHTのいずれかの値となります。
-Androidのみ有効です。
+IsIOSEasyPositionを設定しない場合はAndroidのみ有効です。
 
 * Vertical
 
 広告の縦位置です。
-TOP、BOTTOMのいずれかの値となります。
-Androidのみ有効です。
+AndroidではTOP、BOTTOMのいずれかの値となります。iOSではCENTERも設定可能です。
+IsIOSEasyPositionを設定しない場合はAndroidのみ有効です。
 
 * Scale
 
