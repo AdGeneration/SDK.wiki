@@ -1,7 +1,7 @@
 "最新ReleaseNote":https://github.com/AdGeneration/sdk/wiki/TitaniumModule_ReleaseNote
 
 ※ Titanium Mobileでの開発に必要な環境がインストールされていることを前提としています。
-  対象Titanium SDKバージョン：3.5
+  対象Titanium SDKバージョン：3.5〜
   対象iOSバージョン 7.1〜 ※64bit対応済み
   対象Androidバージョン：2.3.3〜
 
