@@ -5,8 +5,7 @@
   対象iOSバージョン 7.1〜 ※64bit対応済み
   対象Androidバージョン：2.3.3〜
 
-※ AndroidではinitInterADGした時点での端末の向きに合わせてレイアウト調整が行われます。
-画面が回転される度、再度initInterADGが必要となります。
+※ 画面を回転する場合はinitInterADGが必要となります。
 
 h2. 導入手順
 
