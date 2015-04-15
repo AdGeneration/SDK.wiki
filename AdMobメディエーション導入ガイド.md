@@ -51,7 +51,7 @@ AdMobバナー広告の導入時点で設定済の場合は追加不要です。
 ## iOS
 
 * 対象：iOS5.1〜
-* GoogleMobileAdsSdkiOS-7.0.0にて動作済み
+* GoogleMobileAdsSdkiOS-7.0.0にて動作確認済み
 * 開発環境としてXcodeを利用し、iOSアプリケーション開発に必要な環境がインストールされていることを前提としています。
 
 ### 1.SDKのインストール
