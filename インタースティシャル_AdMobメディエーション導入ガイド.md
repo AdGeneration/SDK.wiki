@@ -94,7 +94,7 @@ locationId=XXXXX&backgroundType=3&closeButtonType=3&preventAccident=true
 
 ### 1.SDKのインストール
 
-以下のファイルをXcodeでプロジェクトに追加してください。
+ビルド設定のOther Linker Flagsに-ObjCを指定した後、以下のファイルをXcodeでプロジェクトに追加してください。
 
 * ADG_AdMobMediation/iOS/libADGAdMobMediationX.X.X.a
 * ADG_AdMobMediation/iOS/ADGAdMobInterstitialMediation.h
