@@ -343,7 +343,13 @@ ADGConnectionForAndroid::changeLocationADG((char*)"LEFT" , (char*)"BOTTOM");
 ADGConnectionForAndroid::moveDefaultLocationADG();
 </pre>
 
-finishADG：表示終了
+* changeMarginADG：余白変更
+<pre>
+// 引数は左、上、右、下のpx値となります。
+ADGConnectionForAndroid::changeMarginADG(10 , 10 , 0 , 0);
+</pre>
+
+* finishADG：表示終了
 
 <pre>
 ADGConnectionForAndroid::finishADG();
