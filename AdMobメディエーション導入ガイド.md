@@ -56,7 +56,7 @@ AdMobバナー広告の導入時点で設定済の場合は追加不要です。
 
 ### 1.SDKのインストール
 
-以下のファイルをXcodeでプロジェクトに追加してください。
+ビルド設定のOther Linker Flagsに-ObjCを指定した後、以下のファイルをXcodeでプロジェクトに追加してください。
 
 * ADG_AdMobMediation/iOS/libADGAdMobMediationX.X.X.a
 * ADG_AdMobMediation/iOS/ADGAdMobMediation.h
