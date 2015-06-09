@@ -175,7 +175,9 @@ Android向けに書き出さない場合は指定無しで問題ありません�
 SP、LARGE、RECT、TABLET、FREEのいずれかの値となります。
 （SP:320x50、LARGE：320x100、RECT：300x250、TABLET:728×90）
 
-アイコン型広告で個数を指定する場合はFREEとし、widthとheightは以下の値としてください。
+FREEを指定した場合はwidthとheightを設定してください。
+
+Android（iOS非対応）のアイコン型広告で個数指定した場合
 ・テキストあり：width 80 × 個数 ／ height 80
 ・テキストなし：width 57 × 個数 ／ height 57
 
