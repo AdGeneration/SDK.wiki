@@ -297,7 +297,7 @@ ADGConnectionForAndroid::initADGWithWH((char*)"10724" , (char*)"FREE" , (char*)"
 * 横幅
 * 縦幅
 
-Android（iOS非対応）のアイコン型広告で個数指定した場合は以下の通りとなります。
+アイコン型広告（Androidのみ/iOS非対応）で個数指定した場合は以下の通りとなります。
 
 * テキストあり：横幅 80 × 個数 ／ 縦幅 80
 * テキストなし：横幅 57 × 個数 ／ 縦幅 57
