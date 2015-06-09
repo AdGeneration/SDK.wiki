@@ -78,7 +78,7 @@ initADGメソッドの引数は以下の5つです。
 
 h5. initADGWithWH
 
-個数指定のアイコン型広告の場合はinitADGWithWHメソッドを使用します。
+枠サイズを指定する場合はinitADGWithWHメソッドを使用します。
 
 <pre>
 ADGConnectionForIOS::initADGWithWH((char*)"10723" , (char*)"FREE", 0, 0 , 57 ,  57 , NULL);
@@ -93,11 +93,6 @@ initADGWithWHメソッドの引数は以下の7つです。
 * 横幅
 * 縦幅
 * イベント受け取りメソッド
-
-横幅と縦幅は以下の通りとなります。
-
-* テキストあり：横幅 80 × 個数 ／ 縦幅 80
-* テキストなし：横幅 57 × 個数 ／ 縦幅 57
 
 h5. initADGWithScale
 
@@ -287,7 +282,7 @@ ADGConnectionForAndroid::initADG((char*)"10724" , (char*)"SP" , (char*)"CENTER" 
 
 h5. initADGWithWH
 
-個数指定のアイコン型広告の場合はinitADGWithWHメソッドで広告を表示します。
+枠サイズを指定する場合はinitADGWithWHメソッドを使用します。
 
 <pre>
 ADGConnectionForAndroid::initADGWithWH((char*)"10724" , (char*)"FREE" , (char*)"CENTER" , (char*)"TOP" , 57 , 57);
@@ -302,7 +297,7 @@ ADGConnectionForAndroid::initADGWithWH((char*)"10724" , (char*)"FREE" , (char*)"
 * 横幅
 * 縦幅
 
-横幅と縦幅は以下の通りとなります。
+Android（iOS非対応）のアイコン型広告で個数指定した場合は以下の通りとなります。
 
 * テキストあり：横幅 80 × 個数 ／ 縦幅 80
 * テキストなし：横幅 57 × 個数 ／ 縦幅 57
