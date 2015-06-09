@@ -119,7 +119,7 @@ IsIOSEasyPositionを設定しない場合はAndroidのみ有効です。
 
 AdTypeにFREEを指定した場合は設定してください。
 
-Android（iOS非対応）のアイコン型広告の場合
+Android（iOS非対応）のアイコン型広告で個数指定した場合
 ・テキストあり：Width 80 × 個数 ／ Height 80
 ・テキストなし：Width 57 × 個数 ／ Height 57
 
