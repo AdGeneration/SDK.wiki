@@ -26,14 +26,20 @@ h3. iOSSDK設置
 h4. ファイルの配置
 
 SDKのADG_Cocos2dxPlugin/ios/Classesフォルダ内の二つのファイルをApp/Classesフォルダに移動する。  
-※Xcode上での追加もしてください。
 
 * ADGConnectionForIOS.h
 * ADGConnectionForIOS.mm
 
 SDKのios/wrapperフォルダをAPP/proj.ios（3.0以降ではAPP/proj.ios_mac）配下に移動する。  
+下記3ファイルがあります。
+
+* ADGConnectionObjC.h
+* ADGMessage.h
+* libADGCocos2d-xX.X.X.a (X.X.Xはバージョン番号）
+
 SDKのADG_iOSSDKフォルダ内のADG.frameworkをAPP/proj.ios（3.0以降ではAPP/proj.ios_macフォルダ）配下に置く。
-※Xcode上での追加もしてください。
+
+すべてXcode上での追加も行ってください。
 
 h4. フレームワークの追加
 
