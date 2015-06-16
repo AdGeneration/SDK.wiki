@@ -73,7 +73,7 @@ h4. クラスファイル
                                  @"w" : @(0), //広告枠横幅 ※下記参照
                                  @"h" : @(0)  //広告枠高さ ※下記参照
                              };
-    ADGManagerViewController *adgvc = [[ADGManagerViewController alloc] initWithAdParams adView:adgparam :self.view];
+    ADGManagerViewController *adgvc = [[ADGManagerViewController alloc] initWithAdParams:adgparam adView:self.view];
     self.adg = adgvc;
     [adgvc release];
     adg_.delegate = self;
