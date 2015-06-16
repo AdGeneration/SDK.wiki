@@ -307,7 +307,7 @@ class ViewController: UIViewController {
     }
 
     func ADGManagerViewControllerFailedToReceiveAd(adgManagerViewController:ADGManagerViewController){
-        NSLog("ADGManagerViewControllerReceiveAd");
+        NSLog("ADGManagerViewControllerFailedToReceiveAd");
     }
 }
 </pre>
