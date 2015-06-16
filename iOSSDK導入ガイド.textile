@@ -98,6 +98,42 @@ h4. クラスファイル
 
 </pre>
 
+h4. メソッド
+
+h5. resumeRefresh
+
+# 広告ローテーションの再開
+
+<pre>
+[adg resumeRefresh];
+</pre>
+
+h5. pauseRefresh
+
+# 広告ローテーションの停止
+
+<pre>
+[adg pauseRefresh];
+</pre>
+
+h5. setAdScale
+
+# 広告の拡大縮小
+# setAdScaleはloadRequestよりも先に呼ぶようにしてください。
+
+<pre>
+//例：横320×縦50の広告を2.0倍に拡大
+
+//・・・省略・・・
+@"adtype" : @(kADG_AdType_Free),
+@"w" : @(640),
+@"h" : @(100)
+//・・・省略・・・
+
+[adg setAdScale:2.0];
+</pre>
+
+
 h4. 注意事項
 
 h5. originx / originyについて
@@ -111,10 +147,6 @@ adtypeにkADG_AdType_Freeを指定した場合のみ有効となります。
 h5. 審査完了前の稼働確認について
 
 審査完了前に広告の掲載イメージをご確認頂く際は、locationIdに"10723"を設定してください。
-
-h5. 広告ローテーションの再開/停止について
-
-広告ローテーションの再開/停止を行う場合は、resumeRefresh/pauseRefreshをご使用ください。
 
 h5. 広告の拡大縮小について
 
@@ -132,21 +164,6 @@ h5. 広告の拡大縮小について
 
 横320×縦50の広告を横640×縦100の領域で表示したとしても、広告自体の大きさに変更はありません。
 領域の確保のみが行われます。
-
-広告自体の大きさを変えるにはsetAdScaleを使用します。
-setAdScaleはloadRequestよりも先に呼ぶようにしてください。
-
-<pre>
-//例：横320×縦50の広告を2.0倍に拡大
-
-//・・・省略・・・
-@"adtype" : @(kADG_AdType_Free),
-@"w" : @(640),
-@"h" : @(100)
-//・・・省略・・・
-
-[adg setAdScale:2.0];
-</pre>
 
 h2. 利用可能なDelegate
 
