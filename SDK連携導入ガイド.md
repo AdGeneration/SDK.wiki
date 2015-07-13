@@ -1,0 +1,149 @@
+## 対象アドネットワーク
+
+下記のアドネットワークについてはネイティブアプリでの広告表示に外部連携が必要となります。  
+本マニュアルを参考の上で実装をお願いいたします。
+
+- Yahoo!アプリインストール広告
+
+## 前提
+
+AdGenerationの広告が表示される最新環境であることを前提とします。
+
+- バナー広告導入ガイド
+  - [Android](https://github.com/AdGeneration/sdk/wiki/AndroidSDK導入ガイド)
+  - [iOS](https://github.com/AdGeneration/sdk/wiki/iOSSDK導入ガイド)
+- インタースティシャル広告導入ガイド
+  - [Android](https://github.com/AdGeneration/sdk/wiki/インタースティシャル_AndroidSDK導入ガイド)
+  - [iOS](https://github.com/AdGeneration/sdk/wiki/インタースティシャル_iOSSDK導入ガイド)
+
+Plugin（Unity、Cocos2d-x、Titanium）での対応はお問い合わせください。
+
+## 注意
+
+- **接続先SDKは審査後に営業担当より個別にお渡しします**
+
+## iOS実装
+
+- 広告のロードに失敗した場合は再リクエストや非表示等の処理を推奨します。
+
+```
+//iOS(Objective-C)エラー時再リクエストコード例
+- (void)ADGManagerViewControllerFailedToReceiveAd:(ADGManagerViewController *)adgManagerViewController
+                                             code:(kADGErrorCode)code {
+    switch (code) {
+        case kADGErrorCodeExceedLimit:
+        case kADGErrorCodeNeedConnection:
+            break;
+        default:
+            [adgManagerViewController loadRequest];
+            break;
+    }
+}
+```
+
+- 最前面にあるUIRootViewControllerをセットしてください。
+
+```
+_adg.rootViewController = self;
+```
+
+合わせて広告破棄のタイミングでnilをセットしてください。
+
+```
+- (void) dealloc {
+    _adg.rootViewController = nil;
+```
+
+
+- XcodeのOther Linker Flagsに-ObjCを指定します。
+- 接続に必要なファイルをプロジェクトに追加します（後述）。
+   - 対象外バージョンで動作するアプリの場合、追加の際はoptionalを指定してください。
+- 接続先SDKで必要なframeworkをプロジェクトに追加します（後述）。
+   - AdSupport.frameworkはoptionalを指定してください。
+
+## Android実装
+
+- 広告のロードに失敗した場合は再リクエストや非表示等の処理を推奨します。
+
+```
+//Android(Java)エラー時再リクエストコード例
+class AdListener extends ADGListener {
+    private static final String _TAG = "ADGListener";
+    @Override
+    public void onFailedToReceiveAd(ADGErrorCode code) {
+        // 不通とエラー過多のとき以外はリトライ
+        switch (code) {
+        case EXCEED_LIMIT:
+        case NEED_CONNECTION:
+            break;
+        default:
+            adg.start();
+            break;
+        }
+    }
+}
+```
+
+- 接続に必要なファイルをプロジェクトに追加します（後述）。
+- 接続に必要なpermissionとActivityをAndroidManifestに記述します（後述）。
+
+## Yahoo!アプリインストール広告詳細
+
+### iOS
+
+#### 対応iOSバージョン
+
+- 6.0〜
+
+#### 必要な外部ファイル
+
+- YJADSDK.framework  
+
+#### 必要なframework
+
+- AdSupport.framework
+- Security.framework
+- StoreKit.framework
+- CoreTelephony.framework
+- SystemConfiguration.framework
+
+#### 無効なプロパティ
+
+-  adScale
+-  preventAccidentClick
+
+#### 無効なdelegate
+
+- ADGManagerViewControllerOpenUrl
+
+### Android
+
+#### 対応AndroidOSバージョン
+
+- 2.3〜
+
+#### 必要な外部ファイル
+
+- YJAdsSdkAndroid-x.x.x.jar  
+※ x.x.xにはバージョン番号が入ります。
+
+#### 必要なpermission
+
+```
+<uses-permission android:name="android.permission.INTERNET" />
+<uses-permission android:name="android.permission.ACCESS_NETWORK_STATE"/>
+```
+
+#### 必要なActivity
+
+```
+<activityandroid:name="jp.co.yahoo.android.ads.adcomponent.YJAdSdkBrowserActivity"/>
+```
+#### 無効なプロパティ
+
+-  adScale
+-  preventAccidentClick
+
+#### 無効なListener
+
+- onOpenUrl
