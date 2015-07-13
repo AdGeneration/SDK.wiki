@@ -38,8 +38,6 @@ ADG-Resources.bundleはADG.framework/Resourcesにあります。
 #import <ADG/ADGInterstitial.h> // 必要なファイルのインポート
 
 @interface ViewController : UIViewController<ADGInterstitialDelegate> // デリゲートの設定
-{
-}
 
 @property(nonatomic , retain) ADGInterstitial *interstitial; // プロパティの宣言
 
@@ -67,19 +65,15 @@ ADG-Resources.bundleはADG.framework/Resourcesにあります。
     [_interstitial show]; //広告表示
 }
 
-- (void) viewWillDisappear:(BOOL)animated{
-    // 画面を離れるタイミングで必ず破棄すること
-    [_interstitial dismiss]; // 動作中の処理のキャンセル
-    [_interstitial setDelegate:nil];
-    [_interstitial release];
-    _interstitial = nil;
-    
-    [super viewWillDisappear:animated];
-}
 
 - (void) dealloc
 {
-  [super dealloc];
+	// 画面を離れるより前のタイミングで必ず破棄すること
+	[_interstitial dismiss]; // 動作中の処理のキャンセル
+	[_interstitial setDelegate:nil];
+	[_interstitial release];
+	_interstitial = nil;
+	[super dealloc];
 }
 
 // デリゲート
@@ -94,12 +88,15 @@ ADG-Resources.bundleはADG.framework/Resourcesにあります。
 }
 
 - (void)ADGManagerViewControllerFailedToReceiveAd:(ADGManagerViewController *)adgManagerViewController
-{
+                                             code:(kADGErrorCode)code {
     NSLog(@"%@", @"ADGManagerViewControllerFailedToReceiveAd");
 }
 
-@end
+- (void)ADGManagerViewControllerOpenUrl:(ADGManagerViewController *)adgManagerViewController{
+    NSLog(@"%@", @"ADGManagerViewControllerOpenUrl");
+}
 
+@end
 ```
 
 #### **表示**
@@ -182,15 +179,39 @@ trueを指定した場合、広告をタップした際にブラウザへ遷移�
 
 広告のロードが成功したタイミングで呼び出されます。
 
-**- (void)ADGManagerViewControllerFailedToReceiveAd:(ADGManagerViewController *)adgManagerViewController**
+ローテーションによる広告取得成功の際にも呼び出されます。
+
+**- (void)ADGManagerViewControllerFailedToReceiveAd:(ADGManagerViewController *)adgManagerViewController
+                                             code:(kADGErrorCode)code**
 
 広告のロードに失敗したタイミングで呼び出されます。
+
+- kADGErrorCodeNeedConnection：ネットワーク接続不通
+- kADGErrorCodeNoAd：レスポンス無し
+- kADGErrorCodeReceivedFiller：白板検知
+- kADGErrorCodeCommunicationError：サーバ間通信エラー
+- kADGErrorCodeExceedLimit：エラー多発
+- kADGErrorCodeUnknown：不明なエラー
 
 **- (void)ADGInterstitialClose**
 
 広告を閉じたタイミングで呼び出されます。
 
 アプリ内で複数のUIWindowインスタンスが解放されず残っている場合、このタイミングで表示を整理する必要があります。
+
+**- (void)ADGManagerViewControllerOpenUrl:(ADGManagerViewController *)adgManagerViewController**
+
+広告がタップされた際に呼び出されます。  
+（ブラウザやストア起動の成否は問いません）
+
+##### **非推奨のDelegate**
+
+下記のDelegateは非推奨であり、現在は呼び出されますが将来的に停止予定となっております。
+
+- - (void)ADGManagerViewControllerFailedToReceiveAd:(ADGManagerViewController *)adgManagerViewController;
+	- kADGErrorCodeを引数としないもののみです
+- - (void)ADGManagerViewControllerReceiveFiller:(ADGManagerViewController *)adgManagerViewController;
+- - (void)ADGManagerViewControllerNeedConnection:(ADGManagerViewController *)adgManagerViewController;
 
 ### 5. カスタムパーツ
 
@@ -272,12 +293,12 @@ Swiftでの実装方法について説明します。
 import UIKit
 
 class ViewController: UIViewController , ADGInterstitialDelegate {
-  var adgInter:ADGInterstitial? = ADGInterstitial()
+  var adgInter:ADGInterstitial? = nil
   let locationID:NSString = "18031" // 広告枠ID
   
   override func viewDidLoad() {
     super.viewDidLoad()
-
+    adgInter? = ADGInterstitial()
     adgInter?.setLocationId(locationID)
     adgInter?.delegate = self
     adgInter?.show()
@@ -285,14 +306,6 @@ class ViewController: UIViewController , ADGInterstitialDelegate {
 
   override func didReceiveMemoryWarning() {
     super.didReceiveMemoryWarning()
-  }
-
-  override func viewWillDisappear(animated: Bool) {
-    // 画面を離れるタイミングで必ず破棄すること
-    adgInter?.dismiss()
-    adgInter?.delegate = nil
-
-    super.viewWillDisappear(animated)
   }
 
   // デリゲート
@@ -306,6 +319,10 @@ class ViewController: UIViewController , ADGInterstitialDelegate {
     
   func ADGInterstitialClose(){
     NSLog("ADGInterstitialClose")
+
+    // 画面を離れるより前のタイミングで必ず破棄すること
+    adgInter?.dismiss()
+    adgInter?.delegate = nil
   }
 }
 </pre>
