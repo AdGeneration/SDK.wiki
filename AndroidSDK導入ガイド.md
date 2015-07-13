@@ -1,6 +1,6 @@
-* [最新ReleaseNote](https://github.com/AdGeneration/sdk/wiki/AndroidSDK_ReleaseNote)  
-* 対象OS: Android 2.1以降
-* 本マニュアルはADT r17以降での導入を前提としています。
+- [最新ReleaseNote](https://github.com/AdGeneration/sdk/wiki/AndroidSDK_ReleaseNote)  
+- 対象OS: Android 2.1以降
+- 本マニュアルはADT r17以降での導入を前提としています。
 
 ## 目次
 
@@ -12,11 +12,6 @@
 4. [Google Play Serivicesの設定](./AndroidSDK導入ガイド#4-google-play-serivicesの設定)
 5. [proguardの設定](./AndroidSDK導入ガイド#5-proguardの設定)
 
-**II. リスナーの実装**
-
-1. [利用可能なリスナー](./AndroidSDK導入ガイド#1-利用可能なリスナー)
-2. [リスナーの実装](./AndroidSDK導入ガイド#2-リスナーの実装)
-
 ## I. SDKインストール手順
 
 開発環境としてEclipseを利用し、androidアプリケーション開発に必要なライブラリが準備されていることを前提とした手順となります。
@@ -25,19 +20,12 @@
 
 以下の手順でSDKがプロジェクトのビルドパスに追加されます。
 
-1. GithubからSDKをダウンロードする（ https://github.com/AdGeneration/sdk/archive/master.zip ）
-2. libsディレクトリをプロジェクト内に作成 [^1]
+1. GithubからSDKをダウンロードする（ [https://github.com/AdGeneration/sdk/archive/master.zip](https://github.com/AdGeneration/sdk/archive/master.zip) ）
+2. libsディレクトリをプロジェクト内に作成   
+Google社が提供するAndroidSDKはADT r17よりjarのインストール手順が変更になっておりますのでご注意下さい。  
 3. libsディレクトリにダウンロードしたSDKをコピーする
-4. libsディレクトリ以下の構成は以下のようになります。
-```
-・libs
-└ ADG-x.x.x.jar
-```
-
-4. SDKがAndroid Private Librariesに追加されるのを確認する[^2]
-
-[^1]:Google社が提供するAndroidSDKはADT r17よりjarのインストール手順が変更になっておりますのでご注意下さい。  
-[^2]:ADT r22以前ではAndroid Private LibrariesではなくAndroid Dependenciesにパスが追加されます。
+4. SDKがAndroid Private Librariesに追加されるのを確認する  
+ADT r22以前ではAndroid Private LibrariesではなくAndroid Dependenciesにパスが追加されます
 
 ### 2. AndroidManifest.xmlの設定
 
@@ -50,22 +38,14 @@
 <uses-permission android:name="android.permission.ACCESS_NETWORK_STATE" />
 ```
 
-**Activityの設定**
-
-```
-<activity android:name="com.socdm.d.adgeneration.ADGClickWebView"
-          android:configChanges="orientation|keyboardHidden" />
-```
-
 ### 3. ADGクラスの実装
-
-#### シンプルな設定
-
-最も簡単に広告を表示する為のプログラムは以下の様になります。
 
 1. ADGクラスのインスタンスを生成
 2. LocationIDをセット
-3. AdFrameSizeをセット
+3. サイズ指定
+4. 表示
+5. ローテーションの停止と再開
+6. Listenerの定義
 
 **コード例**
 
@@ -82,16 +62,66 @@ public class AdDemo extends Activity {
 		super.onCreate(savedInstanceState);
 		setContentView(R.layout.activity_ad_demo);
 		LinearLayout ad_container = (LinearLayout) findViewById(R.id.ad_container);
-		adg = new ADG(this);
-		adg.setLocationId("10724");
-		adg.setAdFrameSize(AdFrameSize.SP);
+		adg = new ADG(this); // インスタンス生成
+		adg.setLocationId("10724"); // LocationIDセット
+						
+		adg.setAdFrameSize(AdFrameSize.SP); // サイズ指定
+		adg.setAdListener(new AdListener()); // Listener定義
+		
+		// 推奨の設定
+		adg.setReloadWithVisibilityChanged(false);
+		adg.setFillerRetry(false);
+		
+		// 表示
 		ad_container.addView(adg);
+		adg.start();
+	}
+	
+	@Override
+	protected void onResume() {
+		super.onResume();
+		// ローテーション再開
+		if (adg != null) {
+			adg.start();
+		}
+	}
+	
+	@Override
+	protected void onPause() {
+		super.onPause();
+		// ローテーション停止
+		if (adg != null) {
+			adg.stop();
+		}
+	}
+	
+	// Listener定義
+	class AdListener extends ADGListener {
+		private static final String _TAG = "ADGListener";
+		@Override
+		public void onReceiveAd() {
+			Log.d(_TAG, "onReceiveAd");
+		}
+		@Override
+		public void onFailedToReceiveAd(ADGErrorCode code) {
+			Log.d(_TAG, "onFailedToReceiveAd");
+			// 不通とエラー過多のとき以外はリトライ
+			switch (code) {
+   				case EXCEED_LIMIT:
+    			case NEED_CONNECTION:
+        			break;
+    			default:
+        			adg.start();
+        			break;
+			}
+		}
+		@Override
+		public void onOpenUrl() {
+			Log.d(_TAG, "onOpenUrl");
+		}
 	}
 }
 ```
- 
-オン/オフフォーカス状態の場合、自動的に広告リクエストの再開/停止を行いますので、開発者様側で`onResume()`/`onPause()`内で
-`adg.start()`/`adg.stop()`を実装していただく必要はございません。
 
 #### 設定項目
 
@@ -107,7 +137,7 @@ adg.setLocationId("10724");
 ※審査完了前に広告の掲載イメージをご確認頂く際は、locationIdに"10724"を設定してください。
 
 **adListener**  
-詳細は後述の「[II. リスナーの実装](./AndroidSDK導入ガイド#ii-リスナーの実装)」を御覧ください。
+詳細は後述の「Listenerについて」を御覧ください。
 
 ```
 adg.setAdListener(new AdListener());
@@ -150,6 +180,68 @@ adFrameSizeは表示領域、adScaleは広告自体のサイズの指定とな�
 adg.setAdFrameSize(AdFrameSize.FREE.setSize(640, 100));
 adg.setAdScale(2.0);
 ```
+
+**setReloadWithVisibilityChanged**
+
+画面切り替え時のstopとstartを自動で行うかをtrue/falseで指定します。  
+これをfalseにした場合は適切なタイミング（通常は`onResume`/`onPause`）での`adg.start()`/`adg.stop()`の実装が必須となります。
+
+また、生成時の`adg.start()`も必要になります。
+
+```
+adg.setReloadWithVisibilityChanged(false);
+```
+
+**setPreLoad**
+
+先読みのtrue/falseの指定です。
+
+```
+adg.setPreLoad(false);
+```
+
+**setFillerRetry**
+
+表示した広告がフィラー（白板）だった場合に自動でリトライを行うかどうかのtrue/falseの指定です。
+
+```
+adg.setFillerRetry(false);
+```
+
+#### Listnerについて
+
+**onReceiveAd**  
+
+SDKからの広告リクエストが成功したタイミングで呼び出されます。  
+また、ローテーションによる広告取得成功の際にも呼び出されます。
+  
+**onFailedToReceiveAd**  
+
+SDKからの広告リクエストが失敗した場合に呼び出されます。  
+
+エラーコードは下記の通りです。
+
+- NEED_CONNECTION：ネットワーク接続不通
+- NO_AD：レスポンス無し
+- RECEIVED_FILLER：白板検知
+- COMMUNICATION_ERROR：サーバ間通信エラー
+- EXCEED_LIMIT：エラー多発
+- UNKNOWN：不明なエラー
+
+**onOpenUrl**
+
+広告がタップされた際に呼び出されます。  
+（ブラウザやストア起動の成否は問いません）
+
+#### 非推奨のListenerについて
+
+下記のListenerは非推奨であり、現在は呼び出されますが将来的に停止予定となっております。
+
+- onFailedReceiveAd
+   - ADGErrorCodeを引数としないもののみです
+- onNeedConnection
+- onReceiveFiller
+
 
 #### XMLレイアウトの記述例
 
@@ -219,76 +311,4 @@ SDKを導入したアプリを難読化する際は以下の設定値をproguard
 ```
 -keepclasseswithmembers class com.socdm.d.adgeneration.** { *; }
 -keepclasseswithmembers class com.mediba.jp.** { *; }
-```
-
-## II. リスナーの実装
-
-### 1. 利用可能なリスナー
-
-**onReceiveAd**  
-
-SDKからの広告リクエストが成功したタイミングで`onReceiveAd`が呼び出されます。  
-また、ローテーションによる広告取得成功の際にも`onReceiveAd`が呼び出されます。
-  
-**onFailedToReceiveAd**  
-
-SDKからの広告リクエストが失敗した場合に、`onFailedToReceiveAd`が呼び出されます。  
-フィラー広告が取得された場合には`onFailedToReceiveAd`は呼び出されませんのでご注意下さい。
-
-**onInternalBrowserOpen**  
-
-アプリ内ブラウザが表示されるときに`onInternalBrowserOpen`が呼び出されます。
-
-**onInternalBrowserClose**  
-
-アプリ内ブラウザが閉じるときに`onInternalBrowserClose`が呼び出されます。
-
-**onVideoPlayerStart**  
-
-アプリ内動画プレーヤーが表示されるときに`onVideoPlayerStart`が呼び出されます。
-
-**onVideoPlayerEnd**  
-
-アプリ内動画プレーヤーが閉じるときに`onVideoPlayerEnd`が呼び出されます。
-
-### 2. リスナーの実装
-
-**コード例**
-
-`ADGListener`を継承した`AdListener`を宣言し、各リスナーを`@Override`して実装します。
-
-```
-class AdListener extends ADGListener {
-	private static final String _TAG = "ADGListener";
-	@Override
-	public void onReceiveAd() {
-		Log.d(_TAG, "onReceiveAd");
-	}
-	@Override
-	public void onFailedToReceiveAd() {
-		Log.d(_TAG, "onFailedToReceiveAd");
-	}
-	@Override
-	public void onInternalBrowserOpen() {
-		Log.d(_TAG, "onInternalBrowserOpen");
-	}
-	@Override
-	public void onInternalBrowserClose() {
-		Log.d(_TAG, "onInternalBrowserClose");
-	}
-	@Override
-	public void onVideoPlayerStart() {
-		Log.d(_TAG, "onVideoPlayerStart");
-	}
-	@Override
-	public void onVideoPlayerEnd() {
-		Log.d(_TAG, "onVideoPlayerEnd");
-	}
-}
-```
-
-作成したクラスのインスタンスを`ADG`クラスのインスタンスの`setAdListener`の引数に渡します。
-
-```
-adg.setAdListener(new AdListener());
 ```
