@@ -53,6 +53,7 @@ ADT r22以前ではAndroid Private LibrariesではなくAndroid Dependenciesに�
 import com.socdm.d.adgeneration.ADG;
 import com.socdm.d.adgeneration.ADG.AdFrameSize;
 import com.socdm.d.adgeneration.ADGListener;
+import com.socdm.d.adgeneration.ADGConsts.ADGErrorCode;
 
 public class AdDemo extends Activity {
 
