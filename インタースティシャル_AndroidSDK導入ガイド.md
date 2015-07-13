@@ -10,19 +10,12 @@
 
 以下の手順でSDKがプロジェクトのビルドパスに追加されます。
 
-* GithubからSDKをダウンロードする（[https://github.com/AdGeneration/sdk/archive/master.zip](https://github.com/AdGeneration/sdk/archive/master.zip)
-* libsディレクトリをプロジェクト内に作成[^1]
+* GithubからSDKをダウンロードする（[https://github.com/AdGeneration/sdk/archive/master.zip](https://github.com/AdGeneration/sdk/archive/master.zip)）
+* libsディレクトリをプロジェクト内に作成  
+Google社が提供するAndroidSDKはADT r17よりjarのインストール手順が変更になっておりますのでご注意下さい。
 * libsディレクトリにダウンロードしたSDKをコピーする
-* libsディレクトリ以下の構成は以下のようになります。
-```
-・libs
-└ ADG-x.x.x.jar
-```
-
-* SDKがAndroid Private Librariesに追加されるのを確認する[^2]
-
-[^1]Google社が提供するAndroidSDKはADT r17よりjarのインストール手順が変更になっておりますのでご注意下さい。  
-[^2]ADT r22以前ではAndroid Private LibrariesではなくAndroid Dependenciesにパスが追加されます。
+* SDKがAndroid Private Librariesに追加されるのを確認する  
+* ADT r22以前ではAndroid Private LibrariesではなくAndroid Dependenciesにパスが追加されます。
 
 ### 2. AndroidManifest.xmlの設定
 
@@ -35,22 +28,14 @@
 <uses-permission android:name="android.permission.ACCESS_NETWORK_STATE" />
 ```
 
-**Activityの設定**
-
-```
-<activity android:name="com.socdm.d.adgeneration.ADGClickWebView"
-          android:configChanges="orientation|keyboardHidden" />
-```
-
 ### 3. ADGクラスの実装
 
-#### **シンプルな実装例**
-
-広告を表示する為の最低限の実装例は以下の様になります。
+#### **実装例**
 
 ```
 import com.socdm.d.adgeneration.interstitial.ADGInterstitial;
 import com.socdm.d.adgeneration.interstitial.ADGInterstitialListener;
+import com.socdm.d.adgeneration.ADGConsts.ADGErrorCode;
 
 public class AdDemo extends Activity {
 
@@ -76,12 +61,16 @@ public class AdDemo extends Activity {
           Log.d("ADG", "onReceiveAd");
         }
         @Override
-        public void onFailedToReceiveAd() {
+        public void onFailedToReceiveAd(ADGErrorCode code) {
           Log.d("ADG", "onFailedToReceiveAd");
         }
         @Override
         public void onCloseInterstitial() {
           Log.d("ADG", "onCloseInterstitial");
+        }
+        @Override
+        public void onOpenUrl() {
+        	Log.d(_TAG, "onOpenUrl");
         }
       });
 
@@ -181,11 +170,34 @@ trueを指定した場合、広告をタップした際にブラウザへ遷移�
 
 **onFailedToReceiveAd**
 
-広告のロードに失敗したタイミングで呼び出されます。
+SDKからの広告リクエストが失敗した場合に、`onFailedToReceiveAd`が呼び出されます。  
+
+エラーコードは下記の通りです。
+
+- NEED_CONNECTION：ネットワーク接続不通
+- NO_AD：レスポンス無し
+- RECEIVED_FILLER：白板検知
+- COMMUNICATION_ERROR：サーバ間通信エラー
+- EXCEED_LIMIT：エラー多発
+- UNKNOWN：不明なエラー
 
 **onCloseInterstitial**
 
 インタースティシャル広告を閉じたタイミングで呼び出されます。
+
+**onOpenUrl**
+
+広告がタップされた際に呼び出されます。  
+（ブラウザやストア起動の成否は問いません）
+
+#### **非推奨のListener**
+
+下記のListenerは非推奨であり、現在は呼び出されますが将来的に停止予定となっております。
+
+- onFailedReceiveAd
+   - ADGErrorCodeを引数としないもののみです
+- onNeedConnection
+- onReceiveFiller
 
 #### 4. Google Play Serivicesの設定
 
