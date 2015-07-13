@@ -162,11 +162,14 @@ adg.setAdBackGroundColor(Color.BLACK);
 adg.setAdFrameSize(AdFrameSize.SP);
 ```
 
-アイコン型広告で個数指定する場合は`FREE`とし、サイズ指定(横幅,縦幅)も必要となります。
+`FREE`を指定することで上記以外のサイズにすることも可能です。  
+その場合はサイズ指定(横幅,縦幅)が必要となります。
 
 ```
 adg.setAdFrameSize(AdFrameSize.FREE.setSize(57, 57));
 ```
+
+個数指定アイコンの場合のサイズは下記の通りです。
 
 ・テキストあり：横幅 80 × 個数 ／ 縦幅 80  
 ・テキストなし：横幅 57 × 個数 ／ 縦幅 57
