@@ -62,11 +62,11 @@ ADG_iOSSDKフォルダの中に入っているADG.frameworkが使用されます
     //手順1
      NSDictionary *adgparam = @{
                                  @"locationid" : @"10723", //管理画面から払い出された広告枠ID
-                                 @"adtype" : @(kADG_AdType_Sp), //管理画面にて入力した枠サイズ(kADG_AdType_Sp：320x50, kADG_AdType_Large:320x100, kADG_AdType_Rect:300x250, kADG_AdType_Tablet:728x90, kADG_AdType_Free
-                                 @"originx" : @(0), //広告枠設置起点のx座標 ※注意事項参照
-                                 @"originy" : @(0), //広告枠設置起点のy座標 ※注意事項参照
-                                 @"w" : @(0), //広告枠横幅 ※注意事項参照
-                                 @"h" : @(0)  //広告枠高さ ※注意事項参照
+                                 @"adtype" : @(kADG_AdType_Sp), //枠サイズ(kADG_AdType_Sp：320x50, kADG_AdType_Large:320x100, kADG_AdType_Rect:300x250, kADG_AdType_Tablet:728x90, kADG_AdType_Free:自由設定)
+                                 @"originx" : @(0), //広告枠設置起点のx座標
+                                 @"originy" : @(0), //広告枠設置起点のy座標
+                                 @"w" : @(0), //広告枠横幅（kADG_AdType_Freeのとき有効）
+                                 @"h" : @(0)  //広告枠高さ（kADG_AdType_Freeのとき有効）
                              };
     ADGManagerViewController *adgvc = [[ADGManagerViewController alloc] initWithAdParams:adgparam adView:self.view];
     self.adg = adgvc;
@@ -236,7 +236,7 @@ adtypeにkADG_AdType_Freeを指定した場合のみ有効となります。
 
 ##### 広告の拡大縮小について
 
-表示領域はパラメータ指定をする場合のadtype並びにwとhの値で決まります。
+表示領域はパラメータ指定をする場合のadtype並びにwとhの値で決まります。  
 ※wとhが有効となるのはadtypeにkADG_AdType_Freeを指定したときのみです。
 
 ```
