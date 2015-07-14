@@ -1,9 +1,12 @@
+# SDK連携マニュアル
+
 ## 対象アドネットワーク
 
-下記のアドネットワークについてはネイティブアプリでの広告表示に外部連携が必要となります。  
+下記のアドネットワークについてはネイティブアプリでの表示にSDKの連携が必要となります。  
 本マニュアルを参考の上で実装をお願いいたします。
 
 - Yahoo!アプリインストール広告
+- AppVador
 
 ## 前提
 
@@ -20,9 +23,11 @@ Plugin（Unity、Cocos2d-x、Titanium）での対応はお問い合わせくだ�
 
 ## 注意
 
-- **接続先SDKは審査後に営業担当より個別にお渡しします**
+- **各接続先のSDKは営業担当より個別にお渡しします**
+- 対応のOSバージョンはアドネットワーク毎に異なります。
+- 動画広告の場合、ローテーション時間は動画の再生完了を基準とします。
 
-## iOS実装
+## iOS実装（共通）
 
 - 広告のロードに失敗した場合は再リクエストや非表示等の処理を推奨します。
 
@@ -41,7 +46,7 @@ Plugin（Unity、Cocos2d-x、Titanium）での対応はお問い合わせくだ�
 }
 ```
 
-- 最前面にあるUIRootViewControllerをセットしてください。
+- 「広告タップ時のアプリ内ブラウザ起動」「動画のインビュー判定」を正確にするため、最前面にあるUIRootViewControllerをセットしてください。
 
 ```
 _adg.rootViewController = self;
@@ -56,12 +61,12 @@ _adg.rootViewController = self;
 
 
 - XcodeのOther Linker Flagsに-ObjCを指定します。
-- 接続に必要なファイルをプロジェクトに追加します（後述）。
+- 接続先SDKをプロジェクトに追加します。
    - 対象外バージョンで動作するアプリの場合、追加の際はoptionalを指定してください。
-- 接続先SDKで必要なframeworkをプロジェクトに追加します（後述）。
+- 接続先SDKで必要なframeworkをプロジェクトに追加します。
    - AdSupport.frameworkはoptionalを指定してください。
 
-## Android実装
+## Android実装（共通）
 
 - 広告のロードに失敗した場合は再リクエストや非表示等の処理を推奨します。
 
@@ -84,8 +89,9 @@ class AdListener extends ADGListener {
 }
 ```
 
-- 接続に必要なファイルをプロジェクトに追加します（後述）。
-- 接続に必要なpermissionとActivityをAndroidManifestに記述します（後述）。
+- 接続に必要なファイルをプロジェクトに追加します。
+- 接続に必要なpermissionをAndroidManifestに記述します。
+- 接続に必要なActivityをAndroidManifestに記述します。
 
 ## Yahoo!アプリインストール広告詳細
 
@@ -147,3 +153,61 @@ class AdListener extends ADGListener {
 #### 無効なListener
 
 - onOpenUrl
+
+## AppVador詳細
+
+### iOS
+
+#### 対応iOSバージョン
+
+- 6.1〜
+
+#### 必要な外部ファイル
+
+- AppVadorSDK.framework
+
+#### 必要なframework
+
+- CoreTelephony
+- AdSupport
+- AvFoundation
+- CoreMedia
+
+#### 無効なプロパティ
+
+-  adScale
+-  preventAccidentClick
+
+#### 無効なdelegate
+
+- ADGManagerViewControllerOpenUrl 
+
+### Android
+
+#### 対応AndroidOSバージョン
+
+- 4.0〜
+
+#### 必要な外部ファイル
+
+- AppVadorSDK-x.x.jar  
+※ x.xにはバージョン番号が入ります。
+
+#### 必要なpermission
+
+```
+<uses-permission android:name="android.permission.INTERNET" />
+<uses-permission android:name="android.permission.ACCESS_NETWORK_STATE"/>
+
+```
+
+#### 必要なActivity
+
+```
+<activity android:name="com.appvador.ads.AdActivity" android:configChanges="keyboard|keyboardHidden|orientation|screenLayout|uiMode|screenSize|smallestScreenSize" />
+```
+
+#### 無効なプロパティ
+
+-  adScale
+-  preventAccidentClick
