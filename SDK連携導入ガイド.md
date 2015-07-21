@@ -203,6 +203,7 @@ class AdListener extends ADGListener {
 
 ```
 <activity android:name="com.appvador.ads.AdActivity" android:configChanges="keyboard|keyboardHidden|orientation|screenLayout|uiMode|screenSize|smallestScreenSize" />
+<activity android:name="com.appvador.ads.FullscreenActivity" android:configChanges="keyboard|keyboardHidden|orientation|screenLayout|uiMode|screenSize|smallestScreenSize" />
 ```
 
 #### 無効なプロパティ
