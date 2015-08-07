@@ -191,6 +191,10 @@ class AdListener extends ADGListener {
 - AppVadorSDK-x.x.jar  
 ※ x.xにはバージョン番号が入ります。
 
+#### 必要な設定
+
+ハードウェアアクセラレーションが有効になっている必要があります。（デフォルトは有効）
+
 #### 必要なpermission
 
 ```
