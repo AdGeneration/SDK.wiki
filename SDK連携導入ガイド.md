@@ -90,6 +90,7 @@ class AdListener extends ADGListener {
 - 接続に必要なファイルをプロジェクトに追加します。
 - 接続に必要なpermissionをAndroidManifestに記述します。
 - 接続に必要なActivityをAndroidManifestに記述します。
+- Proguardを使う場合は設定をproguard-project.txtに記述します。
 
 ## Yahoo!アプリインストール広告詳細
 
@@ -143,6 +144,12 @@ class AdListener extends ADGListener {
 ```
 <activityandroid:name="jp.co.yahoo.android.ads.adcomponent.YJAdSdkBrowserActivity"/>
 ```
+#### 必要なProguard設定
+
+```
+-keepclasseswithmembers class jp.co.yahoo.android.ads.** { *; }
+```
+
 #### 無効なプロパティ
 
 -  adScale
@@ -206,8 +213,14 @@ class AdListener extends ADGListener {
 #### 必要なActivity
 
 ```
-<activity android:name="com.appvador.ads.AdActivity" android:configChanges="keyboard|keyboardHidden|orientation|screenLayout|uiMode|screenSize|smallestScreenSize" />
 <activity android:name="com.appvador.ads.FullscreenActivity" android:configChanges="keyboard|keyboardHidden|orientation|screenLayout|uiMode|screenSize|smallestScreenSize" />
+```
+
+#### 必要なProguard設定
+
+```
+-keepclassmembers class com.appvador.** { public *; }
+-keep public class com.appvador.**
 ```
 
 #### 無効なプロパティ
