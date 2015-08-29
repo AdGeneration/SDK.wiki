@@ -76,13 +76,12 @@ public class AdDemo extends Activity {
 		
 		// 表示
 		ad_container.addView(adg);
-		adg.start();
 	}
 	
 	@Override
 	protected void onResume() {
 		super.onResume();
-		// ローテーション再開
+		// 広告表示/ローテーション再開
 		if (adg != null) {
 			adg.start();
 		}
