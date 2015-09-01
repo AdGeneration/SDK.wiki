@@ -59,6 +59,10 @@ modulesフォルダ内の構成は以下のようになります。
           ├ manifest
           ├ module.xcconfig
           ├ LICENSE
+          ├・assets
+          │  └ ADG-Resources.bundle
+          ├・platform
+          │  └ ADG.framework
           └・documentation
              └ index.html
 </pre>
