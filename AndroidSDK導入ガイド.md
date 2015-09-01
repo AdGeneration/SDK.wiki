@@ -112,7 +112,9 @@ public class AdDemo extends Activity {
     			case NEED_CONNECTION:
         			break;
     			default:
-        			adg.start();
+        			if (adg != null) {
+        				adg.start();
+        			}
         			break;
 			}
 		}
