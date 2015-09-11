@@ -1,7 +1,9 @@
 [最新ReleaseNote](https://github.com/AdGeneration/sdk/wiki/iOSSDK_ReleaseNote)
 
 ※ 開発環境としてXcodeを利用し、iOSアプリケーション開発に必要な環境がインストールされていることを前提としています。  
-  対象OSバージョン：iOS6.0〜
+
+- 対象OSバージョン：iOS6.0〜  
+iOS9については[iOS9対応](https://github.com/AdGeneration/sdk/wiki/iOSSDK導入ガイド#5ios9対応)をご参照ください
 
 ## SDKインストール方法
 
