@@ -2,7 +2,7 @@
 
 ※ Unityでの開発に必要な環境がインストールされていることを前提としています。
   対象Unityバージョン：3.5〜
-  対象iOSバージョン：4.3〜
+  対象iOSバージョン：6.0〜（iOS9については[iOS9対応](https://github.com/AdGeneration/sdk/wiki/iOSSDK導入ガイド#5ios9対応)をご参照ください）  
   対象Androidバージョン：2.2〜
   
 h2. 導入手順
