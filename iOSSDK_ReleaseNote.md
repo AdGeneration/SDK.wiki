@@ -1,6 +1,9 @@
 ADG iOSSDK ReleaseNote
 
 ### 対応内容
+* ver 2.2.3リリース（2015/9/28）
+  * Xcode7対応としてADG-Resources.bundleの設定を修正
+
 * ver 2.2.2リリース（2015/9/15）
   * iOS9GM版で一部アドネットワークが表示されないケースの修正
 
