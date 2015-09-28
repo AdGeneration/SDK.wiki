@@ -1,6 +1,9 @@
 ADG AndroidSDK ReleaseNote
 
 ### 対応内容
+* ver 2.2.1リリース（2015/9/28）
+  * onReceivedSslError時処理を修正
+
 * ver 2.2.0リリース（2015/9/10）
   * Yahoo!アプリインストール広告API連携対応
 
