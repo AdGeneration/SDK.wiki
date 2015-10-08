@@ -162,4 +162,5 @@ preventAccident=true
 デザイン番号3、並びに、誤タップ検知を設定した場合。
 
 <pre>
-locationId=XXXXX&backgroundType=3&closeButtonType=3&prevent
+locationId=XXXXX&backgroundType=3&closeButtonType=3&preventAccident=true
+</pre>
