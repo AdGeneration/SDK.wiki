@@ -102,6 +102,10 @@ locationId=XXXXX&backgroundType=3&closeButtonType=3&preventAccident=true
 
 ※ X.X.XにはAdGenerationのAdMobメディエーション用ファイルのバージョン番号が入ります。
 
+合わせましてADG_iOSSDKのフォルダにあるADG-Resources.bundleをXcodeより追加してください。  
+ADG-Resources.bundleはADG.framework/Resourcesにあります。  
+インタースティシャル表示用の画像素材となります。
+
 ### 2.frameworkの追加
 
 以下のframeworkをプロジェクトに追加
