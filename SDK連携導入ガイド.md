@@ -21,7 +21,6 @@ Plugin（Unity、Cocos2d-x、Titanium）での対応はお問い合わせくだ�
 
 ## 注意
 
-- **各接続先のSDKは営業担当より個別にお渡しします**
 - 対応のOSバージョンはアドネットワーク毎に異なります。
 - 動画広告の場合、ローテーション時間は動画の再生完了を基準とします。
 
@@ -105,6 +104,7 @@ class AdListener extends ADGListener {
 #### 必要な外部ファイル
 
 - YJADSDK.framework  
+※ ファイルは申請時にサポートより送付いたします。
 
 #### 必要なframework
 
@@ -132,7 +132,8 @@ class AdListener extends ADGListener {
 #### 必要な外部ファイル
 
 - YJAdsSdkAndroid-x.x.x.jar  
-※ x.x.xにはバージョン番号が入ります。
+※ x.x.xにはバージョン番号が入ります。  
+※ ファイルは申請時にサポートより送付いたします。
 
 #### 必要なpermission
 
@@ -171,7 +172,7 @@ class AdListener extends ADGListener {
 
 #### 必要な外部ファイル
 
-- AppVadorSDK.framework
+- [AppVadorSDK.framework](https://github.com/appvador/AppVadorSample-3.0-iOS/blob/94f6ef4226408fe203b2cc1c1f7e16eea147598b/SDK/AppVadorSDK.framework.3.06.zip?raw=true)
 
 #### 必要なframework
 
@@ -197,7 +198,7 @@ class AdListener extends ADGListener {
 
 #### 必要な外部ファイル
 
-- AppVadorSDK-x.x.jar  
+- [AppVadorSDK-x.x.jar](https://github.com/appvador/AppVadorSample-3.0-Android/blob/4ff4da1d12f57f0b7e6b05e3e87c13322d4093c4/SDK/AppVadorSDK-3.05.jar?raw=true)   
 ※ x.xにはバージョン番号が入ります。
 
 #### 必要な設定
