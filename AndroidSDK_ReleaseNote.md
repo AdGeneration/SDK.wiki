@@ -1,6 +1,9 @@
 ADG AndroidSDK ReleaseNote
 
 ### 対応内容
+* ver 2.2.2リリース（2015/11/19）
+  * 複数SDK連携時の挙動変更
+
 * ver 2.2.1リリース（2015/9/28）
   * onReceivedSslError時処理を修正
 
