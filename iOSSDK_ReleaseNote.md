@@ -1,6 +1,9 @@
 ADG iOSSDK ReleaseNote
 
 ### 対応内容
+* ver 2.2.4リリース（2015/11/19）
+  * 複数SDK連携時の挙動変更
+
 * ver 2.2.3リリース（2015/9/28）
   * Xcode7対応としてADG-Resources.bundleの設定を修正
 
