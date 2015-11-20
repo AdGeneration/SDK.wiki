@@ -1,6 +1,9 @@
 ADG iOSSDK ReleaseNote
 
 ### 対応内容
+* ver 2.2.5リリース（2015/11/20）
+  * ADG-Resources.bundleの設定をAppStore規定に合わせて修正
+
 * ver 2.2.4リリース（2015/11/19）
   * 複数SDK連携時の挙動変更  
     SDK連携での接続先が複数ある際、Fail発生時のリクエスト先を最適化しています。
