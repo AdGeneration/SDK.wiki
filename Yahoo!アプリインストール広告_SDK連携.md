@@ -137,7 +137,7 @@ API形式での配信が可能です。（SDK連携は不要）
 ### 対応AndroidOSバージョン
 
 - 2.3〜
-​
+
 ### 必要な外部ファイル
 
 - YJAdsSdkAndroid-x.x.x.jar  
@@ -165,7 +165,7 @@ API形式での配信が可能です。（SDK連携は不要）
 ### 無効なプロパティ
 
 -  adScale
-​
+
 ### 無効なListener
 
 - onOpenUrl
