@@ -6,7 +6,7 @@
 　↓  
 3. SDK連携対象アドネットワークのSDKを追加します
 
-# 1.AdGeneration SDKの実装
+# 1.AdGeneration SDK実装
 
 AdGenerationの広告が表示される最新環境であることを前提とします。
 
