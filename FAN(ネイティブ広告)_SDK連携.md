@@ -433,94 +433,120 @@ Proguard適用後の広告表示についても必ずご確認ください。
 ```
 <?xml version="1.0" encoding="utf-8"?>
 <FrameLayout xmlns:android="http://schemas.android.com/apk/res/android"
-    android:layout_width="match_parent"
-    android:layout_height="match_parent"
-    android:background="@android:color/white">
-​
+             android:layout_width="match_parent"
+             android:layout_height="match_parent"
+             android:background="@android:color/white">
+
     <LinearLayout
         android:id="@+id/native_ad_container"
-        android:layout_width="match_parent"
-        android:layout_height="match_parent"
+        android:layout_height="250dp"
+        android:layout_width="300dp"
         android:orientation="vertical">
-​
-        <com.facebook.ads.MediaView
-            android:id="@+id/native_ad_cover_image"
-            android:layout_width="match_parent"
-            android:layout_height="wrap_content" />
-​
+
         <LinearLayout
             android:layout_width="match_parent"
-            android:layout_height="wrap_content"
+            android:layout_height="match_parent"
             android:orientation="vertical"
-            android:paddingBottom="5dp"
-            android:paddingLeft="10dp"
-            android:paddingRight="10dp"
-            android:paddingTop="5dp">
-​
-            <TextView
-                android:id="@+id/native_title"
-                android:layout_width="wrap_content"
+            >
+            <LinearLayout
+                android:layout_width="fill_parent"
                 android:layout_height="wrap_content"
-                android:paddingBottom="3dp"
-                android:textSize="16sp"
-                android:textStyle="bold" />
-​
+                android:paddingLeft="5dp"
+                android:paddingRight="5dp"
+                android:gravity="center_vertical"
+                android:orientation="horizontal">
+
+                <ImageView
+                    android:id="@+id/native_icon"
+                    android:layout_width="30dp"
+                    android:layout_height="wrap_content"/>​
+                <LinearLayout
+                    android:layout_marginLeft="5dp"
+                    android:layout_width="match_parent"
+                    android:layout_height="match_parent"
+                    android:orientation="vertical">
+
+                    <TextView
+                        android:id="@+id/native_title"
+                        android:layout_width="wrap_content"
+                        android:layout_height="17dp"
+                        android:textColor="#000"
+                        android:textSize="14sp"
+                        />
+                    <TextView
+                        android:text="広告"
+                        android:textSize="10dp"
+                        android:textColor="#fff"
+                        android:layout_marginTop="1dp"
+                        android:background="@drawable/shape_rounded_corners_5dp"
+                        android:padding="2dp"
+                        android:gravity="center_vertical"
+                        android:layout_width="wrap_content"
+                        android:layout_height="wrap_content"/>
+                </LinearLayout>
+
+            </LinearLayout>
+            <com.facebook.ads.MediaView
+                android:id="@+id/native_ad_cover_image"
+                android:layout_width="fill_parent"
+                android:layout_height="wrap_content"/>
+
             <LinearLayout
                 android:layout_width="match_parent"
-                android:layout_height="wrap_content"
+                android:layout_height="match_parent"
                 android:baselineAligned="false"
                 android:orientation="horizontal"
                 android:weightSum="7">
-​
+                ​
                 <LinearLayout
-                    android:layout_width="0dp"
-                    android:layout_height="wrap_content"
+                    android:layout_width="match_parent"
+                    android:layout_height="match_parent"
                     android:layout_weight="4"
-                    android:orientation="vertical">
-​
-                    <TextView
-                        android:id="@+id/native_social_context"
-                        android:layout_width="wrap_content"
+                    android:layout_marginTop="3dp"
+                    android:orientation="horizontal">
+                    <LinearLayout
+                        android:layout_width="180dp"
                         android:layout_height="wrap_content"
-                        android:textColor="@android:color/darker_gray"
-                        android:textSize="12sp" />
-​
-                    <TextView
-                        android:id="@+id/native_pr_text"
-                        android:layout_width="wrap_content"
-                        android:layout_height="wrap_content"
-                        android:text="sponsored"
-                        android:textSize="12sp" />
-​
+                        android:orientation="vertical">
+                        <TextView
+                            android:id="@+id/native_ad_body"
+                            android:layout_width="wrap_content"
+                            android:layout_height="28dp"
+                            android:textColor="#aaa"
+                            android:textSize="12sp"/>
+                        <TextView
+                            android:id="@+id/native_social_context"
+                            android:textSize="12sp"
+                            android:layout_width="wrap_content"
+                            android:layout_height="15dp"/>
+                    </LinearLayout>
+                    <LinearLayout
+                        android:layout_width="120dp"
+                        android:layout_height="match_parent"
+                        android:gravity="right">
+                        <Button
+                            android:id="@+id/native_action_btn"
+                            android:layout_width="wrap_content"
+                            android:layout_height="28dp"
+                            android:padding="6dp"
+                            android:layout_marginTop="4dp"
+                            android:layout_marginRight="4dp"
+                            android:layout_gravity="center"
+                            android:background="@drawable/shape_rounded_corners_button_5dp"
+                            android:textColor="#128aff"
+                            android:textSize="12sp"
+                            android:gravity="center"/>
+                    </LinearLayout>
                 </LinearLayout>
-​
-                <LinearLayout
-                    android:layout_width="0dp"
-                    android:layout_height="wrap_content"
-                    android:layout_weight="3"
-                    android:orientation="vertical">
-​
-                    <Button
-                        android:id="@+id/native_action_btn"
-                        android:layout_width="match_parent"
-                        android:layout_height="wrap_content"
-                        android:layout_gravity="center"
-                        android:textSize="12sp" />
-​
-                </LinearLayout>
-​
             </LinearLayout>
-​
-        </LinearLayout>
-​
+        </LinearLayout>​
     </LinearLayout>
-​
-    <RelativeLayout
-        android:id="@+id/native_ad_choice_container"
-        android:layout_width="match_parent"
-        android:layout_height="match_parent"
-        android:gravity="left|bottom" />
-​
+    ​<RelativeLayout
+            android:id="@+id/native_ad_choice_container"
+            android:layout_width="match_parent"
+            android:layout_height="match_parent"
+            android:gravity="right|top"/>
+    ​
 </FrameLayout>
 
 ```
@@ -617,27 +643,45 @@ public void onReceiveAd(Object _nativeAd) {
         MediaView mediaView = (MediaView) layout.findViewById(R.id.native_ad_cover_image);
 
         // 静止画のみのときはMediaViewではなくImageViewを使用する
-        // ImageView adCoverView = (ImageView) layout.findViewById(R.id.native_ad_cover_image);
+        // ImageView adCoverView = (ImageView) layout.findViewById(R.id.ad_cover_image);
 
+
+        ImageView nativeIcon = (ImageView)layout.findViewById(R.id.native_icon);
         TextView titleView = (TextView) layout.findViewById(R.id.native_title);
-        TextView socialContextView = (TextView) layout.findViewById(R.id.native_social_context);
+        TextView nativeAdBody = (TextView) layout.findViewById(R.id.native_ad_body);
+        TextView socialContext = (TextView) layout.findViewById(R.id.native_social_context);
         Button actionBtn = (Button) layout.findViewById(R.id.native_action_btn);
         RelativeLayout adChoiceContainer = (RelativeLayout) layout.findViewById(R.id.native_ad_choice_container);
 
-        // Setting the Text
+        NativeAd.Image icon = nativeAd.getAdIcon();
+        NativeAd.downloadAndDisplayImage(icon, nativeIcon);
+
+        // Setting the TitleText
         String title = nativeAd.getAdTitle();
-        title = title.length() > 20 ? title.substring(0, 20) + "..." : title;
+        title = title.length() > 14 ? title.substring(0, 14) + "..." : title;
         titleView.setText(title);
-        socialContextView.setText(nativeAd.getAdSocialContext());
+
+        //広告の説明文本文セット
+        String description = nativeAd.getAdBody();
+        //文字の長さを最大文字数で切る
+        int MAX_LENGTH = 30;
+        description = description.length() < MAX_LENGTH ? description : description.substring(0, MAX_LENGTH) + "...";
+
+        nativeAdBody.setText(description);
+        //〇〇人が利用中ですorドメインが表示される
+        String socialText = nativeAd.getAdSocialContext() != null ? nativeAd.getAdSocialContext() : "";
+        socialContext.setText(socialText);
+
+        //インストールする などの文字をセット
         actionBtn.setText(nativeAd.getAdCallToAction());
         actionBtn.setVisibility(View.VISIBLE);
 
         // Downloading and setting the ad cover image.
         // 動画/静止画兼用のとき
         mediaView.setLayoutParams(new LinearLayout.LayoutParams(
-                            DisplayUtils.getPixels(getResources(), 300), 
-                            DisplayUtils.getPixels(getResources(), 157)));
-                    mediaView.setNativeAd(nativeAd);
+                DisplayUtils.getPixels(getResources(), 300),
+                DisplayUtils.getPixels(getResources(), 157)));
+        mediaView.setNativeAd(nativeAd);
 
         // 静止画のみのとき
         /* NativeAd.Image adCoverImage = nativeAd.getAdCoverImage();
@@ -649,9 +693,7 @@ public void onReceiveAd(Object _nativeAd) {
         // Set AdChoices View
         AdChoicesView adChoicesView = new AdChoicesView(MainActivity.this, nativeAd, true);
         adChoiceContainer.addView(adChoicesView);
-
         nativeAd.registerViewForInteraction(layout.findViewById(R.id.native_ad_container));
-
         adg.addMediationNativeAdView(container);
     }
 }
