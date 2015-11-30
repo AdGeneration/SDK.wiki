@@ -302,11 +302,12 @@ _adg.rootViewController = self;
         
         
         //カバーイメージ
-        //動画を許容しない場合はnativeAd.coverImageを使ってください。
+        //動画/静止画兼用のときはFBMediaViewを使用する
         FBMediaView *coverImageView = [[FBMediaView alloc] initWithFrame:CGRectMake(4, 40 , 292 , 156)];
         [coverImageView setNativeAd:nativeAd];
         
         //静止画のみのコードイメージ
+        //静止画のみのときはnativeAd.coverImage.urlを元にUIImageを生成する
         /*NSData *coverImageData = [NSData dataWithContentsOfURL:nativeAd.coverImage.url];
          UIImage *coverImage = [UIImage imageWithData:coverImageData];
          UIImageView *coverImageView = [[UIImageView alloc] init];
@@ -380,6 +381,9 @@ _adg.rootViewController = self;
 ### テスト用ID
 
 - 28613
+
+テスト広告の表示に使用するAdGenrationの広告枠IDです。  
+このIDをセットしたままアプリをリリースしないようご注意ください。
 
 ### 参考
 
@@ -679,6 +683,9 @@ public void onReceiveAd(Object _nativeAd) {
 ### テスト用ID
 
 - 28612
+
+テスト広告の表示に使用するAdGenrationの広告枠IDです。  
+このIDをセットしたままアプリをリリースしないようご注意ください。
 
 ### 参考
 
