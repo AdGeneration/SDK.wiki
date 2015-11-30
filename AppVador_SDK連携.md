@@ -141,6 +141,9 @@ class AdListener extends ADGListener {
 - 横300 x 縦250：26812
 - インタースティシャル：26811
 
+テスト広告の表示に使用するAdGenrationの広告枠IDです。  
+このIDをセットしたままアプリをリリースしないようご注意ください。
+
 ## Android
 
 ### 対応AndroidOSバージョン
@@ -178,3 +181,6 @@ class AdListener extends ADGListener {
 
 - 横300 x 縦250：26805
 - インタースティシャル：26803
+
+テスト広告の表示に使用するAdGenrationの広告枠IDです。  
+このIDをセットしたままアプリをリリースしないようご注意ください。
