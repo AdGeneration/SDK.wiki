@@ -1,6 +1,9 @@
 ADG iOSSDK ReleaseNote
 
 ### 対応内容
+* ver 2.2.6リリース（2015/11/30）
+  * SDKでのNative広告連携時の処理を調整
+
 * ver 2.2.5リリース（2015/11/20）
   * ADG-Resources.bundleの設定をAppStore規定に合わせて修正
 
