@@ -28,8 +28,8 @@ AdGenerationの広告が表示される最新環境であることを前提と�
 - 対応のOSバージョンはアドネットワーク毎に異なります。
 - 連携先によっては在庫切れが多いものもございます。
 - 在庫切れ対策としてエラーの際の再リクエストが行われることをご確認ください。
-  -  iOSの場合はADGManagerViewControllerFailedToReceiveAd
-  - Androidの場合はonFailedToReceiveAd）
+  - iOSの場合はADGManagerViewControllerFailedToReceiveAd
+  - Androidの場合はonFailedToReceiveAd
 - 連携先SDKを抜いた状態で動作させるとエラーを起こすことが可能です。
 - テスト用IDをセットしたままリリースしないようにしてください。
 - 動画SDKの場合、ローテーション時間は動画の再生完了を基準とします。
