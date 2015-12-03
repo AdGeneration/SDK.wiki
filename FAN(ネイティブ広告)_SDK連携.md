@@ -110,7 +110,7 @@ class AdListener extends ADGListener {
  - iOS版　
   - [FBAudienceNetwork.framework ver4.8.0](https://origincache.facebook.com/developers/resources/?id=FacebookSDKs-iOS-20151111.zip)
  - Android版
-  - [AudienceNetwork.jar ver4.8.1](https://origincache.facebook.com/developers/resources/?id=facebook-android-sdk-4.8.1.zip)  
+  - [AudienceNetwork.jar ver4.8.2](https://origincache.facebook.com/developers/resources/?id=facebook-android-sdk-4.8.2.zip)  
  （AudienceNetwork/binフォルダ配下です）
 
 ## FAN NativeAd 詳細
