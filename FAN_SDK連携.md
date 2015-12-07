@@ -145,11 +145,6 @@ class AdListener extends ADGListener {
 @"h" :@(50)
 ```
 
-```
-// Androidでのサイズ指定例
-adg.setAdFrameSize(AdFrameSize.FREE.setSize(320, 50));
-```
-
 ### 必要なframework
 
 - AdSupport.framework
@@ -195,6 +190,17 @@ adg.setAdFrameSize(AdFrameSize.FREE.setSize(320, 50));
 ### 対応AndroidOSバージョン
 
 - 4.0.3〜
+
+### サイズ指定
+
+- インタースティシャル
+- 縦50pxバナー / 縦90pxバナー
+- カルーセル（横は可変ですが、縦は100、120、300、400のいずれかとしてください）
+
+```
+// Androidでのサイズ指定例
+adg.setAdFrameSize(AdFrameSize.FREE.setSize(320, 50));
+```
 
 ### 必要なpermission
 
