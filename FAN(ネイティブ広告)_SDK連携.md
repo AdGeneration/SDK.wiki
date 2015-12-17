@@ -628,18 +628,18 @@ public void onFailedToReceiveAd(ADGErrorCode code) {
 
 ##### NativeAdの配置
 
-- `onReceiveAd(Object o)`のDelegateでNativeAdのインスタンスを用いて実装します。
+- `onReceiveAd(Object mediationNativeAd)`のListenerでNativeAdのインスタンスを用いて実装します。
 - 下記は実装サンプルとなります。
 
 ```
 @Override
-public void onReceiveAd(Object _nativeAd) {
-    if (adg != null && _nativeAd instanceof NativeAd) {
+public void onReceiveAd(Object mediationNativeAd) {
+    if (adg != null && mediationNativeAd instanceof NativeAd) {
         LayoutInflater inflater = getLayoutInflater();
         LinearLayout container = new LinearLayout(getBaseContext());
         LinearLayout layout = (LinearLayout) inflater.inflate(R.layout.native_ad, container);
 
-        NativeAd nativeAd = (NativeAd) _nativeAd;
+        NativeAd nativeAd = (NativeAd) mediationNativeAd;
 
         // 動画/静止画兼用のときはMediaViewを使用する
         MediaView mediaView = (MediaView) layout.findViewById(R.id.native_ad_cover_image);
