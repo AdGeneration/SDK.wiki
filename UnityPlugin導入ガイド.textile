@@ -309,6 +309,15 @@ void ADGVideoDisappear(string msg){
 }
 </pre>
 
+h3. Unity5でのARCについて
+
+Unity5でiOS Pluginを導入した場合はXcodeにて下記設定が必要となります（ARCをOFFとするため）。
+
+* TARGETSを選択
+* Build Phasesを選択
+* Compile Sourcesを選択
+* ADGNI.mmを選択しCompiler Flagsに-fno-objc-arcを設定する。
+
 h3. 同一アプリ内での複数広告の表示
 
 現在のSDKには複数広告を同時に表示するメソッドは用意されていません。
