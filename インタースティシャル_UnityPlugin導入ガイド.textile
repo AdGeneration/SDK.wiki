@@ -89,6 +89,15 @@ iOSアプリでは書き出し後、Xcodeにて以下が必要です。
 *AdSupport.frameworkは追加時に必ずoptionalを選択するようにしてください。
 FrameworkによってはUnityからの書き出し時に追加済みのものもあります。*
 
+h3. Unity5でのARCについて
+
+Unity5でiOS Pluginを導入した場合はXcodeにて下記設定が必要となります（ARCをOFFとするため）。
+
+* TARGETSを選択
+* Build Phasesを選択
+* Compile Sourcesを選択
+* ADGNI.mmを選択しCompiler Flagsに-fno-objc-arcを設定する。
+
 h3. AndroidManifest.xmlの変更
 
 導入している他のプラグインがAndroidManifest.xmlを含む場合、以下の内容を手動で追記ください。
