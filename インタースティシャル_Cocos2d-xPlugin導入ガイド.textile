@@ -3,7 +3,7 @@
 本マニュアルはcocos2d-xでの開発に必要な環境がインストールされていることを前提としています。
 
 * 動作確認済みCocos2d-xバージョン：3.2/2.2
-* 対象iOSバージョン：6.0〜
+* 対象iOSバージョン：6.0〜（iOS9については "iOS9対応":https://github.com/AdGeneration/sdk/wiki/iOSSDK導入ガイド#5ios9対応 をご参照ください）
 * 対象Androidバージョン：2.2〜
 
 h2. 導入手順
