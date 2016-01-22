@@ -2,7 +2,7 @@
 
 ※ Unityでの開発に必要な環境がインストールされていることを前提としています。
   検証Unityバージョン：4.6.2f1
-  対象iOSバージョン：6.0〜
+  対象iOSバージョン：6.0〜（iOS9については "iOS9対応":https://github.com/AdGeneration/sdk/wiki/iOSSDK導入ガイド#5ios9対応 をご参照ください）
   対象Androidバージョン：2.3.1〜
   
 h2. 導入手順
