@@ -2,8 +2,8 @@
 
 ※ Titanium Mobileでの開発に必要な環境がインストールされていることを前提としています。
   対象Titanium SDKバージョン：3.5
-  対象iOSバージョン 7.1〜8.1 ※64bit対応済み
-  対象Androidバージョン：2.3.3〜4.4
+  対象iOSバージョン 7.1〜（iOS9については "iOS9対応":https://github.com/AdGeneration/sdk/wiki/iOSSDK導入ガイド#5ios9対応 をご参照ください）
+  対象Androidバージョン：2.3.3〜
   
 h2. 導入手順
 
