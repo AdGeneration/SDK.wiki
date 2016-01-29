@@ -97,6 +97,7 @@ public class AdDemo extends Activity {
 	}
 	
 	// Listener定義
+	// エラー時のリトライは特段の理由がない限り必ず記述するようにしてください。
 	class AdListener extends ADGListener {
 		private static final String _TAG = "ADGListener";
 		@Override
@@ -209,6 +210,8 @@ adg.setPreLoad(false);
 **setFillerRetry**
 
 表示した広告がフィラー（白板）だった場合に自動でリトライを行うかどうかのtrue/falseの指定です。
+
+falseを指定した場合、自動リトライは行われず、onFailedToReceiveAdでRECEIVED_FILLERを渡して処理を停止します。
 
 ```
 adg.setFillerRetry(false);
