@@ -101,7 +101,6 @@ ADG_iOSSDKフォルダの中に入っているADG.frameworkが使用されます
 }
 
 // エラー時のリトライは特段の理由がない限り必ず記述するようにしてください。
-// setFillerRetryでNOをセットした場合はkADGErrorCodeReceivedFillerでのリトライを行わないと白板検知が有効となりません。
 - (void)ADGManagerViewControllerFailedToReceiveAd:(ADGManagerViewController *)adgManagerViewController code:(kADGErrorCode)code {
     NSLog(@"%@", @"ADGManagerViewControllerFailedToReceiveAd");
     // 不通とエラー過多のとき以外はリトライ
@@ -168,7 +167,7 @@ setAdScaleはloadRequestよりも先に呼ぶようにしてください。
 フィラー検知時自動リロードのON/OFF
 表示した広告がフィラー（白板）だった場合に自動リトライを行うかどうかです。
 
-NOを指定した場合、自動リトライは行われず、ADGManagerViewControllerFailedToReceiveAdでkADGErrorCodeReceivedFillerが渡されます。
+NOを指定した場合、自動リトライは行われず、ADGManagerViewControllerFailedToReceiveAdでkADGErrorCodeReceivedFillerが渡して処理を停止します。
 
 ```
 [_adg setFillerRetry:NO];
