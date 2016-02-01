@@ -211,6 +211,7 @@ _adg.rootViewController = self;
 // 通常の広告と同様です
 - (void) dealloc {
     // アドジェネの破棄
+    // アドジェネの破棄は画面のdealloc等、広告の表示が終わるタイミングで行ってください。
     _adg.delegate = nil;
     _adg.rootViewController = nil;
     _adg = nil;
