@@ -108,7 +108,7 @@ class AdListener extends ADGListener {
 「Facebook広告（FAN) SDK」は以下よりダウンロードしてください。
 
  - iOS版　
-  - [FBAudienceNetwork.framework ver4.9.0](https://origincache.facebook.com/developers/resources/?id=FacebookSDKs-iOS-20160113.zip)
+  - [FBAudienceNetwork.framework ver4.8.0](https://origincache.facebook.com/developers/resources/?id=FacebookSDKs-iOS-20151111.zip)
  - Android版
   - [AudienceNetwork.jar ver4.9.0](https://origincache.facebook.com/developers/resources/?id=facebook-android-sdk-4.9.0.zip)  
  （AudienceNetwork/binフォルダ配下です）
