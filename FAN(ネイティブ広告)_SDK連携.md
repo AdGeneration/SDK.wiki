@@ -208,13 +208,15 @@ _adg.rootViewController = self;
 #### 破棄とローテーション停止、再開
 
 ```
-// 通常の広告と同様です
+// 通常の広告同様の破棄に加え、FBNativeAdのインスタンスを保持していればそれの掃除が必要です。
 - (void) dealloc {
     // アドジェネの破棄
     // アドジェネの破棄は画面のdealloc等、広告の表示が終わるタイミングで行ってください。
     _adg.delegate = nil;
     _adg.rootViewController = nil;
     _adg = nil;
+
+    _nativeAd = nil;
 }
 - (void)viewDidAppear:(BOOL)animated{
     [super viewDidAppear:animated];
