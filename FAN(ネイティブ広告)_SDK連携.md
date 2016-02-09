@@ -483,7 +483,6 @@ Proguard適用後の広告表示についても必ずご確認ください。
                         android:textSize="10dp"
                         android:textColor="#fff"
                         android:layout_marginTop="1dp"
-                        android:background="@drawable/shape_rounded_corners_5dp"
                         android:padding="2dp"
                         android:gravity="center_vertical"
                         android:layout_width="wrap_content"
@@ -537,7 +536,6 @@ Proguard適用後の広告表示についても必ずご確認ください。
                             android:layout_marginTop="4dp"
                             android:layout_marginRight="4dp"
                             android:layout_gravity="center"
-                            android:background="@drawable/shape_rounded_corners_button_5dp"
                             android:textColor="#128aff"
                             android:textSize="12sp"
                             android:gravity="center"/>
