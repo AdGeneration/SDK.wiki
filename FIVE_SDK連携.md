@@ -49,6 +49,7 @@ AdGenerationの広告が表示される最新環境であることを前提と�
         case kADGErrorCodeNeedConnection:
             break;
         default:
+            // バナーのとき（インタースティシャルのときはADGInterstitialクラスインスタンスのpreloadを呼ぶ）
             [adgManagerViewController loadRequest];
             break;
     }
@@ -89,6 +90,7 @@ class AdListener extends ADGListener {
         case NEED_CONNECTION:
             break;
         default:
+            // バナーのとき（インタースティシャルのときはADGInterstitialクラスインスタンスのpreloadを呼ぶ）
             if (adg != null) {
                 adg.start();
             }
