@@ -1,6 +1,10 @@
 ADG AndroidSDK ReleaseNote
 
 ### 対応内容
+* ver 2.3.0リリース（2016/2/10）
+  * GunosyAds API接続
+  * RTB NativeAd接続
+
 * ver 2.2.4リリース（2015/12/8）
   * FANカルーセル広告デザインカスタマイズ対応
 
