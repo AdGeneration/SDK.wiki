@@ -108,6 +108,7 @@ public class AdDemo extends Activity {
 		public void onFailedToReceiveAd(ADGErrorCode code) {
 			Log.d(_TAG, "onFailedToReceiveAd");
 			// 不通とエラー過多のとき以外はリトライ
+			// エラー時のリトライは特段の理由がない限り必ず記述するようにしてください。
 			switch (code) {
    				case EXCEED_LIMIT:
     			case NEED_CONNECTION:
@@ -212,6 +213,7 @@ adg.setPreLoad(false);
 表示した広告がフィラー（白板）だった場合に自動でリトライを行うかどうかのtrue/falseの指定です。
 
 falseを指定した場合、自動リトライは行われず、onFailedToReceiveAdでRECEIVED_FILLERを渡して処理を停止します。
+リトライを行う必要があります。
 
 ```
 adg.setFillerRetry(false);
