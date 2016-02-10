@@ -168,6 +168,7 @@ setAdScaleはloadRequestよりも先に呼ぶようにしてください。
 表示した広告がフィラー（白板）だった場合に自動リトライを行うかどうかです。
 
 NOを指定した場合、自動リトライは行われず、ADGManagerViewControllerFailedToReceiveAdでkADGErrorCodeReceivedFillerが渡して処理を停止します。
+リトライを行う必要があります。
 
 ```
 [_adg setFillerRetry:NO];
