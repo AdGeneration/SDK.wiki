@@ -12,6 +12,7 @@
  * [Monaca](https://github.com/AdGeneration/sdk/wiki/Monaca導入ガイド)
  * [AdMobメディエーション](https://github.com/AdGeneration/sdk/wiki/AdMob%E3%83%A1%E3%83%87%E3%82%A3%E3%82%A8%E3%83%BC%E3%82%B7%E3%83%A7%E3%83%B3%E5%B0%8E%E5%85%A5%E3%82%AC%E3%82%A4%E3%83%89)
 * [インタースティシャル広告](https://github.com/AdGeneration/sdk/wiki/インタースティシャル)
+* [ネイティブ広告レイアウト](https://github.com/AdGeneration/sdk/wiki/ネイティブ広告レイアウト)
 * SDK連携
  * [FAN（Facebook Audience Network）](https://github.com/AdGeneration/sdk/wiki/FAN_SDK連携)
  * [FANネイティブ広告（Facebook Audience Network）](https://github.com/AdGeneration/sdk/wiki/FAN(ネイティブ広告)_SDK連携)
