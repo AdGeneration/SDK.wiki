@@ -171,7 +171,7 @@ class AdListener extends ADGListener {
 #### 必要なProguard設定
 
 ```
--keep class com.five_corp.ad.**
+-keep class com.five_corp.ad.** { *; }
 ```
 
 ### 無効なプロパティ
