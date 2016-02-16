@@ -354,6 +354,8 @@ _adg.rootViewController = self;
         [nativeAdView addSubview:adChoices];
         [adChoices updateFrameFromSuperview:UIRectCornerTopRight];// AdChoices位置指定
         
+        // クリック領域の指定。詳細はリファレンスのregisterViewForInteractionを参照。
+        // https://developers.facebook.com/docs/reference/ios/current/class/FBNativeAd/
         NSArray *clickableViews = @[coverImageView, titleLbl , actionBtn , socialLbl];
         [nativeAd registerViewForInteraction:nativeAdView withViewController:self withClickableViews:clickableViews];
         
@@ -696,6 +698,9 @@ public void onReceiveAd(Object mediationNativeAd) {
         // Set AdChoices View
         AdChoicesView adChoicesView = new AdChoicesView(MainActivity.this, nativeAd, true);
         adChoiceContainer.addView(adChoicesView);
+
+        // クリック領域の指定。詳細はリファレンスのregisterViewForInteractionを参照。
+        // https://developers.facebook.com/docs/reference/android/current/class/NativeAd/
         nativeAd.registerViewForInteraction(layout.findViewById(R.id.native_ad_container));
         adg.addMediationNativeAdView(container);
     }
