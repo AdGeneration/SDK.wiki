@@ -1,6 +1,12 @@
 ADG iOSSDK ReleaseNote
 
 ### 対応内容
+* ver 2.3.1リリース（2016/2/16）
+  * 下記の3つの条件を満たした際にクラッシュが発生するケースの修正
+    * 2.3.0を利用している
+    * GunosyAds APIと接続している
+    * RTB（NativeAd）と接続している
+
 * ver 2.3.0リリース（2016/2/10）
   * GunosyAds API接続
   * RTB NativeAd接続
