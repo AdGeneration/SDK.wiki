@@ -128,7 +128,7 @@ class AdListener extends ADGListener {
 - AVFoundation.framework
 - CoreMedia.framework
 - CoreTelephony.framework
-- SystemConfigurationframework
+- SystemConfiguration.framework
 
 ### 無効なプロパティ
 
