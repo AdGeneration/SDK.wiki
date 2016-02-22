@@ -258,7 +258,8 @@ _adg.rootViewController = self;
 #### NativeAdの配置
 
 - `(void)ADGManagerViewControllerReceiveAd:(ADGManagerViewController *)adgManagerViewController mediationNativeAd:(id)mediationNativeAd {`のDelegateでmediationNativeAdを使って配置します。mediationNativeAdにFBNativeAdのインスタンスが格納されてきます。
-- 下記は実装サンプルとなります。
+- 下記は実装サンプルとなります。  
+アプリに応じてカスタマイズください（画像ロード処理の非同期化等）
 
 ```
 // native adのreceiveで呼ばれるDelegateです
