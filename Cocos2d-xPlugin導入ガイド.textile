@@ -218,7 +218,7 @@ h4. ファイルの配置
 SDKのADG_Cocos2dxPlugin/android/Classesフォルダ内の二つのファイルをAPP/Classesフォルダに移動する。
 
 * ADGConnectionForAndroid.h
-* ADGConnectionForAndroid.mm
+* ADGConnectionForAndroid.cpp
 
 SDKのADG_Cocos2dxPlugin/android/libsフォルダ内の以下ファイルをAPP/proj.android/libsフォルダに移動する。  
 ※x.x.xにはcocos2d-xプラグインのバージョン番号が入ります。  
