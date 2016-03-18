@@ -360,6 +360,7 @@ _adg.rootViewController = self;
         NSArray *clickableViews = @[coverImageView, titleLbl , actionBtn , socialLbl];
         [nativeAd registerViewForInteraction:nativeAdView withViewController:self withClickableViews:clickableViews];
         
+        // ViewのADGManagerViewControllerクラスインスタンスへのセット（ローテーション時等の破棄制御並びに表示のため）
         [adgManagerViewController addMediationNativeAdView:nativeAdView];
     }
 }
@@ -704,6 +705,8 @@ public void onReceiveAd(Object mediationNativeAd) {
         // クリック領域の指定。詳細はリファレンスのregisterViewForInteractionを参照。
         // https://developers.facebook.com/docs/reference/android/current/class/NativeAd/
         nativeAd.registerViewForInteraction(layout.findViewById(R.id.native_ad_container));
+
+        // ViewのADGクラスインスタンスへのセット（ローテーション時等の破棄制御並びに表示のため）
         adg.addMediationNativeAdView(container);
     }
 }
