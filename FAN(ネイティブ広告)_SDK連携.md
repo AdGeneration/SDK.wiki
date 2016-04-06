@@ -198,7 +198,6 @@ NSDictionary *adgparam = @{
                        };
 _adg = [[ADGManagerViewController alloc] initWithAdParams:adgparam adView:self.view];
 [_adg setBackGround:[UIColor whiteColor] opaque:YES];
-[_adg stopAutomaticLoad];
 _adg.delegate = self;
 _adg.rootViewController = self;
 [self addChildViewController:self.adg];
@@ -208,7 +207,7 @@ _adg.rootViewController = self;
 #### 破棄とローテーション停止、再開
 
 ```
-// 通常の広告同様の破棄に加え、FBNativeAdのインスタンスを保持していればそれの掃除が必要です。
+// 通常の広告同様の破棄に加え、FBNativeAdのインスタンスを保持していればそれの破棄が必要です。
 - (void) dealloc {
     // アドジェネの破棄
     // アドジェネの破棄は画面のdealloc等、広告の表示が終わるタイミングで行ってください。
