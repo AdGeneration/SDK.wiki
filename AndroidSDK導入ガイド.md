@@ -192,7 +192,7 @@ adg.setAdScale(2.0);
 **setReloadWithVisibilityChanged**
 
 画面切り替え時のstopとstartを自動で行うかをtrue/falseで指定します。  
-これをfalseにした場合は適切なタイミング（通常は`onResume`/`onPause`）での`adg.start()`/`adg.stop()`の実装が必須となります。
+これをfalseにした場合は適切なタイミング（通常は`onResume`/`onPause`）での`adg.start()`/`adg.pause()`の実装が必須となります。
 
 また、生成時の`adg.start()`も必要になります。
 
