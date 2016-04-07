@@ -92,7 +92,7 @@ public class AdDemo extends Activity {
 		super.onPause();
 		// ローテーション停止
 		if (adg != null) {
-			adg.stop();
+			adg.pause();
 		}
 	}
 	
