@@ -298,7 +298,7 @@ class ViewController: UIViewController , ADGInterstitialDelegate {
   
   override func viewDidLoad() {
     super.viewDidLoad()
-    adgInter? = ADGInterstitial()
+    adgInter = ADGInterstitial()
     adgInter?.setLocationId(locationID)
     adgInter?.delegate = self
     adgInter?.show()
