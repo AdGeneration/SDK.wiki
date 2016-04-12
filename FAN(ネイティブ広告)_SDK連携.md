@@ -649,8 +649,8 @@ public void onReceiveAd(Object mediationNativeAd) {
         // 動画/静止画兼用のときはMediaViewを使用する
         MediaView mediaView = (MediaView) layout.findViewById(R.id.native_ad_cover_image);
 
-        // 静止画のみのときはMediaViewではなくImageViewを使用する
-        // ImageView adCoverView = (ImageView) layout.findViewById(R.id.ad_cover_image);
+        // 静止画のみのときはMediaViewではなくImageViewを使用する（XMLも要変更）
+        // ImageView adCoverView = (ImageView) layout.findViewById(R.id.native_ad_cover_image);
 
 
         ImageView nativeIcon = (ImageView)layout.findViewById(R.id.native_icon);
