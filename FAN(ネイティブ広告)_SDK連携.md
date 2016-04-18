@@ -343,7 +343,7 @@ _adg.rootViewController = self;
         actionBtn.layer.cornerRadius = 5.0f;
         actionBtn.titleEdgeInsets = UIEdgeInsetsMake(1.0f, 1.0f, 1.0f, 1.0f);
         
-        //AdChoices
+        //AdChoices（FANの広告オプトアウトへの導線です）
         FBAdChoicesView *adChoices = [[FBAdChoicesView alloc] initWithNativeAd:nativeAd];
         [adChoices setBackgroundShown:YES];
         
@@ -704,7 +704,7 @@ public void onReceiveAd(Object mediationNativeAd) {
                 DisplayUtils.getPixels(getResources(), 157)));
         NativeAd.downloadAndDisplayImage(adCoverImage, adCoverView); */
 
-        // Set AdChoices View
+        // Set AdChoices View（FANの広告オプトアウトへの導線です）
         AdChoicesView adChoicesView = new AdChoicesView(MainActivity.this, nativeAd, true);
         adChoiceContainer.addView(adChoicesView);
 
