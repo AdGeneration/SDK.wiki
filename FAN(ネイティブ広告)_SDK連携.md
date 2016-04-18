@@ -259,6 +259,8 @@ _adg.rootViewController = self;
 - `(void)ADGManagerViewControllerReceiveAd:(ADGManagerViewController *)adgManagerViewController mediationNativeAd:(id)mediationNativeAd {`のDelegateでmediationNativeAdを使って配置します。mediationNativeAdにFBNativeAdのインスタンスが格納されてきます。
 - 下記は実装サンプルとなります。  
 アプリに応じてカスタマイズください（画像ロード処理の非同期化等）。
+- FBNativeAdの各要素の詳細はクラスリファレンスをご参照ください。  
+[https://developers.facebook.com/docs/reference/ios/current/class/FBNativeAd/](https://developers.facebook.com/docs/reference/ios/current/class/FBNativeAd/)
 
 ```
 // native adのreceiveで呼ばれるDelegateです
@@ -636,6 +638,8 @@ public void onFailedToReceiveAd(ADGErrorCode code) {
 - `onReceiveAd(Object mediationNativeAd)`のListenerでNativeAdのインスタンスを用いて実装します。
 - 下記は実装サンプルとなります。  
 アプリに応じてカスタマイズください。
+- NativeAdの各要素の詳細はクラスリファレンスをご参照ください。  
+[https://developers.facebook.com/docs/reference/android/current/class/NativeAd/](https://developers.facebook.com/docs/reference/android/current/class/NativeAd/)
 
 ```
 @Override
