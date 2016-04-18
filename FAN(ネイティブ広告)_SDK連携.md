@@ -135,6 +135,8 @@ class AdListener extends ADGListener {
 
 ### サイズ指定
 
+タップ領域等に影響しますので、正しく指定してください。
+
 ```
 // iOSでのサイズ指定例
 @"adtype" : @(kADG_AdType_Free),
@@ -587,7 +589,7 @@ import com.facebook.ads.AdChoicesView;
 // 基本的にAdGenerationの通常広告と同様です
 adg = new ADG(this);
 adg.setLocationId("広告枠ID"); // AdGeneration広告枠ID
-adg.setAdFrameSize(AdFrameSize.FREE.setSize(300, 250)); // サイズ指定
+adg.setAdFrameSize(AdFrameSize.FREE.setSize(300, 250)); // サイズ指定（タップ領域等に影響しますので、正しく指定してください）
 adg.setAdListener(new AdListener()); // Listener定義
 adg.setReloadWithVisibilityChanged(false);
 adg.setFillerRetry(false);
