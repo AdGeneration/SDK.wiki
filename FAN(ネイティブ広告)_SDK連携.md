@@ -301,6 +301,7 @@ _adg.rootViewController = self;
         
         //カバーイメージ
         //動画/静止画兼用のときはFBMediaViewを使用する
+        //FBMediaViewはFANのSDKが提供している動画/静止画の出し分けを行うクラスとなります。
         FBMediaView *coverImageView = [[FBMediaView alloc] initWithFrame:CGRectMake(4, 40 , 292 , 156)];
         [coverImageView setNativeAd:nativeAd];
         
@@ -647,6 +648,7 @@ public void onReceiveAd(Object mediationNativeAd) {
         NativeAd nativeAd = (NativeAd) mediationNativeAd;
 
         // 動画/静止画兼用のときはMediaViewを使用する
+        // MediaViewはFANのSDKが提供している動画/静止画の出し分けを行うクラスとなります。
         MediaView mediaView = (MediaView) layout.findViewById(R.id.native_ad_cover_image);
 
         // 静止画のみのときはMediaViewではなくImageViewを使用する（XMLも要変更）
