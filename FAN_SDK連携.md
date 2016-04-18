@@ -126,6 +126,7 @@ class AdListener extends ADGListener {
 - Facebookアプリにログインしていない端末でFAN以外の広告がスムーズに表示されること。
 - 広告のタップによる開閉が正常に行われること。
 
+シミュレータ/エミュレータの場合は必ずテスト広告が表示されます。  
 ターゲティングについて詳しくは[オーディエンスネットワークのよくある質問](https://developers.facebook.com/docs/audience-network/faq?locale=ja_JP)に記載されています。
 ​
 ## iOS
