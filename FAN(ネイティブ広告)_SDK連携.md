@@ -203,7 +203,11 @@ _adg = [[ADGManagerViewController alloc] initWithAdParams:adgparam adView:self.v
 [_adg setBackGround:[UIColor whiteColor] opaque:YES];
 _adg.delegate = self;
 _adg.rootViewController = self;
+
+// FANの広告はタップ時に親のViewControllerを基準として処理を行う。
+// その処理を正常に動作させるため、addChildViewControllerによって画面を親のViewControllerに指定する。
 [self addChildViewController:self.adg];
+
 [_adg setFillerRetry:NO];
 ```
 
