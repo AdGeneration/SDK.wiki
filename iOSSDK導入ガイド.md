@@ -71,7 +71,7 @@ delegateへのnilセットを忘れないようご注意ください。
                                  @"w" : @(0), //広告枠横幅（kADG_AdType_Freeのとき有効）
                                  @"h" : @(0)  //広告枠高さ（kADG_AdType_Freeのとき有効）
                              };
-    ADGManagerViewController *adgvc = [[ADGManagerViewController alloc] initWithAdParams:adgparam adView:self.view];
+    ADGManagerViewController *adgvc = [[ADGManagerViewController alloc] initWithAdParams:adgparam adView:self.view];// adViewには広告を表示する画面のUIViewインスタンスをセットする。
     self.adg = adgvc;
     [adgvc release];
     _adg.delegate = self;
