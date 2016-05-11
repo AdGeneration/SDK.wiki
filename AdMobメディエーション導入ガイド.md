@@ -1,6 +1,7 @@
 * [ReleaseNote](https://github.com/AdGeneration/sdk/wiki/AdMob%E3%83%A1%E3%83%87%E3%82%A3%E3%82%A8%E3%83%BC%E3%82%B7%E3%83%A7%E3%83%B3_ReleaseNote)
 * 本マニュアルはAdMobのバナー広告が導入済みであることを前提としています。  
 https://developers.google.com/mobile-ads-sdk/docs/admob/fundamentals?hl=ja
+* 広告ローテーションはAdMobで制御されるため、AdGenerationではOFFにしてください。
 
 ## ファイルのダウンロード
 
