@@ -321,7 +321,6 @@ SDKを導入したアプリを難読化する際は以下の設定値をproguard
 
 ```
 -keepclasseswithmembers class com.socdm.d.adgeneration.** { *; }
--keepclasseswithmembers class com.mediba.jp.** { *; }
 ```
 
 AppVador等のSDK連携での配信時は連携先SDKに合わせた設定も必要となりますのでご注意ください。  
