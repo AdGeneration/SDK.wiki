@@ -258,3 +258,13 @@ XXXにはパーツ番号を記入してください。
 * _4_  
 ![](https://ad-generation.jp/files/sdk_img/inter_ss_and_4.png)
 
+### 7. proguardの設定
+
+SDKを導入したアプリを難読化する際は以下の設定値をproguardの設定ファイルに追加して下さい。
+
+```
+-keepclasseswithmembers class com.socdm.d.adgeneration.** { *; }
+```
+
+AppVador等のSDK連携での配信時は連携先SDKに合わせた設定も必要となりますのでご注意ください。  
+詳細は[SDK連携導入ガイド](https://github.com/AdGeneration/sdk/wiki/SDK連携導入ガイド)をご参照ください。
