@@ -110,7 +110,7 @@ class AdListener extends ADGListener {
 「AppVador（動画広告) SDK」　以下よりダウンロードしてください。
 
  - iOS版　
-  - [AppVadorSDK.framework ver3.0.6](https://github.com/appvador/AppVadorSample-3.0-iOS/blob/94f6ef4226408fe203b2cc1c1f7e16eea147598b/SDK/AppVadorSDK.framework.3.06.zip?raw=true)
+  - [AppVadorSDK.framework ver3.0.8](https://github.com/appvador/AppVadorSample-3.0-iOS/blob/master/SDK/AppVadorSDK.framework.3.08.zip?raw=true)
  - Android版
   - [AppVadorSDK-x.x.jar ver3.0.5](https://github.com/appvador/AppVadorSample-3.0-Android/blob/4ff4da1d12f57f0b7e6b05e3e87c13322d4093c4/SDK/AppVadorSDK-3.05.jar?raw=true)
 
