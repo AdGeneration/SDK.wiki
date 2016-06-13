@@ -188,3 +188,13 @@ class AdListener extends ADGListener {
 // startより前にsetEnableTestModeでtrueを設定する
 adg.setEnableTestMode(true);
 ```
+
+### バックグラウンド音声について
+iOSのデフォルトでは別のアプリでバックグラウンド音声再生中に動画広告を再生すると、バックグラウンド再生中の音声は自動的に停止されます。 ```AVAudioSession``` に ```AVAudioSessionCategoryAmbient``` を設定することでバックグラウンドの再生を続けることができます。
+```
+@import AVFoundation;
+
+  AVAudioSession *audioSession = [AVAudioSession sharedInstance];
+  [audioSession setCategory:AVAudioSessionCategoryAmbient error:nil];
+
+```
