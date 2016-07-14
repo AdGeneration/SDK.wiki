@@ -1,5 +1,5 @@
-## Accelerated Mobile Pages(AMP)での対応について
-AMPに対応サイトでAd Generationの広告を表示したい場合は以下のようにamp-adタグを使用してください。
+## AMP(Accelerated Mobile Pages)での対応について
+AMP対応WebページでAd Generationの広告を表示したい場合は以下のようにamp-adタグを使用してください。
 
 ```
 <amp-ad width=300 height=50

@@ -6,7 +6,7 @@
  * [Android](https://github.com/AdGeneration/sdk/wiki/AndroidSDK導入ガイド)
  * [iOS](https://github.com/AdGeneration/sdk/wiki/iOSSDK導入ガイド)
  * [Browser](https://github.com/AdGeneration/sdk/wiki/BrowserSDK導入ガイド)
-     * [Accelerated Mobile Pages (AMP)](https://github.com/AdGeneration/sdk/wiki/Accelerated-Mobile-Pages(AMP)導入ガイド)
+     * [AMP(Accelerated Mobile Pages)](https://github.com/AdGeneration/sdk/wiki/AMP(Accelerated-Mobile-Pages)%E5%B0%8E%E5%85%A5%E3%82%AC%E3%82%A4%E3%83%89)
  * [Unity](https://github.com/AdGeneration/sdk/wiki/UnityPlugin導入ガイド)
  * [Titanium](https://github.com/AdGeneration/sdk/wiki/TitaniumModule導入ガイド)
  * [Cocos2d-x](https://github.com/AdGeneration/sdk/wiki/Cocos2d-xPlugin導入ガイド)
@@ -18,5 +18,7 @@
  * [FAN（Facebook Audience Network）](https://github.com/AdGeneration/sdk/wiki/FAN_SDK連携)
  * [FANネイティブ広告（Facebook Audience Network）](https://github.com/AdGeneration/sdk/wiki/FAN(ネイティブ広告)_SDK連携)
  * [AppVador](https://github.com/AdGeneration/sdk/wiki/AppVador_SDK連携)
- * [Yahoo!アプリインストール広告](https://github.com/AdGeneration/sdk/wiki/Yahoo!アプリインストール広告_SDK連携)
  * [FIVE](https://github.com/AdGeneration/sdk/wiki/FIVE_SDK連携)
+
+---
+テスト用の広告枠IDは[こちら](https://github.com/AdGeneration/sdk/wiki/表示確認用テストID一覧)からご確認頂けます。  

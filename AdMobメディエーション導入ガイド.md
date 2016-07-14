@@ -11,7 +11,7 @@ https://github.com/AdGeneration/sdk/archive/master.zip
 ## Android
 
 * 対象：Android2.3〜
-* Google Play services rev.16にて動作確認済み。
+* Google Play services rev.29にて動作確認済み。
 * 開発環境としてEclipseを利用し、androidアプリケーション開発に必要なライブラリが準備されていること、並びにADT r17以降を使用しての導入であることを前提とした手順となります。
 
 ### 1.SDKのインストール
@@ -51,8 +51,8 @@ AdMobバナー広告の導入時点で設定済の場合は追加不要です。
 
 ## iOS
 
-* 対象：iOS5.1〜
-* GoogleMobileAdsSdkiOS-7.0.0にて動作確認済み
+* 対象：iOS7.0〜
+* GoogleMobileAdsSdkiOS-7.8.1にて動作確認済み
 * 開発環境としてXcodeを利用し、iOSアプリケーション開発に必要な環境がインストールされていることを前提としています。
 
 ### 1.SDKのインストール

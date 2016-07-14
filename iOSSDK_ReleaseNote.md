@@ -1,6 +1,10 @@
 ADG iOSSDK ReleaseNote
 
 ### 対応内容
+* ver 2.4.0リリース（2016/7/14）
+  * テストモード時のFAN / AppVador / FIVEのログを追加
+  * Yahoo Display AdNetworkの連携部分の削除
+
 * ver 2.3.2リリース（2016/5/25）
   * Warningの削除
 
