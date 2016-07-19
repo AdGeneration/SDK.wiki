@@ -2,9 +2,9 @@
 
 ※ Unityでの開発に必要な環境がインストールされていることを前提としています。
   対象Unityバージョン：3.5〜
-  対象iOSバージョン：6.0〜（iOS9については "iOS9対応":https://github.com/AdGeneration/sdk/wiki/iOSSDK導入ガイド#5ios9対応 をご参照ください）  
+  対象iOSバージョン：6.0〜（iOS9については "iOS9対応":https://github.com/AdGeneration/sdk/wiki/iOSSDK導入ガイド#5ios9対応 をご参照ください）
   対象Androidバージョン：2.2〜
-  
+
 h2. 導入手順
 
 h3. Packageファイルのインポート
@@ -170,14 +170,16 @@ h3. AndroidManifest.xmlの変更
 <uses-permission android:name="android.permission.ACCESS_NETWORK_STATE" />
 </pre>
 
-h3. Google Play Serivicesの設定
+h3. Google Play Servicesの設定
 
 Google Advertising IDを利用することにより収益の向上が見込まれます。
-Google Advertising IDを利用するにはEclipse上でのGoogle Play Servicesの導入が必須となります。
+Google Advertising IDを利用するにはAndroid Studio上でのGoogle Play Servicesの導入が必須となります。
 
 導入方法は下記リンク先をご参照ください。
-"Google Play Serivicesの設定":https://github.com/AdGeneration/sdk/wiki/AndroidSDK%E5%B0%8E%E5%85%A5%E3%82%AC%E3%82%A4%E3%83%89#4-google-play-serivices%E3%81%AE%E8%A8%AD%E5%AE%9A
+"Google Play Servicesの設定":https://github.com/AdGeneration/sdk/wiki/AndroidSDK%E5%B0%8E%E5%85%A5%E3%82%AC%E3%82%A4%E3%83%89#4-google-play-services%E3%81%AE%E8%A8%AD%E5%AE%9A
 
+※ Unityでの開発の場合はGoogle Play Games plugin for Unityを用いる方法でも可能です。
+[Google Play Games plugin for Unity](https://github.com/playgameservices/play-games-plugin-for-unity)
 
 h3. 広告の表示と終了
 
@@ -251,7 +253,7 @@ iOSの場合は座標の数値、Androidの場合は文字列での指定です�
 <pre>
 if(Application.platform == RuntimePlatform.IPhonePlayer){//iOS
 	ADGUnitySDK.changeLocationADG( 10 , 300);
-} 
+}
 else if(Application.platform == RuntimePlatform.Android){//Android
 	ADGUnitySDK.changeLocationADG("RIGHT" , "BOTTOM");
 }

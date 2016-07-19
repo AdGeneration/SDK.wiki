@@ -105,7 +105,7 @@ var adgview = adgni.createView({
   closeButtonType:2,
   span:0,
   isPercentage:0,
-  isPreventAccidentClick:0  
+  isPreventAccidentClick:0
 });
 </pre>
 
@@ -133,7 +133,7 @@ var adgview = adgni.createView({
 
 * span
 
-表示間隔です。  
+表示間隔です。
 たとえば2を指定した場合、広告の表示は3回に1回（表示間隔が2）となります。
 
 * isPercentage
@@ -235,15 +235,14 @@ adgview.addEventListener('ADGInterstitialClose', function(e){
 });
 </pre>
 
-h3. Google Play Serivicesの設定
+h3. Google Play Servicesの設定
 
 Google Advertising IDを利用することにより収益の向上が見込まれます。
-Google Advertising IDを利用するにはEclipse上でのGoogle Play Servicesの導入が必須となります。
+Google Advertising IDを利用するにはAndroid Studio上でのGoogle Play Servicesの導入が必須となります。
 
 1.Android SDK ManagerにてGoogle Play Servicesをinstallする。
-　Google Play ServicesはExtraカテゴリに含まれます。
-　Android SDKManagerの起動方法は以下の通りです。
-　　Eclipse：「Window」→「Android SDK Manager」
+　SDK Managerの起動方法は以下の通りです。
+　　Android Studio：「Tools」→「Android」→「SDK Manager」
 　　Windows：AndroidSDKのディレクトリ配下のSDKManager.exe
 　　Mac：ターミナルにてAndroidSDKディレクトリ/tools配下に行き、android sdkを実行
 

@@ -1,21 +1,23 @@
 * [最新ReleaseNote](https://github.com/AdGeneration/sdk/wiki/AndroidSDK_ReleaseNote)
 * 対象OS: Android 2.1以降
-* 本マニュアルはADT r17以降での導入を前提としています。
 
 ## SDKインストール手順
 
-開発環境としてEclipseを利用し、androidアプリケーション開発に必要なライブラリが準備されていることを前提とした手順となります。
+* 開発環境としてAndroid Studioを利用し、インストール後の各種設定は準備されていることを前提とした手順となります。
 
 ### 1. JARファイルのインストール
 
 以下の手順でSDKがプロジェクトのビルドパスに追加されます。
 
 * GithubからSDKをダウンロードする（[https://github.com/AdGeneration/sdk/archive/master.zip](https://github.com/AdGeneration/sdk/archive/master.zip)）
-* libsディレクトリをプロジェクト内に作成  
-Google社が提供するAndroidSDKはADT r17よりjarのインストール手順が変更になっておりますのでご注意下さい。
-* libsディレクトリにダウンロードしたSDKをコピーする
-* SDKがAndroid Private Librariesに追加されるのを確認する  
-* ADT r22以前ではAndroid Private LibrariesではなくAndroid Dependenciesにパスが追加されます。
+* libsディレクトリにダウンロードしたSDKをコピー&ペーストする（libsディレクトリがない場合は作成してください）
+* Androidアプリケーションモジュール(app)配下のbuild.gradleのdependenciesに以下を追加する
+	- libsディレクトリのjarファイルを全て依存関係に含める場合
+
+		```compile fileTree(dir: 'libs', include: ['*.jar'])```
+	- 明示的に依存ライブラリを指定する場合
+
+	  ```compile files('libs/ADG-x.x.x.jar')```(x.x.xはバージョンを指定)
 
 ### 2. AndroidManifest.xmlの設定
 
@@ -199,13 +201,13 @@ SDKからの広告リクエストが失敗した場合に、`onFailedToReceiveAd
 - onNeedConnection
 - onReceiveFiller
 
-#### 4. Google Play Serivicesの設定
+#### 4. Google Play Servicesの設定
 
 Google Advertising IDを利用することにより収益の向上が見込まれます。  
-Google Advertising IDを利用するにはEclipse上でのGoogle Play Servicesの導入が必須となります。
+Google Advertising IDを利用するにはAndroid Studio上でのGoogle Play Servicesの導入が必須となります。
 
 導入方法は下記リンク先をご参照ください。  
-[Google Play Serivicesの設定](https://github.com/AdGeneration/sdk/wiki/AndroidSDK%E5%B0%8E%E5%85%A5%E3%82%AC%E3%82%A4%E3%83%89#4-google-play-serivices%E3%81%AE%E8%A8%AD%E5%AE%9A)
+[Google Play Servicesの設定](https://github.com/AdGeneration/sdk/wiki/AndroidSDK%E5%B0%8E%E5%85%A5%E3%82%AC%E3%82%A4%E3%83%89#4-google-play-services%E3%81%AE%E8%A8%AD%E5%AE%9A)
 
 ### 5. カスタムパーツ
 

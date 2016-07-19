@@ -10,13 +10,12 @@ https://github.com/AdGeneration/sdk/archive/master.zip
 
 ## Android
 
-* 対象：Android2.3〜
-* Google Play services rev.29にて動作確認済み。
-* 開発環境としてEclipseを利用し、androidアプリケーション開発に必要なライブラリが準備されていること、並びにADT r17以降を使用しての導入であることを前提とした手順となります。
+* 対象OS：Android 2.3 以降
+* 開発環境としてAndroid Studioを利用し、インストール後の各種設定は準備されていることを前提とした手順となります。
 
 ### 1.SDKのインストール
 
-libsディレクトリに下記のファイルをコピーする。
+libsディレクトリに下記のファイルをコピーする。（libsディレクトリがない場合は作成してください）
 
 * ADG_AndroidSDK/ADG-X.X.X.jar
 * ADG_AdMobMediation/Android/ADGAdMobMediation-X.X.X.jar  

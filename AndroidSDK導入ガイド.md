@@ -1,6 +1,5 @@
 - [最新ReleaseNote](https://github.com/AdGeneration/sdk/wiki/AndroidSDK_ReleaseNote)  
 - 対象OS: Android 2.1以降
-- 本マニュアルはADT r17以降での導入を前提としています。
 
 ## 目次
 
@@ -9,23 +8,26 @@
 1. [JARファイルのインストール](./AndroidSDK導入ガイド#1-jarファイルのインストール)
 2. [AndroidManifest.xmlの設定](./AndroidSDK導入ガイド#2-androidmanifestxmlの設定)
 3. [ADGクラスの実装](./AndroidSDK導入ガイド#3-adgクラスの実装)
-4. [Google Play Serivicesの設定](./AndroidSDK導入ガイド#4-google-play-serivicesの設定)
+4. [Google Play Servicesの設定](./AndroidSDK導入ガイド#4-google-play-servicesの設定)
 5. [proguardの設定](./AndroidSDK導入ガイド#5-proguardの設定)
 
 ## I. SDKインストール手順
 
-開発環境としてEclipseを利用し、androidアプリケーション開発に必要なライブラリが準備されていることを前提とした手順となります。
+開発環境としてAndroid Studioを利用し、インストール後の各種設定は準備されていることを前提とした手順となります。
 
 ### 1. JARファイルのインストール
 
 以下の手順でSDKがプロジェクトのビルドパスに追加されます。
 
 1. GithubからSDKをダウンロードする（ [https://github.com/AdGeneration/sdk/archive/master.zip](https://github.com/AdGeneration/sdk/archive/master.zip) ）
-2. libsディレクトリをプロジェクト内に作成   
-Google社が提供するAndroidSDKはADT r17よりjarのインストール手順が変更になっておりますのでご注意下さい。  
-3. libsディレクトリにダウンロードしたSDKをコピーする
-4. SDKがAndroid Private Librariesに追加されるのを確認する  
-ADT r22以前ではAndroid Private LibrariesではなくAndroid Dependenciesにパスが追加されます
+2. libsディレクトリにダウンロードしたSDKをコピー&ペーストする（libsディレクトリがない場合は作成してください）
+3. Androidアプリケーションモジュール(app)配下のbuild.gradleのdependenciesに以下を追加する
+	- libsディレクトリのjarファイルを全て依存関係に含める場合
+
+		```compile fileTree(dir: 'libs', include: ['*.jar'])```
+	- 明示的に依存ライブラリを指定する場合
+
+	  ```compile files('libs/ADG-x.x.x.jar')```(x.x.xはバージョンを指定)
 
 ### 2. AndroidManifest.xmlの設定
 
@@ -58,7 +60,7 @@ import com.socdm.d.adgeneration.ADGConsts.ADGErrorCode;
 public class AdDemo extends Activity {
 
 	private ADG adg;
-	
+
 	@Override
 	protected void onCreate(Bundle savedInstanceState) {
 		super.onCreate(savedInstanceState);
@@ -66,18 +68,18 @@ public class AdDemo extends Activity {
 		LinearLayout ad_container = (LinearLayout) findViewById(R.id.ad_container);
 		adg = new ADG(this); // インスタンス生成
 		adg.setLocationId("10724"); // LocationIDセット
-						
+
 		adg.setAdFrameSize(AdFrameSize.SP); // サイズ指定
 		adg.setAdListener(new AdListener()); // Listener定義
-		
+
 		// 推奨の設定
 		adg.setReloadWithVisibilityChanged(false);
 		adg.setFillerRetry(false);
-		
+
 		// 表示
 		ad_container.addView(adg);
 	}
-	
+
 	@Override
 	protected void onResume() {
 		super.onResume();
@@ -86,7 +88,7 @@ public class AdDemo extends Activity {
 			adg.start();
 		}
 	}
-	
+
 	@Override
 	protected void onPause() {
 		super.onPause();
@@ -95,7 +97,7 @@ public class AdDemo extends Activity {
 			adg.pause();
 		}
 	}
-	
+
 	// Listener定義
 	// エラー時のリトライは特段の理由がない限り必ず記述するようにしてください。
 	class AdListener extends ADGListener {
@@ -130,7 +132,7 @@ public class AdDemo extends Activity {
 
 #### 設定項目
 
-SDKに設定可能な値は以下のようになります。 
+SDKに設定可能な値は以下のようになります。
 
 **locationId**  
 管理画面から発行されたIDを設定します。
@@ -160,7 +162,7 @@ adg.setAdBackGroundColor(Color.BLACK);
 広告のサイズを指定します。  
 `AdFrameSize`の定数(`SP`/`TABLET`/`LARGE`/`RECT`)のいずれかを指定頂けます。  
 管理画面で設定した広告枠の設定に合わせてご選択下さい。
- 
+
 ```
 adg.setAdFrameSize(AdFrameSize.SP);
 ```
@@ -182,7 +184,7 @@ adg.setAdFrameSize(AdFrameSize.FREE.setSize(57, 57));
 広告の表示倍率を指定します。  
 adFrameSizeとセットでご使用ください。  
 adFrameSizeは表示領域、adScaleは広告自体のサイズの指定となります。
- 
+
 ```
 //例：横320×縦50の広告を2.0倍に拡大
 adg.setAdFrameSize(AdFrameSize.FREE.setSize(640, 100));
@@ -225,7 +227,7 @@ adg.setFillerRetry(false);
 
 SDKからの広告リクエストが成功したタイミングで呼び出されます。  
 また、ローテーションによる広告取得成功の際にも呼び出されます。
-  
+
 **onFailedToReceiveAd**  
 
 SDKからの広告リクエストが失敗した場合に呼び出されます。  
@@ -260,16 +262,16 @@ SDKからの広告リクエストが失敗した場合に呼び出されます�
 例では下部中央を指定しています。
 
 ```
-<LinearLayout 
+<LinearLayout
 	android:id="@+id/ad_container"  
-	android:layout_width="wrap_content" 
-	android:layout_height="wrap_content" 
-	android:layout_alignParentBottom="true" 
+	android:layout_width="wrap_content"
+	android:layout_height="wrap_content"
+	android:layout_alignParentBottom="true"
 	android:layout_centerHorizontal="true">
 </LinearLayout>
 ```
 
-### 4. Google Play Serivicesの設定
+### 4. Google Play Servicesの設定
 
 本SDKでは提携DSPの追跡型広告を表示するためGoogle Advertising IDを使用します。
 Google Advertising IDを利用するにはGoogle Play Servicesの導入が必須となります。
@@ -278,41 +280,32 @@ Google Advertising IDを利用することにより収益の向上が見込ま�
 
 導入方法は以下の通りです。
 
-※ Unityでの開発の場合はGoogle Play Games plugin for Unityを用いる方法でも可能です。その場合はEclipse用の書き出しが不要となります。  
-[Google Play Games plugin for Unity](https://github.com/playgameservices/play-games-plugin-for-unity) 
-
 #### 共通設定
 
 本手順は開発環境共通で適用されるため、一度行えば以降は必要ありません。  
 （Google Play Servicesのアップデートは適宜行ってください）
 
-1. Android SDK Managerを起動する。  
-起動するには「Window」→「Android SDK Manager」を選択してください。  
-もしくは、Android SDK Managerのボタンをクリックしてください。  
-![](https://ad-generation.jp/files/sdk_img/play_img1.png)
-1. Android SDK ManagerにてExtrasカテゴリのGoogle Play Servicesをインストールする。  
-![](https://ad-generation.jp/files/sdk_img/play_img2.png)
-1. 「File」→「Import」→「Android」→「Existing Android Code into Workspace」の順番に選択し、Google Play Serivicesのプロジェクトをインポートする。  
-Google Play Serivicesのプロジェクトは以下のフォルダです。  
-`
-<android-sdk-home>/extras/google/google_play_services/libproject/google-play-services_lib
-`  
-※ \<android-sdk-home\>には各開発環境でのAndroid SDKのフォルダ位置が入ります。  
-![](https://ad-generation.jp/files/sdk_img/play_img3.png)
-1. インポートしたgoogle-play-services_libのプロパティを表示し「is Library」にチェックが入っていることを確認する。  
-入っていなければチェックを入れる。  
-![](https://ad-generation.jp/files/sdk_img/play_img4.png)
+1. SDK Managerを起動する。  
+起動するには「Tools」→「Android」→ 「SDK Manager」を選択してください。  
+もしくは、SDK Managerのボタンをクリックしてください。  
+<img src="https://raw.githubusercontent.com/wiki/AdGeneration/sdk/img/sdk_android_img001.png" width="50%" height="50%"></img>
+
+1. 「SDK Tools」タブを選択し、Google Play servicesにチェックをつけ、インストールします。  
+<img src="https://raw.githubusercontent.com/wiki/AdGeneration/sdk/img/sdk_android_img002.png" width="70%" height="70%"></img>
+
 
 #### アプリ毎の設定
 
 本手順はアプリ毎に実施する必要があります。
 
-1. AdGenerationのSDKを導入するアプリのプロパティを表示し、Addを押してLibraryに「google-play-services_lib」を追加する。  
-※ 追加した場合は次手順のAndroidManifest.xmlへの追加も必ず行ってください。行わないとアプリがクラッシュします。
-![](https://ad-generation.jp/files/sdk_img/play_img5.png)
 1. AndroidManifest.xmlの\<application\>〜\</application\>の間に以下を追加する。
 ```
 <meta-data android:name="com.google.android.gms.version" android:value="@integer/google_play_services_version" />
+```
+
+2. Androidアプリケーションモジュール(app)配下にあるbuild.gradleのdependenciesに以下を追加する
+```
+compile 'com.google.android.gms:play-services:+'
 ```
 
 ### 5. proguardの設定

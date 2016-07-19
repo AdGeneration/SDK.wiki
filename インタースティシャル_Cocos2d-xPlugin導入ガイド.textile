@@ -10,7 +10,7 @@ h2. 導入手順
 
 h3. SDKダウンロード
 
-* 下記URLにてファイルをダウンロードする。  
+* 下記URLにてファイルをダウンロードする。
 "https://github.com/AdGeneration/sdk/archive/master.zip":https://github.com/AdGeneration/sdk/archive/master.zip
 
 h3. 前提
@@ -25,21 +25,21 @@ h3. iOSSDK設置
 
 h4. ファイルの配置
 
-SDKのADG_Cocos2dxPlugin/ios/Classesフォルダ内の二つのファイルをAPP/Classesフォルダに移動する。  
+SDKのADG_Cocos2dxPlugin/ios/Classesフォルダ内の二つのファイルをAPP/Classesフォルダに移動する。
 ※Xcode上での追加もしてください。
 
 * ADGConnectionForIOS.h
 * ADGConnectionForIOS.mm
 
-SDKのios/wrapperフォルダをAPP/proj.ios（3.0以降ではAPP/proj.ios_mac）配下に移動する。  
+SDKのios/wrapperフォルダをAPP/proj.ios（3.0以降ではAPP/proj.ios_mac）配下に移動する。
 SDKのADG_iOSSDKフォルダ内のADG.frameworkをAPP/proj.ios（3.0以降ではAPP/proj.ios_macフォルダ）配下に置く。
 
 ADG.framework、並びに、ADG.framework/ResourcesにあるADG-Resources.bundleをXcodeにて追加してください。
 
 h4. フレームワークの追加
 
-Xcodeにて以下のフレームワークをプロジェクトに追加する。  
-※AdSupport.frameworkは追加時に必ずoptionalを選択するようにしてください。  
+Xcodeにて以下のフレームワークをプロジェクトに追加する。
+※AdSupport.frameworkは追加時に必ずoptionalを選択するようにしてください。
 ※FrameworkによってはCocos2d-xでの書き出し時に追加済みのものもあります。
 
 * AdSupport.framework
@@ -144,13 +144,13 @@ SDKのADG_Cocos2dxPlugin/android/Classesフォルダ内の二つのファイル�
 * ADGConnectionForAndroid.h
 * ADGConnectionForAndroid.mm
 
-SDKのADG_Cocos2dxPlugin/android/libsフォルダ内の以下ファイルをAPP/proj.android/libsフォルダに移動する。  
-※x.x.xにはcocos2d-xプラグインのバージョン番号が入ります。  
+SDKのADG_Cocos2dxPlugin/android/libsフォルダ内の以下ファイルをAPP/proj.android/libsフォルダに移動する。
+※x.x.xにはcocos2d-xプラグインのバージョン番号が入ります。
 ※libsフォルダがない場合はlibsフォルダを作った上で置いてください。
 
 * ADGCocos2dx-x.x.x.jar
 
-APP/proj.android/jniフォルダのAndroid.mkのLOCAL_SRC_FILES :=に以下を指定すること。  
+APP/proj.android/jniフォルダのAndroid.mkのLOCAL_SRC_FILES :=に以下を指定すること。
 ※改行に注意してください。
 
 <pre>
@@ -173,18 +173,18 @@ APP/proj.androidフォルダのAndroidManifest.xmlにacitivityを定義する。
 <uses-permission android:name="android.permission.INTERNET"/>
 </pre>
 
-ADG_AndroidSDKフォルダの中の以下ファイルをAPP/proj.android/libsフォルダに移動する。  
+ADG_AndroidSDKフォルダの中の以下ファイルをAPP/proj.android/libsフォルダに移動する。
 ※x.×.xにはAndroid向けSDKのバージョン番号が入ります。
 
 * ADG-x.x.x.jar
 
 h4. Google Play Servicesの導入
 
-Google Advertising IDを利用することにより収益の向上が見込まれます。  
-Google Advertising IDを利用するにはEclipse上でのGoogle Play Servicesの導入が必須となります。
+Google Advertising IDを利用することにより収益の向上が見込まれます。
+Google Advertising IDを利用するにはAndroid Studio上でのGoogle Play Servicesの導入が必須となります。
 
-導入方法は下記リンク先をご参照ください。  
-"Google Play Serivicesの設定":https://github.com/AdGeneration/sdk/wiki/AndroidSDK%E5%B0%8E%E5%85%A5%E3%82%AC%E3%82%A4%E3%83%89#4-google-play-serivices%E3%81%AE%E8%A8%AD%E5%AE%9A
+導入方法は下記リンク先をご参照ください。
+"Google Play Servicesの設定":https://github.com/AdGeneration/sdk/wiki/AndroidSDK%E5%B0%8E%E5%85%A5%E3%82%AC%E3%82%A4%E3%83%89#4-google-play-services%E3%81%AE%E8%A8%AD%E5%AE%9A
 
 h4. コード記述
 

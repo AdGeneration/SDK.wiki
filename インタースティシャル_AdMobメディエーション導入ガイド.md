@@ -9,13 +9,12 @@ https://github.com/AdGeneration/sdk/archive/master.zip
 
 ## Android
 
-* 対象：Android2.3〜
-* Google Play services rev.16にて動作確認済み。
-* 開発環境としてEclipseを利用し、androidアプリケーション開発に必要なライブラリが準備されていること、並びにADT r17以降を使用しての導入であることを前提とした手順となります。
+* 対象：Android2.3 以降
+* 開発環境としてAndroid Studioを利用し、インストール後の各種設定は準備されていることを前提とした手順となります。
 
 ### 1.SDKのインストール
 
-libsディレクトリに下記のファイルをコピーする。
+libsディレクトリに下記のファイルをコピーする。（libsディレクトリがない場合は作成してください）
 
 * ADG_AndroidSDK/ADG-X.X.X.jar
 * ADG_AdMobMediation/Android/ADGAdMobMediation-X.X.X.jar  
@@ -45,7 +44,7 @@ AdMobバナー広告の導入時点で設定済の場合は追加不要です。
 1. 「カスタムイベント」を選択し、以下を入力する。  
   ・Class Name：com.socdm.d.adgeneration.ADGAdMobInterstitialMediation  
   ・Parameter：locationId=XXXXX  
-  　※ XXXXXの箇所にAdGenerationの枠IDを記述してください。 
+  　※ XXXXXの箇所にAdGenerationの枠IDを記述してください。
   ・Label：自由につけて問題ありません。後から変更できないのでご注意ください。  
 1. CPM（$）は仮の値（例：1.00）を入力し、運用しながら適正値に変更してください。
 
