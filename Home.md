@@ -46,7 +46,7 @@
 #### AppVadorとの連携方法
 「[AppVador](http://www.appvador.com/)」は、モバイルアプリ向け動画広告を配信するサービスです。　
 
-> [Web / iOS / Android](https://github.com/AdGeneration/sdk/wiki/AppVador_SDK連携)
+> [Web](https://github.com/AdGeneration/sdk/wiki/BrowserSDK導入ガイド) / [iOS / Android](https://github.com/AdGeneration/sdk/wiki/AppVador_SDK連携)
 
 > (※ Webはバナー広告と同様の実装方法になります)
 
