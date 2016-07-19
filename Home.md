@@ -13,7 +13,7 @@
 ## バナー広告の表示について
 一般的なバナー広告をアプリやWebサイトに組み込むことが出来ます。
 
-> [Web](https://github.com/AdGeneration/sdk/wiki/BrowserSDK導入ガイド) / [iOS](https://github.com/AdGeneration/sdk/wiki/iOSSDK導入ガイド) / [Android](https://github.com/AdGeneration/sdk/wiki/AndroidSDK導入ガイド) / [Unity](https://github.com/AdGeneration/sdk/wiki/UnityPlugin導入ガイド) / [Cocos2d-x](https://github.com/AdGeneration/sdk/wiki/Cocos2d-xPlugin導入ガイド) / [Titanium](https://github.com/AdGeneration/sdk/wiki/TitaniumModule導入ガイド) / [Monaca](https://github.com/AdGeneration/sdk/wiki/Monaca導入ガイド) / [Accelerated Mobile Pages (AMP)](https://github.com/AdGeneration/sdk/wiki/Accelerated-Mobile-Pages(AMP)導入ガイド)
+> [Web](https://github.com/AdGeneration/sdk/wiki/BrowserSDK導入ガイド) / [iOS](https://github.com/AdGeneration/sdk/wiki/iOSSDK導入ガイド) / [Android](https://github.com/AdGeneration/sdk/wiki/AndroidSDK導入ガイド) / [Unity](https://github.com/AdGeneration/sdk/wiki/UnityPlugin導入ガイド) / [Cocos2d-x](https://github.com/AdGeneration/sdk/wiki/Cocos2d-xPlugin導入ガイド) / [Titanium](https://github.com/AdGeneration/sdk/wiki/TitaniumModule導入ガイド) / [Monaca](https://github.com/AdGeneration/sdk/wiki/Monaca導入ガイド) / [AMP(Accelerated-Mobile-Pages)](https://github.com/AdGeneration/sdk/wiki/AMP(Accelerated-Mobile-Pages)導入ガイド)
 
 ## インタースティシャル広告の表示について
 インタースティシャル広告とは、アプリの上にオーバーレイで表示されるフルスクリーン広告です。
