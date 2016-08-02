@@ -44,8 +44,8 @@ AdMobバナー広告の導入時点で設定済の場合は追加不要です。
 1. 「eCPM上に並べた広告のソース」の「新しい広告ネットワーク」をクリックする。
 1. 「カスタムイベント」を選択し、以下を入力する。  
   ・Class Name：com.socdm.d.adgeneration.ADGAdMobMediation  
-  ・Parameter：AdGenerationの広告枠ID  
   ・Label：自由につけて問題ありません。後から変更できないのでご注意ください。  
+  ・Parameter：AdGenerationの広告枠ID  
 1. CPM（$）は0.20を入力し、運用しながら適正値に変更してください。
 
 ## iOS
@@ -87,5 +87,6 @@ AdMobバナー広告の導入時点で設定済の場合は追加不要です。
 1. 「eCPM上に並べた広告のソース」の「新しい広告ネットワーク」をクリックする。
 1. 「カスタムイベント」を選択し、以下を入力する。  
   ・Class Name：ADGAdMobMediation  
-  ・Parameter：AdGenerationの広告枠ID
+  ・Label：自由につけて問題ありません。後から変更できないのでご注意ください。  
+  ・Parameter：AdGenerationの広告枠ID  
 1. CPM（$）は0.20を入力し、運用しながら適正値に変更してください。

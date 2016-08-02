@@ -43,9 +43,10 @@ AdMobバナー広告の導入時点で設定済の場合は追加不要です。
 1. 「eCPM上に並べた広告のソース」の「新しい広告ネットワーク」をクリックする。
 1. 「カスタムイベント」を選択し、以下を入力する。  
   ・Class Name：com.socdm.d.adgeneration.ADGAdMobInterstitialMediation  
-  ・Parameter：locationId=XXXXX  
-  　※ XXXXXの箇所にAdGenerationの枠IDを記述してください。
   ・Label：自由につけて問題ありません。後から変更できないのでご注意ください。  
+  ・Parameter：locationId=XXXXX  
+  　※ XXXXXの箇所にAdGenerationの枠IDを記述してください。  
+  　※ **バナー広告の場合と異なり、_key1=value1&key2=value2_という形式で指定します。locationId以外の設定は「設定のカスタマイズ」をご確認ください**  
 1. CPM（$）は仮の値（例：1.00）を入力し、運用しながら適正値に変更してください。
 
 
@@ -128,8 +129,10 @@ ADG-Resources.bundleはADG.framework/Resourcesにあります。
 1. 「eCPM上に並べた広告のソース」の「新しい広告ネットワーク」をクリックする。
 1. 「カスタムイベント」を選択し、以下を入力する。  
   ・Class Name：ADGAdMobInterstitialMediation  
+  ・Label：自由につけて問題ありません。後から変更できないのでご注意ください。   
   ・Parameter：locationId=XXXXX  
-  　※ XXXXXの箇所にAdGenerationの枠IDを記述してください。
+　  ※ XXXXXの箇所にAdGenerationの枠IDを記述してください。  
+　  ※ **バナー広告の場合と異なり、_key1=value1&key2=value2_という形式で指定します。locationId以外の設定は「設定のカスタマイズ」をご確認ください**
 1. CPM（$）は仮の値（例：1.00）を入力し、運用しながら適正値に変更してください。
 
 ### 4.設定のカスタマイズ

@@ -33,7 +33,7 @@
 提携しているアドネットワークからネイティブアプリ向けSDKを提供している場合、Ad GenerationのSDKに加え、アドネットワークのSDKや各種必要となるライブラリを参照する必要があります。
 
 #### Facebook Audience Network(FAN)との連携方法
-「Audience Network」は、Facebook 上でユーザーに表示している広告を Facebook 以外のモバイルアプリ上でも表示出来る広告配信システムです。
+「[Audience Network](https://developers.facebook.com/products/app-monetization/audience-network/)」は、Facebook 上でユーザーに表示している広告を Facebook 以外のモバイルアプリ上でも表示出来る広告配信システムです。
 
 ##### バナー/インターステシャル広告の表示方法
 
@@ -55,6 +55,10 @@
 
 > [iOS / Android](https://github.com/AdGeneration/sdk/wiki/FIVE_SDK連携)
 
+#### Amazon Mobile Ad Networkとの連携方法
+「[Amazon Mobile Ad Network](https://developer.amazon.com/public/ja/apis/earn/mobile-ads)」は、Amazonの提供するモバイルアプリ向けに広告を配信するサービスです。
+
+> [iOS / Android](https://github.com/AdGeneration/sdk/wiki/AMAN_SDK連携)
 
 ## AdMob メディエーションでのAd Generationの広告表示
 「[AdMob](https://www.google.co.jp/admob/)」は、Googleの運営する広告配信プラットフォームです。

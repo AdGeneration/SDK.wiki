@@ -148,8 +148,8 @@ class AdListener extends ADGListener {
 ```
 // iOSでのサイズ指定例
 @"adtype" : @(kADG_AdType_Free),
-@"w" : @(320),
-@"h" :@(50)
+@"w" : @(300),
+@"h" :@(250)
 ```
 
 ### 必要なframework
@@ -195,31 +195,33 @@ class AdListener extends ADGListener {
 @property (retain, nonatomic) FBNativeAd *nativeAd; // FBNativeAd
 ```
 
-#### AdGeneration枠生成
+#### AdGeneration枠生成、ローテーション再開
 
 ```
-// 基本的にAdGenerationの通常広告と同様ですが、addChildViewControllerのみNativeAd固有です。
-NSDictionary *adgparam = @{
-                       @"locationid" : @"広告枠ID", // AdGeneration広告枠ID
-                       @"adtype" : @(kADG_AdType_Free),
-                       @"originx" : @(0),
-                       @"originy" : @(20),
-                       @"w":@(300),//横幅
-                       @"h":@(250)//縦幅
-                       };
-_adg = [[ADGManagerViewController alloc] initWithAdParams:adgparam adView:self.view];
-[_adg setBackGround:[UIColor whiteColor] opaque:YES];
-_adg.delegate = self;
-_adg.rootViewController = self;
-
-// FANの広告はタップ時に親のViewControllerを基準として処理を行う。
-// その処理を正常に動作させるため、addChildViewControllerによって画面を親のViewControllerに指定する。
-[self addChildViewController:self.adg];
-
-[_adg setFillerRetry:NO];
+- (void)viewDidAppear:(BOOL)animated {
+    [super viewDidAppear:animated];
+    if (!_adg) {
+        NSDictionary *adgparam = @{
+                                   @"locationid" : @"広告枠ID",
+                                   @"adtype" : @(kADG_AdType_Free),
+                                   @"originx" : @(0),
+                                   @"originy" : @(0),
+                                   @"w" : @(300),
+                                   @"h" : @(250)
+                                   };
+        self.adg = [[ADGManagerViewController alloc] initWithAdParams:adgparam adView:_adView];
+        _adg.delegate = self;
+        _adg.rootViewController = self;
+        [_adg setFillerRetry:NO];
+        [_adg setUsePartsResponse:YES];
+        [_adg loadRequest];
+    } else {
+        [_adg resumeRefresh];
+    }
+}
 ```
 
-#### 破棄とローテーション停止、再開
+#### 破棄とローテーション停止
 
 ```
 // 通常の広告同様の破棄に加え、FBNativeAdのインスタンスを保持していればそれの破棄が必要です。
@@ -229,21 +231,12 @@ _adg.rootViewController = self;
     _adg.delegate = nil;
     _adg.rootViewController = nil;
     _adg = nil;
-
     _nativeAd = nil;
 }
-- (void)viewDidAppear:(BOOL)animated{
-    [super viewDidAppear:animated];
-    
-    // ローテーション再開
-    if(_adg)
-    {
-        [_adg resumeRefresh];
-    }
-}
+
 - (void) viewDidDisappear:(BOOL)animated{
     [super viewDidDisappear:animated];
-    
+
     // ローテーション停止
     if(_adg)
     {
@@ -278,110 +271,118 @@ _adg.rootViewController = self;
 [https://developers.facebook.com/docs/reference/ios/current/class/FBNativeAd/](https://developers.facebook.com/docs/reference/ios/current/class/FBNativeAd/)
 
 ```
-// native adのreceiveで呼ばれるDelegateです
 - (void)ADGManagerViewControllerReceiveAd:(ADGManagerViewController *)adgManagerViewController
                         mediationNativeAd:(id)mediationNativeAd {
-    // FBNativeAdクラスか確認
+
     if ([mediationNativeAd isKindOfClass:[FBNativeAd class]]) {
         if (self.nativeAd) {
             [self.nativeAd unregisterView];
         }
-        
-        FBNativeAd *nativeAd = (FBNativeAd *) mediationNativeAd;
+        FBNativeAd *nativeAd = (FBNativeAd *)mediationNativeAd;
         self.nativeAd = nativeAd;
-        
-        //アイコン
-        NSData *iconImageData = [NSData dataWithContentsOfURL:nativeAd.icon.url];
-        UIImage *iconImage = [UIImage imageWithData:iconImageData];
-        UIImageView *iconImageView = [[UIImageView alloc] init];
-        iconImageView.frame = CGRectMake(4, 4, 30 ,30);
-        iconImageView.image = iconImage;
-        
-        //タイトル
-        UILabel *titleLbl = [[UILabel alloc] initWithFrame:CGRectMake(38, 4, 180, 15)];
-        [titleLbl setNumberOfLines:1];
-        [titleLbl setFont:[titleLbl.font fontWithSize:15]];
-        [titleLbl setText: nativeAd.title];
-        
-        //広告マーク
-        UILabel *adTextLabel = [[UILabel alloc] initWithFrame:CGRectMake(38, 20, 28, 14)];
-        adTextLabel.layer.cornerRadius =5;
-        adTextLabel.clipsToBounds = true;
-        adTextLabel.baselineAdjustment = UIBaselineAdjustmentAlignCenters;
-        adTextLabel.textAlignment = NSTextAlignmentCenter;
-        adTextLabel.textColor = [UIColor whiteColor];
-        [adTextLabel setFont:[adTextLabel.font fontWithSize:10]];
-        [adTextLabel setText:@"広告"];
-        [adTextLabel setBackgroundColor:[UIColor colorWithRed:0.827 green:0.827 blue:0.827 alpha:1.0]];
+        UIView *nativeAdView = [self createFBNativeAdView:self adgManagerViewController:self.adg nativeAd:nativeAd];
 
-        
-        
-        //カバーイメージ
-        //動画/静止画兼用のときはFBMediaViewを使用する
-        //FBMediaViewはFANのSDKが提供している動画/静止画の出し分けを行うクラスとなります。
-        FBMediaView *coverImageView = [[FBMediaView alloc] initWithFrame:CGRectMake(4, 40 , 292 , 156)];
-        [coverImageView setNativeAd:nativeAd];
-        
-        //静止画のみのコードイメージ
-        //静止画のみのときはnativeAd.coverImage.urlを元にUIImageを生成する
-        /*NSData *coverImageData = [NSData dataWithContentsOfURL:nativeAd.coverImage.url];
-         UIImage *coverImage = [UIImage imageWithData:coverImageData];
-         UIImageView *coverImageView = [[UIImageView alloc] init];
-         coverImageView.frame = CGRectMake(0, 0 , 300 , 156);
-         coverImageView.image = coverImage;*/
-        
-        //adBody
-        UILabel *description = [[UILabel alloc] initWithFrame:CGRectMake(4, 198, 172, 40)];
-        [description setNumberOfLines:2];
-        [description setFont: [description.font fontWithSize:14]];
-        [description setText:nativeAd.body];
-        description.textColor = [UIColor lightGrayColor];
-        
-        //social
-        UILabel *socialLbl = [[UILabel alloc] initWithFrame:CGRectMake(4, 232, 150, 20)];
-        [socialLbl setNumberOfLines:1];
-        UIFont *socialFont = socialLbl.font;
-        socialFont = [socialFont fontWithSize:12];
-        [socialLbl setFont:socialFont];
-        [socialLbl setTextColor:[UIColor colorWithRed:0.7 green:0.7 blue:0.7 alpha:1.0]];
-        [socialLbl setText:nativeAd.socialContext];
-        
-        //ボタン
-        UIButton *actionBtn = [[UIButton alloc] initWithFrame:CGRectMake(178 , 216 , 114 , 25)];
-        [actionBtn setTitle:nativeAd.callToAction forState:UIControlStateNormal];
-        [actionBtn setTitleColor:[UIColor colorWithRed:0.12 green:0.56 blue:1.00 alpha:1.0] forState:UIControlStateNormal];
-        [actionBtn setBackgroundColor:[UIColor whiteColor]];
-        [actionBtn.titleLabel setFont: [UIFont boldSystemFontOfSize:14]];
-        actionBtn.layer.borderWidth = 1.0f;
-        actionBtn.layer.borderColor = [[UIColor colorWithRed:0.12 green:0.56 blue:1.00 alpha:1.0] CGColor];
-        actionBtn.layer.cornerRadius = 5.0f;
-        actionBtn.titleEdgeInsets = UIEdgeInsetsMake(1.0f, 1.0f, 1.0f, 1.0f);
-        
-        //AdChoices（FANの広告オプトアウトへの導線です）
-        FBAdChoicesView *adChoices = [[FBAdChoicesView alloc] initWithNativeAd:nativeAd];
-        [adChoices setBackgroundShown:YES];
-        
-        UIView *nativeAdView = [[UIView alloc] initWithFrame:CGRectMake(0,0,300,250)];
-        [nativeAdView addSubview:iconImageView];
-        [nativeAdView addSubview:coverImageView];
-        [nativeAdView addSubview:titleLbl];
-        [nativeAdView addSubview:adTextLabel];
-        [nativeAdView addSubview:actionBtn];
-        [nativeAdView addSubview:socialLbl];
-        [nativeAdView addSubview:description];
-        [nativeAdView addSubview:adChoices];
-        [adChoices updateFrameFromSuperview:UIRectCornerTopRight];// AdChoices位置指定
-        
-        // クリック領域の指定。詳細はリファレンスのregisterViewForInteractionを参照。
-        // https://developers.facebook.com/docs/reference/ios/current/class/FBNativeAd/
-        NSArray *clickableViews = @[coverImageView, titleLbl , actionBtn , socialLbl];
-        [nativeAd registerViewForInteraction:nativeAdView withViewController:self withClickableViews:clickableViews];
-        
         // ViewのADGManagerViewControllerクラスインスタンスへのセット（ローテーション時等の破棄制御並びに表示のため）
-        [adgManagerViewController addMediationNativeAdView:nativeAdView];
+        [adgManagerViewController delegateViewManagement:nativeAdView];
+        [_adView addSubview:nativeAdView];
     }
 }
+
+- (UIView *)createFBNativeAdView:(UIViewController *)viewController
+        adgManagerViewController:(ADGManagerViewController *)adgManagerViewController
+                        nativeAd:(FBNativeAd *)nativeAd {
+    // アイコン
+    NSData *iconImageData = [NSData dataWithContentsOfURL:nativeAd.icon.url];
+    UIImageView *iconImageView = [[UIImageView alloc] initWithFrame:CGRectMake(4, 4, 30, 30)];
+    iconImageView.image = [UIImage imageWithData:iconImageData];
+
+    // タイトル
+    UILabel *titleLbl = [[UILabel alloc] initWithFrame:CGRectMake(38, 4, 258, 15)];
+    titleLbl.numberOfLines = 1;
+    titleLbl.font = [titleLbl.font fontWithSize:13];
+    titleLbl.text = nativeAd.title;
+
+    // 広告マーク
+    UILabel *adTextLabel = [[UILabel alloc] initWithFrame:CGRectMake(40, 20, 28, 14)];
+    adTextLabel.textColor = [UIColor lightGrayColor];
+    adTextLabel.font = [adTextLabel.font fontWithSize:11];
+    adTextLabel.text = @"広告";
+
+    // 本文
+    UILabel *descriptionLbl = [[UILabel alloc] initWithFrame:CGRectMake(4, 30, 296, 40)];
+    descriptionLbl.numberOfLines = 2;
+    descriptionLbl.font = [descriptionLbl.font fontWithSize:11];
+    descriptionLbl.text = nativeAd.body;
+    descriptionLbl.textColor = [UIColor lightGrayColor];
+
+    // メインイメージ
+    // 動画/静止画兼用のときはFBMediaViewを使用する
+    // FBMediaViewはFANのSDKが提供している動画/静止画の出し分けを行うクラスとなります。
+    FBMediaView *mainImageView = [[FBMediaView alloc] initWithFrame:CGRectMake(4, 64, 292, 156)];
+    [mainImageView setNativeAd:nativeAd];
+    mainImageView.clipsToBounds = YES;
+
+    /*
+     静止画のみのコード例
+     静止画のみのときはnativeAd.coverImage.urlを元にUIImageを生成する
+     NSData *coverImageData = [NSData
+     dataWithContentsOfURL:nativeAd.coverImage.url];
+     UIImage *coverImage = [UIImage imageWithData:coverImageData];
+     UIImageView *mainImageView = [[UIImageView alloc] init];
+     mainImageView.frame = CGRectMake(0, 0 , 300 , 156);
+     mainImageView.image = coverImage;
+     */
+
+    // AdChoices（FANの広告オプトアウトへの導線です）
+    FBAdChoicesView *adChoices = [[FBAdChoicesView alloc] initWithNativeAd:nativeAd expandable:YES];
+    [adChoices setBackgroundShown:NO];
+    [mainImageView addSubview:adChoices];
+
+    // social
+    UILabel *socialLbl = [[UILabel alloc] initWithFrame:CGRectMake(4, 228, 150, 20)];
+    socialLbl.numberOfLines = 1;
+    socialLbl.font = [socialLbl.font fontWithSize:10];
+    socialLbl.textColor = [UIColor colorWithRed:0.7 green:0.7 blue:0.7 alpha:1.0];
+    socialLbl.text = nativeAd.socialContext;
+
+    // CTA
+    UIButton *actionBtn = [[UIButton alloc] initWithFrame:CGRectMake(178, 223, 114, 25)];
+    [actionBtn setTitle:nativeAd.callToAction forState:UIControlStateNormal];
+    [actionBtn setTitleColor:[UIColor colorWithRed:0.12 green:0.56 blue:1.00 alpha:1.0] forState:UIControlStateNormal];
+    [actionBtn.titleLabel setFont:[UIFont boldSystemFontOfSize:14]];
+    actionBtn.backgroundColor = [UIColor whiteColor];
+    actionBtn.layer.borderWidth = 1.0f;
+    actionBtn.layer.borderColor = [[UIColor colorWithRed:0.12 green:0.56 blue:1.00 alpha:1.0] CGColor];
+    actionBtn.layer.cornerRadius = 5.0f;
+    actionBtn.titleEdgeInsets = UIEdgeInsetsMake(1.0f, 1.0f, 1.0f, 1.0f);
+
+    UIView *nativeAdView = [[UIView alloc] initWithFrame:CGRectMake(0, 0, 300, 250)];
+    [nativeAdView addSubview:iconImageView];
+    [nativeAdView addSubview:titleLbl];
+    [nativeAdView addSubview:adTextLabel];
+    [nativeAdView addSubview:mainImageView];
+    [nativeAdView addSubview:descriptionLbl];
+    [nativeAdView addSubview:socialLbl];
+    [nativeAdView addSubview:actionBtn];
+
+    // AdChoices位置指定
+    [adChoices updateFrameFromSuperview:UIRectCornerTopRight];
+
+    // クリック領域の指定。詳細はリファレンスのregisterViewForInteractionを参照。
+    // https://developers.facebook.com/docs/reference/ios/current/class/FBNativeAd/
+    NSArray *clickableViews = @[ mainImageView, titleLbl, actionBtn, socialLbl ];
+    [nativeAd registerViewForInteraction:nativeAdView
+                      withViewController:viewController
+                      withClickableViews:clickableViews];
+
+    return nativeAdView;
+}
 ```
+※`[adgManagerViewController addMediationNativeAdView:nativeAdView]`を呼んでいる場合は、代わりに`[adgManagerViewController delegateViewManagement:nativeAdView]`を呼ぶようにしてください。  
+既に導入されているお客様で、`[adgManagerViewController addMediationNativeAdView:nativeAdView]`を呼んでる場合は、ルートのViewControllerのaddChildViewControllerで、ADGManagerViewControllerのインスタンスを渡すようにしてください。  
+`[self addChildViewController: _adg]`  
+この指定がない場合、広告クリック時に正しく動作しない場合があります。  
+
 
 ### テスト広告の表示
 
@@ -450,134 +451,7 @@ Proguard適用後の広告表示についても必ずご確認ください。
 
 ### 実装方法
 
-#### レイアウト設定例
 
-##### .xml
-
-動画を表示せず静止画のみを表示する場合はcom.facebook.ads.MediaViewではなくImageViewを指定してください。
-
-```
-<?xml version="1.0" encoding="utf-8"?>
-<FrameLayout xmlns:android="http://schemas.android.com/apk/res/android"
-             android:layout_width="match_parent"
-             android:layout_height="match_parent"
-             android:background="@android:color/white">
-
-    <LinearLayout
-        android:id="@+id/native_ad_container"
-        android:layout_height="250dp"
-        android:layout_width="300dp"
-        android:orientation="vertical">
-
-        <LinearLayout
-            android:layout_width="match_parent"
-            android:layout_height="match_parent"
-            android:orientation="vertical"
-            >
-            <LinearLayout
-                android:layout_width="fill_parent"
-                android:layout_height="wrap_content"
-                android:paddingLeft="5dp"
-                android:paddingRight="5dp"
-                android:gravity="center_vertical"
-                android:orientation="horizontal">
-
-                <ImageView
-                    android:id="@+id/native_icon"
-                    android:layout_width="30dp"
-                    android:layout_height="wrap_content"/>​
-                <LinearLayout
-                    android:layout_marginLeft="5dp"
-                    android:layout_width="match_parent"
-                    android:layout_height="match_parent"
-                    android:orientation="vertical">
-
-                    <TextView
-                        android:id="@+id/native_title"
-                        android:layout_width="wrap_content"
-                        android:layout_height="17dp"
-                        android:textColor="#000"
-                        android:textSize="14sp"
-                        />
-                    <TextView
-                        android:text="広告"
-                        android:textSize="10dp"
-                        android:textColor="#fff"
-                        android:layout_marginTop="1dp"
-                        android:padding="2dp"
-                        android:gravity="center_vertical"
-                        android:layout_width="wrap_content"
-                        android:layout_height="wrap_content"/>
-                </LinearLayout>
-
-            </LinearLayout>
-            <com.facebook.ads.MediaView
-                android:id="@+id/native_ad_cover_image"
-                android:layout_width="fill_parent"
-                android:layout_height="wrap_content"/>
-
-            <LinearLayout
-                android:layout_width="match_parent"
-                android:layout_height="match_parent"
-                android:baselineAligned="false"
-                android:orientation="horizontal"
-                android:weightSum="7">
-                ​
-                <LinearLayout
-                    android:layout_width="match_parent"
-                    android:layout_height="match_parent"
-                    android:layout_weight="4"
-                    android:layout_marginTop="3dp"
-                    android:orientation="horizontal">
-                    <LinearLayout
-                        android:layout_width="180dp"
-                        android:layout_height="wrap_content"
-                        android:orientation="vertical">
-                        <TextView
-                            android:id="@+id/native_ad_body"
-                            android:layout_width="wrap_content"
-                            android:layout_height="28dp"
-                            android:textColor="#aaa"
-                            android:textSize="12sp"/>
-                        <TextView
-                            android:id="@+id/native_social_context"
-                            android:textSize="12sp"
-                            android:layout_width="wrap_content"
-                            android:layout_height="15dp"/>
-                    </LinearLayout>
-                    <LinearLayout
-                        android:layout_width="120dp"
-                        android:layout_height="match_parent"
-                        android:gravity="right">
-                        <Button
-                            android:id="@+id/native_action_btn"
-                            android:layout_width="wrap_content"
-                            android:layout_height="28dp"
-                            android:padding="6dp"
-                            android:layout_marginTop="4dp"
-                            android:layout_marginRight="4dp"
-                            android:layout_gravity="center"
-                            android:textColor="#128aff"
-                            android:textSize="12sp"
-                            android:gravity="center"/>
-                    </LinearLayout>
-                </LinearLayout>
-            </LinearLayout>
-        </LinearLayout>​
-    </LinearLayout>
-    ​<RelativeLayout
-            android:id="@+id/native_ad_choice_container"
-            android:layout_width="match_parent"
-            android:layout_height="match_parent"
-            android:gravity="right|top"/>
-    ​
-</FrameLayout>
-
-```
-
-#### .java
-
-サンプルのMainActivity.javaをご参照ください。
 
 ##### インポート
 
@@ -658,76 +532,239 @@ public void onFailedToReceiveAd(ADGErrorCode code) {
 
 ```
 @Override
-public void onReceiveAd(Object mediationNativeAd) {
-    if (adg != null && mediationNativeAd instanceof NativeAd) {
-        LayoutInflater inflater = getLayoutInflater();
-        LinearLayout container = new LinearLayout(getBaseContext());
-        LinearLayout layout = (LinearLayout) inflater.inflate(R.layout.native_ad, container);
+public void onReceiveAd(Object _nativeAd) {
 
-        NativeAd nativeAd = (NativeAd) mediationNativeAd;
+    if (adg != null && _nativeAd instanceof NativeAd) {
+      NativeAd nativeAd = (NativeAd) _nativeAd;
 
-        // 動画/静止画兼用のときはMediaViewを使用する
-        // MediaViewはFANのSDKが提供している動画/静止画の出し分けを行うクラスとなります。
-        MediaView mediaView = (MediaView) layout.findViewById(R.id.native_ad_cover_image);
+      FrameLayout layout = this.createAdView(nativeAd, getApplicationContext());
 
-        // 静止画のみのときはMediaViewではなくImageViewを使用する（XMLも要変更）
-        // ImageView adCoverView = (ImageView) layout.findViewById(R.id.native_ad_cover_image);
+      //広告をclickした時のイベントを追加
+      nativeAd.registerViewForInteraction(layout);
 
+      adg.delegateViewManagement(layout);
+      ad_container.addView(layout, new LinearLayout.LayoutParams(ViewGroup.LayoutParams.MATCH_PARENT, ViewGroup.LayoutParams.WRAP_CONTENT)); // 広告を表示するべきViewにaddView
+    }
+}
 
-        ImageView nativeIcon = (ImageView)layout.findViewById(R.id.native_icon);
-        TextView titleView = (TextView) layout.findViewById(R.id.native_title);
-        TextView nativeAdBody = (TextView) layout.findViewById(R.id.native_ad_body);
-        TextView socialContext = (TextView) layout.findViewById(R.id.native_social_context);
-        Button actionBtn = (Button) layout.findViewById(R.id.native_action_btn);
-        RelativeLayout adChoiceContainer = (RelativeLayout) layout.findViewById(R.id.native_ad_choice_container);
+private FrameLayout createAdView(NativeAd nativeAd, Context context) {
+    // 広告枠の設定
+    FrameLayout layout = new FrameLayout(context);
+    layout.setLayoutParams(new ViewGroup.LayoutParams(
+            FrameLayout.LayoutParams.MATCH_PARENT,
+            FrameLayout.LayoutParams.MATCH_PARENT));
+    layout.setBackgroundColor(Color.WHITE);
 
-        NativeAd.Image icon = nativeAd.getAdIcon();
-        NativeAd.downloadAndDisplayImage(icon, nativeIcon);
+    FrameLayout nativeAdContainer = new FrameLayout(context);
+    nativeAdContainer.setLayoutParams(new FrameLayout.LayoutParams(
+            Utilities.convertDpToPixel(context, 300),
+            Utilities.convertDpToPixel(context, 250)));
+    layout.addView(nativeAdContainer);
 
-        // Setting the TitleText
-        String title = nativeAd.getAdTitle();
-        title = title.length() > 14 ? title.substring(0, 14) + "..." : title;
-        titleView.setText(title);
+    // 広告枠のレイアウト
+    LinearLayout nativeAdFrame = new LinearLayout(context);
+    nativeAdFrame.setLayoutParams(new LinearLayout.LayoutParams(
+            LinearLayout.LayoutParams.MATCH_PARENT,
+            LinearLayout.LayoutParams.MATCH_PARENT));
+    nativeAdFrame.setOrientation(LinearLayout.VERTICAL);
+    nativeAdContainer.addView(nativeAdFrame);
 
-        //広告の説明文本文セット
-        String description = nativeAd.getAdBody();
-        //文字の長さを最大文字数で切る
-        int MAX_LENGTH = 30;
-        description = description.length() < MAX_LENGTH ? description : description.substring(0, MAX_LENGTH) + "...";
+    // Headerの設定
+    LinearLayout headerWrapper = new LinearLayout(context);
+    headerWrapper.setLayoutParams(new LinearLayout.LayoutParams(
+            LinearLayout.LayoutParams.MATCH_PARENT,
+            Utilities.convertDpToPixel(context, 30)));
+    headerWrapper.setOrientation(LinearLayout.HORIZONTAL);
+    headerWrapper.setGravity(Gravity.LEFT);
+    nativeAdFrame.addView(headerWrapper);
 
-        nativeAdBody.setText(description);
-        //〇〇人が利用中ですorドメインが表示される
-        String socialText = nativeAd.getAdSocialContext() != null ? nativeAd.getAdSocialContext() : "";
-        socialContext.setText(socialText);
+    // アイコンの設定
+    ImageView nativeIcon = new ImageView(context);
+    NativeAd.Image icon = nativeAd.getAdIcon();
+    NativeAd.downloadAndDisplayImage(icon, nativeIcon);
+    headerWrapper.addView(nativeIcon, new LinearLayout.LayoutParams(
+            Utilities.convertDpToPixel(context, 30), ViewGroup.LayoutParams.WRAP_CONTENT));
 
-        //インストールする などの文字をセット
-        actionBtn.setText(nativeAd.getAdCallToAction());
-        actionBtn.setVisibility(View.VISIBLE);
+    // タイトルと広告マークを縦に並べる
+    LinearLayout titlesWrapper = new LinearLayout(context);
+    titlesWrapper.setLayoutParams(new LinearLayout.LayoutParams(
+            LinearLayout.LayoutParams.MATCH_PARENT,
+            LinearLayout.LayoutParams.MATCH_PARENT));
+    titlesWrapper.setOrientation(LinearLayout.VERTICAL);
+    titlesWrapper.setPadding(Utilities.convertDpToPixel(context, 5), 0, 0, 0);
+    headerWrapper.addView(titlesWrapper);
 
-        // Downloading and setting the ad cover image.
-        // 動画/静止画兼用のとき
-        mediaView.setLayoutParams(new LinearLayout.LayoutParams(
-                DisplayUtils.getPixels(getResources(), 300),
-                DisplayUtils.getPixels(getResources(), 157)));
-        mediaView.setNativeAd(nativeAd);
+    // タイトルの設定
+    LinearLayout nativeAdTitle = new LinearLayout(context);
+    nativeAdTitle.setLayoutParams(new LinearLayout.LayoutParams(
+            LinearLayout.LayoutParams.WRAP_CONTENT,
+            Utilities.convertDpToPixel(context, 17)));
+    TextView titleView = new TextView(context);
+    titleView.setTextColor(Color.BLACK);
+    titleView.setTextSize(10);
+    titleView.setLayoutParams(new LinearLayout.LayoutParams(
+            LinearLayout.LayoutParams.MATCH_PARENT,
+            LinearLayout.LayoutParams.WRAP_CONTENT));
+    titleView.setPadding(0, 0, 0, Utilities.convertDpToPixel(context, 3));
+    titleView.setTypeface(Typeface.DEFAULT_BOLD);
+    Utilities.setOneLineAndEllipsisForTextView(titleView);
+    String title = nativeAd.getAdTitle();
+    titleView.setText(title);
+    nativeAdTitle.addView(titleView);
+    titlesWrapper.addView(nativeAdTitle);
 
-        // 静止画のみのとき
-        /* NativeAd.Image adCoverImage = nativeAd.getAdCoverImage();
-        adCoverView.setLayoutParams(new LinearLayout.LayoutParams(
-                DisplayUtils.getPixels(getResources(), 300),
-                DisplayUtils.getPixels(getResources(), 157)));
-        NativeAd.downloadAndDisplayImage(adCoverImage, adCoverView); */
+    // 広告マークの設定
+    TextView prTextView = new TextView(context);
+    prTextView.setText("広告");
+    prTextView.setTextColor(Color.rgb(218, 218, 218));
+    prTextView.setTextSize(9);
+    prTextView.setLayoutParams(new ViewGroup.LayoutParams(
+            LinearLayout.LayoutParams.WRAP_CONTENT,
+            LinearLayout.LayoutParams.WRAP_CONTENT));
+    titlesWrapper.addView(prTextView);
 
-        // Set AdChoices View（FANの広告オプトアウトへの導線です）
-        AdChoicesView adChoicesView = new AdChoicesView(MainActivity.this, nativeAd, true);
-        adChoiceContainer.addView(adChoicesView);
+    // 本文をセット
+    TextView nativeAdBody = new TextView(context);
+    nativeAdBody.setLayoutParams(new LinearLayout.LayoutParams(
+            LinearLayout.LayoutParams.MATCH_PARENT,
+            Utilities.convertDpToPixel(context, 24)));
+    nativeAdBody.setTextSize(8);
+    nativeAdBody.setTextColor(Color.rgb(218, 218, 218));
+    nativeAdBody.setPadding(
+            0,
+            Utilities.convertDpToPixel(context, 6),
+            0,
+            Utilities.convertDpToPixel(context, 6));
+    Utilities.setOneLineAndEllipsisForTextView(nativeAdBody);
+    nativeAdFrame.addView(nativeAdBody);
+    String description = nativeAd.getAdBody();
+    nativeAdBody.setText(description);
 
-        // クリック領域の指定。詳細はリファレンスのregisterViewForInteractionを参照。
-        // https://developers.facebook.com/docs/reference/android/current/class/NativeAd/
-        nativeAd.registerViewForInteraction(layout.findViewById(R.id.native_ad_container));
+    // 画像または動画のViewを設定
+    FrameLayout nativeAdImage = new FrameLayout(context);
+    nativeAdImage.setLayoutParams(new FrameLayout.LayoutParams(
+            Utilities.convertDpToPixel(context, 300),
+            Utilities.convertDpToPixel(context, 156)));
+    nativeAdFrame.addView(nativeAdImage);
+    MediaView mediaView = new MediaView(context);
+    // 動画/静止画兼用のとき
+    mediaView.setLayoutParams(new ViewGroup.LayoutParams(
+            ViewGroup.LayoutParams.MATCH_PARENT,
+            ViewGroup.LayoutParams.MATCH_PARENT));
+    mediaView.setNativeAd(nativeAd);
+    nativeAdImage.addView(mediaView, new LinearLayout.LayoutParams(
+            ViewGroup.LayoutParams.MATCH_PARENT,
+            Utilities.convertDpToPixel(context, 157)));
 
-        // ViewのADGクラスインスタンスへのセット（ローテーション時等の破棄制御並びに表示のため）
-        adg.addMediationNativeAdView(container);
+    // Bottomの設定
+    LinearLayout bottomWrapper = new LinearLayout(context);
+    bottomWrapper.setLayoutParams(new LinearLayout.LayoutParams(
+            LinearLayout.LayoutParams.MATCH_PARENT,
+            LinearLayout.LayoutParams.MATCH_PARENT));
+    bottomWrapper.setOrientation(LinearLayout.HORIZONTAL);
+    nativeAdFrame.addView(bottomWrapper);
+
+    LinearLayout bottomLeftWrapper = new LinearLayout(context);
+    bottomLeftWrapper.setLayoutParams(new LinearLayout.LayoutParams(
+            LinearLayout.LayoutParams.MATCH_PARENT,
+            LinearLayout.LayoutParams.MATCH_PARENT,
+            1.0f));
+    bottomLeftWrapper.setGravity(Gravity.CENTER_VERTICAL | Gravity.LEFT);
+    bottomWrapper.addView(bottomLeftWrapper);
+
+    LinearLayout bottomRightWrapper = new LinearLayout(context);
+    bottomRightWrapper.setLayoutParams(new LinearLayout.LayoutParams(
+            LinearLayout.LayoutParams.MATCH_PARENT,
+            LinearLayout.LayoutParams.MATCH_PARENT,
+            1.0f));
+    bottomRightWrapper.setGravity(Gravity.CENTER_VERTICAL | Gravity.RIGHT);
+    bottomWrapper.addView(bottomRightWrapper);
+
+    // ソーシャルコンテキストの設定
+    TextView nativeSocialContext = new TextView(context);
+    nativeSocialContext.setTextColor(Color.rgb(218, 218, 218));
+    nativeSocialContext.setWidth(Utilities.convertDpToPixel(context, 130));
+    nativeSocialContext.setTextSize(8);
+    Utilities.setOneLineAndEllipsisForTextView(nativeSocialContext);
+    //〇〇人が利用中ですorドメインが表示される
+    nativeSocialContext.setText(
+            nativeAd.getAdSocialContext() != null ? nativeAd.getAdSocialContext() : "");
+    bottomLeftWrapper.addView(nativeSocialContext);
+
+    // ボタンの設定
+    LinearLayout nativeAdButtonArea = new LinearLayout(context);
+    nativeAdButtonArea.setLayoutParams(new LinearLayout.LayoutParams(
+            LinearLayout.LayoutParams.MATCH_PARENT,
+            LinearLayout.LayoutParams.MATCH_PARENT));
+    nativeAdButtonArea.setGravity(Gravity.CENTER);
+
+    TextView nativeAdButton = new TextView(context);
+    nativeAdButton.setLayoutParams(new LinearLayout.LayoutParams(
+            Utilities.convertDpToPixel(context, 130),
+            Utilities.convertDpToPixel(context, 25)));
+    nativeAdButton.setTextColor(Color.rgb(11, 144, 255));
+    nativeAdButton.setTextSize(12);
+    nativeAdButton.setBackgroundColor(Color.WHITE);
+    nativeAdButton.setGravity(Gravity.CENTER);
+
+    // ボタンにborderや角丸を設定
+    GradientDrawable borders = new GradientDrawable();
+    borders.setColor(Color.WHITE);
+    borders.setCornerRadius(10);
+    borders.setStroke(3, Color.rgb(11, 144, 255));
+    // setBackgroundDrawableはDeprecatedですが、古いバージョンの端末サポートのため使用しています
+    nativeAdButton.setBackgroundDrawable(borders);
+    Utilities.setOneLineAndEllipsisForTextView(nativeAdButton);
+    nativeAdButton.setText(nativeAd.getAdCallToAction());
+    nativeAdButtonArea.addView(nativeAdButton);
+    bottomRightWrapper.addView(nativeAdButtonArea);
+
+    // AdChoiceの設定
+    LinearLayout adChoiceContainer = new LinearLayout(context);
+    adChoiceContainer.setGravity(Gravity.RIGHT | Gravity.TOP);
+    nativeAdImage.addView(adChoiceContainer, new ViewGroup.LayoutParams(
+            LinearLayout.LayoutParams.MATCH_PARENT,
+            LinearLayout.LayoutParams.MATCH_PARENT));
+    AdChoicesView adChoicesView = new AdChoicesView(context, nativeAd, true);
+    adChoiceContainer.addView(adChoicesView);
+    nativeAd.registerViewForInteraction(nativeAdImage);
+
+    return layout;
+}
+```
+
+Utilities.java
+```
+import android.content.Context;
+import android.text.TextUtils;
+import android.widget.TextView;
+
+public class Utilities {
+    /**
+     * DPをピクセルに変換
+     *
+     * @param context Context
+     * @param dp      dp
+     * @return pixel
+     */
+    public static int convertDpToPixel(Context context, int dp) {
+        // density (比率)を取得する
+        float density = context.getResources().getDisplayMetrics().density;
+
+        // 50 dp を pixel に変換する ( dp × density + 0.5f（四捨五入) )
+        int px = (int) (dp * density + 0.5f);
+        return px;
+    }
+
+    /**
+     * TextViewの末尾に...を設置
+     *
+     * @param tv TextView
+     */
+    public static void setOneLineAndEllipsisForTextView(TextView tv) {
+        tv.setHorizontallyScrolling(true);
+        tv.setLines(1);
+        tv.setEllipsize(TextUtils.TruncateAt.END);
     }
 }
 ```
@@ -769,5 +806,5 @@ public void onReceiveAd(Object mediationNativeAd) {
 - FacebookAudienceNetwork 実装ガイドライン
 	- [https://developers.facebook.com/docs/audience-network/guidelines/native-ads?locale=ja_JP](https://developers.facebook.com/docs/audience-network/guidelines/native-ads?locale=ja_JP)
 - FacebookAudiecneNetwork NativeAd実装サンプル
-	- 公式ページからSDKをダウンロードし、AudienceNetwork/samples/NativeAdSample
+	- 公式ページからSDKをダウンロードし、AudienceNetwork/samples/NativeAdSampleを参照してください
 	- [https://developers.facebook.com/docs/android/downloads](https://developers.facebook.com/docs/android/downloads)
