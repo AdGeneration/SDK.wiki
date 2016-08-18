@@ -2,7 +2,7 @@
 AMP対応WebページでAd Generationの広告を表示したい場合は以下のようにamp-adタグを使用してください。
 
 ```
-<amp-ad width=300 height=50
+<amp-ad width=320 height=50
   type="adgeneration"
   data-id="広告枠ID">
 </amp-ad>
@@ -16,7 +16,7 @@ Ad Generationは以下のパラメータを使用できます。
 
 | パラメータ | 名前 | 例 | 備考 |
 |----|----|----|----|
-| width ＊ | 幅 | 300 | 広告枠の幅を指定します |
+| width ＊ | 幅 | 320 | 広告枠の幅を指定します |
 | height ＊ | 高さ | 50 | 広告枠の幅を指定します |
 | type ＊ | 広告タイプ | "adgeneration" | 広告を識別するために"adgeneration"と指定してください。 |
 | data-id ＊ | 広告枠ID | "12345" | 管理画面で発行されたIDを使用してください |
