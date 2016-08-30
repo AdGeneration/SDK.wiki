@@ -5,9 +5,9 @@ https://ja.monaca.io/
 ## 対応開発環境
 
 - Cordovaバージョン
-  - CLIバージョン：5.2.0
-  - iOSプラットフォーム：3.9.1
-  - Androidプラットフォーム：4.1.1 
+  - CLIバージョン6.2.0
+  - iOSプラットフォーム4.2.0
+  - Androidプラットフォーム5.1.1
 
 ## 対応動作機種
 - iOS 8以上
@@ -110,11 +110,14 @@ function makeADGLink(arr){
 下記が記述例となります。（広告枠IDはこのままではなく実際のものに変えてください。）
 
 ```
-<div id="adg_1"></div>
-<script type="text/javascript" src="js/AdGeneration.js"></script>
-<script type="text/javascript">
-  ons.ready(function() {
-    makeADGTag(10722,'adg_1');
-  });
-</script>
+ <!-- headタグ内に記述 -->
+ <script type="text/javascript" src="js/AdGeneration.js"></script>
+ <script type="text/javascript">
+   ons.ready(function() {
+     makeADGTag(10722,'adg_1');
+   });
+ </script>
+ <!-- headタグ内に記述ここまで -->
+ 
+ <div id="adg_1"></div> <!-- 任意の箇所に設置 -->
 ```
