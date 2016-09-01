@@ -46,7 +46,7 @@ Amazon Mobile Adsはターゲティングによる配信を行っています。
 - 横300 x 縦250
 	- Amazon：36893
 	- Amazon + Zucks：36879
-	- Amazon + FAN：36895
+	- Amazon + FAN：40882
 	- Amazon + FAN + Zucks：36898
 
 テスト広告の表示に使用するAdGenrationの広告枠IDです。  
@@ -106,7 +106,7 @@ Proguard適用後の広告表示についても必ずご確認ください。
 	- Amazon + FAN + Zucks：36900
 - 横300 x 縦250
 	- Amazon：36894
-	- Amazon + FAN：36896
+	- Amazon + FAN：40881
 	- Amazon + Zucks：36880
 	- Amazon + FAN + Zucks：36899
 
