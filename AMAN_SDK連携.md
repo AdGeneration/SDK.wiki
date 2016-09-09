@@ -5,8 +5,8 @@
 
 ## SDKの追加
 
-以下からダウンロードしてください。  
-[Amazon SDK ダウンロード](https://s3-ap-northeast-1.amazonaws.com/ad-generation-adg/files/sdk/aman_current_sdk.zip)
+SDKに関しては個別でお渡しいたします。  
+サポートまでお問い合わせください。
 
 ## Amazon Mobile Ads 詳細
 
