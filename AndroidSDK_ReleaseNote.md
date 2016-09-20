@@ -1,6 +1,9 @@
 ADG AndroidSDK ReleaseNote
 
 ### 対応内容
+* ver 2.4.1リリース（2016/9/20）
+  * テストモード時のログ拡充
+
 * ver 2.4.0リリース（2016/7/14）
   * テストモード時のFAN / AppVador / FIVEのログを追加
   * Yahoo Display AdNetworkの連携部分の削除
