@@ -1,0 +1,429 @@
+## ADGManagerViewController
+UIViewController  
+└ ADGManagerViewController
+
+### Properties
+
+#### locationid
+```objective-c
+@property (nonatomic, strong) NSString *locationid
+```
+広告枠IDを取得・設定します。
+
+---
+#### delegate
+```objective-c
+@property (nonatomic, assign) id delegate
+```
+デリゲートのインスタンスを取得・設定します。
+
+---
+#### rootViewController
+```objective-c
+@property (nonatomic, assign) UIViewController *rootViewController
+```
+画面上の一番基底となるViewControllerを取得・設定します。
+
+---
+#### usePartsResponse
+```objective-c
+@property (nonatomic, assign) BOOL usePartsResponse
+```
+RTBのようにHTMLタグの広告とネイティブ広告(`ADGNativeAd`のAPIで各項目が取得できる)の両方取得できる場合、どちらを優先するかを指定します。  
+YES:ネイティブ広告を優先する NO:HTMLタグ広告を優先する
+
+### Methods
+
+#### initWithAdParams:adView:
+```objective-c
+- (id)initWithAdParams:(NSDictionary *)params adView:(UIView *)parentView
+```
+イニシャライザ  
+
+**Parameters**  
+- *params*  
+  初期化パラメータ  
+- *parentView*  
+  広告表示するView  
+
+**Return**  
+ADGManagerViewControllerのインスタンス
+
+---
+#### setAdType:
+```objective-c
+- (void)setAdType:(ADGAdType)type
+```
+広告種別を指定します。  
+**Parameters**  
+- *type*  
+  広告種別
+
+---
+#### setAdOrigin:
+```objective-c
+- (void)setAdOrigin:(CGPoint)origin
+```
+広告の表示位置を設定します。  
+**Parameters**  
+- *origin*  
+  広告表示位置
+
+---
+#### setAdScale:
+```objective-c
+- (void)setAdScale:(float)scale
+```
+広告の拡大縮小を設定します。
+
+**Parameters**  
+- *scale*  
+  倍率の値  
+
+---
+#### setFrame:
+```objective-c
+- (void)setFrame:(CGRect)rect
+```
+広告のサイズを設定します。  
+**Parameters**  
+- *rect*  
+  広告サイズ
+
+---
+#### setBackGround:opaque:
+```objective-c
+- (void)setBackGround:(UIColor *)color opaque:(BOOL)opaque
+```
+広告の背景色を設定します。  
+**Parameters**  
+- *color*  
+  色
+- *opaque*
+  不透明
+
+---
+#### setEnableTestMode:
+```objective-c
+- (void)setEnableTestMode:(BOOL)isTest
+```
+テストモードを有効にします。  
+テストモードのままリリースしないようご注意ください。  
+配信する広告にっては収益の発生がない場合があります。  
+**Parameters**  
+- *isTest*  
+  有効の場合はYES  
+
+---
+#### setFillerRetry:
+```objective-c
+- (void)setFillerRetry:(BOOL)retry;
+```
+表示した広告がフィラー（白板）だった場合に自動リトライを行うかどうかを設定します。  
+**Parameters** 　
+- *retry*  
+  自動:YES 手動:NO
+
+NOを指定した場合、HTMLタグによる広告配信の場合において自動リトライが行われなくなります。  
+`ADGManagerViewControllerFailedToReceiveAd:`で`kADGErrorCodeReceivedFiller`を受け取るようになるので、リトライ処理を実装してください。  
+また、HTMLタグ以外の他社アドネットワークSDKとのメディエーション連携により配信される広告などの場合は、この設定に関係なく`kADGErrorCodeCommunicationError`を受け取りますので、同様にリトライ処理を実装してください。  
+
+---
+#### setPreLoad:
+```objective-c
+- (void)setPreLoad:(BOOL)preLoad
+```
+広告のプレロードを設定すると、広告の切り替えのタイミングより前にロードしておくことで、
+瞬時に広告の切り替えが行われるようにします。  
+
+**Parameters**  
+- *preLoad*  
+  有効にする場合はYES  
+
+---
+#### loadRequest
+```objective-c
+- (void)loadRequest
+```
+広告のロードを開始します。
+
+---
+#### pauseRefresh
+```objective-c
+- (void)pauseRefresh
+```
+広告のローテーションを停止します。
+
+---
+#### resumeRefresh
+```objective-c
+- (void)resumeRefresh
+```
+広告のローテーションを再開します。
+
+---
+#### delegateViewManagement:nativeAd:
+```objective-c
+- (void)delegateViewManagement:(UIView *)view nativeAd:(id)nativeAd
+```
+ネイティブ広告時に、ネイティブ広告のViewと、ネイティブのインスタンスを設定します。  
+ネイティブ広告のクリックやローテーションの制御に必要となります。  
+
+**Parameters**  
+- *view*  
+  ネイティブ広告のView  
+- *nativeAd*  
+  ネイティブ広告のインスタンス  
+
+## ADGManagerViewControllerDelegate
+
+### Method
+
+#### ADGManagerViewControllerReceiveAd:
+```objective-c
+- (void)ADGManagerViewControllerReceiveAd:(ADGManagerViewController *)adgManagerViewController;
+```objective-c
+広告の取得に成功した場合に呼び出されます。
+
+**Parameters**  
+- *adgManagerViewController*  
+  ADGManagerViewControllerのインスタンス
+
+---
+#### ADGManagerViewControllerReceiveAd:mediationNativeAd:
+```objective-c
+- (void)ADGManagerViewControllerReceiveAd:(ADGManagerViewController *)adgManagerViewController
+                        mediationNativeAd:(id)mediationNativeAd;
+```
+HTMLタグではない項目ごとに取得可能なネイティブ広告の取得に成功した場合に呼び出されます。  
+
+**Parameters**  
+- *adgManagerViewController*  
+  ADGManagerViewControllerのインスタンス
+- *mediationNativeAd*  
+  ネイティブ広告のインスタンス
+
+---
+#### ADGManagerViewControllerFailedToReceiveAd:code
+```objective-c
+- (void)ADGManagerViewControllerFailedToReceiveAd:(ADGManagerViewController *)adgManagerViewController
+                                             code:(kADGErrorCode)code;
+```
+広告の取得に失敗した場合に呼び出されます。
+
+**Parameters**  
+- *adgManagerViewController*  
+  ADGManagerViewControllerのインスタンス
+- *code*  
+  エラーコード
+
+---
+#### ADGManagerViewControllerOpenUrl:
+```objective-c
+- (void)ADGManagerViewControllerOpenUrl:(ADGManagerViewController *)adgManagerViewController;
+```
+広告タップ時に呼び出されます。
+
+**Parameters**  
+- *adgManagerViewController*  
+  ADGManagerViewControllerのインスタンス
+
+## ADGInterstitial
+NSObject  
+└ ADGInterstitial
+
+### Properties
+
+#### delegate
+```objective-c
+@property (nonatomic, assign) id delegate
+```
+デリゲートのインスタンスを取得・設定します。
+
+---
+#### rootViewController
+```objective-c
+@property (nonatomic, assign, setter=setRootViewController:) UIViewController *rootViewController
+```
+### Methods
+
+#### setLocationId:
+```objective-c
+- (void)setLocationId:(NSString *)locationId
+```
+広告枠IDを設定します。  
+**Parameters**  
+- *locationId*  
+  広告枠ID  
+
+---
+#### setSpan:
+```objective-c
+- (void)setSpan:(int)span
+```
+広告のリロード間隔を設定します。  
+**Parameters**  
+- *span*  
+  表示回数  
+
+例えば`span`に"2"を指定した場合、3回に1回広告のロードが行われます。
+
+---
+#### setSpan:isPercentage:
+```objective-c
+- (void)setSpan:(int)span isPercentage:(BOOL)isPercentage
+```
+広告のリロード間隔を設定します。  
+**Parameters**  
+- *span*  
+  表示確率  
+- *isPercentage*  
+  パーセンテージで*span*を指定する場合はYES
+
+例えば`span`に"50"、`isPercentage`に"YES"を指定した場合、50%の確率で広告のロードが行われます。
+
+---
+#### setBackgroundType:
+```objective-c
+- (void)setBackgroundType:(int)designType
+```
+背景タイプを設定します。  
+**Parameters**  
+- *designType*  
+  背景のデザインタイプ  
+
+---
+#### setCloseButtonType:
+```objective-c
+- (void)setCloseButtonType:(int)designType
+```
+閉じるボタンのタイプを設定します。  
+**Parameters**  
+- *designType*  
+  閉じるボタンのデザインタイプ  
+
+---
+#### setPreventAccidentClick:
+```objective-c
+- (void)setPreventAccidentClick:(BOOL)preventAccidentClick
+```
+誤タップの防止のための、確認アラートを表示します。
+
+---
+#### setEnableTestMode:
+```objective-c
+- (void)setEnableTestMode:(BOOL)isTest
+```
+テストモードを有効にします。  
+テストモードのままリリースしないようご注意ください。  
+配信する広告にっては収益の発生がない場合があります。  
+**Parameters**  
+- *isTest*  
+  有効の場合はYES  
+
+---
+#### preload
+```objective-c
+- (void)preload
+```
+広告のロードを開始します。
+
+---
+#### show
+```objective-c
+- (BOOL)show
+```
+広告の表示を行います。  
+**Return**  
+表示が行われた場合はYES、行われなかった場合はNOを返します
+
+---
+#### dismiss
+```objective-c
+- (void)dismiss
+```
+広告表示をキャンセルします。  
+
+## ADGInterstitialDelegate
+
+### Methods
+
+#### ADGInterstitialClose
+```objective-c
+- (void)ADGInterstitialClose
+```
+インタースティシャル広告を閉じた際に呼び出されます。
+
+## ADGNativeAd
+NSObject  
+└ ADGNativeAd
+
+### Properties
+
+#### title
+```objective-c
+@property (nonatomic, strong, readonly) ADGTitle *title
+```
+タイトルを取得します。
+
+---
+#### mainImage
+```objective-c
+@property (nonatomic, strong, readonly) ADGImage *mainImage
+```
+メインイメージを取得します。
+
+---
+#### iconImage
+```objective-c
+@property (nonatomic, strong, readonly) ADGImage *iconImage
+```
+アイコンイメージを取得します。
+
+---
+#### sponsored
+```objective-c
+@property (nonatomic, strong, readonly) ADGData *sponsored
+```
+スポンサーの情報を取得します。
+
+---
+#### desc
+```objective-c
+@property (nonatomic, strong, readonly) ADGData *desc
+```
+本文を取得します。
+
+---
+#### ctatext
+```objective-c
+@property (nonatomic, strong, readonly) ADGData *ctatext;
+```
+CTA(Call To Action)のテキストを取得します。ボタンのキャプションなどに使用します。
+
+### Methods
+#### setTapEvent:
+```objective-c
+- (void)setTapEvent:(UIView *)view;
+```
+タップイベントを設定します。  
+**Parameters**  
+- *view*  
+  タップイベントを設定するView  
+
+## ADGAdType
+広告サイズ
+- kADG_AdType_Sp……320x50
+- kADG_AdType_Large……320×100
+- kADG_AdType_Rect……300×200
+- kADG_AdType_Tablet……728x90
+- kADG_AdType_Free……フリーサイズ
+
+## kADGErrorCode
+エラーコード
+- kADGErrorCodeUnknown……不明なエラーが発生しました。
+- kADGErrorCodeCommunicationError……サーバ間通信でエラーが発生しました。
+- kADGErrorCodeReceivedFiller……白板検知されました。
+- kADGErrorCodeNoAd……接続先アドネットワーク全て広告在庫切れが返却されました。
+- kADGErrorCodeNeedConnection……ネットワーク接続が不通です。
+- kADGErrorCodeExceedLimit……エラー回数が上限に達しました。

@@ -136,7 +136,7 @@ adg.setAdFrameSize(AdFrameSize.FREE.setSize(320, 50));
 Proguard適用後の広告表示についても必ずご確認ください。
 
 ```
--keepclasseswithmembers class com.facebook.ads.** { *; }
+-keep class com.facebook.ads.** { *;}
 ```
 
 ### 無効なプロパティ

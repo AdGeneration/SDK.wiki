@@ -1,0 +1,513 @@
+## ADG
+FrameLayout  
+└ ADG
+
+### Constructors
+#### ADG(Context ct)
+```java
+public ADG(Context ct)
+```
+コンストラクタ
+
+**Parameters**  
+- *ct*  
+  広告を表示する画面のActivity  
+
+### Methods
+#### getLocationId()
+```java
+public String getLocationId()
+```
+広告枠IDを取得します。
+
+---
+#### setLocationId()
+```java
+public void setLocationId(String locationId)
+```
+広告枠IDを設定します。  
+**Parameters**  
+- *locationId*  
+  広告枠ID  
+
+---
+#### isEnableTestMode()
+```java
+public boolean isEnableTestMode()
+```
+テストモードかどうかを取得します。  
+**Return**  
+テストモードの状態
+
+---
+#### setEnableTestMode(boolean enableTestMode)
+```java
+public void setEnableTestMode(boolean enableTestMode)
+```
+テストモードを有効にします。  
+テストモードのままリリースしないようご注意ください。  
+配信する広告にっては収益の発生がない場合があります。  
+**Parameters**  
+- *enableTestMode*  
+  有効にする場合はtrue
+
+---
+#### getAdListener()
+```java
+public ADGListener getAdListener()
+```
+Listenerを取得します。  
+**Return**  
+ADGListener
+
+---
+#### setAdListener(ADGListener listener)
+```java
+public void setAdListener(ADGListener listener)
+```
+Listenerを設定します。  
+**Parameters**  
+- *listener*  
+  ADGListener
+
+---
+#### setAdBackGroundColor(int color)
+```java
+public void setAdBackGroundColor(int color)
+```
+背景色を指定します。  
+**Parameters**  
+- *color*  
+  Colorクラスの定数
+
+---
+#### setPreLoad(boolean preLoad)
+```java
+public void setPreLoad(boolean preLoad)
+```
+広告のプレロードを設定すると、広告の切り替えのタイミングより前にロードしておくことで、
+瞬時に広告の切り替えが行われるようにします。  
+**Parameters**  
+- *preLoad*  
+  有効にする場合はtrue
+
+
+---
+#### setAdFrameSize(AdFrameSize adFrameSize)
+```java
+public void setAdFrameSize(AdFrameSize adFrameSize)
+```
+広告のサイズを指定します。  
+**Parameters**  
+- *adFrameSize*  
+  広告枠サイズ  
+
+
+AdFrameSizeの定数(SP/TABLET/LARGE/RECT)のいずれかを指定頂けます。  
+管理画面で設定した広告枠の設定に合わせてご選択下さい。
+```java
+adg.setAdFrameSize(AdFrameSize.SP);
+```
+
+FREEを指定することで上記以外のサイズにすることも可能です。  
+その場合はサイズ指定(横幅,縦幅)が必要となります。
+```java
+adg.setAdFrameSize(AdFrameSize.FREE.setSize(57, 57));
+```
+
+---
+#### setAdScale(double scale)
+```java
+public void setAdScale(double scale)
+```
+広告の表示倍率を指定します。  
+**Parameters**  
+- *scale*  
+  表示倍率
+
+adFrameSizeとセットでご使用ください。  
+adFrameSizeは表示領域、adScaleは広告自体のサイズの指定となります。  
+
+例：横320×縦50の広告を2.0倍に拡大
+```java
+adg.setAdFrameSize(AdFrameSize.FREE.setSize(640, 100));
+adg.setAdScale(2.0);
+```
+
+---
+#### setReloadWithVisibilityChanged(boolean reloadWithVisibilityChanged)
+```java
+public void setReloadWithVisibilityChanged(boolean reloadWithVisibilityChanged)
+```
+アプリ画面が切り替わるタイミングで`stop()`と`start()`を自動で行うかどうかを指定します。  
+**Parameters**  
+- *reloadWithVisibilityChanged*  
+  自動:true 手動:false
+
+これをfalseにした場合は適切なタイミング（通常はonResume/onPause）での`start()`/`pause()`の呼び出しが必須となります。  
+また、ADGインスタンス生成時も`start()`の呼び出しが必要になります。
+
+---
+#### setFillerRetry(boolean retry)
+```java
+public void setFillerRetry(boolean retry)
+```
+バナー広告がフィラー（白板）だった場合に自動でリトライを行うかどうかを指定します。  
+**Parameters** 　
+- *retry*  
+  自動:true 手動:false
+
+falseを指定した場合、HTMLタグによる広告配信の場合において自動リトライが行われなくなります。  
+`onFailedToReceiveAd()`で`RECEIVED_FILLER`を受け取るようになるので、リトライ処理を実装してください。  
+また、HTMLタグ以外の他社アドネットワークSDKとのメディエーション連携により配信される広告などの場合は、この設定に関係なく`COMMUNICATION_ERROR`を受け取りますので、同様にリトライ処理を実装してください。  
+
+---
+#### setUsePartsResponse(boolean usePartsResponse)
+```java
+public void setUsePartsResponse(boolean usePartsResponse)
+```
+RTBのようにHTMLタグの広告とネイティブ広告(`ADGNativeAd`のAPIで各項目が取得できる)の両方取得できる場合、どちらを優先するかを指定します。  
+**Parameters**  
+- *usePartsResponse*  
+  true:ネイティブ広告を優先する false:HTMLタグ広告を優先する
+
+---
+#### start()
+```java
+public void start()
+```
+広告のロードを開始します。
+
+---
+#### stop()
+```java
+public void stop()
+```
+各動作中の処理を停止します。
+
+---
+#### pause()
+```java
+public void pause()
+```
+広告のローテーションを停止します。
+
+## ADGListener
+
+### Constructors
+#### ADGListener()
+```java
+public ADGListener()
+```
+コンストラクタ
+
+### Methods
+
+#### onReceiveAd()
+```java
+abstract public void onReceiveAd()
+```
+広告の取得に成功した場合に呼び出されます。  
+
+---
+#### onReceiveAd(Object mediationNativeAd)
+```java
+public void onReceiveAd(Object mediationNativeAd)
+```
+HTMLタグではない項目ごとに取得可能なネイティブ広告の取得に成功した場合に呼び出されます。  
+**Parameters**  
+- *mediationNativeAd*  
+  ネイティブ広告のインスタンス  
+
+---
+#### onFailedToReceiveAd(ADGErrorCode code)
+```java
+public void onFailedToReceiveAd(ADGErrorCode code)
+```
+広告の取得に失敗した場合に呼び出されます。  
+**Parameters**  
+- *code*  
+  エラーコード
+
+---
+#### onOpenUrl()
+```java
+public void onOpenUrl()
+```
+広告タップ時に呼び出されます。
+
+## ADGInterstitial
+View  
+└ ADGInterstitial
+
+### Constructors
+#### ADGInterstitial(Context ct)
+```java
+public ADGInterstitial(Context ct)
+```
+コンストラクタ  
+**Parameters**  
+- *ct*  
+  広告を表示する画面のActivity  
+
+### Methods
+#### setLocationId(String locationId)
+```java
+public void setLocationId(String locationId)
+```
+広告枠IDを設定します。  
+**Parameters**  
+- *locationId*  
+  広告枠ID  
+
+---
+#### setActivity(Context ct)
+```java
+public void setActivity(Context ct)
+```
+広告を表示する画面のActivityを設定します。  
+**Parameters**  
+- *ct*  
+  広告を表示する画面のActivity  
+
+---
+#### setAdListener(ADGInterstitialListener listener)
+```java
+public void setAdListener(ADGInterstitialListener listener)
+```
+Listenerを設定します。  
+**Parameters**  
+- *listener*  
+  ADGInterstitialListener  
+
+---
+#### setSpan(int span)
+```java
+public void setSpan(int span)
+```
+広告のリロード間隔を設定します。  
+**Parameters**  
+- *span*  
+  表示回数  
+
+例えば`span`に"2"を指定した場合、3回に1回広告のロードが行われます。
+
+---
+#### setSpan(int span, boolean isPercentage)
+```java
+public void setSpan(int span, boolean isPercentage)
+```
+広告のリロード間隔を設定します。  
+**Parameters**  
+- *span*  
+  表示確率  
+- *isPercentage*  
+  パーセンテージで*span*を指定する場合はtrue  
+
+例えば`span`に"50"、`isPercentage`に"YES"を指定した場合、50%の確率で広告のロードが行われます。
+
+---
+#### setBackgroundType(int designType)
+```java
+public void setBackgroundType(int designType)
+```
+背景タイプを設定します。  
+**Parameters**  
+- *designType*  
+  背景のデザインタイプ  
+
+---
+#### setCloseButtonType(int designType)
+```java
+public void setCloseButtonType(int designType)
+```
+閉じるボタンのタイプを設定します。  
+**Parameters**  
+- *designType*  
+  閉じるボタンのデザインタイプ  
+
+---
+#### setEnableTestMode(boolean enableTestMode)
+```java
+public void setEnableTestMode(boolean enableTestMode)
+```
+テストモードを有効にします。  
+テストモードのままリリースしないようご注意ください。  
+配信する広告にっては収益の発生がない場合があります。  
+**Parameters**  
+- *enableTestMode*  
+  有効の場合はtrue  
+
+---
+#### preload()
+```java
+public void preload()
+```
+広告のロードを開始します。
+
+---
+#### show()
+```java
+public boolean show()
+```
+広告の表示を行います。  
+**Return**  
+表示が行われた場合はtrue、行われなかった場合はfalseを返します
+
+---
+#### dismiss()
+```java
+public void dismiss()
+```
+広告表示をキャンセルします。
+
+---
+#### setPreventAccidentalClick(boolean prevent)
+```java
+public void setPreventAccidentalClick(boolean prevent)
+```
+誤タップの防止のための、確認アラートを表示します。  
+**Parameters**  
+- *prevent*  
+  有効の場合はtrue  
+
+## ADGInterstitialListener
+ADGListener  
+└ ADGInterstitialListener
+
+### Methods
+#### onCloseInterstitial
+```java
+abstract public void onCloseInterstitial()
+```
+インタースティシャル広告を閉じた際に呼び出されます。
+
+
+## ADGNativeAd
+Object  
+└ ADGNativeAd
+
+### Constructors
+
+#### ADGNativeAd(JSONObject json)
+```java
+public ADGNativeAd(JSONObject json)
+```
+コンストラクタ  
+**Parameters**  
+- *json*  
+  弊社仕様のJSONオブジェクト  
+
+---
+#### getTitle()
+```java
+  public ADGTitle getTitle()
+```
+タイトルを取得します。  
+**Return**  
+タイトル
+
+---
+#### getMainImage()
+```java
+public ADGImage getMainImage()
+```
+メインイメージを取得します。  
+**Return**  
+メインイメージ
+
+---
+#### getIconImage
+```java
+public ADGImage getIconImage()
+```      
+アイコンイメージを取得します。  
+**Return**  
+アイコンイメージ
+
+---
+#### getSponsored
+```java
+public ADGData getSponsored()
+```
+スポンサーの情報を取得します。  
+**Return**  
+スポンサー情報
+
+---
+#### getDesc()
+```java
+public ADGData getDesc()
+```
+本文を取得します。  
+**Return**  
+本文
+
+---
+#### getCtatext()
+```java
+public ADGData getCtatext()
+```
+CTA(Call To Action)のテキストを取得します。ボタンのキャプションなどに使用します。  
+**Return**  
+CTA
+
+---
+#### setClickEvent(View v)
+```java
+public void setClickEvent(View v)
+```
+クリックイベントを設定します。  
+**Parameters**  
+- *v*  
+  クリックイベントを設定するView  
+
+## AdFrameSize
+広告サイズ
+- SP (320×50)
+- TABLET (728×90)
+- LARGE (320×100)
+- RECT (300×250)
+- FREE
+
+### Methods
+#### getWidth()
+```java
+public int getWidth()
+```
+幅を取得します。  
+**Return**  
+幅
+
+---
+#### getHeight()
+```java
+public int getHeight()
+```
+高さを取得します。  
+**Return**  
+高さ
+
+---
+#### setSize(int width, int height)
+```java
+public AdFrameSize setSize(int width, int height)
+```
+広告サイズを設定します。FREEの場合のみ有効です。  
+**Parameters**  
+- *width*  
+  幅
+- *height*
+  高さ  
+
+**Return**  
+AdFrameSize
+
+## ADGErrorCode
+エラーコード  
+- UNKNOWN……不明なエラーが発生しました。
+- COMMUNICATION_ERROR……サーバー間通信でエラーが発生しました。
+- RECEIVED_FILLER……白板検知されました。
+- NO_AD……接続先アドネットワーク全て広告在庫切れが返却されました。
+- NEED_CONNECTION……ネットワーク接続が不通です。
+- EXCEED_LIMIT……エラー回数が上限に達しました。
