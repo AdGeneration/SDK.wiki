@@ -182,7 +182,7 @@ NOを指定した場合、HTMLタグによる広告配信の場合において�
 #### ADGManagerViewControllerReceiveAd:
 ```objective-c
 - (void)ADGManagerViewControllerReceiveAd:(ADGManagerViewController *)adgManagerViewController;
-```objective-c
+```
 広告の取得に成功した場合に呼び出されます。
 
 **Parameters**  
