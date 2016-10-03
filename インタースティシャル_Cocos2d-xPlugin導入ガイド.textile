@@ -125,7 +125,7 @@ adidには枠IDが、msgにはイベント内容が格納されます。
 
 * ADGReceiveAd：広告受信時
 * ADGFailedToReceiveAd：広告受信失敗時
-* ADGInterstitialClose；インタースティシャル広告を閉じたとき（表示されなかったとき）
+* ADGCloseInterstitial；インタースティシャル広告を閉じたとき（表示されなかったとき）
 * ADGOpenUrl：広告タップでのURL遷移時
 * ADGNeedConnection：不通の検知時
 
@@ -271,7 +271,7 @@ extern "C" {
 
 * ADGReceiveAd：広告受信時
 * ADGFailedToReceiveAd：広告受信失敗時
-* ADGCloseInterstitial；インタースティシャル広告を閉じたとき（表示されなかったとき）
+* ADGInterstitialClose；インタースティシャル広告を閉じたとき（表示されなかったとき）
 
 h3. iOSとAndroidの併用例
 
