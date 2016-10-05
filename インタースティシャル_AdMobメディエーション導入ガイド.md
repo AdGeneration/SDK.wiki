@@ -24,11 +24,6 @@ libsディレクトリに下記のファイルをコピーする。（libsディ
 
 以下の設定をAndroidManifest.xmlに追加します。
 
-#### Activityの設定
-
-    <activity android:name="com.socdm.d.adgeneration.ADGClickWebView"
-              android:configChanges="orientation|keyboardHidden" />
-
 #### permissionの設定
 
 AdMobバナー広告の導入時点で設定済の場合は追加不要です。

@@ -10,7 +10,7 @@ AMP対応WebページでAd Generationの広告を表示したい場合は以下�
 
 ### パラメータについて
 
-amp-adタグの仕様については[公式ドキュメント](https://github.com/ampproject/amphtml/blob/master/builtins/amp-ad.md)をご覧ください。
+amp-adタグの仕様については[公式ドキュメント](https://github.com/ampproject/amphtml/blob/master/extensions/amp-ad/amp-ad.md)をご覧ください。
 
 Ad Generationは以下のパラメータを使用できます。
 

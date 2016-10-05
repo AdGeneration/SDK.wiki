@@ -159,14 +159,7 @@ APP/proj.android/jniフォルダのAndroid.mkのLOCAL_SRC_FILES :=に以下を�
 
 h4. AndroidManifestの変更
 
-APP/proj.androidフォルダのAndroidManifest.xmlにacitivityを定義する。
-
-<pre>
-<activity android:name="com.socdm.d.adgeneration.ADGClickWebView"
-          android:configChanges="orientation|keyboardHidden" />
-</pre>
-
-権限の追加も行う。
+APP/proj.androidフォルダのAndroidManifest.xmlで権限の追加を行う。
 
 <pre>
 <uses-permission android:name="android.permission.ACCESS_NETWORK_STATE" />

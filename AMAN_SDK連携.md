@@ -1,19 +1,17 @@
 ## SDK連携にあたっての共通作業
+
 アドネットワークのSDKと連携するための注意事項や共通して行って頂く必要がある作業がございます。各アドネットワークのSDKを導入する前に以下をご確認ください。
 
 [アドネットワークのSDKと連携する際の注意事項及び共通手順](./アドネットワークのSDKと連携する際の注意事項及び共通手順)
 
-## SDKの追加
+## SDKのダウンロード
 
-SDKに関しては個別でお渡しいたします。  
-サポートまでお問い合わせください。
+以下のURLからダウンロードしてください。  
+https://s3-ap-northeast-1.amazonaws.com/ad-generation-adg/files/sdk/amazonmobilead_2.4.1.1.zip
 
-## Amazon Mobile Ads 詳細
-
-### テストについて
-
-Amazon Mobile Adsはターゲティングによる配信を行っています。広告が表示されないケースがございます。  
-広告の表示確認にはテストモードをご利用ください。
+＊ 注意  
+Amazon以外のSDK連携を併用して実装する場合（Facebook広告とAmazon広告など）、
+ADG.framework並びにADG.jarは本URLからダウンロードしたものをお使いください。
 
 ## iOS
 
@@ -21,7 +19,16 @@ Amazon Mobile Adsはターゲティングによる配信を行っています。
 
 - 7.0〜
 
-### 必要なframework
+### 1. SDKの追加
+
+ADG.framework、ADGAmazonAd.framework、AmazonAd.frameworkをXcodeのプロジェクトナビゲータにドラッグ＆ドロップします。  
+"Copy items if needed"にチェックがついていることを確認して、Finishを押します。
+
+### 2. その他frameworkの追加
+
+Xcodeのプロジェクトナビゲータからプロジェクトファイルを選択し、
+"TARGETS" > アプリケーションスキーマ > "General"タブ > "Linked Frameworks and Libraries"
+の+ボタンから、各SDKが使用するframeworkの追加をしてください。
 
 - AdSupport.framework
 - CoreLocation.framework
@@ -69,7 +76,13 @@ Amazon Mobile Adsはターゲティングによる配信を行っています。
 
 - 4.0.0〜
 
-### 必要なpermission
+### 1. SDKの追加
+
+ADG-x.x.x.jar及びamazon-ads-x.x.x.x.jarをAndroid Studioのプロジェクトツールウィンドウ（Projectビュー）のlibsディレクトリにコピー&ペーストしてください。
+
+### 2. permissionの追加
+
+AndroidManifest.xmlに以下を追加してください。
 
 ```
 <uses-permission android:name = "android.permission.INTERNET" />
@@ -77,13 +90,15 @@ Amazon Mobile Adsはターゲティングによる配信を行っています。
 <uses-permission android:name = "android.permission.ACCESS_WIFI_STATE" />
 ```
 
-### 必要なActivity
+### 3. Activityの追加
+
+AndroidManifest.xmlに以下を追加してください。
 
 ```
 <activity android:name = "com.amazon.device.ads.AdActivity" android:configChanges = "keyboardHidden|orientation|screenSize"/>
 ```
 
-### Proguard設定
+### 4. Proguard設定
 
 Proguard適用後の広告表示についても必ずご確認ください。
 
@@ -95,7 +110,6 @@ Proguard適用後の広告表示についても必ずご確認ください。
 ### 無効なプロパティ
 
 - adScale
-
 
 ### テスト用ID
 
@@ -122,3 +136,10 @@ Proguard適用後の広告表示についても必ずご確認ください。
 // startより前にsetEnableTestModeでtrueを設定する
 adg.setEnableTestMode(true);
 ```
+
+## Amazon Mobile Ads 詳細
+
+### テストについて
+
+Amazon Mobile Adsはターゲティングによる配信を行っています。広告が表示されないケースがございます。  
+広告の表示確認にはテストモードをご利用ください。
