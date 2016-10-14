@@ -39,6 +39,17 @@ Xcodeのプロジェクトナビゲータからプロジェクトファイルを
 - EventKitUI.framework
 - StoreKit.framework
 
+### 3.Info.plistの設定
+
+- iOS10以降、ユーザーデータにアクセスする場合、その使用目的をInfo.plistに記載する必要があります。（[Apple公式ドキュメント](https://developer.apple.com/library/prerelease/content/documentation/General/Reference/InfoPlistKeyReference/Articles/CocoaKeys.html)）
+- ユーザーデータにアクセスするため設定を行ってください。
+- 使用目的本文は例となりますので、アプリで別の目的で使用する場合等は適宜変更してください。
+
+|key|string|
+|----|----|
+|NSCalendarsUsageDescription<br /> (Privacy - Calendars Usage Description)|インタラクティブな広告制御のために使用します。|
+
+
 ### 無効なプロパティ
 
 - adScale
