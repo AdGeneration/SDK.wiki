@@ -1,45 +1,45 @@
-"最新ReleaseNote":https://github.com/AdGeneration/sdk/wiki/Cocos2d-xPlugin_ReleaseNote
+[最新ReleaseNote](https://github.com/AdGeneration/sdk/wiki/Cocos2d-xPlugin_ReleaseNote)
 
 本マニュアルはcocos2d-xでの開発に必要な環境がインストールされていることを前提としています。
 
 * 動作確認済みCocos2d-xバージョン：3.2/2.2
-* 対象iOSバージョン：6.0〜（iOS9については "iOS9対応":https://github.com/AdGeneration/sdk/wiki/iOSSDK導入ガイド#5ios9対応 をご参照ください）
+* 対象iOSバージョン：6.0〜 （iOS9については [iOS9対応](https://github.com/AdGeneration/sdk/wiki/iOSSDK導入ガイド#5ios9対応) をご参照ください）
 * 対象Androidバージョン：2.2〜
 
-h2. 導入手順
+## 導入手順
 
-h3. SDKダウンロード
+### SDKダウンロード
 
 * 下記URLにてファイルをダウンロードする。
-"https://github.com/AdGeneration/sdk/archive/master.zip":https://github.com/AdGeneration/sdk/archive/master.zip
+[https://github.com/AdGeneration/sdk/archive/master.zip](https://github.com/AdGeneration/sdk/archive/master.zip)
 
-h3. 前提
+### 前提
 
 アプリケーションのプロジェクトフォルダをAPPと略します。
 
-<pre>
+```
 cocos2d-xのルート/projects/アプリ名
-</pre>
+```
 
-h3. iOSSDK設置
+### iOSSDK設置
 
-h4. ファイルの配置
+#### ファイルの配置
 
-SDKのADG_Cocos2dxPlugin/ios/Classesフォルダ内の二つのファイルをAPP/Classesフォルダに移動する。
+SDKのADG_Cocos2dxPlugin/ios/Classesフォルダ内の二つのファイルをAPP/Classesフォルダに移動する。  
 ※Xcode上での追加もしてください。
 
 * ADGConnectionForIOS.h
 * ADGConnectionForIOS.mm
 
-SDKのios/wrapperフォルダをAPP/proj.ios（3.0以降ではAPP/proj.ios_mac）配下に移動する。
-SDKのADG_iOSSDKフォルダ内のADG.frameworkをAPP/proj.ios（3.0以降ではAPP/proj.ios_macフォルダ）配下に置く。
+SDKのios/wrapperフォルダをAPP/proj.ios（3.0以降ではAPP/proj.ios_mac）配下に移動する。  
+SDKのADG_iOSSDKフォルダ内のADG.frameworkをAPP/proj.ios（3.0以降ではAPP/proj.ios_macフォルダ）配下に置く。  
 
 ADG.framework、並びに、ADG.framework/ResourcesにあるADG-Resources.bundleをXcodeにて追加してください。
 
-h4. フレームワークの追加
+#### フレームワークの追加
 
-Xcodeにて以下のフレームワークをプロジェクトに追加する。
-※AdSupport.frameworkは追加時に必ずoptionalを選択するようにしてください。
+Xcodeにて以下のフレームワークをプロジェクトに追加する。  
+※AdSupport.frameworkは追加時に必ずoptionalを選択するようにしてください。  
 ※FrameworkによってはCocos2d-xでの書き出し時に追加済みのものもあります。
 
 * AdSupport.framework
@@ -50,74 +50,74 @@ Xcodeにて以下のフレームワークをプロジェクトに追加する。
 * CoreGraphics.framework
 * MediaPlayer.framework
 
-h4. コード記述
+#### コード記述
 
-h5. ADGConnectionForIOS.hのinclude
+##### ADGConnectionForIOS.hのinclude
 
-<pre>
+```cpp
 #include "ADGConnectionForIOS.h"
-</pre>
+```
 
-h5. initInterADG
+##### initInterADG
 
 initInterADGメソッドで広告の生成を行います。
 
-<pre>
+```cpp
 ADGConnectionForIOS::initInterADG((char*)"18031" , 0 , 0 , 0 , false , false , NULL);
-</pre>
+```
 
 initADGメソッドの引数は以下の通りです。
 
-* 広告枠ID
-18031を指定すると広告の掲載イメージを確認できます（18031のままリリースしないようご注意ください）
+* 広告枠ID  
+  18031を指定すると広告の掲載イメージを確認できます（18031のままリリースしないようご注意ください）
 * 背景画像番号
-* 閉じるボタン画像番号
-"https://github.com/AdGeneration/sdk/wiki/インタースティシャル_デフォルトパーツ":https://github.com/AdGeneration/sdk/wiki/インタースティシャル_デフォルトパーツ
-* 表示間隔：
-たとえば2を指定した場合、広告の表示は3回に1回（表示間隔が2）となります。
-* パーセント指定
-この値にtrueを指定した場合、表示間隔がパーセンテージとして扱われます。
-たとえばこの値をtrueとして表示間隔を50にしたなら、50%の確率での表示となります。
-* 誤タップ防止
-この値にtrueを指定した場合、広告をタップした際にブラウザへ遷移するかどうかの確認アラートを表示します。
-* イベント受け取りメソッド
-イベント受け取りメソッドは、イベント受け取りが不要であればNULLを指定します（詳細は後述）。
+* 閉じるボタン画像番号  
+  [https://github.com/AdGeneration/sdk/wiki/インタースティシャル_デフォルトパーツ](https://github.com/AdGeneration/sdk/wiki/インタースティシャル_デフォルトパーツ)
+* 表示間隔  
+  たとえば2を指定した場合、広告の表示は3回に1回（表示間隔が2）となります。
+* パーセント指定  
+  この値にtrueを指定した場合、表示間隔がパーセンテージとして扱われます。  
+  たとえばこの値をtrueとして表示間隔を50にしたなら、50%の確率での表示となります。
+* 誤タップ防止  
+  この値にtrueを指定した場合、広告をタップした際にブラウザへ遷移するかどうかの確認アラートを表示します。
+* イベント受け取りメソッド  
+  イベント受け取りメソッドは、イベント受け取りが不要であればNULLを指定します（詳細は後述）。
 
-h5. load/show
+##### load/show
 
 * loadInterADG
 
 広告のロードを行います。
 
-<pre>
+```cpp
 ADGConnectionForIOS::loadInterADG();
-</pre>
+```
 
 * showInterADG
 
 広告の表示を行います。
 
-<pre>
+```cpp
 ADGConnectionForIOS::showInterADG();
-</pre>
+```
 
-h5. イベント
+##### イベント
 
 イベントを受け取る場合はさらに以下の手順も必要となります。
 
 * receiveAdMessageを定義する。
 
-<pre>
+```cpp
 void receiveAdMessage(const char* msg , const char* adid);
-</pre>
+```
 
 * receiveAdMessageの処理を記述する。
 
-<pre>
+```cpp
 void receiveAdMessage(const char* msg , const char* adid){
   //CCLog("msg:%s adid:%s" , msg , adid);
 }
-</pre>
+```
 
 adidには枠IDが、msgにはイベント内容が格納されます。
 
@@ -131,119 +131,119 @@ adidには枠IDが、msgにはイベント内容が格納されます。
 
 広告表示メソッドの最終引数にreceiveAdMessageを指定する。
 
-<pre>
+```cpp
 ADGConnectionForIOS::initInterADG((char*)"18031" , 0 , 0 , 0 , false , false , receiveAdMessage);
-</pre>
+```
 
-h3. AndroidSDK設置
+### AndroidSDK設置
 
-h4. ファイルの配置
+#### ファイルの配置
 
 SDKのADG_Cocos2dxPlugin/android/Classesフォルダ内の二つのファイルをAPP/Classesフォルダに移動する。
 
 * ADGConnectionForAndroid.h
 * ADGConnectionForAndroid.mm
 
-SDKのADG_Cocos2dxPlugin/android/libsフォルダ内の以下ファイルをAPP/proj.android/libsフォルダに移動する。
-※x.x.xにはcocos2d-xプラグインのバージョン番号が入ります。
+SDKのADG_Cocos2dxPlugin/android/libsフォルダ内の以下ファイルをAPP/proj.android/libsフォルダに移動する。  
+※x.x.xにはcocos2d-xプラグインのバージョン番号が入ります。  
 ※libsフォルダがない場合はlibsフォルダを作った上で置いてください。
 
 * ADGCocos2dx-x.x.x.jar
 
-APP/proj.android/jniフォルダのAndroid.mkのLOCAL_SRC_FILES :=に以下を指定すること。
+APP/proj.android/jniフォルダのAndroid.mkのLOCAL_SRC_FILES :=に以下を指定すること。  
 ※改行に注意してください。
 
-<pre>
+```
 ../../Classes/ADGConnectionForAndroid.cpp
-</pre>
+```
 
-h4. AndroidManifestの変更
+#### AndroidManifestの変更
 
 APP/proj.androidフォルダのAndroidManifest.xmlで権限の追加を行う。
 
-<pre>
+```xml
 <uses-permission android:name="android.permission.ACCESS_NETWORK_STATE" />
 <uses-permission android:name="android.permission.INTERNET"/>
-</pre>
+```
 
 ADG_AndroidSDKフォルダの中の以下ファイルをAPP/proj.android/libsフォルダに移動する。
 ※x.×.xにはAndroid向けSDKのバージョン番号が入ります。
 
 * ADG-x.x.x.jar
 
-h4. Google Play Servicesの導入
+#### Google Play Servicesの導入
 
-Google Advertising IDを利用することにより収益の向上が見込まれます。
-Google Advertising IDを利用するにはAndroid Studio上でのGoogle Play Servicesの導入が必須となります。
+Google Advertising IDを利用することにより収益の向上が見込まれます。  
+Google Advertising IDを利用するにはAndroid Studio上でのGoogle Play Servicesの導入が必須となります。  
 
-導入方法は下記リンク先をご参照ください。
-"Google Play Servicesの設定":https://github.com/AdGeneration/sdk/wiki/AndroidSDK%E5%B0%8E%E5%85%A5%E3%82%AC%E3%82%A4%E3%83%89#4-google-play-services%E3%81%AE%E8%A8%AD%E5%AE%9A
+導入方法は下記リンク先をご参照ください。  
+[Google Play Servicesの設定](https://github.com/AdGeneration/sdk/wiki/AndroidSDK%E5%B0%8E%E5%85%A5%E3%82%AC%E3%82%A4%E3%83%89#4-google-play-services%E3%81%AE%E8%A8%AD%E5%AE%9A)
 
-h4. コード記述
+#### コード記述
 
-h5. ADGConnectionForAndroid.hのinclude
+##### ADGConnectionForAndroid.hのinclude
 
-<pre>
+```cpp
 #include "ADGConnectionForAndroid.h"
-</pre>
+```
 
-h5. initInterADG
+##### initInterADG
 
 initInterADGメソッドで広告を表示します。
 一度呼び出せば全画面共通で広告が表示されます。
 
-<pre>
+```cpp
 ADGConnectionForAndroid::initInterADG((char*)"18031" , 0 , 0 , 0 , false , false);
-</pre>
+```
 
 引数は以下の通りです。
 
-* 広告枠ID
-18031を指定すると広告の掲載イメージを確認できます（18031のままリリースしないようご注意ください）
-* 背景画像番号
-* 閉じるボタン画像番号
-"https://github.com/AdGeneration/sdk/wiki/インタースティシャル_デフォルトパーツ":https://github.com/AdGeneration/sdk/wiki/インタースティシャル_デフォルトパーツ
-* 表示間隔：
-たとえば2を指定した場合、広告の表示は3回に1回（表示間隔が2）となります。
-* パーセント指定
-この値にtrueを指定した場合、表示間隔がパーセンテージとして扱われます。
+* 広告枠ID  
+  18031を指定すると広告の掲載イメージを確認できます（18031のままリリースしないようご注意ください）
+* 背景画像番号  
+* 閉じるボタン画像番号  
+  [https://github.com/AdGeneration/sdk/wiki/インタースティシャル_デフォルトパーツ](https://github.com/AdGeneration/sdk/wiki/インタースティシャル_デフォルトパーツ)
+* 表示間隔  
+  たとえば2を指定した場合、広告の表示は3回に1回（表示間隔が2）となります。
+* パーセント指定  
+  この値にtrueを指定した場合、表示間隔がパーセンテージとして扱われます。
 たとえばこの値をtrueとして表示間隔を50にしたなら、50%の確率での表示となります。
-* 誤タップ防止
-この値にtrueを指定した場合、広告をタップした際にブラウザへ遷移するかどうかの確認アラートを表示します。
+* 誤タップ防止  
+  この値にtrueを指定した場合、広告をタップした際にブラウザへ遷移するかどうかの確認アラートを表示します。
 
-h5. load/show
+##### load/show
 
 * loadInterADG
 
 広告のロードを行います。
 
-<pre>
+```cpp
 ADGConnectionForAndroid::loadInterADG();
-</pre>
+```
 
 * showInterADG
 
 広告の表示を行います。
 
-<pre>
+```cpp
 ADGConnectionForAndroid::showInterADG();
-</pre>
+```
 
-h5. イベント
+##### イベント
 
 イベントを受け取る場合はさらに以下の手順も必要となります。
 
 * 必要なファイルのincludeを記述する。
 
-<pre>
+```cpp
 #include "ADGConnectionForAndroid.h"
 #include "platform/android/jni/JniHelper.h"
 #include <jni.h>
-</pre>
+```
 
 * 以下のコードを貼付ける
 
-<pre>
+```cpp
 extern "C" {
   JNIEXPORT void Java_com_socdm_d_adgeneration_plugin_cocos2dx_adgni_ADGNICocos2dx_receiveAdMessage(JNIEnv* env, jobject obj,jstring msg,jstring adid)
   {
@@ -258,7 +258,7 @@ extern "C" {
     env->ReleaseStringUTFChars(adid, retid);
   }
 }
-</pre>
+```
 
 イベント内容は以下の通り。
 
@@ -266,14 +266,14 @@ extern "C" {
 * ADGFailedToReceiveAd：広告受信失敗時
 * ADGInterstitialClose；インタースティシャル広告を閉じたとき（表示されなかったとき）
 
-h3. iOSとAndroidの併用例
+### iOSとAndroidの併用例
 
 iOS向けのコードとAndroid向けのコードの同一ファイルへの併記はプリプロセッサの使用を想定しています。
 
-<pre>
+```cpp
 #if (CC_TARGET_PLATFORM == CC_PLATFORM_ANDROID)
 ADGConnectionForAndroid::initInterADG((char*)"18031" , 0 , 0 , 0 , false , false);
 #elif (CC_TARGET_PLATFORM == CC_PLATFORM_IOS)
 ADGConnectionForIOS::initInterADG((char*)"18031" , 0 , 0 , 0 , false , false , receiveAdMessage);
 #endif
-</pre>
+```

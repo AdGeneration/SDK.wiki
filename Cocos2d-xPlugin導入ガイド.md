@@ -1,36 +1,36 @@
-"最新ReleaseNote":https://github.com/AdGeneration/sdk/wiki/Cocos2d-xPlugin_ReleaseNote
+[最新ReleaseNote](https://github.com/AdGeneration/sdk/wiki/Cocos2d-xPlugin_ReleaseNote)
 
 本マニュアルはcocos2d-xでの開発に必要な環境がインストールされていることを前提としています。
 
 * 動作確認済みCocos2d-xバージョン：3.2/3.0/2.2.1
-* 対象iOSバージョン：6.0〜（iOS9については "iOS9対応":https://github.com/AdGeneration/sdk/wiki/iOSSDK導入ガイド#5ios9対応 をご参照ください）
+* 対象iOSバージョン：6.0〜（iOS9については [iOS9対応](https://github.com/AdGeneration/sdk/wiki/iOSSDK)導入ガイド#5ios9対応 をご参照ください）
 * 対象Androidバージョン：2.2〜
 
-h2. 導入手順
+## 導入手順
 
-h3. SDKダウンロード
+### SDKダウンロード
 
 * 下記URLにてファイルをダウンロードする。
-"https://github.com/AdGeneration/sdk/archive/master.zip":https://github.com/AdGeneration/sdk/archive/master.zip
+[https://github.com/AdGeneration/sdk/archive/master.zip](https://github.com/AdGeneration/sdk/archive/master.zip)
 
-h3. 前提
+### 前提
 
 アプリケーションのプロジェクトフォルダをAPPと略します。
 
-<pre>
+```
 cocos2d-xのルート/projects/アプリ名
-</pre>
+```
 
-h3. iOSSDK設置
+### iOSSDK設置
 
-h4. ファイルの配置
+#### ファイルの配置
 
 SDKのADG_Cocos2dxPlugin/ios/Classesフォルダ内の二つのファイルをApp/Classesフォルダに移動する。
 
 * ADGConnectionForIOS.h
 * ADGConnectionForIOS.mm
 
-SDKのios/wrapperフォルダをAPP/proj.ios（3.0以降ではAPP/proj.ios_mac）配下に移動する。
+SDKのios/wrapperフォルダをAPP/proj.ios（3.0以降ではAPP/proj.ios_mac）配下に移動する。  
 下記3ファイルがあります。
 
 * ADGConnectionObjC.h
@@ -41,10 +41,10 @@ SDKのADG_iOSSDKフォルダ内のADG.frameworkをAPP/proj.ios（3.0以降では
 
 すべてXcode上での追加も行ってください。
 
-h4. フレームワークの追加
+#### フレームワークの追加
 
 Xcodeにて以下のフレームワークをプロジェクトに追加する。
-※AdSupport.frameworkは追加時に必ずoptionalを選択するようにしてください。
+※AdSupport.frameworkは追加時に必ずoptionalを選択するようにしてください。  
 ※FrameworkによってはCocos2d-xでの書き出し時に追加済みのものもあります。
 
 * AdSupport.framework
@@ -55,22 +55,22 @@ Xcodeにて以下のフレームワークをプロジェクトに追加する。
 * CoreGraphics.framework
 * MediaPlayer.framework
 
-h4. コード記述
+#### コード記述
 
-h5. ADGConnectionForIOS.hのinclude
+##### ADGConnectionForIOS.hのinclude
 
-<pre>
+```cpp
 #include "ADGConnectionForIOS.h"
-</pre>
+```
 
-h5. initADG
+##### initADG
 
 initADGメソッドで広告を表示します。
 一度呼び出せば全画面共通で広告が表示されます。
 
-<pre>
+```cpp
 ADGConnectionForIOS::initADG((char*)"10723" , (char*)"SP", 0, 0 , NULL);
-</pre>
+```
 
 initADGメソッドの引数は以下の5つです。
 
@@ -82,13 +82,13 @@ initADGメソッドの引数は以下の5つです。
 
 イベント受け取りメソッドは、イベント受け取りが不要であればNULLを指定します（詳細は後述）。
 
-h5. initADGWithWH
+##### initADGWithWH
 
 枠サイズを指定する場合はinitADGWithWHメソッドを使用します。
 
-<pre>
+```cpp
 ADGConnectionForIOS::initADGWithWH((char*)"10723" , (char*)"FREE", 0, 0 , 57 ,  57 , NULL);
-</pre>
+```
 
 initADGWithWHメソッドの引数は以下の7つです。
 
@@ -100,14 +100,14 @@ initADGWithWHメソッドの引数は以下の7つです。
 * 縦幅
 * イベント受け取りメソッド
 
-h5. initADGWithScale
+##### initADGWithScale
 
 広告の表示倍率を変更する場合はinitADGWithScaleを使用します。
 倍率は1.0が等倍（100%）となります。
 
-<pre>
+```cpp
 ADGConnectionForIOS::initADGWithScale((char*)"10723" , (char*)"FREE", 0, 0 , 480 , 75 , 1.5 ,  receiveAdMessage);
-</pre>
+```
 
 initADGWithScaleメソッドの引数は以下の8つです。
 
@@ -120,77 +120,83 @@ initADGWithScaleメソッドの引数は以下の8つです。
 * 表示倍率
 * イベント受け取りメソッド
 
-h5. バックグラウンドからの復帰時
+##### バックグラウンドからの復帰時
 
 バックグラウンドからの復帰時にshowADGメソッドを呼び出します。
 
-<pre>
+```cpp
 void AppDelegate::applicationWillEnterForeground() {
 
   〜省略〜
 
   ADGConnectionForIOS::showADG();
 }
-</pre>
+```
 
-h5. init以外のメソッド
+##### init以外のメソッド
+
+* loadADG：広告ロード
+
+```cpp
+ADGConnectionForIOS::loadADG();
+```
 
 * hideADG：非表示
 
-<pre>
+```cpp
 ADGConnectionForIOS::hideADG();
-</pre>
+```
 
 * showADG：非表示を解除
 
-<pre>
+```cpp
 ADGConnectionForIOS::showADG();
-</pre>
+```
 
 * changeLocationADG：位置変更
 
-<pre>
+```cpp
 //引数はx座標 , y座標
 ADGConnectionForIOS::changeLocationADG(50 , 100);
-</pre>
+```
 
 * changeLocationEasyADG：簡易位置変更
 ※「現在の画面向き」での指定のため、回転の際に自動で調整はされません。
 
-<pre>
+```cpp
 //引数は横方向（LEFT / CENTER / RIGHT） , 縦方向（TOP / CENTER / BOTTOM）
 changeLocationEasyADG((char*)"RIGHT", (char*)"CENTER");
-</pre>
+```
 
 * moveDefaultLocationADG：初期位置に戻す
 
-<pre>
+```cpp
 ADGConnectionForIOS::moveDefaultLocationADG();
-</pre>
+```
 
 * finishADG：表示終了
 
-<pre>
+```cpp
 ADGConnectionForIOS::finishADG();
-</pre>
+```
 
-h5. イベント
+##### イベント
 
 イベントを受け取る場合はさらに以下の手順も必要となります。
 
 * receiveAdMessageを定義する。
 
-<pre>
+```cpp
 void receiveAdMessage(const char* msg , const char* adid);
-</pre>
+```
 
 * receiveAdMessageの処理を記述する。
 
-<pre>
+```cpp
 void receiveAdMessage(const char* msg , const char* adid){
   //CCLog("msg:%s adid:%s" , msg , adid);
 }
-</pre>
+```
 
 adidには枠IDが、msgにはイベント内容が格納されます。
 
@@ -199,78 +205,75 @@ adidには枠IDが、msgにはイベント内容が格納されます。
 * ADGReceiveAd：広告受信時
 * ADGFailedToReceiveAd：広告受信失敗時
 * ADGOpenUrl：広告タップでのURL遷移時
-* ADGNeedConnection：不通の検知時
-* ADGBrowserShow：アプリ内ブラウザ表示時
-* ADGBrowserClose：アプリ内ブラウザ表示終了時
-* ADGVideoShow：アプリ内動画プレーヤー表示時
-* ADGVideoDisappear：アプリ内動画プレーヤー表示終了時
+* ADGNeedConnection：ネットワーク不通検知時
+* ADGExceedErrorLimit：エラー多発時
 
 広告表示メソッドの最終引数にreceiveAdMessageを指定する。
 
-<pre>
+```cpp
 ADGConnectionForIOS::initADG((char*)"10723" , (char*)"SP", 0, 0 , receiveAdMessage);
-</pre>
+```
 
-h3. AndroidSDK設置
+### AndroidSDK設置
 
-h4. ファイルの配置
+#### ファイルの配置
 
 SDKのADG_Cocos2dxPlugin/android/Classesフォルダ内の二つのファイルをAPP/Classesフォルダに移動する。
 
 * ADGConnectionForAndroid.h
 * ADGConnectionForAndroid.cpp
 
-SDKのADG_Cocos2dxPlugin/android/libsフォルダ内の以下ファイルをAPP/proj.android/libsフォルダに移動する。
-※x.x.xにはcocos2d-xプラグインのバージョン番号が入ります。
-※libsフォルダがない場合はlibsフォルダを作った上で置いてください。
+SDKのADG_Cocos2dxPlugin/android/libsフォルダ内の以下ファイルをAPP/proj.android/libsフォルダに移動する。  
+※x.x.xにはcocos2d-xプラグインのバージョン番号が入ります。  
+※libsフォルダがない場合はlibsフォルダを作った上で置いてください。  
 
 * ADGCocos2dx-x.x.x.jar
 
 APP/proj.android/jniフォルダのAndroid.mkのLOCAL_SRC_FILES :=に以下を指定すること。
 ※改行に注意してください。
 
-<pre>
+```
 ../../Classes/ADGConnectionForAndroid.cpp
-</pre>
+```
 
-h4. AndroidManifestの変更
+#### AndroidManifestの変更
 
 APP/proj.androidフォルダのAndroidManifest.xmlで権限の追加を行う。
 
-<pre>
+```xml
 <uses-permission android:name="android.permission.ACCESS_NETWORK_STATE" />
 <uses-permission android:name="android.permission.INTERNET"/>
-</pre>
+```
 
 ADG_AndroidSDKフォルダの中の以下ファイルをAPP/proj.android/libsフォルダに移動する。
 ※x.×.xにはAndroid向けSDKのバージョン番号が入ります。
 
 * ADG-x.x.x.jar
 
-h4. Google Play Servicesの導入
+#### Google Play Servicesの導入
 
-Google Advertising IDを利用することにより収益の向上が見込まれます。
+Google Advertising IDを利用することにより収益の向上が見込まれます。  
 Google Advertising IDを利用するにはAndroid Studio上でのGoogle Play Servicesの導入が必須となります。
 
 導入方法は下記リンク先をご参照ください。
-"Google Play Servicesの設定":https://github.com/AdGeneration/sdk/wiki/AndroidSDK%E5%B0%8E%E5%85%A5%E3%82%AC%E3%82%A4%E3%83%89#4-google-play-services%E3%81%AE%E8%A8%AD%E5%AE%9A
+[Google Play Servicesの設定](https://github.com/AdGeneration/sdk/wiki/AndroidSDK%E5%B0%8E%E5%85%A5%E3%82%AC%E3%82%A4%E3%83%89#4-google-play-services%E3%81%AE%E8%A8%AD%E5%AE%9A)
 
-h4. コード記述
+#### コード記述
 
-h5. ADGConnectionForAndroid.hのinclude
+##### ADGConnectionForAndroid.hのinclude
 
-<pre>
+```cpp
 #include "ADGConnectionForAndroid.h"
-</pre>
+```
 
-h5. initADG
+##### initADG
 
 initADGメソッドで広告を表示します。
 一度呼び出せば全画面共通で広告が表示されます。
 
-<pre>
+```cpp
 ADGConnectionForAndroid::initADG((char*)"10724" , (char*)"SP" , (char*)"CENTER" , (char*)"TOP");
-</pre>
+```
 
 引数は以下の通りです。
 
@@ -279,13 +282,13 @@ ADGConnectionForAndroid::initADG((char*)"10724" , (char*)"SP" , (char*)"CENTER" 
 * 横位置：LEFT、CENTER、RIGHT
 * 縦位置：TOP、BOTTOM
 
-h5. initADGWithWH
+##### initADGWithWH
 
 枠サイズを指定する場合はinitADGWithWHメソッドを使用します。
 
-<pre>
+```cpp
 ADGConnectionForAndroid::initADGWithWH((char*)"10724" , (char*)"FREE" , (char*)"CENTER" , (char*)"TOP" , 57 , 57);
-</pre>
+```
 
 引数は以下の6つとなります。
 
@@ -301,70 +304,76 @@ ADGConnectionForAndroid::initADGWithWH((char*)"10724" , (char*)"FREE" , (char*)"
 * テキストあり：横幅 80 × 個数 ／ 縦幅 80
 * テキストなし：横幅 57 × 個数 ／ 縦幅 57
 
-h5. initADGWithScale
+##### initADGWithScale
 
 広告の表示倍率を変更する場合はinitADGWithScaleを使用します。
 倍率は1.0が等倍（100%）となります。
 
-<pre>
+```cpp
 ADGConnectionForAndroid::initADGWithScale((char*)"10724" , (char*)"FREE" , (char*)"CENTER" , (char*)"TOP" , 480 , 75 , 1.5);
-</pre>
+```
 
-h5. init以外のメソッド
+##### init以外のメソッド
+
+* loadADG：広告ロード
+
+```cpp
+ADGConnectionForAndroid::loadADG();
+```
 
 * hideADG：非表示
 
-<pre>
+```cpp
 ADGConnectionForAndroid::hideADG();
-</pre>
+```
 
 * showADG：非表示を解除
 
-<pre>
+```cpp
 ADGConnectionForAndroid::showADG();
-</pre>
+```
 
 * changeLocationADG：位置変更
 
-<pre>
+```cpp
 //引数は横位置 , 縦位置
 ADGConnectionForAndroid::changeLocationADG((char*)"LEFT" , (char*)"BOTTOM");
-</pre>
+```
 
 * moveDefaultLocationADG：初期位置に戻す
 
-<pre>
+```cpp
 ADGConnectionForAndroid::moveDefaultLocationADG();
-</pre>
+```
 
 * changeMarginADG：余白変更
 
-<pre>
+```cpp
 // 引数は左、上、右、下のpx値となります。
 ADGConnectionForAndroid::changeMarginADG(10 , 10 , 0 , 0);
-</pre>
+```
 
 * finishADG：表示終了
 
-<pre>
+```cpp
 ADGConnectionForAndroid::finishADG();
-</pre>
+```
 
-h5. イベント
+##### イベント
 
 イベントを受け取る場合はさらに以下の手順も必要となります。
 
 * 必要なファイルのincludeを記述する。
 
-<pre>
+```cpp
 #include "ADGConnectionForAndroid.h"
 #include "platform/android/jni/JniHelper.h"
 #include <jni.h>
-</pre>
+```
 
 * 以下のコードを貼付ける
 
-<pre>
+```cpp
 extern "C" {
   JNIEXPORT void Java_com_socdm_d_adgeneration_plugin_cocos2dx_adgni_ADGNICocos2dx_receiveAdMessage(JNIEnv* env, jobject obj,jstring msg,jstring adid)
   {
@@ -379,43 +388,42 @@ extern "C" {
     env->ReleaseStringUTFChars(adid, retid);
   }
 }
-</pre>
+```
 
 イベント内容は以下の通り。
 
 * ADGReceiveAd：広告受信時
 * ADGFailedToReceiveAd：広告受信失敗時
 * ADGOpenUrl：広告タップでのURL遷移時
-* ADGNeedConnection：不通の検知時
-* ADGBrowserShow：アプリ内ブラウザ表示時
-* ADGBrowserClose：アプリ内ブラウザ表示終了時
-* ADGVideoShow：アプリ内動画プレーヤー表示時
-* ADGVideoDisappear：アプリ内動画プレーヤー表示終了時
+* ADGNeedConnection：ネットワーク不通検知時
+* ADGExceedErrorLimit：エラー多発時
 
-h3. 複数広告の設置
+### 複数広告の設置
 
 現在、一画面で複数広告を扱うメソッドは用意されていません。
 
 そのため、一画面に複数の広告を設置したい場合は以下の手順で対応をお願いいたします。
 
 * Classesフォルダの以下4ファイルを複製する。
-** ADGConnectionForAndroid.h
-** ADGConnectionForAndroid.cpp
-** ADGConnectionForIOS.h
-** ADGConnectionForIOS.mm
+  - ADGConnectionForAndroid.h
+  - ADGConnectionForAndroid.cpp
+  - ADGConnectionForIOS.h
+  - ADGConnectionForIOS.mm
 * 複製したファイルの名前を変える（例：ADGConnectionForIOS2.h）
-* ファイルを開き、コード内におけるファイル名と同様の箇所を一括置換する（例：ADGConnetcionForIOSをADGConnectionForIOS2で一括置換）
+* ファイルを開き、コード内におけるファイル名と同様の箇所を一括置換する  
+  （例：ADGConnetcionForIOSをADGConnectionForIOS2で一括置換）
 * Xcodeでの追加とAndroid.mkへの追加を行う。
-* これで変更後のファイル名で各メソッドにアクセスできます（例：ADGConnectionForIOS2::showADG();）。
+* これで変更後のファイル名で各メソッドにアクセスできます
+  （例：ADGConnectionForIOS2::showADG();）。
 
-h3. iOSとAndroidの併用例
+### iOSとAndroidの併用例
 
 iOS向けのコードとAndroid向けのコードの同一ファイルへの併記はプリプロセッサの使用を想定しています。
 
-<pre>
+```cpp
 #if (CC_TARGET_PLATFORM == CC_PLATFORM_ANDROID)
 ADGConnectionForAndroid::initADG((char*)"10723" , (char*)"SP" , (char*)"LEFT" , (char*)"TOP");
 #elif (CC_TARGET_PLATFORM == CC_PLATFORM_IOS)
 ADGConnectionForIOS::initADG((char*)"10724" , (char*)"SP", 0, 0 , receiveAdMessage);
 #endif
-</pre>
+```
