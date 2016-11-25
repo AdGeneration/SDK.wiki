@@ -81,5 +81,8 @@ AdMobから他社の配信元の広告をアプリに配信できる「AdMobメ�
 ## リファレンス
 > [iOS](./iOS_SDK_リファレンス) / [Android](./Android_SDK_リファレンス)
 
-## テストID一覧
-テスト用の広告枠IDは[こちら](./表示確認用テストID一覧)からご確認頂けます。  
+## テスト用の広告枠ID一覧
+[こちらからご確認ください。(テスト用の広告枠ID一覧)](./表示確認用テストID一覧)
+
+## iOS App Transport Security(ATS)について
+[こちらをご確認ください。(iOS SDK導入時のApp Transport Security(ATS)対応について)](./iOS_ATS)
