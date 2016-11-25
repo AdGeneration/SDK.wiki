@@ -162,18 +162,32 @@ NOを指定した場合、HTMLタグによる広告配信の場合において�
 広告のローテーションを再開します。
 
 ---
+#### delegateViewManagement:
+```objective-c
+- (void)delegateViewManagement:(UIView *)view
+```
+ネイティブ広告配置時に、ネイティブ広告のViewをADGManagerViewControllerのライフサイクルで管理します。  
+ネイティブ広告のクリックやローテーションの制御に必要となります。  
+ADGNativeAd以外のネイティブ広告を配置する場合に使用します。　　
+
+**Parameters**  
+- *view*  
+  ネイティブ広告を配置しているView  
+
+---
 #### delegateViewManagement:nativeAd:
 ```objective-c
 - (void)delegateViewManagement:(UIView *)view nativeAd:(id)nativeAd
 ```
-ネイティブ広告時に、ネイティブ広告のViewと、ネイティブのインスタンスを設定します。  
+ネイティブ広告配置時に、ネイティブ広告のViewをADGManagerViewControllerのライフサイクルで管理します。  
 ネイティブ広告のクリックやローテーションの制御に必要となります。  
+ADGNativeAdのネイティブ広告を配置する場合に使用します。  
 
 **Parameters**  
 - *view*  
-  ネイティブ広告のView  
+  ネイティブ広告を配置しているView(タップ領域となります)  
 - *nativeAd*  
-  ネイティブ広告のインスタンス  
+  ADGNativeAdのインスタンス  
 
 ## ADGManagerViewControllerDelegate
 

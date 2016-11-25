@@ -192,6 +192,34 @@ public void pause()
 ```
 広告のローテーションを停止します。
 
+---
+#### delegateViewManagement(View view)
+```java
+public void delegateViewManagement(View view)
+```
+ネイティブ広告配置時に、ネイティブ広告のViewをADGのライフサイクルで管理します。  
+ネイティブ広告のクリックやローテーションの制御に必要となります。  
+ADGNativeAd以外のネイティブ広告を配置する場合に使用します。　　
+
+**Parameters**  
+- *view*  
+  ネイティブ広告を配置しているView
+
+---
+#### delegateViewManagement(View view, ADGNativeAd adgNativeAd)
+```java
+public void delegateViewManagement(View view, ADGNativeAd adgNativeAd)
+```
+ネイティブ広告配置時に、ネイティブ広告のViewをADGのライフサイクルで管理します。  
+ネイティブ広告のクリックやローテーションの制御に必要となります。  
+ADGNativeAdのネイティブ広告を配置する場合に使用します。  
+
+**Parameters**  
+- *view*  
+  ネイティブ広告を配置しているView(タップ領域となります)
+- *adgNativeAd*  
+  ADGNativeAdのインスタンス
+
 ## ADGListener
 
 ### Constructors
