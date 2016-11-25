@@ -3,7 +3,7 @@
 ※ 開発環境としてXcodeを利用し、iOSアプリケーション開発に必要な環境がインストールされていることを前提としています。  
 
 - 対象OSバージョン：iOS6.0〜  
-iOS9については[iOS9対応](https://github.com/AdGeneration/sdk/wiki/iOSSDK導入ガイド#5ios9対応)をご参照ください
+App Transport Security(ATS)対応については「[iOS SDK導入時のApp Transport Security(ATS)対応について](./iOS_ATS)」をご参照ください
 
 ## SDKインストール方法
 
