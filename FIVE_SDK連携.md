@@ -33,6 +33,23 @@
 -  adScale
 -  preventAccidentClick
 
+### info.plistの設定
+
+App Transport Security(ATS)有効時は、info.plistにFIVEのドメイン`fivecdm.com`のhttp通信を許容するように以下の設定を行ってください。
+```xml
+<key>NSAppTransportSecurity</key>
+<dict>
+  <key>NSExceptionDomains</key>
+  <dict>
+    <key>fivecdm.com</key>
+    <dict>
+      <key>NSExceptionAllowsInsecureHTTPLoads</key>
+      <true/>
+    </dict>
+  </dict>
+</dict>
+```
+
 ### テストモード
 
 下記コードを挿入することでテストモードで動作させることが可能です。  

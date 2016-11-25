@@ -298,7 +298,7 @@ class ViewController: UIViewController {
     // locationid：広告枠ID
     // adtype：広告サイズ　0:320x50, 1:320x100, 2:300x250, 3:728x90
     // originx/originy：x座標並びにy座標
-    var params = ["locationid": "10723", "adtype": 0 , "originx":0 , "originy":0] 
+    var params = ["locationid": "10723", "adtype": 0 , "originx":0 , "originy":0]
 
     override func viewDidLoad() {
         super.viewDidLoad()
@@ -329,35 +329,3 @@ class ViewController: UIViewController {
     }
 }
 ```
-
-### 5.iOS9対応
-
-#### ATS
-
-Xcode7(iOS9SDK)でBuildしたアプリではApp Transport Security（ATS）がデフォルトで有効となります。  
-ATSはAppleの推奨条件を満たさないネットワーク接続を許容しない機能であり、http通信はすべて遮断されます。
-
-参考：[App Transport Security Technote](https://developer.apple.com/library/prerelease/ios/technotes/App-Transport-Security-Technote/)
-
-##### 対応
-
-AdGenerationのiOSSDKは2.1.1(2015年8月6日リリース)にてAdGenerationのサーバとの通信に関してはATS対応完了しております。  
-
-ですが、広告配信事業社(アドネットワーク・DSP事業社)につきましては必ずしも対応を完了しておりません。http通信のみの事業社もございます。  
-Info.plistでATSを無効化することにより、httpのみの事業社の広告配信も可能となります。
-
-```
-<key>NSAppTransportSecurity</key>
-<dict>
-	<key>NSAllowsArbitraryLoads</key><true/>
-</dict>
-```
-
-この設定はApple非推奨であるため、各社の対応が完了するまでの暫定対応となります。  
-より適正な設定方法が固まり次第、改めてご案内させていただく予定です。
-
-#### Bitcode
-
-AdGenerationSDKは現在Bitcodeに対応しておりません。
-
-XcodeのBuild SettingsでEnable BitcodeにNOを指定する必要があります。
