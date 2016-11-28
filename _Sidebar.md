@@ -24,10 +24,11 @@
 - [注意事項及び共通手順](./アドネットワークのSDKと連携する際の注意事項及び共通手順)
 
 ### Facebook Audience Network
-  - バナー広告/インターステシャル広告
-    - [iOS / Android](./FAN_SDK連携)
-  - ネイティブ広告
-    - [iOS / Android](./FAN(ネイティブ広告)_SDK連携)
+##### バナー広告/インターステシャル広告
+- [iOS / Android](./FAN_SDK連携)
+
+##### ネイティブ広告
+- [iOS / Android](./FAN(ネイティブ広告)_SDK連携)
 
 ### AppVador
 - [Web](./BrowserSDK導入ガイド)
@@ -40,9 +41,10 @@
 - [iOS / Android](./AMAN_SDK連携)
 
 ## AdMobメディエーション
-- バナー広告
-  - [iOS / Android](./AdMobメディエーション導入ガイド)
-- インターステシャル広告
+##### バナー広告
+- [iOS / Android](./AdMobメディエーション導入ガイド)
+
+##### インターステシャル広告
   - [iOS / Android](./インタースティシャル_AdMobメディエーション導入ガイド)
 
 ## リファレンス
