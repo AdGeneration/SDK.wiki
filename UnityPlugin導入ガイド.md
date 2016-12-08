@@ -332,3 +332,35 @@ MESSAGEOBJNAMEにGameObject名を指定した場合、イベント発生時に�
 
   ADGUnitySDK2.initADG();
   ```
+
+### テストモード
+
+以下のように設定することでテストモードで動作します。FIVEなどのテスト広告表示ではこの設定が必要です。
+```csharp
+ADGUnitySDK.IsEnableTest = true;
+```
+
+### Facebook Audience Networkについて
+
+実機でFacebook Audience Networkのテスト広告の表示確認は、ログに出力されるハッシュ値の設定が必要です。
+
+iPhoneの場合(Xcodeのコンソール)
+```
+[FBAudienceNetworkLog/FBAdSettings:95] When testing your app with Facebook's ad units you must specify the device hashed ID to ensure the delivery of test ads, add the following code before loading an ad: [FBAdSettings addTestDevice:@"<ios-device-hash>"]
+```
+
+Andridの場合(Logcat)
+```
+ When testing your app with Facebook's ad units you must specify the device hashed ID to ensure the delivery of test ads, add the following code before loading an ad: AdSettings.addTestDevice("<android-device-hash>");
+```
+
+以下のように設定してください。
+```csharp
+#if UNITY_IPHONE
+ADGUnitySDK.addFANTestDevice ("<ios-device-hash>");
+#elif UNITY_ANDROID
+ADGUnitySDK.addFANTestDevice ("<android-device-hash>");
+#endif
+```
+
+`<ios-device-hash>`および`<android-device-hash>`は実際はランダムな英数字が入ります。

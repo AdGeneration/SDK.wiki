@@ -32,6 +32,15 @@ UIViewController
 RTBのようにHTMLタグの広告とネイティブ広告(`ADGNativeAd`のAPIで各項目が取得できる)の両方取得できる場合、どちらを優先するかを指定します。  
 YES:ネイティブ広告を優先する NO:HTMLタグ広告を優先する
 
+---
+#### informationIconViewDefault
+```objective-c
+@property (nonatomic, assign) BOOL informationIconViewDefault
+```
+インフォメーションアイコンのデフォルト表示を設定します。  
+デフォルトの表示位置は`delegateViewManagement:nativeAd:`で指定したViewの右上に表示されます。  
+表示位置を変更したい場合は、`NO`を設定し、`ADGInformationIconView`を生成してください。
+
 ### Methods
 
 #### initWithAdParams:adView:
@@ -441,3 +450,65 @@ CTA(Call To Action)のテキストを取得します。ボタンのキャプシ�
 - kADGErrorCodeNoAd……接続先アドネットワーク全て広告在庫切れが返却されました。
 - kADGErrorCodeNeedConnection……ネットワーク接続が不通です。
 - kADGErrorCodeExceedLimit……エラー回数が上限に達しました。
+
+## ADGInformationIconView
+UIView  
+└ ADGInformationIconView
+
+### Properties
+#### optoutURL
+```objective-c
+@property (nonatomic, strong, readonly) NSString *optoutURL
+```
+オプトアウトURLを取得します。
+
+---
+#### backgroundType
+```objective-c
+@property (nonatomic, assign, getter=getBackgroundType, setter=setBackgroundType:) kADGInformationIconViewBackgroundType backgroundType;
+```
+背景の種類を取得・設定します。
+
+### Methods
+#### initWithNativeAd:
+イニシャライザ  
+```objective-c
+- (instancetype)initWithNativeAd:(ADGNativeAd *)nativeAd
+```
+**Parameters**  
+- *nativeAd*  
+  ADGNativeAdAのオブジェクトを設定します。  
+
+**Return**  
+インスタンス  
+
+---
+#### initWithNativeAd: expandable:
+イニシャライザ  
+```objective-c
+- (instancetype)initWithNativeAd:(ADGNativeAd *)nativeAd expandable:(BOOL)expandable
+```
+**Parameters**  
+- *nativeAd*  
+  ADGNativeAdAのオブジェクトを設定します。  
+- *expandable*  
+  拡張できるアイコンのみ表示した状態にするかどうかを設定します  
+
+**Return**  
+インスタンス  
+
+---
+#### updateFrameFromSuperview:
+```objective-c
+- (void)updateFrameFromSuperview:(UIRectCorner)corner
+```
+任意のViewにaddViewしたあとで、配置したViewのどの位置に表示させるか決定します。
+
+**Parameters**  
+- *corner*  
+  配置したViewのどの位置に表示するか設定します。
+
+## kADGInformationIconViewBackgroundType
+インフォメーションアイコン背景種類
+- kADGInformationIconViewBackgroundTypeWhite……白背景
+- kADGInformationIconViewBackgroundTypeBlack……黒背景

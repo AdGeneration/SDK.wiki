@@ -220,6 +220,19 @@ ADGNativeAdのネイティブ広告を配置する場合に使用します。
 - *adgNativeAd*  
   ADGNativeAdのインスタンス
 
+---
+#### setInformationIconViewDefault(boolean informationIconViewDefault)
+```java
+public void setInformationIconViewDefault(boolean informationIconViewDefault)
+```
+インフォメーションアイコンのデフォルト表示を設定します。  
+デフォルトの表示位置は`delegateViewManagement(View view, ADGNativeAd adgNativeAd)`で指定したViewの右上に表示されます。  
+表示位置を変更したい場合は、`false`を設定し`ADGInformationIconView`を生成してください。
+
+**Parameters**  
+- *informationIconViewDefault*  
+  インフォメーションアイコンのデフォルト表示
+
 ## ADGListener
 
 ### Constructors
@@ -426,7 +439,8 @@ public ADGNativeAd(JSONObject json)
 - *json*  
   弊社仕様のJSONオブジェクト  
 
----
+### Methods
+
 #### getTitle()
 ```java
   public ADGTitle getTitle()
@@ -539,3 +553,56 @@ AdFrameSize
 - NO_AD……接続先アドネットワーク全て広告在庫切れが返却されました。
 - NEED_CONNECTION……ネットワーク接続が不通です。
 - EXCEED_LIMIT……エラー回数が上限に達しました。
+
+## ADGInformationIconView
+LinearLayout
+└ ADGInformationIconView
+
+### Constructors
+
+#### ADGInformationIconView(Context context, ADGNativeAd nativeAd)
+```java
+public ADGInformationIconView(Context context, ADGNativeAd nativeAd)
+```
+コンストラクタ  
+**Parameters**  
+- *context*  
+  コンテキスト  
+- *nativeAd*  
+  ADGNativeAdのオブジェクトを設定します  
+
+---
+#### ADGInformationIconView(Context context, ADGNativeAd nativeAd, boolean expandable, Corner corner, BackgroundType backgroundType)
+```java
+public ADGInformationIconView(Context context, ADGNativeAd nativeAd, boolean expandable, Corner corner, BackgroundType backgroundType)
+```
+コンストラクタ  
+**Parameters**  
+- *context*  
+  コンテキスト  
+- *nativeAd*  
+  ADGNativeAdのオブジェクトを設定します  
+- *expandable*  
+  拡張できるアイコンのみ表示した状態にするかどうかを設定します  
+- *corner*  
+  配置したViewのどの位置に表示させるか決定します  
+- *backgroundType*  
+  背景色を設定します  
+
+### Methods
+
+#### getOptOutUrl()
+```java
+public String getOptOutUrl()
+```
+オプトアウトURLを取得します。
+
+### ADGInformationIconView.Corner
+- TOP_LEFT
+- TOP_RIGHT
+- BOTTOM_LEFT
+- BOTTOM_RIGHT
+
+### ADGInformationIconView.BackgroundType
+- WHITE
+- BLACK

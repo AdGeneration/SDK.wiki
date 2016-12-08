@@ -4,15 +4,6 @@
 
 [アドネットワークのSDKと連携する際の注意事項及び共通手順](./アドネットワークのSDKと連携する際の注意事項及び共通手順)
 
-## SDKのダウンロード
-
-以下のURLからダウンロードしてください。  
-https://s3-ap-northeast-1.amazonaws.com/ad-generation-adg/files/sdk/amazonmobilead_2.4.1.1.zip
-
-＊ 注意  
-Amazon以外のSDK連携を併用して実装する場合（Facebook広告とAmazon広告など）、
-ADG.framework並びにADG.jarは本URLからダウンロードしたものをお使いください。
-
 ## iOS
 
 ### 対応iOSバージョン
@@ -20,6 +11,10 @@ ADG.framework並びにADG.jarは本URLからダウンロードしたものをお
 - 7.0〜
 
 ### 1. SDKの追加
+
+以下のリンクからダウンロードしてください。  
+[Ad Generation SDK](https://github.com/AdGeneration/sdk/archive/master.zip)  
+[Amazon Mobile Ad Network SDK](https://s3-ap-northeast-1.amazonaws.com/ad-generation-adg/files/sdk/aman_sdk_ios_2.2.15.zip)
 
 ADG.framework、ADGAmazonAd.framework、AmazonAd.frameworkをXcodeのプロジェクトナビゲータにドラッグ＆ドロップします。  
 "Copy items if needed"にチェックがついていることを確認して、Finishを押します。
@@ -38,6 +33,8 @@ Xcodeのプロジェクトナビゲータからプロジェクトファイルを
 - EventKit.framework
 - EventKitUI.framework
 - StoreKit.framework
+- JavaScriptCore.framework
+- SafariServices.framework
 
 ### 3.Info.plistの設定
 
@@ -88,6 +85,10 @@ Xcodeのプロジェクトナビゲータからプロジェクトファイルを
 - 4.0.0〜
 
 ### 1. SDKの追加
+
+以下のリンクからダウンロードしてください。  
+[Ad Generation SDK](https://github.com/AdGeneration/sdk/archive/master.zip)  
+[Amazon Mobile Ad Network SDK](https://s3-ap-northeast-1.amazonaws.com/ad-generation-adg/files/sdk/aman_sdk_android_5.7.1.1.zip)
 
 ADG-x.x.x.jar及びamazon-ads-x.x.x.x.jarをAndroid Studioのプロジェクトツールウィンドウ（Projectビュー）のlibsディレクトリにコピー&ペーストしてください。
 

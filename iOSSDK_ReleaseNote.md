@@ -1,6 +1,12 @@
 ADG iOSSDK ReleaseNote
 
 ### 対応内容
+* ver 2.4.2リリース（2016/12/8）
+  * アドネットワーク事業者とのネットワーク通信をデフォルトでHTTPSで行うよう変更。
+  * RTBのネイティブ広告で、オプトアウトリンクがDSP事業者から提供される場合、インフォメーションアイコンを表示。
+  * ネイティブ広告で、ADGManagerViewController.delegateViewManagementメソッドの引数で渡しているUIViewのインスタンス破棄が正しく行われない問題を修正。
+  * Facebook Audience Networkの広告をタップ後、アプリに戻った際の広告のローテーションが止まってしまう問題を修正。
+
 * ver 2.4.1リリース（2016/9/20）
   * テストモード時のログ拡充
 
