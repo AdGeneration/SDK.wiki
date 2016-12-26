@@ -3,7 +3,7 @@
 表示されたアドタグをページ内の広告を表示したい位置に貼り付けて下さい。
 
 ```html
-<script src="http://i.socdm.com/sdk/js/adg-script-loader.js?id={広告枠ID}&targetID=targetID&displayid=1&adType=SP&async=false&tagver=2.0.0"></script>
+<script src="//i.socdm.com/sdk/js/adg-script-loader.js?id={広告枠ID}&targetID=targetID&displayid=1&adType=SP&async=false&tagver=2.0.0"></script>
 ```
 
 ※"{広告枠ID}"は管理画面で発行されたIDに置き換えてからご使用ください。  

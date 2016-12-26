@@ -31,7 +31,7 @@ ADGManagerViewController
 
 ## Ad Generation iOS SDK v2.4.2以降について
 
-Appleは2017年1月より、App Storeに公開するアプリについてはATS必須とすることを発表しております。  
+Appleは今後、App Storeに公開するアプリについてはATS必須とすることを発表しております。  
 Ad GenerationのiOS SDKはv2.4.2以降より、広告配信事業社(アドネットワーク・DSP事業社)との通信についてもhttps通信で行います。  
 （`setSSLMode:`の呼び出しは不要になります。）
 
