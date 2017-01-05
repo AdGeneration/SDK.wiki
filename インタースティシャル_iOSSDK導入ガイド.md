@@ -58,7 +58,7 @@ ADG-Resources.bundleはADG.framework/Resourcesにあります。
 {
     [super viewDidLoad];
     // Do any additional setup after loading the view, typically from a nib.
-    
+
     _interstitial = [[ADGInterstitial alloc] init]; // インスタンスの生成
     _interstitial.delegate = self; // デリゲートの代入
     [_interstitial setLocationId:@"広告枠ID"]; //枠IDの設定
@@ -130,7 +130,7 @@ viewWillDisappearやdealloc等、広告をキャンセルすべきタイミン�
 **広告枠ID**
 
 ```
-[_interstitial setLocationId:@"広告枠ID"]; 
+[_interstitial setLocationId:@"広告枠ID"];
 ```
 
 アドジェネレーションの管理画面から取得してください。
@@ -186,12 +186,12 @@ trueを指定した場合、広告をタップした際にブラウザへ遷移�
 
 広告のロードに失敗したタイミングで呼び出されます。
 
-- kADGErrorCodeNeedConnection：ネットワーク接続不通
-- kADGErrorCodeNoAd：レスポンス無し
-- kADGErrorCodeReceivedFiller：白板検知
-- kADGErrorCodeCommunicationError：サーバ間通信エラー
-- kADGErrorCodeExceedLimit：エラー多発
-- kADGErrorCodeUnknown：不明なエラー
+- kADGErrorCodeUnknown……不明なエラーが発生しました。
+- kADGErrorCodeCommunicationError……アドサーバー間通信/連携しているアドネットワークSDKとの接続等でエラーが発生しました。
+- kADGErrorCodeReceivedFiller……白板検知されました。
+- kADGErrorCodeNoAd……接続先アドネットワーク全て広告在庫切れが返却されました。
+- kADGErrorCodeNeedConnection……デバイスがネットワークに接続されていません。
+- kADGErrorCodeExceedLimit……エラー回数が上限に達しました。
 
 **- (void)ADGInterstitialClose**
 
@@ -295,7 +295,7 @@ import UIKit
 class ViewController: UIViewController , ADGInterstitialDelegate {
   var adgInter:ADGInterstitial? = nil
   let locationID:NSString = "18031" // 広告枠ID
-  
+
   override func viewDidLoad() {
     super.viewDidLoad()
     adgInter = ADGInterstitial()
@@ -312,11 +312,11 @@ class ViewController: UIViewController , ADGInterstitialDelegate {
   func ADGManagerViewControllerReceiveAd(adgManagerViewController:ADGManagerViewController ){
     NSLog("ADGManagerViewControllerReceiveAd")
   }
-    
+
   func ADGManagerViewControllerFailedToReceiveAd(adgManagerViewController:ADGManagerViewController){
     NSLog("ADGManagerViewControllerReceiveAd")
   }
-    
+
   func ADGInterstitialClose(){
     NSLog("ADGInterstitialClose")
 

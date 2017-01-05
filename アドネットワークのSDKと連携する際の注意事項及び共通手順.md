@@ -33,13 +33,14 @@ Xcodeのプロジェクトナビゲータからプロジェクトファイルを
 
 <br />
 広告のロードに失敗した場合は再リクエストや非表示等の処理を必ず実装してください。
-```
+```objective-c
 //iOS(Objective-C)エラー時再リクエストコード例
 - (void)ADGManagerViewControllerFailedToReceiveAd:(ADGManagerViewController *)adgManagerViewController
                                              code:(kADGErrorCode)code {
     switch (code) {
         case kADGErrorCodeExceedLimit:
         case kADGErrorCodeNeedConnection:
+        case kADGErrorCodeNoAd:
             break;
         default:
             [adgManagerViewController loadRequest];
@@ -50,13 +51,13 @@ Xcodeのプロジェクトナビゲータからプロジェクトファイルを
 
 <br />
 「広告タップ時のアプリ内ブラウザ起動」「動画のインビュー判定」のため、最前面にあるUIRootViewControllerをセットしてください。
-```
+```objective-c
 _adg.rootViewController = self;
 ```
 
 <br />
 合わせて広告破棄のタイミングでnilをセットしてください。
-```
+```objective-c
 - (void) dealloc {
     _adg.rootViewController = nil;
 ```
@@ -65,7 +66,7 @@ _adg.rootViewController = self;
 ## Android実装
 
 広告のロードに失敗した場合は再リクエストや非表示等の処理を必ず実装してください。
-```
+```java
 //Android(Java)エラー時再リクエストコード例
 class AdListener extends ADGListener {
     @Override
@@ -74,6 +75,7 @@ class AdListener extends ADGListener {
         switch (code) {
         case EXCEED_LIMIT:
         case NEED_CONNECTION:
+        case NO_AD:
             break;
         default:
             if (adg != null) {

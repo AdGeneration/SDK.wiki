@@ -1,28 +1,22 @@
-
-
 # Ad Generation 導入ガイド
 
-## はじめに
-各プラットフォームごとにSDK導入についての動作環境や前提条件をご確認ください。
+Ad Generationとは、複数のDSP・アドネットワークから、最も収益の高い広告を自動配信するSSPサービスです。　　
 
-最新のリリースノートはこちらからご確認ください。
+http://www.scaleout.jp/ad-generation/
 
-> [iOS](./iOSSDK_ReleaseNote) / [Android](./AndroidSDK_ReleaseNote) / [Unity](./UnityPlugin_ReleaseNote) / [Cocos2d-x](./Cocos2d-xPlugin_ReleaseNote) / [Titanium](./TitaniumModule_ReleaseNote)
- / [AdMobメディエーション](./AdMobメディエーション_ReleaseNote)
-
-## バナー広告の表示について
+## Getting Started / バナー広告
 一般的なバナー広告をアプリやWebサイトに組み込むことが出来ます。
 
-> [Web](./BrowserSDK導入ガイド) / [iOS](./iOSSDK導入ガイド) / [Android](./AndroidSDK導入ガイド) / [Unity](./UnityPlugin導入ガイド) / [Cocos2d-x](./Cocos2d-xPlugin導入ガイド) / [Titanium](./TitaniumModule導入ガイド) / [Monaca](./Monaca導入ガイド) / [AMP(Accelerated-Mobile-Pages)](./AMP(Accelerated-Mobile-Pages)導入ガイド)
+> [Web](./Banner_Ad_Web) / [iOS](./Banner_Ad_iOS) / [Android](./Banner_Ad_Android) / [Unity](./Banner_Ad_Unity) / [Cocos2d-x](./Banner_Ad_Cocos2d-x) / [Titanium](./Banner_Ad_Titanium) / [Monaca](./Banner_Ad_Monaca) / [AMP(Accelerated-Mobile-Pages)](./Banner_Ad_AMP)
 
-## インタースティシャル広告の表示について
+## インタースティシャル広告
 インタースティシャル広告とは、アプリの上にオーバーレイで表示されるフルスクリーン広告です。
 
 アプリの画面が切り替わるタイミングなどの使用に適しています。
 
 > [iOS](./インタースティシャル_iOSSDK導入ガイド) / [Android](./インタースティシャル_AndroidSDK導入ガイド) / [Unity](./インタースティシャル_UnityPlugin導入ガイド) / [Cocos2d-x](./インタースティシャル_Cocos2d-xPlugin導入ガイド) / [Titanium](./インタースティシャル_TitaniumModule導入ガイド)
 
-## ネイティブ広告の表示について
+## ネイティブ広告
 ネイティブ広告は、広告を他のコンテンツと同様に機能させることで、より統一感のあるユーザー体験を提供出来ます。
 
 > [Web](./BrowserSDK導入ガイド) / [iOS / Android](./ネイティブ広告レイアウト)
@@ -79,10 +73,13 @@ AdMobから他社の配信元の広告をアプリに配信できる「AdMobメ�
 
 ---
 ## リファレンス
-> [iOS](./iOS_SDK_リファレンス) / [Android](./Android_SDK_リファレンス)
+> [iOS](./Reference_iOS) / [Android](./Reference_Android)
 
 ## テスト用の広告枠ID一覧
 [こちらからご確認ください。(テスト用の広告枠ID一覧)](./表示確認用テストID一覧)
 
 ## iOS App Transport Security(ATS)について
 [こちらをご確認ください。(iOS SDK導入時のApp Transport Security(ATS)対応について)](./iOS_ATS)
+
+## リリースノート
+> [iOS](./ReleaseNote_iOS) / [Android](./ReleaseNote_Android) / [Unity](./ReleaseNote_Unity) / [Cocos2d-x](./ReleaseNote_Cocos2d-x) / [Titanium](./ReleaseNote_Titanium) / [AdMobメディエーション](./ReleaseNote_AdMobMediation)

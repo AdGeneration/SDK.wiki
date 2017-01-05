@@ -1,4 +1,4 @@
-ADG iOSSDK ReleaseNote
+# iOS SDK リリースノート
 
 ### 対応内容
 * ver 2.4.2リリース（2016/12/8）

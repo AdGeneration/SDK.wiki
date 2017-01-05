@@ -1,3 +1,5 @@
+# Cocos2d-x Plugin　リリースノート
+
 ### 対応内容
 * ver 2.1.0 リリース　（2016/11/9）
   * SDK連携対応（FANバナー/FANインタースティシャル/AppVador/FIVE）

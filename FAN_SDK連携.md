@@ -8,7 +8,7 @@
 「Facebook広告（FAN) SDK」は以下よりダウンロードしてください。
 
  - iOS版　
-  - [FBAudienceNetwork.framework ver4.10.1](https://origincache.facebook.com/developers/resources/?id=FacebookSDKs-iOS-20160316.zip)
+  - [FBAudienceNetwork.framework ver4.18.0](https://origincache.facebook.com/developers/resources/?id=FacebookSDKs-iOS-4.18.0.zip)
  - Android版
   - [AudienceNetwork.jar ver4.9.0](https://origincache.facebook.com/developers/resources/?id=facebook-android-sdk-4.9.0.zip)  
  （AudienceNetwork/binフォルダ配下です）
@@ -67,6 +67,9 @@
 - CoreMotion.framework
 - CoreMedia.framework
 - AVFoundation.framework
+- AudioToolbox.framework
+- libxml2.tbd
+- libc++.tbd
 
 ### 無効なプロパティ
 

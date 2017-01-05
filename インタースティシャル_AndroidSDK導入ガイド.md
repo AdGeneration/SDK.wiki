@@ -176,12 +176,12 @@ SDKからの広告リクエストが失敗した場合に、`onFailedToReceiveAd
 
 エラーコードは下記の通りです。
 
-- NEED_CONNECTION：ネットワーク接続不通
-- NO_AD：レスポンス無し
-- RECEIVED_FILLER：白板検知
-- COMMUNICATION_ERROR：サーバ間通信エラー
-- EXCEED_LIMIT：エラー多発
-- UNKNOWN：不明なエラー
+- UNKNOWN……不明なエラーが発生しました。
+- COMMUNICATION_ERROR……アドサーバー間通信/連携しているアドネットワークSDKとの接続等でエラーが発生しました。
+- RECEIVED_FILLER……白板検知されました。
+- NO_AD……接続先アドネットワーク全て広告在庫切れが返却されました。
+- NEED_CONNECTION……デバイスがネットワークに接続されていません。
+- EXCEED_LIMIT……エラー回数が上限に達しました。
 
 **onCloseInterstitial**
 

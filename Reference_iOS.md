@@ -89,6 +89,20 @@ ADGManagerViewControllerのインスタンス
 - *scale*  
   倍率の値  
 
+
+setAdScaleはloadRequestよりも先に呼ぶようにしてください。  
+例：横320×縦50の広告を2.0倍に拡大する場合
+```objective-c
+
+//・・・省略・・・
+@"adtype" : @(kADG_AdType_Free),
+@"w" : @(640),
+@"h" : @(100)
+//・・・省略・・・
+
+[self.adg setAdScale:2.0];
+```
+
 ---
 #### setFrame:
 ```objective-c
@@ -198,6 +212,15 @@ ADGNativeAdのネイティブ広告を配置する場合に使用します。
 - *nativeAd*  
   ADGNativeAdのインスタンス  
 
+---
+#### Deprecated
+
+将来的に停止予定となっております。
+
+```objective-c
+- (void)addMediationNativeAdView:(UIView *)mediationNativeAdView;
+```
+
 ## ADGManagerViewControllerDelegate
 
 ### Method
@@ -250,6 +273,17 @@ HTMLタグではない項目ごとに取得可能なネイティブ広告の取�
 **Parameters**  
 - *adgManagerViewController*  
   ADGManagerViewControllerのインスタンス
+
+---
+##### Deprecated
+
+将来的に停止予定となっております。
+
+```objective-c
+- (void)ADGManagerViewControllerFailedToReceiveAd:(ADGManagerViewController *)adgManagerViewController; //kADGErrorCodeを引数としないもののみです	 
+- (void)ADGManagerViewControllerReceiveFiller:(ADGManagerViewController *)adgManagerViewController;
+- (void)ADGManagerViewControllerNeedConnection:(ADGManagerViewController *)adgManagerViewController;
+```
 
 ## ADGInterstitial
 NSObject  
@@ -445,10 +479,10 @@ CTA(Call To Action)のテキストを取得します。ボタンのキャプシ�
 ## kADGErrorCode
 エラーコード
 - kADGErrorCodeUnknown……不明なエラーが発生しました。
-- kADGErrorCodeCommunicationError……サーバ間通信でエラーが発生しました。
+- kADGErrorCodeCommunicationError……アドサーバー間通信/連携しているアドネットワークSDKとの接続等でエラーが発生しました。
 - kADGErrorCodeReceivedFiller……白板検知されました。
 - kADGErrorCodeNoAd……接続先アドネットワーク全て広告在庫切れが返却されました。
-- kADGErrorCodeNeedConnection……ネットワーク接続が不通です。
+- kADGErrorCodeNeedConnection……デバイスがネットワークに接続されていません。
 - kADGErrorCodeExceedLimit……エラー回数が上限に達しました。
 
 ## ADGInformationIconView

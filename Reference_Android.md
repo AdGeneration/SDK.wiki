@@ -115,6 +115,12 @@ FREEを指定することで上記以外のサイズにすることも可能で�
 adg.setAdFrameSize(AdFrameSize.FREE.setSize(57, 57));
 ```
 
+個数指定アイコンの場合のサイズは下記の通りです。
+
+- テキストあり：横幅 80 × 個数 ／ 縦幅 80  
+- テキストなし：横幅 57 × 個数 ／ 縦幅 57
+
+
 ---
 #### setAdScale(double scale)
 ```java
@@ -276,6 +282,18 @@ public void onFailedToReceiveAd(ADGErrorCode code)
 public void onOpenUrl()
 ```
 広告タップ時に呼び出されます。
+
+---
+##### Deprecated
+
+将来的に停止予定となっております。
+
+```java
+public void onFailedToReceiveAd() //ADGErrorCodeを引数としないもののみです
+public void onNeedConnection()
+public void onReceiveFiller()
+```
+
 
 ## ADGInterstitial
 View  
@@ -548,10 +566,10 @@ AdFrameSize
 ## ADGErrorCode
 エラーコード  
 - UNKNOWN……不明なエラーが発生しました。
-- COMMUNICATION_ERROR……サーバー間通信でエラーが発生しました。
+- COMMUNICATION_ERROR……アドサーバー間通信/連携しているアドネットワークSDKとの接続等でエラーが発生しました。
 - RECEIVED_FILLER……白板検知されました。
 - NO_AD……接続先アドネットワーク全て広告在庫切れが返却されました。
-- NEED_CONNECTION……ネットワーク接続が不通です。
+- NEED_CONNECTION……デバイスがネットワークに接続されていません。
 - EXCEED_LIMIT……エラー回数が上限に達しました。
 
 ## ADGInformationIconView

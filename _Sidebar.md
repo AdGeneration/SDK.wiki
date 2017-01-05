@@ -1,13 +1,13 @@
 [[Home]]
 ## バナー広告
-- [Web](./BrowserSDK導入ガイド)
-- [iOS](./iOSSDK導入ガイド)
-- [Android](./AndroidSDK導入ガイド)
-- [Unity](./UnityPlugin導入ガイド)
-- [Cocos2d-x](./Cocos2d-xPlugin導入ガイド)
-- [Titanium](./TitaniumModule導入ガイド)
-- [Monaca](./Monaca導入ガイド)
-- [AMP(Accelerated-Mobile-Pages)](./AMP(Accelerated-Mobile-Pages)導入ガイド)
+- [Web](./Banner_Ad_Web)
+- [iOS](./Banner_Ad_iOS)
+- [Android](./Banner_Ad_Android)
+- [Unity](./Banner_Ad_Unity)
+- [Cocos2d-x](./Banner_Ad_Cocos2d-x)
+- [Titanium](./Banner_Ad_Titanium)
+- [Monaca](./Banner_Ad_Monaca)
+- [AMP(Accelerated-Mobile-Pages)](./Banner_Ad_AMP)
 
 ## インタースティシャル広告
 - [iOS](./インタースティシャル_iOSSDK導入ガイド)
@@ -46,17 +46,17 @@
   - [iOS / Android](./インタースティシャル_AdMobメディエーション導入ガイド)
 
 ## リファレンス
-- [iOS](./iOS_SDK_リファレンス)
-- [Android](./Android_SDK_リファレンス)
+- [iOS](./Reference_iOS)
+- [Android](./Reference_Android)
 
 ## その他
 - [テスト用の広告枠ID一覧](./表示確認用テストID一覧)
 - [iOS SDK導入時のApp Transport Security(ATS)対応について](./iOS_ATS)
 
 ## リリースノート
-  - [iOS](./iOSSDK_ReleaseNote)
-  - [Android](./AndroidSDK_ReleaseNote)
-  - [Unity](./UnityPlugin_ReleaseNote)
-  - [Cocos2d-x](./Cocos2d-xPlugin_ReleaseNote)
-  - [Titanium](./TitaniumModule_ReleaseNote)
-  - [AdMobメディエーション](./AdMobメディエーション_ReleaseNote)
+  - [iOS](./ReleaseNote_iOS)
+  - [Android](./ReleaseNote_Android)
+  - [Unity](./ReleaseNote_Unity)
+  - [Cocos2d-x](./ReleaseNote_Cocos2d-x)
+  - [Titanium](./ReleaseNote_Titanium)
+  - [AdMobメディエーション](./ReleaseNote_AdMobMediation)
