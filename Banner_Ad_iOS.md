@@ -215,7 +215,7 @@ adtypeにkADG_AdType_Freeを指定した場合のみ有効となります。
 
 ## Swiftでの実装
 
-"3. Ad Generation SDKが参照しているframework"まで行ってください。
+"3. Ad Generation SDKが参照しているframeworkを追加する"まで行ってください。
 
 プロジェクト直下に以下の一行を書いたhファイルを作成します（ここでは名前をHeader.hとする）。
 
