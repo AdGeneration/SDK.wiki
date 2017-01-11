@@ -383,7 +383,9 @@ NSObject
 ```objective-c
 - (void)preload
 ```
-広告のロードを開始します。
+広告のロードを開始します。  
+広告のロードを先行して行う場合はpreloadを呼び、その後にshowを呼んでください。  
+広告のロード完了時にはdelegateのADGManagerViewControllerReceiveAdが通知されます。  
 
 ---
 #### show
@@ -392,7 +394,8 @@ NSObject
 ```
 広告の表示を行います。  
 **Return**  
-表示が行われた場合はYES、行われなかった場合はNOを返します
+表示が行われた場合はYES、行われなかった場合はNOを返します。  
+※ 広告のロードに失敗しても広告枠が表示されればYESとなります。
 
 ---
 #### dismiss
@@ -400,8 +403,11 @@ NSObject
 - (void)dismiss
 ```
 広告表示をキャンセルします。  
+viewWillDisappearやdealloc等、広告をキャンセルすべきタイミングで呼び出してください。
 
 ## ADGInterstitialDelegate
+ADGManagerViewControllerDelegate  
+└ ADGInterstitialDelegate  
 
 ### Methods
 
@@ -410,6 +416,17 @@ NSObject
 - (void)ADGInterstitialClose
 ```
 インタースティシャル広告を閉じた際に呼び出されます。
+
+---
+#### Deprecated
+
+将来的に停止予定となっております。
+
+```objective-c
+- (void)ADGManagerViewControllerFailedToReceiveAd:(ADGManagerViewController *)adgManagerViewController; // kADGErrorCodeを引数としないもののみです
+- (void)ADGManagerViewControllerReceiveFiller:(ADGManagerViewController *)adgManagerViewController;
+- (void)ADGManagerViewControllerNeedConnection:(ADGManagerViewController *)adgManagerViewController;
+```
 
 ## ADGNativeAd
 NSObject  

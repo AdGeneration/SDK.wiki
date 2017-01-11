@@ -27,8 +27,7 @@ App Transport Security(ATS)対応については「[iOS SDK導入時のApp Trans
 
 ## 2. プロジェクトにSDKを追加する
 
-ダウンロードしたZIPファイルを解凍し、ADG_iOSSDKフォルダの中に入っている"ADG.framework"をプロジェクトナビゲータにドラッグ＆ドロップします。  
-"Copy items if needed"にチェックがついていることを確認して、Finishを押します。
+ダウンロードしたZIPファイルを解凍し、ADG_iOSSDKフォルダの中に入っている"ADG.framework"をプロジェクトナビゲータの任意の場所にドラッグ&ドロップするか、`右クリック > Add Files to ...` を選択し、"Copy items if needed"にチェックがついていることを確認して、Finishを押します。
 
 ![img](./img/sdk_ios_img003.png)
 

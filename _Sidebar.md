@@ -10,15 +10,16 @@
 - [AMP(Accelerated-Mobile-Pages)](./Banner_Ad_AMP)
 
 ## インタースティシャル広告
-- [iOS](./インタースティシャル_iOSSDK導入ガイド)
-- [Android](./インタースティシャル_AndroidSDK導入ガイド)
-- [Unity](./インタースティシャル_UnityPlugin導入ガイド)
-- [Cocos2d-x](./インタースティシャル_Cocos2d-xPlugin導入ガイド)
-- [Titanium](./インタースティシャル_TitaniumModule導入ガイド)
+- [iOS](./Interstitial_Ad_iOS)
+- [Android](./Interstitial_Ad_Android)
+- [Unity](./Interstitial_Ad_Unity)
+- [Cocos2d-x](./Interstitial_Ad_Cocos2d-x)
+- [Titanium](./Interstitial_Ad_Titanium)
 
 ## ネイティブ広告
 - [Web](./BrowserSDK導入ガイド)
-- [iOS / Android](./ネイティブ広告レイアウト)
+- [iOS](./Native_Ad_iOS)
+- [Android](./Native_Ad_Android)
 
 ## アドネットワークSDK連携
 - [注意事項及び共通手順](./アドネットワークのSDKと連携する際の注意事項及び共通手順)

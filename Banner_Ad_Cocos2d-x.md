@@ -115,13 +115,11 @@ Google Advertising IDを利用するにはAndroid Studio上でのGoogle Play Ser
 
 ### iOS
 
-##### ADGConnectionForIOS.hのinclude
+ADGConnectionForIOS.hをincludeします。
 
 ```cpp
 #include "ADGConnectionForIOS.h"
 ```
-
-##### initADG
 
 initADGメソッドで広告を表示します。
 一度呼び出せば全画面共通で広告が表示されます。
@@ -132,15 +130,15 @@ ADGConnectionForIOS::initADG((char*)"10723" , (char*)"SP", 0, 0 , NULL);
 
 initADGメソッドの引数は以下の5つです。
 
-* 広告枠ID：10723を指定すると広告の掲載イメージを確認できます（10723のままリリースしないようご注意ください）
-* 広告サイズ：SP:320×50、LARGE：320x100、RECT：300x250、TABLET：728×90
-* x座標（左上基準/単位はiOSにおける座標系に従います）
-* y座標（左上基準/単位はiOSにおける座標系に従います）
-* イベント受け取りメソッド
+- 広告枠ID：10723を指定すると広告の掲載イメージを確認できます（10723のままリリースしないようご注意ください）
+- 広告サイズ：SP:320×50、LARGE：320x100、RECT：300x250、TABLET：728×90
+- x座標（左上基準/単位はiOSにおける座標系に従います）
+- y座標（左上基準/単位はiOSにおける座標系に従います）
+- イベント受け取りメソッド
 
 イベント受け取りメソッドは、イベント受け取りが不要であればNULLを指定します（詳細は後述）。
 
-##### initADGWithWH
+##### 枠サイズを指定する場合
 
 枠サイズを指定する場合はinitADGWithWHメソッドを使用します。
 
@@ -150,15 +148,15 @@ ADGConnectionForIOS::initADGWithWH((char*)"10723" , (char*)"FREE", 0, 0 , 57 ,  
 
 initADGWithWHメソッドの引数は以下の7つです。
 
-* 広告枠ID
-* 広告サイズ：必ずFREEを指定してください
-* x座標（左上基準/単位はiOSにおける座標系に従います）
-* y座標（左上基準/単位はiOSにおける座標系に従います）
-* 横幅
-* 縦幅
-* イベント受け取りメソッド
+- 広告枠ID
+- 広告サイズ：必ずFREEを指定してください
+- x座標（左上基準/単位はiOSにおける座標系に従います）
+- y座標（左上基準/単位はiOSにおける座標系に従います）
+- 横幅
+- 縦幅
+- イベント受け取りメソッド
 
-##### initADGWithScale
+##### 広告の表示倍率を変更する場合
 
 広告の表示倍率を変更する場合はinitADGWithScaleを使用します。
 倍率は1.0が等倍（100%）となります。
@@ -169,14 +167,14 @@ ADGConnectionForIOS::initADGWithScale((char*)"10723" , (char*)"FREE", 0, 0 , 480
 
 initADGWithScaleメソッドの引数は以下の8つです。
 
-* 広告枠ID
-* 広告サイズ：必ずFREEを指定してください
-* x座標（左上基準/単位はiOSにおける座標系に従います）
-* y座標（左上基準/単位はiOSにおける座標系に従います）
-* 横幅
-* 縦幅
-* 表示倍率
-* イベント受け取りメソッド
+- 広告枠ID
+- 広告サイズ：必ずFREEを指定してください
+- x座標（左上基準/単位はiOSにおける座標系に従います）
+- y座標（左上基準/単位はiOSにおける座標系に従います）
+- 横幅
+- 縦幅
+- 表示倍率
+- イベント受け取りメソッド
 
 ##### バックグラウンドからの復帰時
 
@@ -193,78 +191,78 @@ void AppDelegate::applicationWillEnterForeground() {
 
 ##### その他のメソッド
 
-* loadADG：広告ロード
+- loadADG：広告ロード
 
-```cpp
-ADGConnectionForIOS::loadADG();
-```
+  ```cpp
+  ADGConnectionForIOS::loadADG();
+  ```
 
-* hideADG：非表示
+- hideADG：非表示
 
-```cpp
-ADGConnectionForIOS::hideADG();
-```
+  ```cpp
+  ADGConnectionForIOS::hideADG();
+  ```
 
-* showADG：非表示を解除
+- showADG：非表示を解除
 
-```cpp
-ADGConnectionForIOS::showADG();
-```
+  ```cpp
+  ADGConnectionForIOS::showADG();
+  ```
 
-* changeLocationADG：位置変更
+- changeLocationADG：位置変更
 
-```cpp
-//引数はx座標 , y座標
-ADGConnectionForIOS::changeLocationADG(50 , 100);
-```
+  ```cpp
+  //引数はx座標 , y座標
+  ADGConnectionForIOS::changeLocationADG(50 , 100);
+  ```
 
-* changeLocationEasyADG：簡易位置変更
+- changeLocationEasyADG：簡易位置変更
 ※「現在の画面向き」での指定のため、回転の際に自動で調整はされません。
 
-```cpp
-//引数は横方向（LEFT / CENTER / RIGHT） , 縦方向（TOP / CENTER / BOTTOM）
-changeLocationEasyADG((char*)"RIGHT", (char*)"CENTER");
-```
+  ```cpp
+  //引数は横方向（LEFT / CENTER / RIGHT） , 縦方向（TOP / CENTER / BOTTOM）
+  changeLocationEasyADG((char*)"RIGHT", (char*)"CENTER");
+  ```
 
-* moveDefaultLocationADG：初期位置に戻す
+- moveDefaultLocationADG：初期位置に戻す
 
-```cpp
-ADGConnectionForIOS::moveDefaultLocationADG();
-```
+  ```cpp
+  ADGConnectionForIOS::moveDefaultLocationADG();
+  ```
 
-* finishADG：表示終了
+- finishADG：表示終了
 
-```cpp
-ADGConnectionForIOS::finishADG();
-```
+  ```cpp
+  ADGConnectionForIOS::finishADG();
+  ```
 
 ##### イベント
 
 イベントを受け取る場合はさらに以下の手順も必要となります。
 
-* receiveAdMessageを定義する。
+- receiveAdMessageを定義する。
 
-```cpp
-void receiveAdMessage(const char* msg , const char* adid);
-```
+  ```cpp
+  void receiveAdMessage(const char* msg , const char* adid);
+  ```
 
-* receiveAdMessageの処理を記述する。
+- receiveAdMessageの処理を記述する。
 
-```cpp
-void receiveAdMessage(const char* msg , const char* adid){
-  //CCLog("msg:%s adid:%s" , msg , adid);
-}
-```
+  ```cpp
+  void receiveAdMessage(const char* msg , const char* adid){
+    //CCLog("msg:%s adid:%s" , msg , adid);
+  }
+  ```
 
 adidには枠IDが、msgにはイベント内容が格納されます。
 
 イベント内容は以下の通りです。
 
-* ADGReceiveAd：広告受信時
-* ADGFailedToReceiveAd：広告受信失敗時
-* ADGOpenUrl：広告タップでのURL遷移時
-* ADGNeedConnection：ネットワーク不通検知時
-* ADGExceedErrorLimit：エラー多発時
+- ADGReceiveAd：広告受信時
+- ADGFailedToReceiveAd：広告受信失敗時
+- ADGOpenUrl：広告タップでのURL遷移時
+- ADGNeedConnection：ネットワーク不通検知時
+- ADGExceedErrorLimit：エラー多発時
 
 広告表示メソッドの最終引数にreceiveAdMessageを指定する。
 
@@ -274,13 +272,11 @@ ADGConnectionForIOS::initADG((char*)"10723" , (char*)"SP", 0, 0 , receiveAdMessa
 
 ### Android
 
-##### ADGConnectionForAndroid.hのinclude
+ADGConnectionForAndroid.hをincludeします。
 
 ```cpp
 #include "ADGConnectionForAndroid.h"
 ```
-
-##### initADG
 
 initADGメソッドで広告を表示します。
 一度呼び出せば全画面共通で広告が表示されます。
@@ -291,12 +287,12 @@ ADGConnectionForAndroid::initADG((char*)"10724" , (char*)"SP" , (char*)"CENTER" 
 
 引数は以下の通りです。
 
-* 広告枠ID：10724を指定すると広告の掲載イメージを確認できます（10724のままリリースしないようご注意ください）
-* 広告サイズ：SP:320×50、LARGE：320x100、RECT：300x250、TABLET：728×90
-* 横位置：LEFT、CENTER、RIGHT
-* 縦位置：TOP、BOTTOM
+- 広告枠ID：10724を指定すると広告の掲載イメージを確認できます（10724のままリリースしないようご注意ください）
+- 広告サイズ：SP:320×50、LARGE：320x100、RECT：300x250、TABLET：728×90
+- 横位置：LEFT、CENTER、RIGHT
+- 縦位置：TOP、BOTTOM
 
-##### initADGWithWH
+##### 枠サイズを指定する場合
 
 枠サイズを指定する場合はinitADGWithWHメソッドを使用します。
 
@@ -306,19 +302,19 @@ ADGConnectionForAndroid::initADGWithWH((char*)"10724" , (char*)"FREE" , (char*)"
 
 引数は以下の6つとなります。
 
-* 枠ID
-* 広告サイズ：必ずFREEを指定してください
-* 横位置
-* 縦位置
-* 横幅
-* 縦幅
+- 枠ID
+- 広告サイズ：必ずFREEを指定してください
+- 横位置
+- 縦位置
+- 横幅
+- 縦幅
 
 アイコン型広告（Androidのみ/iOS非対応）で個数指定した場合は以下の通りとなります。
 
-* テキストあり：横幅 80 × 個数 ／ 縦幅 80
-* テキストなし：横幅 57 × 個数 ／ 縦幅 57
+- テキストあり：横幅 80 × 個数 ／ 縦幅 80
+- テキストなし：横幅 57 × 個数 ／ 縦幅 57
 
-##### initADGWithScale
+##### 広告の表示倍率を変更する場合
 
 広告の表示倍率を変更する場合はinitADGWithScaleを使用します。
 倍率は1.0が等倍（100%）となります。
@@ -329,55 +325,55 @@ ADGConnectionForAndroid::initADGWithScale((char*)"10724" , (char*)"FREE" , (char
 
 ##### init以外のメソッド
 
-* loadADG：広告ロード
+- loadADG：広告ロード
 
-```cpp
-ADGConnectionForAndroid::loadADG();
-```
+  ```cpp
+  ADGConnectionForAndroid::loadADG();
+  ```
 
-* hideADG：非表示
+- hideADG：非表示
 
-```cpp
-ADGConnectionForAndroid::hideADG();
-```
+  ```cpp
+  ADGConnectionForAndroid::hideADG();
+  ```
 
-* showADG：非表示を解除
+- showADG：非表示を解除
 
-```cpp
-ADGConnectionForAndroid::showADG();
-```
+  ```cpp
+  ADGConnectionForAndroid::showADG();
+  ```
 
-* changeLocationADG：位置変更
+- changeLocationADG：位置変更
 
-```cpp
-//引数は横位置 , 縦位置
-ADGConnectionForAndroid::changeLocationADG((char*)"LEFT" , (char*)"BOTTOM");
-```
+  ```cpp
+  //引数は横位置 , 縦位置
+  ADGConnectionForAndroid::changeLocationADG((char*)"LEFT" , (char*)"BOTTOM");
+  ```
 
-* moveDefaultLocationADG：初期位置に戻す
+- moveDefaultLocationADG：初期位置に戻す
 
-```cpp
-ADGConnectionForAndroid::moveDefaultLocationADG();
-```
+  ```cpp
+  ADGConnectionForAndroid::moveDefaultLocationADG();
+  ```
 
-* changeMarginADG：余白変更
+- changeMarginADG：余白変更
 
-```cpp
-// 引数は左、上、右、下のpx値となります。
-ADGConnectionForAndroid::changeMarginADG(10 , 10 , 0 , 0);
-```
+  ```cpp
+  // 引数は左、上、右、下のpx値となります。
+  ADGConnectionForAndroid::changeMarginADG(10 , 10 , 0 , 0);
+  ```
 
-* finishADG：表示終了
+- finishADG：表示終了
 
-```cpp
-ADGConnectionForAndroid::finishADG();
-```
+  ```cpp
+  ADGConnectionForAndroid::finishADG();
+  ```
 
 ##### イベント
 
 イベントを受け取る場合はさらに以下の手順も必要となります。
 
-* 必要なファイルのincludeを記述する。
+以下のincludeを追加します。
 
 ```cpp
 #include "ADGConnectionForAndroid.h"
@@ -385,7 +381,7 @@ ADGConnectionForAndroid::finishADG();
 #include <jni.h>
 ```
 
-* 以下のコードを貼付ける
+以下のコードを追加します。
 
 ```cpp
 extern "C" {
@@ -406,11 +402,11 @@ extern "C" {
 
 イベント内容は以下の通りです。
 
-* ADGReceiveAd：広告受信時
-* ADGFailedToReceiveAd：広告受信失敗時
-* ADGOpenUrl：広告タップでのURL遷移時
-* ADGNeedConnection：ネットワーク不通検知時
-* ADGExceedErrorLimit：エラー多発時
+- ADGReceiveAd：広告受信時
+- ADGFailedToReceiveAd：広告受信失敗時
+- ADGOpenUrl：広告タップでのURL遷移時
+- ADGNeedConnection：ネットワーク不通検知時
+- ADGExceedErrorLimit：エラー多発時
 
 ## 複数広告の設置について
 
@@ -418,17 +414,21 @@ extern "C" {
 
 そのため、一画面に複数の広告を設置したい場合は以下の手順で対応をお願いいたします。
 
-* Classesフォルダの以下4ファイルを複製する。
-  - ADGConnectionForAndroid.h
-  - ADGConnectionForAndroid.cpp
-  - ADGConnectionForIOS.h
-  - ADGConnectionForIOS.mm
-* 複製したファイルの名前を変える（例：ADGConnectionForIOS2.h）
-* ファイルを開き、コード内におけるファイル名と同様の箇所を一括置換する  
-  （例：ADGConnetcionForIOSをADGConnectionForIOS2で一括置換）
-* Xcodeでの追加とAndroid.mkへの追加を行う。
-* これで変更後のファイル名で各メソッドにアクセスできます
-  （例：ADGConnectionForIOS2::showADG();）。
+- Classesフォルダの以下4ファイルを複製する。
+  - `ADGConnectionForAndroid.h`
+  - `ADGConnectionForAndroid.cpp`
+  - `ADGConnectionForIOS.h`
+  - `ADGConnectionForIOS.mm`
+- 複製したファイルの名前を変える（例：`ADGConnectionForIOS2.h`）
+- ファイルを開き、コード内におけるファイル名と同様の箇所を一括置換する  
+  （例：`ADGConnetcionForIOS`を`ADGConnectionForIOS2`で一括置換）
+- Xcodeでの追加と`Android.mk`への追加を行う。
+
+これで変更後のファイル名で各メソッドにアクセスできます。
+```cpp
+ADGConnectionForIOS2::showADG();
+```
+
 
 ## iOSとAndroidの併用例について
 

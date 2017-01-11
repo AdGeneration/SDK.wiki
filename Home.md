@@ -14,12 +14,12 @@ http://www.scaleout.jp/ad-generation/
 
 アプリの画面が切り替わるタイミングなどの使用に適しています。
 
-> [iOS](./インタースティシャル_iOSSDK導入ガイド) / [Android](./インタースティシャル_AndroidSDK導入ガイド) / [Unity](./インタースティシャル_UnityPlugin導入ガイド) / [Cocos2d-x](./インタースティシャル_Cocos2d-xPlugin導入ガイド) / [Titanium](./インタースティシャル_TitaniumModule導入ガイド)
+> [iOS](./Interstitial_Ad_iOS) / [Android](./Interstitial_Ad_Android) / [Unity](./Interstitial_Ad_Unity) / [Cocos2d-x](./Interstitial_Ad_Cocos2d-x) / [Titanium](./Interstitial_Ad_Titanium)
 
 ## ネイティブ広告
 ネイティブ広告は、広告を他のコンテンツと同様に機能させることで、より統一感のあるユーザー体験を提供出来ます。
 
-> [Web](./BrowserSDK導入ガイド) / [iOS / Android](./ネイティブ広告レイアウト)
+> [Web](./Banner_Ad_Web) / [iOS](./Native_Ad_iOS) / [Android](./Native_Ad_Android)
 
 > (※ Webはバナー広告と同様の実装方法になります)
 
