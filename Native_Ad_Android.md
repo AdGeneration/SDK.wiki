@@ -62,7 +62,7 @@ Object型から`ADGNativeAd`へキャストし、クラス判定を行ってか�
 - `ADGNativeAd.getTitle().getText()`: タイトル
 - `ADGNativeAd.getMainImage().getUrl()`: メイン画像(長方形画像)URL
 - `ADGNativeAd.getIconImage().getUrl()`: アイコン画像(正方形画像)URL
-- `ADGNativeAd.getDesc().getValue()`: 本文
+- `ADGNativeAd.getDesc().getValue()`: リード文
 - `ADGNativeAd.getCtatext().getValue()`: CTA(Call to action)のテキスト
 - `ADGNativeAd.getSponsored().getValue()`: 広告主
 

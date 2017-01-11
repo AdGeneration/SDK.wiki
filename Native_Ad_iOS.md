@@ -54,7 +54,7 @@ id型から`ADGNativeAd`へキャストし、クラス判定を行ってから�
 - `ADGNativeAd.title.text`: タイトル
 - `ADGNativeAd.mainImage.url`: メイン画像(長方形画像)URL
 - `ADGNativeAd.iconImage.url`: アイコン画像(正方形画像)URL
-- `ADGNativeAd.desc.value`: 本文
+- `ADGNativeAd.desc.value`: リード文
 - `ADGNativeAd.ctatext.value`: CTA(Call to action)のテキスト
 - `ADGNativeAd.sponsored.value`: 広告主
 
