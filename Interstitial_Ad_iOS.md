@@ -72,7 +72,7 @@ iOS 6.0以降
 
     _interstitial = [[ADGInterstitial alloc] init]; // インスタンスの生成
     _interstitial.delegate = self; // デリゲートの代入
-    [_interstitial setLocationId:@"広告枠ID"]; //枠IDの設定
+    [_interstitial setLocationId:@"18031"]; //広告枠IDの設定
     [_interstitial preload]; //広告ロード
 }
 

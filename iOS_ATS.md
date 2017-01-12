@@ -55,17 +55,27 @@ FIVEを配信するためには、以下のように`fivecdm.com`ドメインを
 
 ## iOS 10 以降について
 
-iOS 10では、新たに `NSAllowsArbitraryLoadsInWebContent` のキーが追加されUIWebViewのHTTP通信を許容することが出来ます。  
-MillennialMedia, InMobiを配信する, もしくはカスタムタグを使用してhttp通信で広告配信をご希望の場合は、以下の設定をinfo.plistにして頂く必要がございます。  
-（iOS 9以前のバージョンでは`NSAllowsArbitraryLoadsInWebContent` のキーは対応しておりません）
+MillennialMedia, InMobiを配信する, もしくはカスタムタグを使用してhttp通信で広告配信をご希望の場合は、iOS10のみ以下の設定で可能になります。
 
-```xml
-<key>NSAppTransportSecurity</key>
-<dict>
-  <key>NSAllowsArbitraryLoadsInWebContent</key>
-  <true/>
-</dict>
-```
+1. info.plistの設定
+	iOS 10では、新たに `NSAllowsArbitraryLoadsInWebContent` のキーが追加されUIWebViewのhttp通信を許容することが出来ます。info.plistに以下の設定を追加してください。  
+
+	```xml
+	<key>NSAppTransportSecurity</key>
+	<dict>
+	  <key>NSAllowsArbitraryLoadsInWebContent</key>
+	  <true/>
+	</dict>
+	```
+	（iOS 9以前のバージョンでは`NSAllowsArbitraryLoadsInWebContent` のキーは対応しておりません）
+
+2. `ADGManagerViewController.setSSLMode:`の呼び出し
+
+	`setSSLMode:` を使用し、Ad Generation SDKでのUIWebViewにおける通信をhttpにしてください。
+
+	```objective-c
+	[adgManagerViewController setSSLMode: NO];
+	```
 
 ## 参照
 [Information Property List Key Reference](https://developer.apple.com/library/content/documentation/General/Reference/InfoPlistKeyReference/Articles/CocoaKeys.html)
