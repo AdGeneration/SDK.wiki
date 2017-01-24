@@ -126,8 +126,14 @@ Facebook Audience Networkの広告が配信されるためには以下の様な�
 
 下記の手順により実機でテスト広告を表示することが可能です。
 
-1. Facebook Audience Networkが配信設定された枠IDをセットして広告のリクエストを行う。
-2. ログにテスト広告表示のための指示が出力される。（XXXXXXXXXXXXXXXXXXXに入る文字列は環境によってユニークです）
+1. 以下のコードを追加する。
+
+  ```objective-c
+  [FBAdSettings setLogLevel:FBAdLogLevelNotification];
+  ```
+
+2. Facebook Audience Networkが配信設定された枠IDをセットして広告のリクエストを行う。
+3. ログにテスト広告表示のための指示が出力される。（XXXXXXXXXXXXXXXXXXXに入る文字列は環境によってユニークです）
 
   ```
   2015-11-30 00:00:00.000 SampleApp[99999:9999999]
@@ -138,7 +144,7 @@ Facebook Audience Networkの広告が配信されるためには以下の様な�
    [FBAdSettings addTestDevice:@"XXXXXXXXXXXXXXXXXXX"]
   ```
 
-3. 指示の`[FBAdSettings addTestDevice:@"XXXXXXXXXXXXXXXXXXX"]`の箇所をコード上にペーストする。(アプリのリリース時はペーストしたコードを削除してください)
+4. 指示の`[FBAdSettings addTestDevice:@"XXXXXXXXXXXXXXXXXXX"]`の箇所をコード上にペーストする。(アプリのリリース時はペーストしたコードを削除してください)
 
 シミュレータの場合は必ずテスト広告が表示されます。  
 
