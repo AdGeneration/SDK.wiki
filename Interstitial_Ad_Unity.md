@@ -26,7 +26,7 @@ Unityでの開発に必要な環境がインストールされていることを
 ↓  
 7. iOS用frameworkを追加します  
 
-## 1. SDKのダウンロードする ~ 5. Google Play Servicesを設定する
+## 1. SDKをダウンロードする ~ 5. Google Play Servicesを設定する
 
 [Unity Plugin Getting Started / バナー広告](./Banner_Ad_Unity)からご確認ください。
 

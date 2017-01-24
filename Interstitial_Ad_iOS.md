@@ -20,7 +20,7 @@ iOS 6.0以降
 ↓  
 5. 例を参考に広告表示の実装を行います  
 
-## 1. SDKのダウンロードする ~ 3. Ad Generation SDKが参照しているframeworkを追加する
+## 1. SDKをダウンロードする ~ 3. Ad Generation SDKが参照しているframeworkを追加する
 
 [iOS SDK Getting Started / バナー広告](./Banner_Ad_iOS)からご確認ください。
 

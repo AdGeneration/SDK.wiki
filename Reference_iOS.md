@@ -459,14 +459,14 @@ NSObject
 ```objective-c
 @property (nonatomic, strong, readonly) ADGData *sponsored
 ```
-スポンサーの情報を取得します。
+広告主の情報を取得します。
 
 ---
 #### desc
 ```objective-c
 @property (nonatomic, strong, readonly) ADGData *desc
 ```
-本文を取得します。
+リード文を取得します。
 
 ---
 #### ctatext

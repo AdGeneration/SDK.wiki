@@ -490,18 +490,18 @@ public ADGImage getIconImage()
 ```java
 public ADGData getSponsored()
 ```
-スポンサーの情報を取得します。  
+広告主の情報を取得します。  
 **Return**  
-スポンサー情報
+広告主情報
 
 ---
 #### getDesc()
 ```java
 public ADGData getDesc()
 ```
-本文を取得します。  
+リード文を取得します。  
 **Return**  
-本文
+リード文
 
 ---
 #### getCtatext()

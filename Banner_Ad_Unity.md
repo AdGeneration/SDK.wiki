@@ -28,7 +28,7 @@ Unityでの開発に必要な環境がインストールされていることを
 ↓  
 7. iOS用frameworkを追加します  
 
-## 1. SDKのダウンロードする
+## 1. SDKをダウンロードする
 
 こちらからダウンロードしてください。  
 [ダウンロード](https://github.com/AdGeneration/sdk/archive/master.zip)

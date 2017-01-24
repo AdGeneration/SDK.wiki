@@ -22,7 +22,7 @@ Android 2.1以降
 ↓  
 6. proguardの設定を行います  
 
-## 1. SDKのダウンロードする
+## 1. SDKをダウンロードする
 
 こちらからダウンロードしてください。  
 [ダウンロード](https://github.com/AdGeneration/sdk/archive/master.zip)

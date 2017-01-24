@@ -22,36 +22,41 @@
 - [Android](./Native_Ad_Android)
 
 ## アドネットワークSDK連携
-- [注意事項及び共通手順](./アドネットワークのSDKと連携する際の注意事項及び共通手順)
+- [注意事項及び共通手順](./SDK_Mediation_Notes)
 
 ### Facebook Audience Network
   - バナー広告/インターステシャル広告
-    - [iOS / Android](./FAN_SDK連携)
+    - [iOS](./FacebookAudienceNetwork_Banner_Interstitial_Ad_iOS)
+    - [Android](./FacebookAudienceNetwork_Banner_Interstitial_Ad_Android)
+
   - ネイティブ広告
-    - [iOS / Android](./FAN(ネイティブ広告)_SDK連携)
+    - [iOS](./FacebookAudienceNetwork_Native_Ad_iOS)
+    - [Android](./FacebookAudienceNetwork_Native_Ad_Android)
 
 ### AppVador
-- [Web](./BrowserSDK導入ガイド)
-- [iOS / Android](./AppVador_SDK連携)
+- [Web](./Banner_Ad_Web)
+- [iOS](./AppVador_Banner_Interstitial_Ad_iOS)
+- [Android](./AppVador_Banner_Interstitial_Ad_Android)
 
 ### FIVE
-- [iOS / Android](./FIVE_SDK連携)
+- [iOS](./FIVE_Banner_Interstitial_Ad_iOS)
+- [Android](./FIVE_Banner_Interstitial_Ad_Android)
 
 ### Amazon Mobile Ad Network
-- [iOS / Android](./AMAN_SDK連携)
+- [iOS](./Amazon_Mobile_Ad_Network_Banner_Ad_iOS)
+- [Android](./Amazon_Mobile_Ad_Network_Banner_Ad_Android)
+
 
 ## AdMobメディエーション
-- バナー広告
-  - [iOS / Android](./AdMobメディエーション導入ガイド)
-- インターステシャル広告
-  - [iOS / Android](./インタースティシャル_AdMobメディエーション導入ガイド)
+- [iOS](./AdMobMediation_Banner_Interstitial_Ad_iOS)  
+- [Android](./AdMobMediation_Banner_Interstitial_Ad_Android)  
 
 ## リファレンス
 - [iOS](./Reference_iOS)
 - [Android](./Reference_Android)
 
 ## その他
-- [テスト用の広告枠ID一覧](./表示確認用テストID一覧)
+- [テスト用の広告枠ID一覧](./Test_ID)
 - [iOS SDK導入時のApp Transport Security(ATS)対応について](./iOS_ATS)
 
 ## リリースノート

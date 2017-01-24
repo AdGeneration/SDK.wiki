@@ -20,7 +20,7 @@ iOS 6.0以降
 
 App Transport Security(ATS)対応については「[iOS SDK導入時のApp Transport Security(ATS)対応について](./iOS_ATS)」を御覧ください。
 
-## 1. SDKのダウンロードする
+## 1. SDKをダウンロードする
 
 こちらからダウンロードしてください。  
 [ダウンロード](https://github.com/AdGeneration/sdk/archive/master.zip)

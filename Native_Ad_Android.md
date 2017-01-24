@@ -22,7 +22,7 @@ Android 2.1以降
 ↓  
 6. proguardの設定を行います  
 
-## 1. SDKのダウンロードする ~ 4. Google Play Servicesを設定する
+## 1. SDKをダウンロードする ~ 4. Google Play Servicesを設定する
 
 [Android SDK Getting Started / バナー広告](,/Banner_Ad_Android)からご確認ください。
 
@@ -68,7 +68,7 @@ Object型から`ADGNativeAd`へキャストし、クラス判定を行ってか�
 
 ### 実装例
 
-アプリに応じてカスタマイズください（画像ロード処理の非同期化等）。
+アプリに応じてカスタマイズください（画像ロード処理の非同期化など）。
 
 作成される広告イメージ  
 <img src="./img/sdk_android_img003.png" width="300px" style="border: 1px solid #dddddd"></img>
@@ -118,7 +118,7 @@ private FrameLayout createAdView(ADGNativeAd nativeAd, Context context) {
     headerWrapper.setGravity(Gravity.LEFT);
     nativeAdContainer.addView(headerWrapper);
 
-    // アイコンイメージの設定
+    // アイコン画像の設定
     if (nativeAd.getIconImage() != null) {
         ImageView adIconView = new ImageView(context);
         adIconView.setLayoutParams(new ViewGroup.LayoutParams(
@@ -172,7 +172,7 @@ private FrameLayout createAdView(ADGNativeAd nativeAd, Context context) {
             LinearLayout.LayoutParams.WRAP_CONTENT));
     titlesWrapper.addView(prTextView);
 
-    // 本文の設定
+    // リード文の設定
     if (nativeAd.getDesc() != null) {
         TextView descView = new TextView(context);
         descView.setLayoutParams(new LinearLayout.LayoutParams(
@@ -187,7 +187,7 @@ private FrameLayout createAdView(ADGNativeAd nativeAd, Context context) {
         descView.setText(desc);
     }
 
-    // メインイメージの設定
+    // メイン画像の設定
     FrameLayout nativeAdImage = new FrameLayout(context);
     nativeAdImage.setLayoutParams(new FrameLayout.LayoutParams(
             Utilities.convertDpToPixel(context, 300),
@@ -238,7 +238,7 @@ private FrameLayout createAdView(ADGNativeAd nativeAd, Context context) {
     bottomRightWrapper.setGravity(Gravity.CENTER_VERTICAL | Gravity.RIGHT);
     bottomWrapper.addView(bottomRightWrapper);
 
-    // スポンサーの設定
+    // 広告主の設定
     TextView spTextView = new TextView(context);
     spTextView.setLayoutParams(new LinearLayout.LayoutParams(
             Utilities.convertDpToPixel(context, 150),
@@ -361,7 +361,7 @@ public class DownloadImageAsync extends AsyncTask<String, Void, Bitmap> {
 }
 ```
 
-### 注意点
+### 注意事項
 
 - stopを呼び出したタイミングにて、delegateViewManagementにセットされたViewインスタンスは、親ViewからのremoveViewが呼ばれます。
 - テストではタップの確認も行ってください。
@@ -372,7 +372,7 @@ public class DownloadImageAsync extends AsyncTask<String, Void, Bitmap> {
 - PR表記をつける等して広告であることを示してください。
 - 画像を歪めることはしないでください。
 - レスポンスにSponsoredがある場合は表示してください。
-- Facebook Audience Networkも併用配信したい場合は、別途SDK連携が必要になります。[FAN(ネイティブ広告) SDK連携](./FAN(ネイティブ広告)_SDK連携)
+- Facebook Audience Networkも併用配信したい場合は、別途SDK連携が必要になります。[Facebook Audience Network ネイティブ広告 SDK連携 Android](./FacebookAudienceNetwork_Native_Ad_Android)
 
 ### インフォメーションアイコン（オプトアウトリンク）について
 

@@ -19,7 +19,7 @@ iOS 6.0以降
 4. 例を参考に広告表示の実装を行います  
 
 
-## 1. SDKのダウンロードする ~ 3. Ad Generation SDKが参照しているframeworkを追加する
+## 1. SDKをダウンロードする ~ 3. Ad Generation SDKが参照しているframeworkを追加する
 
 [iOS SDK Getting Started / バナー広告](./Banner_Ad_iOS)からご確認ください。
 
@@ -38,12 +38,13 @@ self.adg.delegate = self;
 ネイティブ広告オブジェクトが取得できた場合、delegateメソッドの以下が呼び出されます。
 
 ```objective-c
-- (void)ADGManagerViewControllerReceiveAd:(ADGManagerViewController *)adgManagerViewController mediationNativeAd:(id)mediationNativeAd
+- (void)ADGManagerViewControllerReceiveAd:(ADGManagerViewController *)adgManagerViewController
+                        mediationNativeAd:(id)mediationNativeAd
 ```
 
 `mediationNativeAd`からネイティブ広告オブジェクトが取得できます。  
 ネイティブ広告オブジェクトは`ADGNativeAd`クラスです。  
-参照するために、該当クラスのヘッダーファイルにimportを追加してください。
+参照するために、該当クラスにimportを追加してください。
 
 ```objective-c
 #import <ADG/ADGNativeAd.h>
@@ -60,7 +61,7 @@ id型から`ADGNativeAd`へキャストし、クラス判定を行ってから�
 
 ### 実装例
 
-アプリに応じてカスタマイズください（画像ロード処理の非同期化等）。
+アプリに応じてカスタマイズください（画像ロード処理の非同期化など）。
 
 作成される広告イメージ  
 <img src="./img/sdk_ios_img002.png" width="300px" style="border: 1px solid #dddddd"></img>
@@ -85,7 +86,7 @@ id型から`ADGNativeAd`へキャストし、クラス判定を行ってから�
 }
 
 - (UIView *)createAdView:(ADGNativeAd *)nativeAd {
-    // アイコン
+    // アイコン画像
     UIImageView *iconImageView = [[UIImageView alloc] initWithFrame:CGRectMake(4, 4, 30, 30)];
     if (nativeAd.iconImage.url.length > 0) {
         NSURL *iconImageUrl = [NSURL URLWithString:nativeAd.iconImage.url];
@@ -107,7 +108,7 @@ id型から`ADGNativeAd`へキャストし、クラス判定を行ってから�
     adTextLabel.font = [adTextLabel.font fontWithSize:11];
     adTextLabel.text = @"広告";
 
-    // 本文
+    // リード文
     UILabel *descriptionLbl = [[UILabel alloc] initWithFrame:CGRectMake(4, 30, 296, 40)];
     if (nativeAd.desc.value.length > 0) {
         descriptionLbl.numberOfLines = 2;
@@ -116,7 +117,7 @@ id型から`ADGNativeAd`へキャストし、クラス判定を行ってから�
         descriptionLbl.textColor = [UIColor lightGrayColor];
     }
 
-    // メインイメージ
+    // メイン画像
     UIImageView *mainImageView = [[UIImageView alloc] initWithFrame:CGRectMake(4, 64, 292, 156)];
     if (nativeAd.mainImage.url.length > 0) {
         NSURL *mainUrl = [NSURL URLWithString:nativeAd.mainImage.url];
@@ -132,7 +133,7 @@ id型から`ADGNativeAd`へキャストし、クラス判定を行ってから�
         [infoIconView updateFrameFromSuperview:UIRectCornerTopRight];
     }
 
-    // スポンサー
+    // 広告主
     UILabel *sponsoredLbl = [[UILabel alloc] initWithFrame:CGRectMake(4, 228, 150, 20)];
     sponsoredLbl.numberOfLines = 1;
     sponsoredLbl.font = [sponsoredLbl.font fontWithSize:10];
@@ -172,7 +173,7 @@ id型から`ADGNativeAd`へキャストし、クラス判定を行ってから�
 }
 ```
 
-### 注意点
+### 注意事項
 
 - 広告破棄のタイミングにて、delegateViewManagementにセットされたUIViewインスタンスに対してremoveFromSuperViewが呼び出されます。
 - 広告の破棄は画面のdealloc等、広告の表示が終わるタイミングで行ってください。
@@ -183,7 +184,7 @@ id型から`ADGNativeAd`へキャストし、クラス判定を行ってから�
 - PR表記をつける等して広告であることを示してください。
 - 画像を歪めることはしないでください。
 - レスポンスにSponsoredがある場合は表示してください。
-- Facebook Audience Networkも併用配信したい場合は、別途SDK連携が必要になります。[FAN(ネイティブ広告) SDK連携](./FAN(ネイティブ広告)_SDK連携)
+- Facebook Audience Networkも併用配信したい場合は、別途SDK連携が必要になります。[Facebook Audience Network ネイティブ広告 SDK連携 iOS](./FacebookAudienceNetwork_Native_Ad_iOS)
 
 ### インフォメーションアイコン（オプトアウトリンク）について
 

@@ -26,7 +26,7 @@
 ↓  
 7. 例を参考に広告表示の実装を行います  
 
-## 1. SDKのダウンロードする ~ 6. Google Play Servicesの設定を行います
+## 1. SDKをダウンロードする ~ 6. Google Play Servicesの設定を行います
 
 [Cocos2d-x Plugin Getting Started / バナー広告](./Banner_Ad_Cocos2d-x)からご確認ください。
 

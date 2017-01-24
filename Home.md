@@ -28,55 +28,51 @@ http://www.scaleout.jp/ad-generation/
 
 アドネットワークのSDKと連携するための注意事項や共通して行って頂く必要がある作業がございます。各アドネットワークのSDKを導入する前に以下をご確認ください。
 
-[アドネットワークのSDKと連携する際の注意事項及び共通手順](./アドネットワークのSDKと連携する際の注意事項及び共通手順)
+[アドネットワークのSDKと連携する際の注意事項及び共通手順](./SDK_Mediation_Notes)
 
 #### Facebook Audience Network(FAN)との連携方法
 「[Audience Network](https://developers.facebook.com/products/app-monetization/audience-network/)」は、Facebook 上でユーザーに表示している広告を Facebook 以外のモバイルアプリ上でも表示出来る広告配信システムです。
 
 ##### バナー/インターステシャル広告の表示方法
 
-> [iOS / Android](./FAN_SDK連携)
+> [iOS](./FacebookAudienceNetwork_Banner_Interstitial_Ad_iOS) / [Android](./FacebookAudienceNetwork_Banner_Interstitial_Ad_Android)  
+
 
 ##### ネイティブ広告の表示方法
 
-> [iOS / Android](./FAN(ネイティブ広告)_SDK連携)
+> [iOS](./FacebookAudienceNetwork_Native_Ad_iOS) / [Android](./FacebookAudienceNetwork_Native_Ad_Android)  
 
 #### AppVadorとの連携方法
 「[AppVador](http://www.appvador.com/)」は、モバイルアプリ向け動画広告を配信するサービスです。　
 
-> [Web](./BrowserSDK導入ガイド) / [iOS / Android](./AppVador_SDK連携)
+> [Web](./Banner_Ad_Web) / [iOS](./AppVador_Banner_Interstitial_Ad_iOS) / [Android](./AppVador_Banner_Interstitial_Ad_Android)
 
 > (※ Webはバナー広告と同様の実装方法になります)
 
 #### FIVEとの連携方法
 「[FIVE](https://www.five-corp.com/)」は、モバイルアプリ向け動画広告を配信するサービスです。　
 
-> [iOS / Android](./FIVE_SDK連携)
+> [iOS](./FIVE_Banner_Interstitial_Ad_iOS) / [Android](./FIVE_Banner_Interstitial_Ad_Android)  
 
 #### Amazon Mobile Ad Networkとの連携方法
 「[Amazon Mobile Ad Network](https://developer.amazon.com/public/ja/apis/earn/mobile-ads)」は、Amazonの提供するモバイルアプリ向けに広告を配信するサービスです。
 
-> [iOS / Android](./AMAN_SDK連携)
+> [iOS](./Amazon_Mobile_Ad_Network_Banner_Ad_iOS) / [Android](./Amazon_Mobile_Ad_Network_Banner_Ad_Android)  
 
-## AdMob メディエーションでのAd Generationの広告表示
+
+## AdMobメディエーションでのAd Generationの広告表示
 「[AdMob](https://www.google.co.jp/admob/)」は、Googleの運営する広告配信プラットフォームです。
 
 AdMobから他社の配信元の広告をアプリに配信できる「AdMobメディエーション」の機能を使用してAd Generationの広告を表示する手順です。
 
-##### バナー広告の表示方法
-
-> [iOS / Android](./AdMobメディエーション導入ガイド)
-
-##### インタースティシャル広告の表示方法
-
-> [iOS / Android](./インタースティシャル_AdMobメディエーション導入ガイド)
+> [iOS](./AdMobMediation_Banner_Interstitial_Ad_iOS) / [Android](./AdMobMediation_Banner_Interstitial_Ad_Android)  
 
 ---
 ## リファレンス
 > [iOS](./Reference_iOS) / [Android](./Reference_Android)
 
 ## テスト用の広告枠ID一覧
-[こちらからご確認ください。(テスト用の広告枠ID一覧)](./表示確認用テストID一覧)
+[こちらからご確認ください。(テスト用の広告枠ID一覧)](./Test_ID)
 
 ## iOS App Transport Security(ATS)について
 [こちらをご確認ください。(iOS SDK導入時のApp Transport Security(ATS)対応について)](./iOS_ATS)

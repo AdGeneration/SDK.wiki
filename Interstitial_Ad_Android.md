@@ -22,7 +22,7 @@ Android 2.1以降
 ↓  
 6. proguardの設定を行います  
 
-## 1. SDKのダウンロードする ~ 4. Google Play Servicesを設定する
+## 1. SDKをダウンロードする ~ 4. Google Play Servicesを設定する
 
 [Android SDK Getting Started / バナー広告](,/Banner_Ad_Android)からご確認ください。
 
