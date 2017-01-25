@@ -367,6 +367,7 @@ Facebook Audience Networkの広告が配信されるためには以下の様な�
 
 |ID|説明|
 |----|----|
+|32780|FacebookAudienceNetworkが設定されています|
 |28612|FacebookAudienceNetwork / Zucks(バナー)が設定されています|
 |32791|FacebookAudienceNetwork / GunosyAds / Zucks(バナー)が設定されています|
 

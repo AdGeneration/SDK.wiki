@@ -117,7 +117,6 @@ Facebook Audience Networkの広告が配信されるためには以下の様な�
 
 |ID|説明|配信広告|
 |----|----|----|
-|32781|横320 x 縦50 または 横320 x 縦90|Facebook Audience Network|
 |26809|横320 x 縦50|Facebook Audience Network / Zucks|
 |26159|インタースティシャル|Facebook Audience Network|
 |26813|インタースティシャル|Facebook Audience Network / Zucks|
