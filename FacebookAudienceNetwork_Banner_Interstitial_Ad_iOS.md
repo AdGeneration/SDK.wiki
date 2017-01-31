@@ -25,7 +25,7 @@ iOS 7.0以降
 
 こちらからダウンロードしてください。  
 [Ad Generation SDK ダウンロード](https://github.com/AdGeneration/sdk/archive/master.zip)  
-[Facebook Audience Network SDK ダウンロード](https://origincache.facebook.com/developers/resources/?id=FacebookSDKs-iOS-4.18.0.zip)
+[Facebook Audience Network SDK (4.18.0) ダウンロード](https://origincache.facebook.com/developers/resources/?id=FacebookSDKs-iOS-4.18.0.zip)
 
 ## 2. プロジェクトにSDKを追加する
 

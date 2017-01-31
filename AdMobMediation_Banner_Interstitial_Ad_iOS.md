@@ -25,7 +25,7 @@ iOS 7.0以降
 ## 1. SDKをダウンロードする
 
 こちらからダウンロードしてください。  
-[ダウンロード](https://github.com/AdGeneration/sdk/archive/master.zip)
+[Ad Generation SDK ダウンロード](https://github.com/AdGeneration/sdk/archive/master.zip)
 
 ## 2. プロジェクトにSDKを追加する
 

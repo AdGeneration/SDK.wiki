@@ -30,7 +30,7 @@ Android 4.0以降
 
 Ad Generation SDKはこちらからダウンロードしてください。  
 [Ad Generation SDK ダウンロード](https://github.com/AdGeneration/sdk/archive/master.zip)  
-[Amazon Mobile Ad Network SDK ダウンロード](https://s3-ap-northeast-1.amazonaws.com/ad-generation-adg/files/sdk/aman_sdk_android_5.7.1.1.zip)
+[Amazon Mobile Ad Network SDK (5.7.1.1) ダウンロード](https://s3-ap-northeast-1.amazonaws.com/ad-generation-adg/files/sdk/aman_sdk_android_5.7.1.1.zip)
 
 ## 2. プロジェクトにSDKを追加する
 

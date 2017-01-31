@@ -29,7 +29,7 @@ Android 4.0.3以降
 
 こちらからダウンロードしてください。  
 [Ad Generation SDK ダウンロード](https://github.com/AdGeneration/sdk/archive/master.zip)  
-[Facebook Audience Network SDK ダウンロード](https://origincache.facebook.com/developers/resources/?id=facebook-android-sdk-4.9.0.zip)
+[Facebook Audience Network SDK (4.9.0) ダウンロード](https://origincache.facebook.com/developers/resources/?id=facebook-android-sdk-4.9.0.zip)
 
 Facebook Audience NetworkのSDKは`AudienceNetwork/bin`フォルダ配下です
 
