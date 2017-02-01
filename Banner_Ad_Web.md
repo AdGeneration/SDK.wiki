@@ -69,10 +69,10 @@ value部分はURLエンコードを行って下さい。
 各ネイティブアプリからパラメータを受け取り、広告タグを生成する関数を定義します。
 
 ```js
-window.setParamsForoiOSApp = function(idfa , bundleid){
+window.setParamsForoiOSApp = function(idfa , bundleid) {
 	// iOSApp用タグ埋め込みを行う
 }
-window. setParamsForAndroidApp = function(aaid , package){
+window.setParamsForAndroidApp = function(aaid , package) {
 	// AndroidApp用タグ埋め込みを行う
 }
 ```
