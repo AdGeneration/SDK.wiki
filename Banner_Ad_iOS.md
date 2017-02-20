@@ -51,6 +51,12 @@ Xcodeのプロジェクトナビゲータからプロジェクトファイルを
 
 ## 4. 広告表示を実装する
 
+広告を配置するViewを作成します。以下の例では下部中央を指定しています。  
+AutoLayoutの制約は、広告のサイズに合わせて設定して下さい。
+
+![img](./img/sdk_ios_img008.png)
+
+
 ### .hファイル
 
 1. 広告を表示するViewやViewController等のヘッダーファイル内で`ADG/ADGManagerViewController.h`をインポートします。
@@ -62,7 +68,9 @@ Xcodeのプロジェクトナビゲータからプロジェクトファイルを
 
 @interface TestViewController : UIViewController<ADGManagerViewControllerDelegate>
 
+@property (weak, nonatomic) IBOutlet UIView *adView; // 画面に設定したview
 @property (nonatomic, retain) ADGManagerViewController *adg; //手順2
+
 @end
 ```
 
@@ -90,7 +98,7 @@ Xcodeのプロジェクトナビゲータからプロジェクトファイルを
                                  @"w" : @(0), //広告枠横幅（kADG_AdType_Freeのとき有効）
                                  @"h" : @(0)  //広告枠高さ（kADG_AdType_Freeのとき有効）
                              };
-    ADGManagerViewController *adgvc = [[ADGManagerViewController alloc] initWithAdParams:adgparam adView:self.view];// adViewには広告を表示する画面のUIViewインスタンスをセットする。
+    ADGManagerViewController *adgvc = [[ADGManagerViewController alloc] initWithAdParams:adgparam adView:self.adView];// adViewには広告を表示する画面のUIViewインスタンスをセットする。
     self.adg = adgvc;
     [adgvc release];
     _adg.delegate = self;

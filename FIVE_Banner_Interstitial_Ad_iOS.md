@@ -17,11 +17,9 @@ iOS 6.0以降
 ↓  
 3. Ad Generation SDK及びFIVE SDKが参照しているframeworkを追加します  
 ↓  
-4. info.plistの設定の設定をします  
+4. SDK連携時の共通作業を行います  
 ↓  
-5. SDK連携時の共通作業を行います  
-↓  
-6. Ad Generationのバナー広告/インタースティシャル広告の実装を行います
+5. Ad Generationのバナー広告/インタースティシャル広告の実装を行います
 
 ## 1. SDKをダウンロードする
 
@@ -55,29 +53,12 @@ FIVEのSDKは弊社サポートより配付しております。サポートま�
 
 ( * ) Ad Generationでも参照しています。AdSupportはOptionalで指定してください。
 
-## 4. info.plistの設定の設定をする
-
-App Transport Security(ATS)有効時は、info.plistにFIVEのドメイン`fivecdm.com`のhttp通信を許容するように以下の設定を行ってください。
-```xml
-<key>NSAppTransportSecurity</key>
-<dict>
-  <key>NSExceptionDomains</key>
-  <dict>
-    <key>fivecdm.com</key>
-    <dict>
-      <key>NSExceptionAllowsInsecureHTTPLoads</key>
-      <true/>
-    </dict>
-  </dict>
-</dict>
-```
-
-## 5. SDK連携時の共通作業を行う
+## 4. SDK連携時の共通作業を行う
 
 こちらをご参照ください。  
 [アドネットワークのSDKと連携する際の注意事項及び共通手順](./SDK_Mediation_Notes)
 
-## 6. Ad Generationのバナー広告/インタースティシャル広告の実装を行う
+## 5. Ad Generationのバナー広告/インタースティシャル広告の実装を行う
 
 [Getting Started / バナー広告](./Banner_Ad_iOS)  
 [インタースティシャル広告](./Interstitial_Ad_iOS)  
@@ -117,8 +98,25 @@ AVAudioSession *audioSession = [AVAudioSession sharedInstance];
 ```
 
 ## 注意事項
-本番広告が流れない場合は、以下の点をご確認ください。
-- テストモードが有効になっていないか
-- Bundle IDを広告枠申込時と異なるものを使用していないか
+- 本番広告が流れない場合は、以下の点をご確認ください。
+  - テストモードが有効になっていないか
+  - Bundle IDを広告枠申込時と異なるものを使用していないか
+    Bundle IDに変更があった場合は、サポートまでお知らせください。
 
-Bundle IDに変更があった場合は、サポートまでお知らせください。
+- App Transport Security(ATS)
+
+  **2016年2月5日以前にご提供したFiveAd.framework** で、App Transport Security(ATS)有効時は、info.plistにFIVEのドメイン`fivecdm.com`のhttp通信を許容するように以下の設定を行ってください。  
+  **2016年2月6日以降にご提供したFiveAd.framework** では、https通信に対応されたため不要です。
+  ```xml
+  <key>NSAppTransportSecurity</key>
+  <dict>
+    <key>NSExceptionDomains</key>
+    <dict>
+      <key>fivecdm.com</key>
+      <dict>
+        <key>NSExceptionAllowsInsecureHTTPLoads</key>
+        <true/>
+      </dict>
+    </dict>
+  </dict>
+  ```

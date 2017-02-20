@@ -96,17 +96,19 @@ compile 'com.google.android.gms:play-services:+'
 
 ## 5. 広告表示を実装する
 
-広告を配置するViewを作成します。
-以下の例では下部中央を指定しています。
+広告を配置するViewを作成します。以下の例では下部中央を指定しています。  
+レイアウトサイズは広告のサイズに合わせて設定してください。
+
+![img](./img/sdk_android_img006.png)
 
 ```xml
-<LinearLayout
-	android:id="@+id/ad_container"  
-	android:layout_width="wrap_content"
-	android:layout_height="wrap_content"
+<FrameLayout
+	android:layout_width="320dp"
+	android:layout_height="50dp"
 	android:layout_alignParentBottom="true"
-	android:layout_centerHorizontal="true">
-</LinearLayout>
+	android:layout_centerHorizontal="true"
+	android:id="@+id/ad_container">
+</FrameLayout>
 ```
 
 1. ADGクラスのインスタンスを生成します
@@ -130,7 +132,7 @@ public class AdDemo extends Activity {
 	protected void onCreate(Bundle savedInstanceState) {
 		super.onCreate(savedInstanceState);
 		setContentView(R.layout.activity_ad_demo);
-		LinearLayout ad_container = (LinearLayout) findViewById(R.id.ad_container);
+		FrameLayout ad_container = (FrameLayout) findViewById(R.id.ad_container);
 		adg = new ADG(this); // インスタンス生成
 		adg.setLocationId("10724"); // LocationIDセット
 

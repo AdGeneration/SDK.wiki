@@ -23,7 +23,7 @@ iOS 7.0以降
 
 ## 1. SDKをダウンロードする ~ 3. 参照しているframeworkを追加する
 
-[Facebook Audience Network バナー広告/インタースティシャル広告 SDK連携 iOS](./FacebookAudienceNetwork_Native_Ad_iOS) をご参照ください。
+[Facebook Audience Network バナー広告/インタースティシャル広告 SDK連携 iOS](./FacebookAudienceNetwork_Banner_Interstitial_Ad_iOS) をご参照ください。
 
 ## 4. SDK連携時の共通作業を行う
 

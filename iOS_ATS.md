@@ -37,7 +37,9 @@ Ad GenerationのiOS SDKはv2.4.2以降より、広告配信事業社(アドネ�
 
 ## ATSを有効にしている場合のFIVEの配信について
 
-FIVEを配信するためには、以下のように`fivecdm.com`ドメインをinfo.plistに記載して頂く必要がございます。
+**2016年2月5日以前にご提供したFiveAd.framework** では、
+FIVEを配信するためには、以下のように`fivecdm.com`ドメインをinfo.plistに記載して頂く必要がございます。  
+**2016年2月6日以降にご提供したFiveAd.framework** では、https通信に対応されたため不要です。
 
 ```xml
 <key>NSAppTransportSecurity</key>
