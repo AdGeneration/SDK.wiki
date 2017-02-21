@@ -71,27 +71,24 @@ Google Advertising IDを利用することにより収益の向上が見込ま�
 （Google Play Servicesのアップデートは適宜行ってください）
 
 1. SDK Managerを起動する。  
-起動するには「Tools」→「Android」→ 「SDK Manager」を選択してください。  
-もしくは、SDK Managerのボタンをクリックしてください。  
-<img src="./img/sdk_android_img001.png" width="50%" height="50%"></img>
 
+  起動するには「Tools」→「Android」→ 「SDK Manager」を選択してください。  
+  もしくは、SDK Managerのボタンをクリックしてください。  
+  <img src="./img/sdk_android_img001.png" width="50%" height="50%"></img>
 
 2. 「SDK Tools」タブを選択し、Google Play servicesにチェックをつけ、インストールします。  
-![img](./img/sdk_android_img002.png)
+
+  ![img](./img/sdk_android_img002.png)
 
 
 #### アプリ毎の設定
 
 本手順はアプリ毎に実施する必要があります。
 
-1. AndroidManifest.xmlの\<application\>〜\</application\>の間に以下を追加する。
+Androidアプリケーションモジュール(app)配下にあるbuild.gradleのdependenciesに以下を追加します。
+(Google Play Services 8+)
 ```xml
-<meta-data android:name="com.google.android.gms.version" android:value="@integer/google_play_services_version" />
-```
-
-2. Androidアプリケーションモジュール(app)配下にあるbuild.gradleのdependenciesに以下を追加する
-```xml
-compile 'com.google.android.gms:play-services:+'
+compile 'com.google.android.gms:play-services-base:+'
 ```
 
 ## 5. 広告表示を実装する
