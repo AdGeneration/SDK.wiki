@@ -92,7 +92,8 @@ public void onReceiveAd(Object _nativeAd) {
         ad_container.addView(layout, new LinearLayout.LayoutParams(ViewGroup.LayoutParams.MATCH_PARENT, ViewGroup.LayoutParams.WRAP_CONTENT)); // 広告を表示するべきViewにaddView
     }
 }
-
+```
+```java
 private FrameLayout createAdView(ADGNativeAd nativeAd, Context context) {
     // 広告枠の設定
     FrameLayout layout = new FrameLayout(context);
