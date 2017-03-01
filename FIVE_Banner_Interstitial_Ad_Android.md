@@ -31,7 +31,7 @@ Ad Generation SDKはこちらからダウンロードしてください。
 [Ad Generation SDK ダウンロード](https://github.com/AdGeneration/sdk/archive/master.zip)  
 
 FIVEのSDKは弊社サポートより配付しております。サポートまでお問い合せください。  
-[Email: adg-info@supership.jp](mailto:adg-info@supership.jp)
+[お問い合わせ](<mailto:adg-info@supership.jp>)
 
 ## 2. プロジェクトにSDKを追加する
 
