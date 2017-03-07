@@ -10,7 +10,7 @@
 
 ## 1. バナー広告のサイズを計算する
 
-以下はバナー広告のサイズを計算するFrameLayoutを拡張したクラスの実装例のです。
+以下はバナー広告のサイズを計算するFrameLayoutを拡張したクラスの実装例です。
 
 ```java
 public class BannerAdContainer extends FrameLayout {
