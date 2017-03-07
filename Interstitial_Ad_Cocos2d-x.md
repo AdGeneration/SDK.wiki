@@ -7,7 +7,7 @@
 |platform|version|
 |----|----|
 |Cocos2d-x|3.2/2.2(検証バージョン)|
-|iOS|6.0+|
+|iOS|7.0+|
 |Android|2.2+|
 
 ## 導入の流れ

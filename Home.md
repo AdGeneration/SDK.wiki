@@ -11,6 +11,9 @@ http://www.scaleout.jp/ad-generation/
 
 > [Web](./Banner_Ad_Web) / [iOS](./Banner_Ad_iOS) / [Android](./Banner_Ad_Android) / [Unity](./Banner_Ad_Unity) / [Cocos2d-x](./Banner_Ad_Cocos2d-x) / [Titanium](./Banner_Ad_Titanium) / [Monaca](./Banner_Ad_Monaca) / [AMP(Accelerated-Mobile-Pages)](./Banner_Ad_AMP)
 
+###### ※ 端末いっぱいまでバナー広告を拡大するには
+> [iOS](./Banner_Ad_iOS_expand) / [Android](./Banner_Ad_Android_expand)
+
 ## インタースティシャル広告
 インタースティシャル広告とは、アプリの上にオーバーレイで表示されるフルスクリーン広告です。
 

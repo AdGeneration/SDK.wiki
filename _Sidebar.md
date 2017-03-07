@@ -9,6 +9,10 @@
 - [Monaca](./Banner_Ad_Monaca)
 - [AMP(Accelerated-Mobile-Pages)](./Banner_Ad_AMP)
 
+###### ※ 端末いっぱいまでバナー広告を拡大するには
+- [iOS](./Banner_Ad_iOS_expand)
+- [Android](./Banner_Ad_Android_expand)
+
 ## インタースティシャル広告
 - [iOS](./Interstitial_Ad_iOS)
 - [Android](./Interstitial_Ad_Android)
