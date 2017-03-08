@@ -238,6 +238,6 @@ public void onOpenUrl()
 SDKを導入したアプリを難読化する際は以下の設定値をproguardの設定ファイルに追加して下さい。
 
 ```
--keepclasseswithmembers class com.socdm.d.adgeneration.** { *; }
+-keep public class com.socdm.d.adgeneration.** { *; }
 -keep public interface com.socdm.d.adgeneration.** { *; }
 ```
