@@ -70,3 +70,7 @@
   - [Cocos2d-x](./ReleaseNote_Cocos2d-x)
   - [Titanium](./ReleaseNote_Titanium)
   - [AdMobメディエーション](./ReleaseNote_AdMobMediation)
+
+## 動画リワード広告
+  - [iOS](https://github.com/AdGeneration/VAMP-iOS-SDK/wiki)
+  - [Android](https://github.com/AdGeneration/VAMP-Android-SDK/wiki)

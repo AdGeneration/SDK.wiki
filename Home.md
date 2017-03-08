@@ -72,7 +72,7 @@ AdMobから他社の配信元の広告をアプリに配信できる「AdMobメ�
 
 > [iOS](./AdMobMediation_Banner_Interstitial_Ad_iOS) / [Android](./AdMobMediation_Banner_Interstitial_Ad_Android)  
 
----
+
 ## リファレンス
 > [iOS](./Reference_iOS) / [Android](./Reference_Android)
 
@@ -84,3 +84,11 @@ AdMobから他社の配信元の広告をアプリに配信できる「AdMobメ�
 
 ## リリースノート
 > [iOS](./ReleaseNote_iOS) / [Android](./ReleaseNote_Android) / [Unity](./ReleaseNote_Unity) / [Cocos2d-x](./ReleaseNote_Cocos2d-x) / [Titanium](./ReleaseNote_Titanium) / [AdMobメディエーション](./ReleaseNote_AdMobMediation)
+
+---
+## 動画リワード広告
+
+動画リワード広告とは、ユーザーに15秒～30秒ほどの動画広告を完全視聴してもらい、その報酬（インセンティブ）を与える広告フォーマットです。
+
+SDKの導入手順はこちらをご確認ください。
+> [iOS](https://github.com/AdGeneration/VAMP-iOS-SDK/wiki) / [Android](https://github.com/AdGeneration/VAMP-Android-SDK/wiki)
