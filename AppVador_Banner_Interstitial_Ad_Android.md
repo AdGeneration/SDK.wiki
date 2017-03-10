@@ -29,7 +29,7 @@ Android 4.0以降
 
 こちらからダウンロードしてください。  
 [Ad Generation SDK ダウンロード](https://github.com/AdGeneration/sdk/archive/master.zip)  
-[AppVador SDK (3.08) ダウンロード](https://github.com/appvador/AppVadorSample-3.0-Android/blob/4ff4da1d12f57f0b7e6b05e3e87c13322d4093c4/SDK/AppVadorSDK-3.05.jar?raw=true)
+[AppVador SDK (3.05) ダウンロード](https://github.com/appvador/AppVadorSample-3.0-Android/blob/4ff4da1d12f57f0b7e6b05e3e87c13322d4093c4/SDK/AppVadorSDK-3.05.jar?raw=true)
 
 ## 2. プロジェクトにSDKを追加する
 
