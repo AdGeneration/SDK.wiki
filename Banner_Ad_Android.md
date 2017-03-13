@@ -131,7 +131,7 @@ public class AdDemo extends Activity {
 		setContentView(R.layout.activity_ad_demo);
 		FrameLayout ad_container = (FrameLayout) findViewById(R.id.ad_container);
 		adg = new ADG(this); // インスタンス生成
-		adg.setLocationId("10724"); // LocationIDセット
+		adg.setLocationId("48547"); // LocationIDセット
 
 		adg.setAdFrameSize(AdFrameSize.SP); // サイズ指定
 		adg.setAdListener(new AdListener()); // Listener定義

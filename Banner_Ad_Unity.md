@@ -86,8 +86,8 @@ UnityでGoogle Play Serviceを導入するには[PlayServicesResolver](https://g
 ADGUnitySDKクラスに各パラメータを設定してください。
 
 ```csharp
-ADGUnitySDK.IOSLocationID = "10723";
-ADGUnitySDK.AndroidLocationID = "10724";
+ADGUnitySDK.IOSLocationID = "48547";
+ADGUnitySDK.AndroidLocationID = "48547";
 ADGUnitySDK.AdType = "SP";
 ADGUnitySDK.X = 0;
 ADGUnitySDK.Y = 0;
@@ -100,12 +100,12 @@ ADGUnitySDK.MessageObjName = "MainCamera";
 * IOSLocationID
 
   管理画面から発行されたiOSアプリ向けのIDを設定します。  
-  "10723"を設定すると掲載イメージが確認できます。
+  "48547"を設定すると掲載イメージが確認できます。
 
 * AndroidLocationID
 
   管理画面から発行されたAndroidアプリ向けのIDを設定します。  
-  "10724"を設定すると掲載イメージが確認できます。
+  "48547"を設定すると掲載イメージが確認できます。
 
 * AdType
 

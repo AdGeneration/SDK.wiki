@@ -125,12 +125,12 @@ initADGメソッドで広告を表示します。
 一度呼び出せば全画面共通で広告が表示されます。
 
 ```cpp
-ADGConnectionForIOS::initADG((char*)"10723" , (char*)"SP", 0, 0 , NULL);
+ADGConnectionForIOS::initADG((char*)"48547" , (char*)"SP", 0, 0 , NULL);
 ```
 
 initADGメソッドの引数は以下の5つです。
 
-- 広告枠ID：10723を指定すると広告の掲載イメージを確認できます（10723のままリリースしないようご注意ください）
+- 広告枠ID：48547を指定すると広告の掲載イメージを確認できます（48547のままリリースしないようご注意ください）
 - 広告サイズ：SP:320×50、LARGE：320x100、RECT：300x250、TABLET：728×90
 - x座標（左上基準/単位はiOSにおける座標系に従います）
 - y座標（左上基準/単位はiOSにおける座標系に従います）
@@ -143,7 +143,7 @@ initADGメソッドの引数は以下の5つです。
 枠サイズを指定する場合はinitADGWithWHメソッドを使用します。
 
 ```cpp
-ADGConnectionForIOS::initADGWithWH((char*)"10723" , (char*)"FREE", 0, 0 , 57 ,  57 , NULL);
+ADGConnectionForIOS::initADGWithWH((char*)"48547" , (char*)"FREE", 0, 0 , 57 ,  57 , NULL);
 ```
 
 initADGWithWHメソッドの引数は以下の7つです。
@@ -162,7 +162,7 @@ initADGWithWHメソッドの引数は以下の7つです。
 倍率は1.0が等倍（100%）となります。
 
 ```cpp
-ADGConnectionForIOS::initADGWithScale((char*)"10723" , (char*)"FREE", 0, 0 , 480 , 75 , 1.5 ,  receiveAdMessage);
+ADGConnectionForIOS::initADGWithScale((char*)"48547" , (char*)"FREE", 0, 0 , 480 , 75 , 1.5 ,  receiveAdMessage);
 ```
 
 initADGWithScaleメソッドの引数は以下の8つです。
@@ -267,7 +267,7 @@ adidには枠IDが、msgにはイベント内容が格納されます。
 広告表示メソッドの最終引数にreceiveAdMessageを指定する。
 
 ```cpp
-ADGConnectionForIOS::initADG((char*)"10723" , (char*)"SP", 0, 0 , receiveAdMessage);
+ADGConnectionForIOS::initADG((char*)"48547" , (char*)"SP", 0, 0 , receiveAdMessage);
 ```
 
 ### Android
@@ -282,12 +282,12 @@ initADGメソッドで広告を表示します。
 一度呼び出せば全画面共通で広告が表示されます。
 
 ```cpp
-ADGConnectionForAndroid::initADG((char*)"10724" , (char*)"SP" , (char*)"CENTER" , (char*)"TOP");
+ADGConnectionForAndroid::initADG((char*)"48547" , (char*)"SP" , (char*)"CENTER" , (char*)"TOP");
 ```
 
 引数は以下の通りです。
 
-- 広告枠ID：10724を指定すると広告の掲載イメージを確認できます（10724のままリリースしないようご注意ください）
+- 広告枠ID：48547を指定すると広告の掲載イメージを確認できます（48547のままリリースしないようご注意ください）
 - 広告サイズ：SP:320×50、LARGE：320x100、RECT：300x250、TABLET：728×90
 - 横位置：LEFT、CENTER、RIGHT
 - 縦位置：TOP、BOTTOM
@@ -297,7 +297,7 @@ ADGConnectionForAndroid::initADG((char*)"10724" , (char*)"SP" , (char*)"CENTER" 
 枠サイズを指定する場合はinitADGWithWHメソッドを使用します。
 
 ```cpp
-ADGConnectionForAndroid::initADGWithWH((char*)"10724" , (char*)"FREE" , (char*)"CENTER" , (char*)"TOP" , 57 , 57);
+ADGConnectionForAndroid::initADGWithWH((char*)"48547" , (char*)"FREE" , (char*)"CENTER" , (char*)"TOP" , 57 , 57);
 ```
 
 引数は以下の6つとなります。
@@ -320,7 +320,7 @@ ADGConnectionForAndroid::initADGWithWH((char*)"10724" , (char*)"FREE" , (char*)"
 倍率は1.0が等倍（100%）となります。
 
 ```cpp
-ADGConnectionForAndroid::initADGWithScale((char*)"10724" , (char*)"FREE" , (char*)"CENTER" , (char*)"TOP" , 480 , 75 , 1.5);
+ADGConnectionForAndroid::initADGWithScale((char*)"48547" , (char*)"FREE" , (char*)"CENTER" , (char*)"TOP" , 480 , 75 , 1.5);
 ```
 
 ##### init以外のメソッド
@@ -436,8 +436,8 @@ iOS向けのコードとAndroid向けのコードの同一ファイルへの併�
 
 ```cpp
 #if (CC_TARGET_PLATFORM == CC_PLATFORM_ANDROID)
-ADGConnectionForAndroid::initADG((char*)"10723" , (char*)"SP" , (char*)"LEFT" , (char*)"TOP");
+ADGConnectionForAndroid::initADG((char*)"48547" , (char*)"SP" , (char*)"LEFT" , (char*)"TOP");
 #elif (CC_TARGET_PLATFORM == CC_PLATFORM_IOS)
-ADGConnectionForIOS::initADG((char*)"10724" , (char*)"SP", 0, 0 , receiveAdMessage);
+ADGConnectionForIOS::initADG((char*)"48547" , (char*)"SP", 0, 0 , receiveAdMessage);
 #endif
 ```

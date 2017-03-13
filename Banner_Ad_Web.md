@@ -9,7 +9,14 @@ Ad Generationの広告タグ取得ページにて表示されたscriptタグを�
 ```
 
 ※ "{広告枠ID}"は管理画面で発行されたIDに置き換えてからご使用ください。  
-※ 審査完了前に広告の掲載イメージをご確認頂く際は、"広告枠ID"を"10722"としてご使用下さい。  
+※ 審査完了前に広告の掲載イメージをご確認頂く際は、"広告枠ID"を以下のIDに置き換えご確認ください。  
+
+| サイズ | ID |
+|:------|:-------:|
+| 320×50 | 48547 |
+| 320×100 | 48548 |
+| 300×250 | 48549 |
+| 728×90 | 48550 |
 
 ## パラメータについて
 
@@ -118,7 +125,7 @@ appbundle : 実際にはこの変数にBundle IDかPackage Nameがセットさ�
     script.type = 'text/javascript';
 
     // scriptのsrcにセットするテキストは実際に管理画面から取得されるタグのsrcと合わせてください。ただし、asyncは必ずtrueにしてください。
-    var srcText ='https://i.socdm.com/sdk/js/adg-script-loader.js?id=10722&targetID=adg_10722&displayid=1&adType=SP&async=true&tagver=2.0.0';
+    var srcText ='https://i.socdm.com/sdk/js/adg-script-loader.js?id=48547&targetID=adg_48547&displayid=1&adType=SP&async=true&tagver=2.0.0';
     if(idfa.length > 0){
         srcText += '&idfa=' + idfa;
     }

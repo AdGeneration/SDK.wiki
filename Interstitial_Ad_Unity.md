@@ -35,8 +35,8 @@ Unityでの開発に必要な環境がインストールされていることを
 ADGUnitySDKクラスに各パラメータを設定してください。
 
 ```csharp
-ADGUnitySDK.IOSInterLocationID = "18031";
-ADGUnitySDK.AndroidInterLocationID = "18031";
+ADGUnitySDK.IOSInterLocationID = "48549";
+ADGUnitySDK.AndroidInterLocationID = "48549";
 ADGUnitySDK.BackgroundType = 3;
 ADGUnitySDK.CloseButtonType = 3;
 ADGUnitySDK.Span = 2;
@@ -48,12 +48,12 @@ ADGUnitySDK.MessageObjName = "MainCamera";
 - IOSInterLocationID
 
   管理画面から発行されたiOSアプリ向けのIDを設定します。
-  "18031"を設定すると掲載イメージが確認できます。（テストIDですのでそのままリリースしないようにしてください）
+  "48549"を設定すると掲載イメージが確認できます。（テストIDですのでそのままリリースしないようにしてください）
 
 - AndroidInterLocationID
 
   管理画面から発行されたAndroidアプリ向けのIDを設定します。
-  "18031"を設定すると掲載イメージが確認できます。（テストIDですのでそのままリリースしないようにしてください）
+  "48549"を設定すると掲載イメージが確認できます。（テストIDですのでそのままリリースしないようにしてください）
 
 - BackgroundType / CloseButtonType
 

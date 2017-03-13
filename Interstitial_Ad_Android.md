@@ -47,7 +47,7 @@ public class AdDemo extends Activity {
       adgInterstitial = new ADGInterstitial(this);
 
       // 広告枠ID設定
-      adgInterstitial.setLocationId("18031");
+      adgInterstitial.setLocationId("48549");
 
       // Listner設定
       adgInterstitial.setAdListener(new ADGInterstitialListener() {

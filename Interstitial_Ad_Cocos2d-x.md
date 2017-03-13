@@ -44,13 +44,13 @@ initInterADGメソッドで広告の生成を行います。
 一度呼び出せば全画面共通で広告が表示されます。
 
 ```cpp
-ADGConnectionForIOS::initInterADG((char*)"18031" , 0 , 0 , 0 , false , false , NULL);
+ADGConnectionForIOS::initInterADG((char*)"48549" , 0 , 0 , 0 , false , false , NULL);
 ```
 
 initInterADGメソッドの引数は以下の通りです。
 
 - 広告枠ID  
-  18031を指定すると広告の掲載イメージを確認できます（18031のままリリースしないようご注意ください）
+  48549を指定すると広告の掲載イメージを確認できます（48549のままリリースしないようご注意ください）
 - 背景画像番号
 - 閉じるボタン画像番号  
   デザインは、[iOS インタースティシャル広告](./Interstitial_Ad_iOS)からご確認ください。
@@ -108,7 +108,7 @@ adidには枠IDが、msgにはイベント内容が格納されます。
 広告表示メソッドの最終引数にreceiveAdMessageを指定します。
 
 ```cpp
-ADGConnectionForIOS::initInterADG((char*)"18031" , 0 , 0 , 0 , false , false , receiveAdMessage);
+ADGConnectionForIOS::initInterADG((char*)"48549" , 0 , 0 , 0 , false , false , receiveAdMessage);
 ```
 
 ### Android
@@ -121,13 +121,13 @@ ADGConnectionForAndroid.hをincludeします。
 
 initInterADGメソッドで広告の生成を行います。
 ```cpp
-ADGConnectionForAndroid::initInterADG((char*)"18031" , 0 , 0 , 0 , false , false);
+ADGConnectionForAndroid::initInterADG((char*)"48549" , 0 , 0 , 0 , false , false);
 ```
 
 initInterADGメソッドの引数は以下の通りです。
 
 - 広告枠ID  
-  18031を指定すると広告の掲載イメージを確認できます（18031のままリリースしないようご注意ください）
+  48549を指定すると広告の掲載イメージを確認できます（48549のままリリースしないようご注意ください）
 - 背景画像番号  
 - 閉じるボタン画像番号  
   デザインは、[Android インタースティシャル広告](./Interstitial_Ad_Android)
@@ -194,8 +194,8 @@ iOS向けのコードとAndroid向けのコードの同一ファイルへの併�
 
 ```cpp
 #if (CC_TARGET_PLATFORM == CC_PLATFORM_ANDROID)
-ADGConnectionForAndroid::initInterADG((char*)"18031" , 0 , 0 , 0 , false , false);
+ADGConnectionForAndroid::initInterADG((char*)"48549" , 0 , 0 , 0 , false , false);
 #elif (CC_TARGET_PLATFORM == CC_PLATFORM_IOS)
-ADGConnectionForIOS::initInterADG((char*)"18031" , 0 , 0 , 0 , false , false , receiveAdMessage);
+ADGConnectionForIOS::initInterADG((char*)"48549" , 0 , 0 , 0 , false , false , receiveAdMessage);
 #endif
 ```

@@ -66,14 +66,14 @@ Xcodeのプロジェクトナビゲータからプロジェクトファイルを
 |Name|Value|
 |----|----|
 |Class Name|`ADGAdMobMediation`|
-|Parameter|AdGenerationの広告枠ID (例: `10723`)|  
+|Parameter|AdGenerationの広告枠ID (例: `48547`)|  
 
 ### インタースティシャル広告パラメータ
 
 |Name|Value|
 |----|----|
 |Class Name|`ADGAdMobInterstitialMediation`|
-|Parameter|`locationId={AdGenerationの枠ID}` (例: `locationId=18031`)|  
+|Parameter|`locationId={AdGenerationの枠ID}` (例: `locationId=48549`)|  
 
 ※ **Parameterはバナー広告の場合と異なり、_key1=value1&key2=value2_という形式で指定します。locationId以外の設定は「インタースティシャル広告カスタマイズ設定」をご確認ください**
 

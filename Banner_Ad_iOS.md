@@ -91,7 +91,7 @@ AutoLayoutの制約は、広告のサイズに合わせて設定して下さい�
 {
     //手順1
      NSDictionary *adgparam = @{
-                                 @"locationid" : @"10723", //管理画面から払い出された広告枠ID
+                                 @"locationid" : @"48547", //管理画面から払い出された広告枠ID
                                  @"adtype" : @(kADG_AdType_Sp), //枠サイズ(kADG_AdType_Sp：320x50, kADG_AdType_Large:320x100, kADG_AdType_Rect:300x250, kADG_AdType_Tablet:728x90, kADG_AdType_Free:自由設定)
                                  @"originx" : @(0), //広告枠設置起点のx座標
                                  @"originy" : @(0), //広告枠設置起点のy座標
@@ -200,7 +200,7 @@ adtypeにkADG_AdType_Freeを指定した場合のみ有効となります。
 
 ##### 審査完了前の稼働確認について
 
-審査完了前に広告の掲載イメージをご確認頂く際は、locationIdに"10723"を設定してください。
+審査完了前に広告の掲載イメージをご確認頂く際は、locationIdに"48547"を設定してください。
 
 ##### 広告の拡大縮小について
 
@@ -248,7 +248,7 @@ class ViewController: UIViewController {
         super.viewDidLoad()
 
         let params: [String : Any] = [
-            "locationid": "10723",  // locationid：広告枠ID
+            "locationid": "48547",  // locationid：広告枠ID
             "adtype": 0,            // adtype：広告サイズ　0:320x50, 1:320x100, 2:300x250, 3:728x90
             "originx": 0,           // originx：x座標
             "originy": 0            // originy：y座標

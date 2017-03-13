@@ -112,7 +112,7 @@ function makeADGLink(arr){
 
 - 広告を表示する位置にapp内でユニークになるようなidをセットしたdivを記述します。  
   ```html
-  <div id = "adg_10722"></div>
+  <div id = "adg_48547"></div>
   ```
 
 - ページの読み込みが終わった箇所にて下記の様に`makeADGTag(広告枠ID, 対象DivタグID, 広告の横サイズ, 広告の縦サイズ)`を呼んで下さい。広告枠IDはAdGenerationの管理画面より取得できます。
@@ -124,10 +124,10 @@ function makeADGLink(arr){
    <script type="text/javascript" src="js/AdGeneration.js"></script>
    <script type="text/javascript">
      ons.ready(function() {
-       makeADGTag('10722','adg_10722', '320', '50');
+       makeADGTag('48547','adg_48547', '320', '50');
      });
    </script>
    <!-- headタグ内に記述ここまで -->
 
-   <div id="adg_10722"></div> <!-- 任意の箇所に設置 -->
+   <div id="adg_48547"></div> <!-- 任意の箇所に設置 -->
   ```
