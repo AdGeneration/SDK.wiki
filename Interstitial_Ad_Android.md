@@ -67,7 +67,7 @@ public class AdDemo extends Activity {
               case NO_AD:
                 break;
               default:
-                if (adg != null) {
+                if (adgInterstitial != null) {
                   adgInterstitial.preload();
                 }
                 break;
