@@ -92,6 +92,7 @@ id型から`ADGNativeAd`へキャストし、クラス判定を行ってから�
         NSURL *iconImageUrl = [NSURL URLWithString:nativeAd.iconImage.url];
         NSData *iconImageData = [NSData dataWithContentsOfURL:iconImageUrl];
         iconImageView.image = [UIImage imageWithData:iconImageData];
+        iconImageView.contentMode = UIViewContentModeScaleAspectFit;
     }
 
     // タイトル
@@ -123,6 +124,7 @@ id型から`ADGNativeAd`へキャストし、クラス判定を行ってから�
         NSURL *mainUrl = [NSURL URLWithString:nativeAd.mainImage.url];
         NSData *mainImageData = [NSData dataWithContentsOfURL:mainUrl];
         mainImageView.image = [UIImage imageWithData:mainImageData];
+        mainImageView.contentMode = UIViewContentModeScaleAspectFit;
         mainImageView.clipsToBounds = YES;
     }
 
