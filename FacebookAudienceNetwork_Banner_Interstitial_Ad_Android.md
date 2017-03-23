@@ -29,14 +29,28 @@ Android 4.0.3以降
 
 こちらからダウンロードしてください。  
 [Ad Generation SDK ダウンロード](https://github.com/AdGeneration/sdk/archive/master.zip)  
-[Facebook Audience Network SDK (4.9.0) ダウンロード](https://origincache.facebook.com/developers/resources/?id=facebook-android-sdk-4.9.0.zip)
-
-Facebook Audience NetworkのSDKは`AudienceNetwork/bin`フォルダ配下です
 
 ## 2. プロジェクトにSDKを追加する
+### AdGeneration SDKの追加
 
-`ADG-x.x.x.jar`及び`AudienceNetwork.jar`をプロジェクトに追加してください。  
-追加方法は、[Getting Started / バナー広告](./Banner_Ad_Android)をご参照ください。
+`ADG-x.x.x.jar`をプロジェクトに追加してください。  
+追加方法は、[Getting Started / バナー広告](./Banner_Ad_Android)をご参照ください。  
+
+### Facebook Audience Network SDKの追加
+
+アプリレベルのbuild.gradleのdependenciesに `compile 'com.facebook.android:audience-network-sdk:4.20.0'`を追記して下さい。
+
+```
+dependencies {
+  .
+  .
+  .
+  compile 'com.facebook.android:audience-network-sdk:4.20.0'
+}
+```
+> - Facebook Audience Network Android SDKの手動インストールはアプリケーション実行時にクラッシュする可能性があるため、行わないでください。
+> - Ad Generation Android SDK v2.5.1以降は、Facebook Audience Network Android SDKのv4.12以降に対応します。4.11以前は連携できません。  
+> - 既にFacebook Audience Networkを導入済み（バージョンアップ）の場合は、プロジェクト内からFacebookAudienceNetwork.jarを削除をして下さい。
 
 ## 3. AndroidManifest.xmlを修正する
 
