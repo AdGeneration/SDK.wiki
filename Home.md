@@ -1,11 +1,5 @@
 # Ad Generation(アドジェネ)導入マニュアル
 
-![logo](https://raw.githubusercontent.com/wiki/AdGeneration/sdk/img/logo.png)
-
-Ad Generationとは、複数のDSP・アドネットワークから、最も収益の高い広告を自動配信するSSPサービスです。　　
-
-http://www.scaleout.jp/ad-generation/
-
 ## Getting Started / バナー広告
 一般的なバナー広告をアプリやWebサイトに組み込むことが出来ます。
 
