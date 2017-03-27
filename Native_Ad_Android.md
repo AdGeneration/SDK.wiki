@@ -24,7 +24,7 @@ Android 2.1以降
 
 ## 1. SDKをダウンロードする ~ 4. Google Play Servicesを設定する
 
-[Android SDK Getting Started / バナー広告](,/Banner_Ad_Android)からご確認ください。
+[Android SDK Getting Started / バナー広告](./Banner_Ad_Android)からご確認ください。
 
 ## 5. 広告表示を実装する
 
