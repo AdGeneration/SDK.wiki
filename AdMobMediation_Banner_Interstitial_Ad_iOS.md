@@ -1,4 +1,4 @@
-# AdMobメディエーション Plugin iOS バナー広告/インタースティシャル広告
+# AdMobメディエーション iOS SDK バナー広告/インタースティシャル広告
 
 ## はじめに
 
@@ -25,7 +25,12 @@ iOS 7.0以降
 ## 1. SDKをダウンロードする
 
 こちらからダウンロードしてください。  
-[Ad Generation SDK ダウンロード](https://github.com/AdGeneration/sdk/archive/master.zip)
+
+[iOS SDK ダウンロード](https://github.com/AdGeneration/ADG-iOS-SDK/releases)  
+(Downloads > `ADG.framework.zip` )  
+
+[AdMobMediation iOS SDK ダウンロード](https://github.com/AdGeneration/ADG-AdMobMediation-iOS-SDK/releases)  
+(Downloads > `ADG-AdMobMediation-iOS.zip` )
 
 ## 2. プロジェクトにSDKを追加する
 

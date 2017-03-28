@@ -25,7 +25,8 @@ Android 2.1以降
 ## 1. SDKをダウンロードする
 
 こちらからダウンロードしてください。  
-[ダウンロード](https://github.com/AdGeneration/sdk/archive/master.zip)
+[ダウンロード](https://github.com/AdGeneration/ADG-Android-SDK/releases)  
+(Downloads > `ADG-x.x.x.jar` )
 
 ## 2. プロジェクトにSDKを追加する
 

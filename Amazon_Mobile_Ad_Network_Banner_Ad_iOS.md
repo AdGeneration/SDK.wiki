@@ -25,8 +25,11 @@ iOS 7.0以降
 
 ## 1. SDKをダウンロードする
 
-Ad Generation SDKはこちらからダウンロードしてください。  
-[Ad Generation SDK ダウンロード](https://github.com/AdGeneration/sdk/archive/master.zip)  
+SDKはこちらからダウンロードしてください。  
+
+[Ad Generation iOS SDK ダウンロード](https://github.com/AdGeneration/ADG-iOS-SDK/releases)  
+(Downloads > `ADG.framework.zip` )  
+
 [Amazon Mobile Ad Network SDK (2.2.15) ダウンロード](https://s3-ap-northeast-1.amazonaws.com/ad-generation-adg/files/sdk/aman_sdk_ios_2.2.15.zip)  
 
 ## 2. プロジェクトにSDKを追加する

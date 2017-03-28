@@ -23,7 +23,9 @@ App Transport Security(ATS)対応については「[iOS SDK導入時のApp Trans
 ## 1. SDKをダウンロードする
 
 こちらからダウンロードしてください。  
-[ダウンロード](https://github.com/AdGeneration/sdk/archive/master.zip)
+[ダウンロード](https://github.com/AdGeneration/ADG-iOS-SDK/releases)  
+(Downloads > `ADG.framework.zip` )
+
 
 ## 2. プロジェクトにSDKを追加する
 

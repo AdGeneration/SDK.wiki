@@ -27,8 +27,10 @@ Android 4.0.3以降
 
 ## 1. SDKをダウンロードする
 
-こちらからダウンロードしてください。  
-[Ad Generation SDK ダウンロード](https://github.com/AdGeneration/sdk/archive/master.zip)  
+こちらからダウンロードしてください。
+
+[Ad Generation Android SDK ダウンロード](https://github.com/AdGeneration/ADG-Android-SDK/releases)  
+(Downloads > `ADG-x.x.x.jar` )  
 
 ## 2. プロジェクトにSDKを追加する
 ### AdGeneration SDKの追加

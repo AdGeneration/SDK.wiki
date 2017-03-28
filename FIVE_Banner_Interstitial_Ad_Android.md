@@ -27,8 +27,10 @@ Android 4.0以降
 
 ## 1. SDKをダウンロードする
 
-Ad Generation SDKはこちらからダウンロードしてください。  
-[Ad Generation SDK ダウンロード](https://github.com/AdGeneration/sdk/archive/master.zip)  
+こちらからダウンロードしてください。  
+
+[Ad Generation Android SDK ダウンロード](https://github.com/AdGeneration/ADG-Android-SDK/releases)  
+(Downloads > `ADG-x.x.x.jar` )  
 
 FIVEのSDKは弊社サポートより配付しております。サポートまでお問い合せください。  
 [お問い合わせ](<mailto:adg-info@supership.jp>)

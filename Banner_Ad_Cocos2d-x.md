@@ -29,7 +29,15 @@
 ## 1. SDKをダウンロードする
 
 こちらからダウンロードしてください。  
-[ダウンロード](https://github.com/AdGeneration/sdk/archive/master.zip)
+
+[iOS SDK ダウンロード](https://github.com/AdGeneration/ADG-iOS-SDK/releases)  
+(Downloads > `ADG.framework.zip` )  
+
+[Android SDK ダウンロード](https://github.com/AdGeneration/ADG-Android-SDK/releases)  
+(Downloads > `ADG-x.x.x.jar` )
+
+[Cocos2d-x Plugin ダウンロード](https://github.com/AdGeneration/ADG-Cocos2d-x-Plugin/releases)  
+(Downloads > `ADG-Cocos2d-x.zip` )  
 
 ## 2. iOS用SDKをプロジェクトに追加する
 アプリケーションのプロジェクトフォルダをAPPと略します。

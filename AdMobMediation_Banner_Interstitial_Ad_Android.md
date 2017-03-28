@@ -1,4 +1,4 @@
-# AdMobメディエーション Plugin Android バナー広告/インタースティシャル広告
+# AdMobメディエーション Android SDK バナー広告/インタースティシャル広告
 
 ## はじめに
 
@@ -25,7 +25,12 @@ Android 2.3以降
 ## 1. SDKをダウンロードする
 
 こちらからダウンロードしてください。  
-[Ad Generation SDK ダウンロード](https://github.com/AdGeneration/sdk/archive/master.zip)
+
+[Android SDK ダウンロード](https://github.com/AdGeneration/ADG-Android-SDK/releases)  
+(Downloads > `ADG-x.x.x.jar` )
+
+[AdMobMediation Android SDK ダウンロード](https://github.com/AdGeneration/ADG-AdMobMediation-Android-SDK/releases)  
+(Downloads > `ADGAdMobMediation-x.x.x.jar` )
 
 ## 2. プロジェクトにSDKを追加する
 

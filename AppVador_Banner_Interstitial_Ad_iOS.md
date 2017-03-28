@@ -24,7 +24,10 @@ iOS 7.0以降
 ## 1. SDKをダウンロードする
 
 こちらからダウンロードしてください。  
-[Ad Generation SDK ダウンロード](https://github.com/AdGeneration/sdk/archive/master.zip)  
+
+[Ad Generation iOS SDK ダウンロード](https://github.com/AdGeneration/ADG-iOS-SDK/releases)  
+(Downloads > `ADG.framework.zip` )  
+
 [AppVador SDK (3.08) ダウンロード](https://github.com/appvador/AppVadorSample-3.0-iOS/blob/master/SDK/AppVadorSDK.framework.3.08.zip?raw=true)
 
 ## 2. プロジェクトにSDKを追加する

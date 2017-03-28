@@ -28,7 +28,10 @@ Android 4.0以降
 ## 1. SDKをダウンロードする
 
 こちらからダウンロードしてください。  
-[Ad Generation SDK ダウンロード](https://github.com/AdGeneration/sdk/archive/master.zip)  
+
+[Ad Generation Android SDK ダウンロード](https://github.com/AdGeneration/ADG-Android-SDK/releases)  
+(Downloads > `ADG-x.x.x.jar` )  
+
 [AppVador SDK (3.05) ダウンロード](https://github.com/appvador/AppVadorSample-3.0-Android/blob/4ff4da1d12f57f0b7e6b05e3e87c13322d4093c4/SDK/AppVadorSDK-3.05.jar?raw=true)
 
 ## 2. プロジェクトにSDKを追加する

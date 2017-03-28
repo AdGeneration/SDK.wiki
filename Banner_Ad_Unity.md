@@ -31,7 +31,15 @@ Unityでの開発に必要な環境がインストールされていることを
 ## 1. SDKをダウンロードする
 
 こちらからダウンロードしてください。  
-[ダウンロード](https://github.com/AdGeneration/sdk/archive/master.zip)
+
+[iOS SDK ダウンロード](https://github.com/AdGeneration/ADG-iOS-SDK/releases)  
+(Downloads > `ADG.framework.zip` )  
+
+[Android SDK ダウンロード](https://github.com/AdGeneration/ADG-Android-SDK/releases)  
+(Downloads > `ADG-x.x.x.jar` )
+
+[Unity Plugin ダウンロード](https://github.com/AdGeneration/ADG-Unity-Plugin/releases)  
+(Downloads > `adg_for_unity.unitypackage` )  
 
 ## 2. プロジェクトにpackageをインポートする  
 
