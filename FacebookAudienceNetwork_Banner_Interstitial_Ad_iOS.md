@@ -23,10 +23,11 @@ iOS 7.0以降
 
 ## 1. SDKをダウンロードする
 
-こちらからダウンロードしてください。  
+#### Ad Generation iOS SDK ダウンロード
 
-[Ad Generation iOS SDK ダウンロード](https://github.com/AdGeneration/ADG-iOS-SDK/releases)  
-(Downloads > `ADG.framework.zip` )  
+[iOS SDK Getting Started / バナー広告](./Banner_Ad_iOS)をご確認ください。
+
+#### Facebook Audience Network SDK ダウンロード
 
 [Facebook Audience Network SDK (4.19.0) ダウンロード](https://origincache.facebook.com/developers/resources/?id=FacebookSDKs-iOS-4.19.0.zip)
 

@@ -12,19 +12,17 @@ iOS 7.0以降
 
 1. SDKをダウンロードします  
 ↓  
-2. プロジェクトにSDKを追加します  
+2. リソースファイルをプロジェクトに追加します  
 ↓  
-3. Ad Generation SDKが参照しているframeworkを追加します  
-↓  
-4. リソースファイルをプロジェクトに追加します  
-↓  
-5. 例を参考に広告表示の実装を行います  
+3. 例を参考に広告表示の実装を行います  
 
-## 1. SDKをダウンロードする ~ 3. Ad Generation SDKが参照しているframeworkを追加する
+## 1. SDKをダウンロードする
 
 [iOS SDK Getting Started / バナー広告](./Banner_Ad_iOS)からご確認ください。
 
-## 4. リソースファイルをプロジェクトに追加する
+## 2. リソースファイルをプロジェクトに追加する
+
+> CocoaPodsを使用している場合は、この手順は不要です。
 
 `ADG.framework/Resources`にある`ADG-Resources.bundle`をXcodeのプロジェクトナビゲータの任意の場所にドラッグ&ドロップするか、`右クリック > Add Files to ...` を選択し、"Copy items if needed"にチェックがついていることを確認して、Finishを押します。
 
@@ -32,7 +30,7 @@ iOS 7.0以降
 
 ![img](./img/sdk_ios_img006.png)
 
-## 5. 広告表示を実装する
+## 3. 広告表示を実装する
 
 ### .hファイル
 

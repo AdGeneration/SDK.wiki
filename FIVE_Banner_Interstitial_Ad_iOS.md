@@ -23,10 +23,11 @@ iOS 7.0以降
 
 ## 1. SDKをダウンロードする
 
-こちらからダウンロードしてください。  
+#### Ad Generation iOS SDK ダウンロード
 
-[Ad Generation iOS SDK ダウンロード](https://github.com/AdGeneration/ADG-iOS-SDK/releases)  
-(Downloads > `ADG.framework.zip` )  
+[iOS SDK Getting Started / バナー広告](./Banner_Ad_iOS)をご確認ください。
+
+#### FIVE iOS SDK ダウンロード
 
 FIVEのSDKは弊社サポートより配付しております。サポートまでお問い合せください。  
 [お問い合わせ](<mailto:adg-info@supership.jp>)

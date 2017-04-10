@@ -12,28 +12,33 @@ iOS 7.0以降
 
 1. SDKをダウンロードします  
 ↓  
-2. プロジェクトにSDKを追加します  
-↓  
-3. Ad Generation SDKが参照しているframeworkを追加します  
-↓  
-4. 例を参考に広告表示の実装を行います  
+2. 例を参考に広告表示の実装を行います  
 
 App Transport Security(ATS)対応については「[iOS SDK導入時のApp Transport Security(ATS)対応について](./iOS_ATS)」を御覧ください。
 
 ## 1. SDKをダウンロードする
 
+### CocoaPodsを使用する
+
+1. 次の行をプロジェクトのPodfileに追加します。  
+   `pod 'AdGeneration'`  
+2. `pod install` を実行します。
+
+### 手動でインストールする
+
+#### ダウンロードする
 こちらからダウンロードしてください。  
 [ダウンロード](https://github.com/AdGeneration/ADG-iOS-SDK/releases)  
 (Downloads > `ADG.framework.zip` )
 
 
-## 2. プロジェクトにSDKを追加する
+#### プロジェクトにSDKを追加する
 
 ダウンロードしたZIPファイルを解凍し、ADG_iOSSDKフォルダの中に入っている"ADG.framework"をプロジェクトナビゲータの任意の場所にドラッグ&ドロップするか、`右クリック > Add Files to ...` を選択し、"Copy items if needed"にチェックがついていることを確認して、Finishを押します。
 
 ![img](./img/sdk_ios_img003.png)
 
-## 3. Ad Generation SDKが参照しているframeworkを追加する
+#### Ad Generation SDKが参照しているframeworkを追加する
 
 Xcodeのプロジェクトナビゲータからプロジェクトファイルを選択し、
 "TARGETS" > アプリケーションスキーマ > "General"タブ > "Linked Frameworks and Libraries"
@@ -41,17 +46,13 @@ Xcodeのプロジェクトナビゲータからプロジェクトファイルを
 
 - SystemConfiguration.framework
 - CoreTelephony.framework
-- MediaPlayer.framework
-- Security.framework
-- QuartzCore.framework
 - AdSupport.framework (※)
-- CoreGraphics.framework
 
 (※)はOptionalで追加
 
 ![img](./img/sdk_ios_img004.png)
 
-## 4. 広告表示を実装する
+## 2. 広告表示を実装する
 
 広告を配置するViewを作成します。以下の例では下部中央を指定しています。  
 AutoLayoutの制約は、広告のサイズに合わせて設定して下さい。

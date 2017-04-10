@@ -12,18 +12,14 @@ iOS 7.0以降
 
 1. SDKをダウンロードします  
 ↓  
-2. プロジェクトにSDKを追加します  
-↓  
-3. Ad Generation SDKが参照しているframeworkを追加します  
-↓  
-4. 例を参考に広告表示の実装を行います  
+2. 例を参考に広告表示の実装を行います  
 
 
-## 1. SDKをダウンロードする ~ 3. Ad Generation SDKが参照しているframeworkを追加する
+## 1. SDKをダウンロードする
 
 [iOS SDK Getting Started / バナー広告](./Banner_Ad_iOS)からご確認ください。
 
-## 4. 広告表示を実装する
+## 2. 広告表示を実装する
 
 `loadRequest`を行う前に、ネイティブ広告オブジェクトをdelegateメソッドで取得するための`setUsePartsResponse`の設定を行います。
 

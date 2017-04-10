@@ -24,10 +24,9 @@ iOS 7.0以降
 
 ## 1. SDKをダウンロードする
 
-こちらからダウンロードしてください。  
+iOS SDKのダウンロード方法は、[iOS SDK Getting Started / バナー広告](./Banner_Ad_iOS)をご確認ください。
 
-[iOS SDK ダウンロード](https://github.com/AdGeneration/ADG-iOS-SDK/releases)  
-(Downloads > `ADG.framework.zip` )  
+また、AdMobメディエーション用SDKをダウンロードしてください。  
 
 [AdMobMediation iOS SDK ダウンロード](https://github.com/AdGeneration/ADG-AdMobMediation-iOS-SDK/releases)  
 (Downloads > `ADG-AdMobMediation-iOS.zip` )
@@ -37,12 +36,9 @@ iOS 7.0以降
 ダウンロードしたZIPファイルを解凍し、以下のファイルをプロジェクトに追加してください。追加方法は、[Getting Started / バナー広告](./Banner_Ad_iOS) をご参照ください。  
 
 ```
-ADG_AdMobMediation
-  ├ iOS
-  │   ├ ADGAdMobMediation.h
-  │   └ libADGAdMobMediationX.X.X.a
-ADG_iOSSDK
-  └ ADG.framework
+ADGAdMobMediation.h
+ADGAdMobInterstitialMediation.h
+libADGAdMobMediationX.X.X.a
 ```
 
 ## 3. Ad Generation SDKが参照しているframeworkを追加する
