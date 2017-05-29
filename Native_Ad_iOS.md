@@ -180,7 +180,8 @@ id型から`ADGNativeAd`へキャストし、クラス判定を行ってから�
 - **広告枠の設定によっては各ネイティブ広告オブジェクトのパラメータの値がnilになる場合があります。**
   例えば、GunosyAdsではCTA取得できません。画像の縦横サイズも含め、すべてがoptionalな値です。画像の縦横サイズも含め、すべてがoptionalな値です。
 - PR表記をつける等して広告であることを示してください。
-- 画像を歪めることはしないでください。
+- **画像は、アスペクト比を変えず、切れることのないようしてください。**
+  **(UIImageViewのcontentModeをScaleAspectFitに設定)**
 - レスポンスにSponsoredがある場合は表示してください。
 - Facebook Audience Networkも併用配信したい場合は、別途SDK連携が必要になります。[Facebook Audience Network ネイティブ広告 SDK連携 iOS](./FacebookAudienceNetwork_Native_Ad_iOS)
 

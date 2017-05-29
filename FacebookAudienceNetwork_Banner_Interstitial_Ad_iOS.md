@@ -149,7 +149,7 @@ Facebook Audience Networkの広告が配信されるためには以下の様な�
 
 4. 指示の`[FBAdSettings addTestDevice:@"XXXXXXXXXXXXXXXXXXX"]`の箇所をコード上にペーストする。(アプリのリリース時はペーストしたコードを削除してください)
 
-シミュレータの場合は必ずテスト広告が表示されます。  
+シミュレータの場合は本番広告は表示されません。  
 
 ## 注意事項
 
