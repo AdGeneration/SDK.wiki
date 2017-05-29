@@ -24,7 +24,7 @@ scriptタグのパラメータに設定可能な値は以下のようになり�
 
 |key|説明|
 |----|----|
-|targetID|広告枠のコンテナ(divタグ)のIDになります。同じ広告枠IDを使用して複数の広告を設置したい場合や、広告枠コンテナのIDをCSS等でご利用になられたい場合にご利用下さい。targetIDが指定されていない場合、広告枠のIDはSDK内で自動的に設定されます。|
+|targetID|広告枠のコンテナ(divタグ)のIDになります。同じ広告枠IDを使用して複数の広告を設置したい場合や、広告枠コンテナのIDをCSS等でご利用になられたい場合にご利用下さい。 |
 
 
 ## ネイティブアプリでのターゲティング方法
@@ -99,13 +99,14 @@ NSString *js =
 #### Androidアプリ側
 
 - Advertisig IDはaaidとして、Package NameはpackageNameとして取得済みとする
+- ページの読み込みが終わったタイミングでjavascriptを呼び出して下さい
 - オプトアウト時はaaidとして空文字をセットすることとする
 
 ```java
 if (Build.VERSION.SDK_INT >= Build.VERSION_CODES.KITKAT) {
-    webView.evaluateJavascript("setParamsForAndroidApp(" + aaid + "," + packageName + ");", null);
+    webView.evaluateJavascript("window.setParamsForAndroidApp('" + aaid + "','" + packageName + "');", null);
 } else {
-    webView.loadUrl("javascript: setParamsForAndroidApp(" + aaid + "," + packageName + ");");
+    webView.loadUrl("javascript: window.setParamsForAndroidApp('" + aaid + "','" + packageName + "');");
 }
 ```
 

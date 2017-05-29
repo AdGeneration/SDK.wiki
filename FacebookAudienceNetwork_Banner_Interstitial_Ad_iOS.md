@@ -7,7 +7,7 @@ Facebook Audience NetworkのSDKと連携し、Facebook Audience Networkで配信
 
 ### 対応バージョン
 
-iOS 7.0以降
+iOS 8.0以降
 
 ### 導入の流れ
 
@@ -29,7 +29,7 @@ iOS 7.0以降
 
 #### Facebook Audience Network SDK ダウンロード
 
-[Facebook Audience Network SDK (4.19.0) ダウンロード](https://origincache.facebook.com/developers/resources/?id=FacebookSDKs-iOS-4.19.0.zip)
+[Facebook Audience Network SDK (4.22.1) ダウンロード](https://origincache.facebook.com/developers/resources/?id=FacebookSDKs-iOS-4.22.1.zip)
 
 ## 2. プロジェクトにSDKを追加する
 

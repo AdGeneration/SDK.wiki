@@ -117,8 +117,6 @@ function makeADGLink(arr){
 
 - ページの読み込みが終わった箇所にて下記の様に`makeADGTag(広告枠ID, 対象DivタグID, 広告の横サイズ, 広告の縦サイズ)`を呼んで下さい。広告枠IDはAdGenerationの管理画面より取得できます。
 
-  下記が記述例となります。（広告枠IDはこのままではなく実際のものに変えてください。）
-
   ```html
    <!-- headタグ内に記述 -->
    <script type="text/javascript" src="js/AdGeneration.js"></script>
@@ -131,3 +129,6 @@ function makeADGLink(arr){
 
    <div id="adg_48547"></div> <!-- 任意の箇所に設置 -->
   ```
+
+  広告枠IDはこのままではなく実際のものに変えてください。  
+  `ons` はOnsen UIのオブジェクトです。

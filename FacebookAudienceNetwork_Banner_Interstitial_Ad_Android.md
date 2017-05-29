@@ -40,19 +40,20 @@ Android 4.0.3以降
 
 ### Facebook Audience Network SDKの追加
 
-アプリレベルのbuild.gradleのdependenciesに `compile 'com.facebook.android:audience-network-sdk:4.20.0'`を追記して下さい。
+アプリレベルのbuild.gradleのdependenciesに `compile 'com.facebook.android:audience-network-sdk:4.22.1'`を追記して下さい。
 
 ```
 dependencies {
   .
   .
   .
-  compile 'com.facebook.android:audience-network-sdk:4.20.0'
+  compile 'com.facebook.android:audience-network-sdk:4.22.1'
 }
 ```
 > - Facebook Audience Network Android SDKの手動インストールはアプリケーション実行時にクラッシュする可能性があるため、行わないでください。
 > - Ad Generation Android SDK v2.5.1以降は、Facebook Audience Network Android SDKのv4.12以降に対応します。4.11以前は連携できません。  
 > - 既にFacebook Audience Networkを導入済み（バージョンアップ）の場合は、プロジェクト内からFacebookAudienceNetwork.jarを削除をして下さい。
+> - Facebook Audiecne Network側で古いバージョンのSDKを使うと広告が表示されない場合がございます。
 
 ## 3. AndroidManifest.xmlを修正する
 

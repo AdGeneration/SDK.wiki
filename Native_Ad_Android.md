@@ -247,7 +247,7 @@ private FrameLayout createAdView(ADGNativeAd nativeAd, Context context) {
     spTextView.setTextSize(8);
     spTextView.setTextColor(Color.rgb(218, 218, 218));
     spTextView.setText(
-            (nativeAd.getSponsored() != null) ?
+            (nativeAd.getSponsored() != null && nativeAd.getSponsored().getValue() != null) ?
                     "sponsored by " + nativeAd.getSponsored().getValue() : "sponsored");
     Utilities.setOneLineAndEllipsisForTextView(spTextView);
     bottomLeftWrapper.addView(spTextView);
@@ -276,7 +276,7 @@ private FrameLayout createAdView(ADGNativeAd nativeAd, Context context) {
     //setBackgroundDrawableはDeprecatedですが、古いバージョンの端末サポートのため使用しています
     nativeAdButton.setBackgroundDrawable(borders);
     nativeAdButton.setText(
-            nativeAd.getCtatext() != null ?
+            (nativeAd.getCtatext() != null && nativeAd.getCtatext().getValue() != null) ?
                     nativeAd.getCtatext().getValue() : "詳しくはこちら");
     Utilities.setOneLineAndEllipsisForTextView(nativeAdButton);
     nativeAd.setClickEvent(nativeAdButton); // ボタンへのタップ設定
