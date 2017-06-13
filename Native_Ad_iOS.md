@@ -2,7 +2,8 @@
 
 ## はじめに
 
-開発環境にXcodeを使用することを前提とします。  
+- 開発環境にXcodeを使用することを前提とします。  
+- [サンプルアプリはこちらです。](https://github.com/AdGeneration/ADG-iOS-SDK)
 
 ### 対応バージョン
 
@@ -47,13 +48,17 @@ self.adg.delegate = self;
 ```
 id型から`ADGNativeAd`へキャストし、クラス判定を行ってからアクセスしてください。
 
-`ADGNativeAd`からネイティブ広告パーツを取得するパラメータは以下の通りです。
-- `ADGNativeAd.title.text`: タイトル
-- `ADGNativeAd.mainImage.url`: メイン画像(長方形画像)URL
-- `ADGNativeAd.iconImage.url`: アイコン画像(正方形画像)URL
-- `ADGNativeAd.desc.value`: リード文
-- `ADGNativeAd.ctatext.value`: CTA(Call to action)のテキスト
-- `ADGNativeAd.sponsored.value`: 広告主
+`ADGNativeAd`からネイティブ広告パーツを取得するパラメータは以下の通りです。  
+
+| 要素名                        | object                       |
+|------------------------------|------------------------------|
+| タイトル                      | ADGNativeAd.title.text       |
+| メイン画像(長方形画像)URL       | ADGNativeAd.mainImage.url    |
+| アイコン画像(正方形画像)URL     | ADGNativeAd.iconImage.url     |
+| リード文                      | ADGNativeAd.desc.value        |
+| CTA(Call to action)のテキスト | ADGNativeAd.ctatext.value     |
+| 広告主                        | ADGNativeAd.sponsored.value  |
+
 
 ### 実装例
 
@@ -196,6 +201,35 @@ v2.4.2より、ターゲティングを行っている広告の場合にはデ�
 表示される場所は、`delegateViewManagement:nativeAd:`で指定したViewの右上に設置されます。  
 デフォルトの表示位置から変更する場合は、`ADGManagerViewController.informationIconViewDefault`を設定し、`ADGInformationIconView`を生成してください。  
 ターゲティングを行っていない広告の場合は、`ADGInformationIconView`を生成してもアイコンは表示されません。  
+
+### 動画広告の実装について(iOS: v2.7.0~ (ADG.framework))
+```objective-c
+/*
+nativeAdは
+ADGManagerViewControllerReceiveAd:(ADGManagerViewController *)adgManagerViewController mediationNativeAd:(id)mediationNativeAd
+から取得できるADGNativeAdオブジェクトです。
+必ず下記の様にisValidを呼び出し、動画広告が有効かどうかチェックしてください。
+*/
+if (nativeAd.video && nativeAd.video.isValid) {
+    ADGVideoView *videoView = [[ADGVideoView alloc] initWithFrame:CGRectMake(0, 0 , 300 , 157)];
+    videoView.video = nativeAd.video;
+    [adView addSubview:videoView];
+}
+```
+#### ViewControllerにおける画面遷移時の実装
+- viewDidAppearでADGVideoViewのplayを呼んでください
+- viewDidDisappearでADGVideoViewのpauseを呼んでください
+
+#### 動画広告実装時注意事項
+- 動画広告は必ずしも配信されるわけではありません。動画案件が出ない場合は、静止画を配置するような実装をする必要があります。
+- 動画広告は自動で再生されます。任意のタイミングで再生したい場合はAPIリファレンスを参照下さい。
+
+#### 動画広告開始について
+- 現在動画を使ったネイティブ広告用のテスト用IDを公開しておりません。
+- 実際に動画広告配信するまでには、本番広告枠を作成し、
+アプリから広告リクエストを行う必要があります。
+詳細についてはサポートまでご連絡ください。
+
 
 ### テスト用ID
 

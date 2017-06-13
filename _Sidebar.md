@@ -62,6 +62,7 @@
 ## その他
 - [テスト用の広告枠ID一覧](./Test_ID)
 - [iOS SDK導入時のApp Transport Security(ATS)対応について](./iOS_ATS)
+- [位置情報の扱いについて](./Location)
 
 ## 動画リワード広告
   - [iOS](https://github.com/AdGeneration/VAMP-iOS-SDK/wiki)

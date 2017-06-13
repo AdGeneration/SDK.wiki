@@ -46,6 +46,10 @@ Xcodeのプロジェクトナビゲータからプロジェクトファイルを
 
 - SystemConfiguration.framework
 - CoreTelephony.framework
+- CoreLocation.framework
+- AVFoundation.framework
+- CoreMedia.framework
+- MediaPlayer.framework
 - AdSupport.framework (※)
 
 (※)はOptionalで追加
@@ -145,8 +149,8 @@ AutoLayoutの制約は、広告のサイズに合わせて設定して下さい�
     }
 }
 
-- (void)ADGManagerViewControllerOpenUrl:(ADGManagerViewController *)adgManagerViewController{
-    NSLog(@"%@", @"ADGManagerViewControllerOpenUrl");
+- (void)ADGManagerViewControllerDidTapAd:(ADGManagerViewController *)adgManagerViewController{
+    NSLog(@"%@", @"ADGManagerViewControllerDidTapAd");
 }
 ```
 
@@ -184,7 +188,7 @@ SDKからの広告リクエストが成功したタイミングで呼び出さ�
 ##### 広告タップ
 
 ```objective-c
-- (void)ADGManagerViewControllerOpenUrl:(ADGManagerViewController *)adgManagerViewController
+- (void)ADGManagerViewControllerDidTapAd:(ADGManagerViewController *)adgManagerViewController
 ```
 
 広告がタップされた際に呼び出されます。  

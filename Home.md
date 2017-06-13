@@ -70,11 +70,11 @@ AdMobから他社の配信元の広告をアプリに配信できる「AdMobメ�
 ## リファレンス
 > [iOS](./Reference_iOS) / [Android](./Reference_Android)
 
-## テスト用の広告枠ID一覧
-[こちらからご確認ください。(テスト用の広告枠ID一覧)](./Test_ID)
+## その他
 
-## iOS App Transport Security(ATS)について
-[こちらをご確認ください。(iOS SDK導入時のApp Transport Security(ATS)対応について)](./iOS_ATS)
+- [テスト用の広告枠ID一覧](./Test_ID)
+- [iOS SDK導入時のApp Transport Security(ATS)対応について](./iOS_ATS)
+- [位置情報の扱いについて](./Location)
 
 ---
 ## 動画リワード広告

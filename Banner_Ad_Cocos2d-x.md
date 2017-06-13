@@ -92,11 +92,11 @@ Xcodeにて以下のフレームワークをプロジェクトに追加する。
 
 - SystemConfiguration.framework
 - CoreTelephony.framework
+- CoreLocation.framework
+- AVFoundation.framework
+- CoreMedia.framework
 - MediaPlayer.framework
-- Security.framework
-- QuartzCore.framework
 - AdSupport.framework (※)
-- CoreGraphics.framework
 
 (※)はOptionalで追加  
 

@@ -264,11 +264,13 @@ HTMLタグではない項目ごとに取得可能なネイティブ広告の取�
   エラーコード
 
 ---
-#### ADGManagerViewControllerOpenUrl:
+#### ADGManagerViewControllerDidTapAd:
 ```objective-c
-- (void)ADGManagerViewControllerOpenUrl:(ADGManagerViewController *)adgManagerViewController;
+- (void)ADGManagerViewControllerDidTapAd:(ADGManagerViewController *)adgManagerViewController;
 ```
-広告タップ時に呼び出されます。
+広告タップ時に呼び出されます。  
+ただし一部SDK連携や広告フォーマットによっては、呼び出せない場合もあるため、
+すべてのケースにおける広告タップ時のコールバックを保証するものではありません。  
 
 **Parameters**  
 - *adgManagerViewController*  
@@ -283,6 +285,7 @@ HTMLタグではない項目ごとに取得可能なネイティブ広告の取�
 - (void)ADGManagerViewControllerFailedToReceiveAd:(ADGManagerViewController *)adgManagerViewController; //kADGErrorCodeを引数としないもののみです	 
 - (void)ADGManagerViewControllerReceiveFiller:(ADGManagerViewController *)adgManagerViewController;
 - (void)ADGManagerViewControllerNeedConnection:(ADGManagerViewController *)adgManagerViewController;
+- (void)ADGManagerViewControllerOpenUrl:(ADGManagerViewController *)adgManagerViewController;
 ```
 
 ## ADGInterstitial
@@ -563,3 +566,70 @@ UIView
 インフォメーションアイコン背景種類
 - kADGInformationIconViewBackgroundTypeWhite……白背景
 - kADGInformationIconViewBackgroundTypeBlack……黒背景
+
+
+## ADGVideoView
+UIView  
+└ ADGVideoView
+
+### Properties
+
+#### video
+```objective-c
+@property (nonatomic, setter=setVideo:) ADGVideo *video;
+```
+ADGVideoオブジェクト
+
+### Methods
+
+#### setVideo:
+```objective-c
+- (void)setVideo:(ADGVideo*)video;
+```
+ADGVideoオブジェクトを設定します。
+
+**Parameters**  
+- *video*  
+  ADGVideoオブジェクト
+
+---
+#### setVideo:autoPlay:
+```objective-c
+- (void)setVideo:(ADGVideo*)video autoPlay:(BOOL)autoPlay;
+```
+ADGVideoオブジェクトを設定します。
+
+**Parameters**  
+- *video*  
+  ADGVideoオブジェクト
+- *autoPlay*  
+  自動再生をしない場合はNO
+
+---
+#### play
+```objective-c
+- (void)play;
+```
+動画を再生します。
+
+---
+#### pause
+```objective-c
+- (void)pause;
+```
+動画を停止します。
+
+---
+#### releasePlayer
+```objective-c
+- (void)releasePlayer;
+```
+動画プレイヤーを破棄します
+
+## ADGVideo
+
+### Properties
+```objective-c
+@property (nonatomic, assign, readonly, getter=isValid) BOOL isValid;
+```
+動画広告の配置が有効かどうかを取得します。

@@ -268,7 +268,6 @@ iOS 8.0以降
 
 ##### ADGManagerViewControllerDelegate
 
-- ADGManagerViewControllerOpenUrl:
 - ADGManagerViewControllerReceiveFiller:
 
 ### 広告サイズについて

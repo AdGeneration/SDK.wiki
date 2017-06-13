@@ -2,7 +2,8 @@
 
 ## はじめに
 
-開発環境としてAndroid Studioを利用し、インストール後の各種設定は準備されていることを前提とした手順となります。
+- 開発環境としてAndroid Studioを利用し、インストール後の各種設定は準備されていることを前提とした手順となります。
+- [サンプルアプリはこちらです。](https://github.com/AdGeneration/ADG-Android-SDK)
 
 ### 対応バージョン
 
@@ -57,16 +58,19 @@ import com.socdm.d.adgeneration.nativead.ADGNativeAd;
 ```
 
 Object型から`ADGNativeAd`へキャストし、クラス判定を行ってからアクセスしてください。
-
 `ADGNativeAd`からネイティブ広告パーツを取得するメソッドは以下の通りです。
-- `ADGNativeAd.getTitle().getText()`: タイトル
-- `ADGNativeAd.getMainImage().getUrl()`: メイン画像(長方形画像)URL
-- `ADGNativeAd.getIconImage().getUrl()`: アイコン画像(正方形画像)URL
-- `ADGNativeAd.getDesc().getValue()`: リード文
-- `ADGNativeAd.getCtatext().getValue()`: CTA(Call to action)のテキスト
-- `ADGNativeAd.getSponsored().getValue()`: 広告主
 
-### 実装例
+| 要素名                        | メソッド                               |
+|------------------------------|---------------------------------------|
+| タイトル                      | ADGNativeAd.getTitle().getText()      |
+| メイン画像(長方形画像)URL       | ADGNativeAd.getMainImage().getUrl()   |
+| アイコン画像(正方形画像)URL     | ADGNativeAd.getIconImage().getUrl()   |
+| リード文                      | ADGNativeAd.getDesc().getValue()      |
+| CTA(Call to action)のテキスト | ADGNativeAd.getCtatext().getValue()   |
+| 広告主                        | ADGNativeAd.getSponsored().getValue() |
+
+
+### 実装
 
 アプリに応じてカスタマイズください（画像ロード処理の非同期化など）。
 
@@ -389,6 +393,42 @@ v2.4.2より、ターゲティングを行っている広告の場合にはデ�
 ターゲティングを行っていない広告の場合は、`ADGInformationIconView`を生成してもアイコンは表示されません。  
 
 インフォメーションアイコンの表示確認は、テストID`44941`を使用してください。  
+
+### 動画広告の実装について(Android: v2.7.0~(ADG-2.7.0.jar))
+```java
+/*
+nativeAdは、
+onReceiveAd(Object mediationNativeAd)
+から取得できるADGNativeAdオブジェクトです。
+必ずisValid()を呼び出し、動画配置が有効かどうかチェックしてください。
+*/
+ADGVideo video = nativeAd.getVideo();
+if (video != null && video.isValid()) {
+  ADGVideoView videoView = new ADGVideoView(context);
+  videoView.setVideo(video);
+  nativeAdImage.addView(
+    videoView,
+    ViewGroup.LayoutParams.MATCH_PARENT,
+    ViewGroup.LayoutParams.MATCH_PARENT);
+}
+```
+#### Activityにおける画面遷移時の実装
+
+- onResumeでADGVideoViewのstartを呼んでください
+- onPauseでADGVideoViewのpauseを呼んでください
+
+#### 動画広告実装時注意事項
+- 動画広告は必ずしも配信されるわけではありません。動画案件が出ない場合は、静止画を配置するような実装をする必要があります。
+- 動画広告は自動で再生されます。任意のタイミングで再生したい場合はAPIリファレンスを参照下さい。
+- `android:hardwareAccelerated` がfalseの場合は`true`にして下さい。
+
+#### 動画広告開始について
+- 現在動画を使ったネイティブ広告用のテストIDを公開しておりません。
+- 実際に動画広告配信するまでには、本番広告枠を作成し、
+アプリから広告リクエストを行う必要があります。
+詳細についてはサポートまでご連絡ください。
+
+
 
 ### テスト用ID
 

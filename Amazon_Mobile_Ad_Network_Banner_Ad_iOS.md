@@ -49,10 +49,10 @@ iOS 7.0以降
 #### Amazon Mobile Ad Network
 
 - AdSupport.framework( * )
-- CoreLocation.framework
+- CoreLocation.framework( * )
 - SystemConfiguration.framework( * )
 - CoreTelephony.framework( * )
-- MediaPlayer.framework
+- MediaPlayer.framework( * )
 - EventKit.framework
 - EventKitUI.framework
 - StoreKit.framework

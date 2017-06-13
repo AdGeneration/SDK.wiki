@@ -51,8 +51,8 @@ iOS 8.0以降
 - AdSupport.framework( * )
 - StoreKit.framework
 - CoreMotion.framework
-- CoreMedia.framework
-- AVFoundation.framework
+- CoreMedia.framework( * )
+- AVFoundation.framework( * )
 - AudioToolbox.framework
 - libxml2.tbd
 - libc++.tbd
@@ -81,7 +81,6 @@ iOS 8.0以降
 
 ##### ADGManagerViewControllerDelegate
 
-- ADGManagerViewControllerOpenUrl:
 - ADGManagerViewControllerReceiveFiller:
 
 ### 広告サイズについて

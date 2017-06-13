@@ -78,8 +78,8 @@ public class AdDemo extends Activity {
           Log.d("ADG", "onCloseInterstitial");
         }
         @Override
-        public void onOpenUrl() {
-        	Log.d(_TAG, "onOpenUrl");
+        public void onClickAd() {
+        	Log.d(_TAG, "onClickAd");
         }
       });
 
@@ -131,7 +131,7 @@ SDKからの広告リクエストが失敗した場合に呼び出されます�
 ##### 広告タップ
 
 ```java
-public void onOpenUrl()
+public void onClickAd()
 ```
 
 広告がタップされた際に呼び出されます。  

@@ -277,11 +277,13 @@ public void onFailedToReceiveAd(ADGErrorCode code)
   エラーコード
 
 ---
-#### onOpenUrl()
+#### onClickAd()
 ```java
-public void onOpenUrl()
+public void onClickAd()
 ```
-広告タップ時に呼び出されます。
+広告タップ時に呼び出されます。  
+ただし一部SDK連携や広告フォーマットによっては、呼び出せない場合もあるため、
+すべてのケースにおける広告タップ時のコールバックを保証するものではありません。  
 
 ---
 ##### Deprecated
@@ -292,6 +294,7 @@ public void onOpenUrl()
 public void onFailedToReceiveAd() //ADGErrorCodeを引数としないもののみです
 public void onNeedConnection()
 public void onReceiveFiller()
+public void onOpenUrl()
 ```
 
 
@@ -624,3 +627,67 @@ public String getOptOutUrl()
 ### ADGInformationIconView.BackgroundType
 - WHITE
 - BLACK
+
+## ADGVideoView
+FrameLayout  
+└ ADGVideoView
+
+### Methods
+
+#### setVideo(ADGVideo video)
+```java
+public void setVideo(ADGVideo video)
+```
+ADGVideoオブジェクトを設定します。
+
+**Parameters**  
+- *video*  
+  ADGVideoオブジェクト  
+
+---
+#### setVideo(ADGVideo video, boolean autoStart)
+```java
+public void setVideo(ADGVideo video, boolean autoStart)
+```
+ADGVideoオブジェクトを設定します。
+
+**Parameters**  
+- *video*  
+  ADGVideoオブジェクト  
+- *autoStart*  
+  自動再生をしない場合はfalse
+
+---
+#### getVideo()
+```java
+public ADGVideo getVideo()
+```
+ADGVideoオブジェクトを取得します。
+
+---
+#### start()
+```java
+public void start()
+```
+動画を再生します。
+
+---
+#### pause()
+```java
+public void pause()
+```
+動画を停止します。
+
+
+
+## ADGVideo
+Object  
+└ ADGVideo
+
+### Methods
+
+#### isValid()
+```java
+public Boolean isValid()
+```
+動画広告の配置が有効かどうかを取得します。

@@ -309,10 +309,6 @@ public class Utilities {
 
 - adScale
 
-##### ADGManagerViewControllerDelegate
-
-- onOpenUrl
-
 ### 広告サイズについて
 
 バナーとの併用する場合などを踏まえ、配置するViewの大きさを指定してください。

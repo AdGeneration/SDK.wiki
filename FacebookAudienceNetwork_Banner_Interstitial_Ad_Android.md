@@ -92,7 +92,6 @@ dependencies {
 
 ##### ADGListener
 
-- onOpenUrl
 - preventAccidentClick
 
 ### 広告サイズについて

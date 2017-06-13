@@ -113,8 +113,8 @@ iOS 7.0以降
 
 }
 
-- (void)ADGManagerViewControllerOpenUrl:(ADGManagerViewController *)adgManagerViewController{
-    NSLog(@"%@", @"ADGManagerViewControllerOpenUrl");
+- (void)ADGManagerViewControllerDidTapAd:(ADGManagerViewController *)adgManagerViewController{
+    NSLog(@"%@", @"ADGManagerViewControllerDidTapAd");
 }
 
 @end
@@ -153,7 +153,7 @@ iOS 7.0以降
 ##### 広告タップ
 
 ```objective-c
-- (void)ADGManagerViewControllerOpenUrl:(ADGManagerViewController *)adgManagerViewController
+- (void)ADGManagerViewControllerDidTapAd:(ADGManagerViewController *)adgManagerViewController
 ```
 
 広告がタップされた際に呼び出されます。  
@@ -268,7 +268,7 @@ extension ViewController: ADGInterstitialDelegate {
         print("Failed to receive an ad.(\(code.rawValue))")
     }
 
-    func adgManagerViewControllerOpenUrl(_ adgManagerViewController: ADGManagerViewController!) {
+    func adgManagerViewControllerDidTapAd(_ adgManagerViewController: ADGManagerViewController!) {
         print("The user clicked an ad.")
     }
 

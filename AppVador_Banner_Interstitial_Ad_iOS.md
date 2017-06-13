@@ -40,21 +40,15 @@ iOS 7.0以降
 
 ## 3. Ad Generation SDK及びAppVador SDKが参照しているframeworkを追加する
 
-#### Ad Generation  
-
 [Getting Started / バナー広告](./Banner_Ad_iOS) をご参照ください。
 
-#### AppVador
+※ AppVador SDK 参照framework
 
-以下のframeworkをプロジェクトに追加してください。
-
-- AdSupport.framework( * )
+- AdSupport.framework
 - AVFoundation.framework
 - CoreMedia.framework
-- CoreTelephony.framework( * )
-- SystemConfiguration.framework( * )
-
-( * ) Ad Generationでも参照しています。AdSupportはOptionalで指定してください。
+- CoreTelephony.framework
+- SystemConfiguration.framework
 
 ## 4. SDK連携時の共通作業を行う
 
@@ -77,10 +71,6 @@ iOS 7.0以降
 
 - adScale
 - preventAccidentClick
-
-##### ADGManagerViewControllerDelegate
-
-- ADGManagerViewControllerOpenUrl:
 
 ## テスト用ID
 
