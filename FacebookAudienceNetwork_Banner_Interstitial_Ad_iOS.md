@@ -29,7 +29,7 @@ iOS 8.0以降
 
 #### Facebook Audience Network SDK ダウンロード
 
-[Facebook Audience Network SDK (4.22.1) ダウンロード](https://origincache.facebook.com/developers/resources/?id=FacebookSDKs-iOS-4.22.1.zip)
+[Facebook Audience Network SDK (4.23.0) ダウンロード](https://origincache.facebook.com/developers/resources/?id=FacebookSDKs-iOS-4.23.0.zip)
 
 ## 2. プロジェクトにSDKを追加する
 
@@ -149,6 +149,11 @@ Facebook Audience Networkの広告が配信されるためには以下の様な�
 4. 指示の`[FBAdSettings addTestDevice:@"XXXXXXXXXXXXXXXXXXX"]`の箇所をコード上にペーストする。(アプリのリリース時はペーストしたコードを削除してください)
 
 シミュレータの場合は本番広告は表示されません。  
+`addTestDevice` のコードを削除した後もテスト広告が表示される場合は、以下を実行してください。
+
+```objective-c
+[FBAdSettings clearTestDevices];
+```
 
 ## 注意事項
 
