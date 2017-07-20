@@ -40,14 +40,14 @@ Android 4.0.3以降
 
 ### Facebook Audience Network SDKの追加
 
-アプリレベルのbuild.gradleのdependenciesに `compile 'com.facebook.android:audience-network-sdk:4.23.0'`を追記して下さい。
+アプリレベルのbuild.gradleのdependenciesに `compile 'com.facebook.android:audience-network-sdk:4.24.0'`を追記して下さい。
 
 ```
 dependencies {
   .
   .
   .
-  compile 'com.facebook.android:audience-network-sdk:4.23.0'
+  compile 'com.facebook.android:audience-network-sdk:4.24.0'
 }
 ```
 > - Facebook Audience Network Android SDKの手動インストールはアプリケーション実行時にクラッシュする可能性があるため、行わないでください。
