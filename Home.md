@@ -59,8 +59,12 @@
 > [iOS](./Amazon_Mobile_Ad_Network_Banner_Ad_iOS) / [Android](./Amazon_Mobile_Ad_Network_Banner_Ad_Android)  
 
 
-## AdMobメディエーションでのAd Generationの広告表示
+#### AdMobとの連携方法
 「[AdMob](https://www.google.co.jp/admob/)」は、Googleの運営する広告配信プラットフォームです。
+
+> [iOS](./AdMobAdapter_iOS_Manual) / [Android](./AdMobAdapter_Android_Manual)
+
+## AdMobメディエーションでAd Generationを配信する
 
 AdMobから他社の配信元の広告をアプリに配信できる「AdMobメディエーション」の機能を使用してAd Generationの広告を表示する手順です。
 

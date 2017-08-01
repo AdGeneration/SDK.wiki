@@ -50,8 +50,11 @@
 - [iOS](./Amazon_Mobile_Ad_Network_Banner_Ad_iOS)
 - [Android](./Amazon_Mobile_Ad_Network_Banner_Ad_Android)
 
+### AdMob
+- [iOS](./AdMobAdapter_iOS_Manual)
+- [Android](./AdMobAdapter_Android_Manual)
 
-## AdMobメディエーション
+## AdMobメディエーションでAd Generationを配信する
 - [iOS](./AdMobMediation_Banner_Interstitial_Ad_iOS)  
 - [Android](./AdMobMediation_Banner_Interstitial_Ad_Android)  
 
