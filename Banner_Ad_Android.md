@@ -50,12 +50,24 @@ Androidアプリケーションモジュール(app)配下のbuild.gradleのdepen
 
 ## 3. AndroidManifest.xmlを修正する
 
+#### Permissionの設定
 以下の設定をAndroidManifest.xmlにpermissionの設定を追加します。
 
 ```xml
 <uses-permission android:name="android.permission.INTERNET" />
 <uses-permission android:name="android.permission.ACCESS_NETWORK_STATE" />
 ```
+
+#### ハードウェアアクセラレーションを有効にしてください。
+
+ハードウェアアクセラレーションを有効にするには、AndroidManifest.xmlで”android:hardwareAccelerated“属性の値をtrueに設定します。 以下設定例です。
+```xml
+<application
+  android:hardwareAccelerated="true">
+    (省略)
+</application>
+```
+
 
 ## 4. Google Play Servicesを設定する
 
