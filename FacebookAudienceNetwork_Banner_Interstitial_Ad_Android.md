@@ -5,6 +5,10 @@
 Facebook Audience NetworkのSDKと連携し、Facebook Audience Networkで配信されている広告を表示することができます。
 開発環境としてAndroid Studioを利用し、インストール後の各種設定は準備されていることを前提とした手順となります。
 
+> 既にAudience Networkを導入済みのお客様は、**2017年11月1日までに、Audience Network SDKを、v4.23以上にアップデートしてください。**  
+> 上記対応が行われていないアプリについてはAudience Networkの広告配信が停止されます。  
+> ([Audience Networkのパブリッシャーと開発者の皆様へ。必要な変更について](https://www.facebook.com/audiencenetwork/news-and-insights/required-changes-for-audience-network-publishers))  
+
 ### 対応バージョン
 
 Android 4.0.3以降

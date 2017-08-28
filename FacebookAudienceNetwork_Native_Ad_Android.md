@@ -3,7 +3,13 @@
 ## はじめに
 
 Facebook Audience NetworkのSDKと連携し、Facebook Audience Networkで配信されている広告を表示することができます。
-開発環境としてAndroid Studioを利用し、インストール後の各種設定は準備されていることを前提とした手順となります。
+開発環境としてAndroid Studioを利用し、インストール後の各種設定は準備されていることを前提とした手順となります。  
+
+> 既にAudience Networkを導入済みのお客様は、**2017年11月1日までに**、以下の対応が行われていることを確認してください。  
+> **- Audience Network SDKを、v4.23以上にアップデートしてください。**  
+> **- 広告をキャッシュする場合は、60分以内としてください。**  
+> 上記対応が行われていないアプリについてはAudience Networkの広告配信が停止されます。  
+> ([Audience Networkのパブリッシャーと開発者の皆様へ。必要な変更について](https://www.facebook.com/audiencenetwork/news-and-insights/required-changes-for-audience-network-publishers))  
 
 ### 対応バージョン
 
@@ -380,6 +386,10 @@ Facebook Audience Networkの広告タップ時の動作をカスタマイズす�
 - アプリ内ブラウザでのWebページ表示
 - モーダルでのストア表示
 - プレイヤーでの動画再生
+
+#### 広告キャッシュについて
+
+広告をキャッシュする場合はAudience Networkの利用規約に基づき、60分以内としてください。  
 
 #### 動作確認について
 
