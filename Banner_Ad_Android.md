@@ -38,13 +38,13 @@ Androidアプリケーションモジュール(app)配下のbuild.gradleのdepen
 
 - libsディレクトリのjarファイルを全て依存関係に含める場合
 
-	```
+  ```
   compile fileTree(dir: 'libs', include: ['*.jar'])
   ```
 
 - 明示的に依存ライブラリを指定する場合(x.x.xはバージョンを指定)
 
-	```
+  ```
   compile files('libs/ADG-x.x.x.jar')
   ```
 
@@ -113,11 +113,11 @@ compile 'com.google.android.gms:play-services-base:+'
 
 ```xml
 <FrameLayout
-	android:layout_width="320dp"
-	android:layout_height="50dp"
-	android:layout_alignParentBottom="true"
-	android:layout_centerHorizontal="true"
-	android:id="@+id/ad_container">
+  android:layout_width="320dp"
+  android:layout_height="50dp"
+  android:layout_alignParentBottom="true"
+  android:layout_centerHorizontal="true"
+  android:id="@+id/ad_container">
 </FrameLayout>
 ```
 
@@ -136,74 +136,74 @@ import com.socdm.d.adgeneration.ADGConsts.ADGErrorCode;
 
 public class AdDemo extends Activity {
 
-	private ADG adg;
+  private ADG adg;
 
-	@Override
-	protected void onCreate(Bundle savedInstanceState) {
-		super.onCreate(savedInstanceState);
-		setContentView(R.layout.activity_ad_demo);
-		FrameLayout ad_container = (FrameLayout) findViewById(R.id.ad_container);
-		adg = new ADG(this); // インスタンス生成
-		adg.setLocationId("48547"); // LocationIDセット
+  @Override
+  protected void onCreate(Bundle savedInstanceState) {
+    super.onCreate(savedInstanceState);
+    setContentView(R.layout.activity_ad_demo);
+    FrameLayout ad_container = (FrameLayout) findViewById(R.id.ad_container);
+    adg = new ADG(this); // インスタンス生成
+    adg.setLocationId("48547"); // LocationIDセット
 
-		adg.setAdFrameSize(AdFrameSize.SP); // サイズ指定
-		adg.setAdListener(new AdListener()); // Listener定義
+    adg.setAdFrameSize(AdFrameSize.SP); // サイズ指定
+    adg.setAdListener(new AdListener()); // Listener定義
 
-		// 推奨の設定
-		adg.setReloadWithVisibilityChanged(false);
-		adg.setFillerRetry(false);
+    // 推奨の設定
+    adg.setReloadWithVisibilityChanged(false);
+    adg.setFillerRetry(false);
 
-		// 表示
-		ad_container.addView(adg);
-	}
+    // 表示
+    ad_container.addView(adg);
+  }
 
-	@Override
-	protected void onResume() {
-		super.onResume();
-		// 広告表示/ローテーション再開
-		if (adg != null) {
-			adg.start();
-		}
-	}
+  @Override
+  protected void onResume() {
+    super.onResume();
+    // 広告表示/ローテーション再開
+    if (adg != null) {
+      adg.start();
+    }
+  }
 
-	@Override
-	protected void onPause() {
-		super.onPause();
-		// ローテーション停止
-		if (adg != null) {
-			adg.pause();
-		}
-	}
+  @Override
+  protected void onPause() {
+    super.onPause();
+    // ローテーション停止
+    if (adg != null) {
+      adg.pause();
+    }
+  }
 
-	// Listener定義
-	class AdListener extends ADGListener {
-		private static final String _TAG = "ADGListener";
-		@Override
-		public void onReceiveAd() {
-			Log.d(_TAG, "onReceiveAd");
-		}
-		@Override
-		public void onFailedToReceiveAd(ADGErrorCode code) {
-			Log.d(_TAG, "onFailedToReceiveAd");
-			// ネットワーク不通/エラー多発/広告レスポンスなし 以外はリトライしてください
-			// エラー時のリトライは特段の理由がない限り必ず記述するようにしてください。
-			switch (code) {
-					case EXCEED_LIMIT:
-					case NEED_CONNECTION:
-					case NO_AD:
-						break;
-					default:
-						if (adg != null) {
-							adg.start();
-						}
-						break;
-			}
-		}
-		@Override
-		public void onClickAd() {
-			Log.d(_TAG, "onClickAd");
-		}
-	}
+  // Listener定義
+  class AdListener extends ADGListener {
+    private static final String _TAG = "ADGListener";
+    @Override
+    public void onReceiveAd() {
+      Log.d(_TAG, "onReceiveAd");
+    }
+    @Override
+    public void onFailedToReceiveAd(ADGErrorCode code) {
+      Log.d(_TAG, "onFailedToReceiveAd");
+      // ネットワーク不通/エラー多発/広告レスポンスなし 以外はリトライしてください
+      // エラー時のリトライは特段の理由がない限り必ず記述するようにしてください。
+      switch (code) {
+        case EXCEED_LIMIT:
+        case NEED_CONNECTION:
+        case NO_AD:
+          break;
+        default:
+          if (adg != null) {
+            adg.start();
+          }
+          break;
+      }
+    }
+    @Override
+    public void onClickAd() {
+      Log.d(_TAG, "onClickAd");
+    }
+  }
 }
 ```
 
