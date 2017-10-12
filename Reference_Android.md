@@ -199,7 +199,18 @@ public void pause()
 広告のローテーションを停止します。
 
 ---
-#### delegateViewManagement(View view)
+#### setAutomaticallyRemoveOnReload(View view)
+```java
+public void setAutomaticallyRemoveOnReload(View view)
+```
+ローテーション時に自動的に削除するViewを指定します。
+
+**Parameters**  
+- *view*  
+  ネイティブ広告を配置しているView
+
+---
+#### [Deprecated] delegateViewManagement(View view)
 ```java
 public void delegateViewManagement(View view)
 ```
@@ -212,7 +223,7 @@ ADGNativeAd以外のネイティブ広告を配置する場合に使用します
   ネイティブ広告を配置しているView
 
 ---
-#### delegateViewManagement(View view, ADGNativeAd adgNativeAd)
+#### [Deprecated] delegateViewManagement(View view, ADGNativeAd adgNativeAd)
 ```java
 public void delegateViewManagement(View view, ADGNativeAd adgNativeAd)
 ```
@@ -232,7 +243,7 @@ ADGNativeAdのネイティブ広告を配置する場合に使用します。
 public void setInformationIconViewDefault(boolean informationIconViewDefault)
 ```
 インフォメーションアイコンのデフォルト表示を設定します。  
-デフォルトの表示位置は`delegateViewManagement(View view, ADGNativeAd adgNativeAd)`で指定したViewの右上に表示されます。  
+デフォルトの表示位置は`setAutomaticallyRemoveOnReload(View view)`で指定したViewの右上に表示されます。  
 表示位置を変更したい場合は、`false`を設定し`ADGInformationIconView`を生成してください。
 
 **Parameters**  
@@ -282,8 +293,10 @@ public void onFailedToReceiveAd(ADGErrorCode code)
 public void onClickAd()
 ```
 広告タップ時に呼び出されます。  
-ただし一部SDK連携や広告フォーマットによっては、呼び出せない場合もあるため、
+ただし一部SDK連携や広告フォーマットによっては、呼び出せない場合もあるため、  
 すべてのケースにおける広告タップ時のコールバックを保証するものではありません。  
+バナー広告、インタースティシャル広告、HTMLテンプレートのネイティブ広告のみ対応します。  
+`ADGNativeAd`などのパーツ配置実装のネイティブ広告(SDK連携を含む)においては使用できません。
 
 ---
 ##### Deprecated
@@ -516,7 +529,7 @@ CTA(Call To Action)のテキストを取得します。ボタンのキャプシ�
 CTA
 
 ---
-#### setClickEvent(View v)
+#### [Deprecated] setClickEvent(View v)
 ```java
 public void setClickEvent(View v)
 ```
@@ -524,6 +537,20 @@ public void setClickEvent(View v)
 **Parameters**  
 - *v*  
   クリックイベントを設定するView  
+
+---
+#### setClickEvent(Context context, View view, ADGNativeAdOnClickListener listener)
+```java
+public void setClickEvent(Context context, View view, ADGNativeAdOnClickListener listener)
+```
+クリックイベントを設定します。  
+**Parameters**  
+- *context*  
+  コンテキスト  
+- *view*  
+  クリックイベントを設定するView  
+- *listener*  
+  ADGNativeAdOnClickListener
 
 ## AdFrameSize
 広告サイズ

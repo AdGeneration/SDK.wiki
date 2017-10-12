@@ -38,7 +38,7 @@ YES:ネイティブ広告を優先する NO:HTMLタグ広告を優先する
 @property (nonatomic, assign) BOOL informationIconViewDefault
 ```
 インフォメーションアイコンのデフォルト表示を設定します。  
-デフォルトの表示位置は`delegateViewManagement:nativeAd:`で指定したViewの右上に表示されます。  
+デフォルトの表示位置は`setTapEvent:handler:`で指定したViewの右上に表示されます。  
 表示位置を変更したい場合は、`NO`を設定し、`ADGInformationIconView`を生成してください。
 
 ### Methods
@@ -184,8 +184,19 @@ NOを指定した場合、HTMLタグによる広告配信の場合において�
 ```
 広告のローテーションを再開します。
 
+----
+#### setAutomaticallyRemoveOnReload:
+```objc
+- (void)setAutomaticallyRemoveOnReload:(UIView *)view
+```
+ローテーション時に自動的に削除するViewを指定します。
+
+**Parameters**  
+- *view*  
+  ネイティブ広告を配置しているView  
+
 ---
-#### delegateViewManagement:
+#### [Deprecated] delegateViewManagement:
 ```objective-c
 - (void)delegateViewManagement:(UIView *)view
 ```
@@ -198,7 +209,7 @@ ADGNativeAd以外のネイティブ広告を配置する場合に使用します
   ネイティブ広告を配置しているView  
 
 ---
-#### delegateViewManagement:nativeAd:
+#### [Deprecated] delegateViewManagement:nativeAd:
 ```objective-c
 - (void)delegateViewManagement:(UIView *)view nativeAd:(id)nativeAd
 ```
@@ -269,8 +280,10 @@ HTMLタグではない項目ごとに取得可能なネイティブ広告の取�
 - (void)ADGManagerViewControllerDidTapAd:(ADGManagerViewController *)adgManagerViewController;
 ```
 広告タップ時に呼び出されます。  
-ただし一部SDK連携や広告フォーマットによっては、呼び出せない場合もあるため、
+ただし一部SDK連携や広告フォーマットによっては、呼び出せない場合もあるため、  
 すべてのケースにおける広告タップ時のコールバックを保証するものではありません。  
+バナー広告、インタースティシャル広告、HTMLテンプレートのネイティブ広告のみ対応します。  
+`ADGNativeAd`などのパーツ配置実装のネイティブ広告(SDK連携を含む)においては使用できません。 
 
 **Parameters**  
 - *adgManagerViewController*  
@@ -479,7 +492,7 @@ NSObject
 CTA(Call To Action)のテキストを取得します。ボタンのキャプションなどに使用します。
 
 ### Methods
-#### setTapEvent:
+#### [Deprecated] setTapEvent:
 ```objective-c
 - (void)setTapEvent:(UIView *)view;
 ```
@@ -487,6 +500,18 @@ CTA(Call To Action)のテキストを取得します。ボタンのキャプシ�
 **Parameters**  
 - *view*  
   タップイベントを設定するView  
+
+----
+#### setTapEvent:handler:
+```objective-c
+- (void)setTapEvent:(nonnull UIView *)view handler:(nullable void (^)(void))block;
+```
+タップイベントを設定します。  
+**Parameters**  
+- *view*  
+  タップイベントを設定するView  
+- *handler*  
+  タップイベントハンドラ  
 
 ## ADGAdType
 広告サイズ

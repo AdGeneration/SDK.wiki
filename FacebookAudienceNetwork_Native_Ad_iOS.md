@@ -38,69 +38,48 @@ iOS 8.0以降
 
 ## 5. 広告表示の実装を行う
 
-`loadRequest`を行う前に、ネイティブ広告オブジェクトをdelegateメソッドで取得するための`setUsePartsResponse`の設定を行います。  
+```objc
+@interface NativeAdsObjCViewController () <ADGManagerViewControllerDelegate>
 
-##### ViewController .hファイル
-```objective-c
-@interface ViewController : UIViewController <ADGManagerViewControllerDelegate>
-
-@property (nonatomic, retain) ADGManagerViewController *adg;
+@property (weak, nonatomic) IBOutlet UIView *adView;
+@property (nonatomic) ADGManagerViewController *adg;
 
 @end
-```
 
-##### ViewController .mファイル
-```objective-c
-#import <ADG/ADGManagerViewController.h>
-//省略
+@implementation NativeAdsObjCViewController
 
-@interface ViewController ()
-@end
+- (void)viewDidLoad {
+    [super viewDidLoad];
 
-@implementation ViewController
-//省略
-- (void)viewDidAppear:(BOOL)animated {
-    [super viewDidAppear:animated];
-    if (!_adg) {
-        NSDictionary *adgparam = @{
-          @"locationid" : @"広告枠ID",
-          @"adtype" : @(kADG_AdType_Free),
-          @"originx" : @(0),
-          @"originy" : @(0),
-          @"w" : @(300),
-          @"h" : @(250)
-        };
-        self.adg = [[ADGManagerViewController alloc] initWithAdParams:adgparam adView:_adView]; // バナー広告と併用する場合は、adViewに配置するviewを指定してください
-        _adg.delegate = self;
-        _adg.rootViewController = self;
-        [_adg setFillerRetry:NO];
-        [_adg setUsePartsResponse:YES]; // ネイティブ広告オブジェクトを取得する
-        [_adg loadRequest];
-    } else {
-        [_adg resumeRefresh];
-    }
+    /*
+     locationid:  管理画面から払い出された広告枠ID
+     adtype:      枠サイズ kADG_AdType_Free:自由設定
+     w:           広告枠横幅
+     h:           広告枠高さ
+     */
+    NSDictionary *adgparam = @{
+       @"locationid" : @"28613",
+       @"adtype" : @(kADG_AdType_Free),
+       @"w" : @300,
+       @"h" : @250
+    };
+
+    // HTMLテンプレートを使用したネイティブ広告を表示のためにはadViewを指定する必要があります
+    self.adg = [[ADGManagerViewController alloc] initWithAdParams:adgparam
+                                                           adView:self.adView];
+    self.adg.delegate = self;
+
+    // ネイティブ広告パーツ取得を有効
+    self.adg.usePartsResponse = YES;
+
+    /*
+     Audience Networkを配信する場合は、
+     最前面にあるUIViewControllerに対して以下のように設定をおこなってください。
+     */
+    [self addChildViewController:self.adg];
+    self.adg.rootViewController = self;
+
 }
-
-//省略
-
-- (void) dealloc {
-    // 画面のdealloc等、広告の表示が終わるタイミングでインスタンス破棄を行ってください。
-    _adg.delegate = nil;
-    _adg.rootViewController = nil;
-    _adg = nil;
-    _nativeAd = nil;
-}
-
-- (void) viewDidDisappear:(BOOL)animated{
-    [super viewDidDisappear:animated];
-
-    // ローテーション停止
-    if(_adg) {
-        [_adg pauseRefresh];
-    }
-}
-
-@end
 ```
 
 ネイティブ広告オブジェクトが取得できた場合、delegateメソッドの以下が呼び出されます。
@@ -114,152 +93,139 @@ iOS 8.0以降
 ネイティブ広告オブジェクトは`FBNativeAd`クラスです。  
 参照するために、該当クラスにimportを追加してください。
 
-下記はイメージのような広告を配置するための実装例です。  
-アプリに応じてカスタマイズください（画像ロード処理の非同期化など）。  
+### 実装例
 
-作成される広告イメージ  
-<img src="./img/sdk_ios_img007.png" width="300px" style="border: 1px solid #dddddd"></img>
+```objc
+- (void)ADGManagerViewControllerReceiveAd:(ADGManagerViewController *)adgManagerViewController
+                        mediationNativeAd:(id)mediationNativeAd {
+    NSLog(@"Received an ad.");
 
-##### ViewController .hファイル
+    UIView *nativeAdView;
+    if ([mediationNativeAd isKindOfClass: [ADGNativeAd class]]) {
+        ADGNativeAdView *adgNativeAdView = [ADGNativeAdView view];
+        [adgNativeAdView apply:(ADGNativeAd *)mediationNativeAd];
+        nativeAdView = adgNativeAdView;
+    } else if ([mediationNativeAd isKindOfClass: [FBNativeAd class]]) {
+        FBNativeAdCustomView *fbNativeAdView = [FBNativeAdCustomView view];
+        [fbNativeAdView apply:(FBNativeAd *)mediationNativeAd
+               viewController:self];
+        nativeAdView = fbNativeAdView;
+    }
 
-```objective-c
-@interface ViewController : UIViewController <ADGManagerViewControllerDelegate>
+    if (nativeAdView) {
+        // ローテーション時に自動的にViewを削除します
+        [adgManagerViewController setAutomaticallyRemoveOnReload:nativeAdView];
 
-@property (nonatomic, retain) ADGManagerViewController *adg;
-@property (retain, nonatomic) FBNativeAd *nativeAd; // 追加
+        [self.adView addSubview:nativeAdView];
+    }
+}
+```
+
+ネイティブ広告デザイン例
+- 作成される広告イメージ  
+  <img src="./img/sdk_ios_img007.png" width="300px" style="border: 1px solid #dddddd"></img>
+- アプリに応じてカスタマイズください（画像ロード処理の非同期化など）。  
+- XIBはサンプルを参考にしてください。
+  https://github.com/AdGeneration/ADG-iOS-SDK/tree/master/Samples
+
+```objc
+#import "FBNativeAdCustomView.h"
+#import <FBAudienceNetwork/FBNativeAd.h>
+
+@interface FBNativeAdCustomView()
+
+@property (weak, nonatomic) IBOutlet UIImageView *iconImageView;
+@property (weak, nonatomic) IBOutlet UILabel *titleLabel;
+@property (weak, nonatomic) IBOutlet UIView *mediaViewContainer;
+@property (weak, nonatomic) IBOutlet UILabel *bodyLabel;
+@property (weak, nonatomic) IBOutlet UILabel *adLabel;
+@property (weak, nonatomic) IBOutlet UILabel *socialLabel;
+@property (weak, nonatomic) IBOutlet UILabel *ctaLabel;
+
+@end
+
+@implementation FBNativeAdCustomView
+
++ (instancetype)view {
+    NSString *className = NSStringFromClass([self class]);
+    return [[[NSBundle mainBundle] loadNibNamed:className
+                                          owner:nil
+                                        options:0] firstObject];
+}
+
+- (void)awakeFromNib {
+    [super awakeFromNib];
+    self.layer.borderWidth = 1.0f;
+    self.layer.borderColor = UIColor.lightGrayColor.CGColor;
+
+    self.iconImageView.contentMode = UIViewContentModeScaleAspectFit;
+    self.iconImageView.clipsToBounds = YES;
+
+    self.mediaViewContainer.clipsToBounds = YES;
+
+    self.ctaLabel.layer.cornerRadius = 5.0f;
+}
+
+- (void)apply:(FBNativeAd *)nativeAd viewController:(UIViewController *)viewController {
+    if (!nativeAd) {
+        return;
+    }
+
+    // アイコン
+    if (nativeAd.icon) {
+        NSData *data = [NSData dataWithContentsOfURL:nativeAd.icon.url];
+        self.iconImageView.image = [UIImage imageWithData:data];
+    }
+
+    // タイトル
+    self.titleLabel.text = nativeAd.title;
+
+    // FBMediaView
+    FBMediaView *mediaView = [[FBMediaView alloc] initWithFrame:CGRectMake(0, 0, self.mediaViewContainer.frame.size.width, self.mediaViewContainer.frame.size.height)];
+    mediaView.nativeAd = nativeAd;
+    [self.mediaViewContainer addSubview:mediaView];
+
+    // FBMediaViewを使用せず静止画のみ使用する場合
+//    UIImageView *coverImageView = [[UIImageView alloc] initWithFrame:CGRectMake(0, 0, self.mediaViewContainer.frame.size.width, self.mediaViewContainer.frame.size.height)];
+//    coverImageView.clipsToBounds = YES;
+//    NSData *coverImageData = [NSData dataWithContentsOfURL:nativeAd.coverImage.url];
+//    UIImage *coverImage = [UIImage imageWithData:coverImageData];
+//    coverImageView.image = coverImage;
+//    [self.mediaViewContainer addSubview:coverImageView];
+
+    // AdChoices（AudienceNetworkの広告オプトアウトへの導線です）
+    FBAdChoicesView *adChoices = [[FBAdChoicesView alloc] initWithNativeAd:nativeAd expandable:YES];
+    adChoices.backgroundShown = NO;
+    [self.mediaViewContainer addSubview:adChoices];
+    [adChoices updateFrameFromSuperview:UIRectCornerTopRight];
+
+    // 本文
+    self.bodyLabel.text = nativeAd.body;
+
+    // socialContext
+    self.socialLabel.text = nativeAd.socialContext;
+
+    // CTA
+    self.ctaLabel.text = nativeAd.callToAction;
+
+    // クリック領域
+    NSArray *clickableViews = @[self.titleLabel, self.mediaViewContainer, self.socialLabel, self.ctaLabel];
+    [nativeAd registerViewForInteraction:self
+                      withViewController:viewController
+                      withClickableViews:clickableViews];
+}
 
 @end
 ```
 
-##### ViewController .mファイル
-
-```objective-c
-#import <FBAudienceNetwork/FBNativeAd.h>
-#import <FBAudienceNetwork/FBAdChoicesView.h>
-#import <FBAudienceNetwork/FBMediaView.h>
-
-//省略
-
-- (void)ADGManagerViewControllerReceiveAd:(ADGManagerViewController *)adgManagerViewController
-                        mediationNativeAd:(id)mediationNativeAd {
-
-    if ([mediationNativeAd isKindOfClass:[FBNativeAd class]]) {
-        if (self.nativeAd) {
-            [self.nativeAd unregisterView];
-        }
-        FBNativeAd *nativeAd = (FBNativeAd *)mediationNativeAd;
-        self.nativeAd = nativeAd;
-        UIView *nativeAdView = [self createFBNativeAdView:self adgManagerViewController:self.adg nativeAd:nativeAd];
-
-        // ViewのADGManagerViewControllerクラスインスタンスへのセット（ローテーション時等の破棄制御並びに表示のため）
-        [adgManagerViewController delegateViewManagement:nativeAdView];
-        [_adView addSubview:nativeAdView];
-    }
-}
-
-- (UIView*) createFBNativeAdView:(UIViewController *)viewController adgManagerViewController:(ADGManagerViewController *)adgManagerViewController nativeAd:(FBNativeAd *)nativeAd {
-
-    // アイコン
-    NSData *iconImageData = [NSData dataWithContentsOfURL:nativeAd.icon.url];
-    UIImageView *iconImageView = [[UIImageView alloc] initWithFrame:CGRectMake(4, 2, 30 ,30)];
-    iconImageView.image = [UIImage imageWithData:iconImageData];
-
-    // タイトル
-    UILabel *titleLbl = [[UILabel alloc] initWithFrame:CGRectMake(38, 2, 258, 30)];
-    titleLbl.numberOfLines = 1;
-    titleLbl.textColor = [UIColor blackColor];
-    [titleLbl setBaselineAdjustment:UIBaselineAdjustmentAlignCenters];
-    titleLbl.font = [titleLbl.font fontWithSize:16];
-    titleLbl.text = nativeAd.title;
-
-    // メインイメージ
-    // 動画/静止画兼用のときはFBMediaViewを使用する
-    // FBMediaViewはAudienceNetworkのSDKが提供している動画/静止画の出し分けを行うクラスとなります。
-    FBMediaView *mainImageView = [[FBMediaView alloc] initWithFrame:CGRectMake(0, 34 , 300 , 157)];
-    [mainImageView setClipsToBounds:YES];
-    [mainImageView setNativeAd:nativeAd];
-
-    /*
-     静止画のみのコード例
-     静止画のみのときはnativeAd.coverImage.urlを元にUIImageを生成する
-     NSData *coverImageData = [NSData dataWithContentsOfURL:nativeAd.coverImage.url];
-     UIImage *coverImage = [UIImage imageWithData:coverImageData];
-     UIImageView *mainImageView = [[UIImageView alloc] init];
-     mainImageView.frame = CGRectMake(0, 0 , 300 , 156);
-     mainImageView.image = coverImage;
-     */
-
-    // AdChoices（AudienceNetworkの広告オプトアウトへの導線です）
-    FBAdChoicesView *adChoices = [[FBAdChoicesView alloc] initWithNativeAd:nativeAd expandable:YES];
-    [adChoices setBackgroundShown:NO];
-    [mainImageView addSubview:adChoices];
-
-    // 本文
-    UILabel *descriptionLbl = [[UILabel alloc] initWithFrame:CGRectMake(4, 192, 296, 30)];
-    descriptionLbl.numberOfLines = 2;
-    descriptionLbl.font = [descriptionLbl.font fontWithSize:11];
-    descriptionLbl.text = nativeAd.body;
-    descriptionLbl.textColor = [UIColor blackColor];
-
-    // 広告マーク
-    UILabel *adTextLabel = [[UILabel alloc] initWithFrame:CGRectMake(4, 225, 28, 20)];
-    adTextLabel.textColor = [UIColor whiteColor];
-    adTextLabel.backgroundColor = [UIColor orangeColor];
-    adTextLabel.font = [adTextLabel.font fontWithSize:11];
-    [adTextLabel setTextAlignment:NSTextAlignmentCenter];
-    adTextLabel.text = @"AD";
-
-    // socialContext
-    UILabel *socialLbl = [[UILabel alloc] initWithFrame:CGRectMake(38, 226, 100, 20)];
-    socialLbl.numberOfLines = 1;
-    socialLbl.font = [socialLbl.font fontWithSize:10];
-    socialLbl.textColor = [UIColor colorWithRed:0.7 green:0.7 blue:0.7 alpha:1.0];
-    socialLbl.textColor = [UIColor blackColor];
-    socialLbl.text = nativeAd.socialContext;
-
-    // CTA
-    UIButton *actionBtn = [[UIButton alloc] initWithFrame:CGRectMake(150 , 223 , 144 , 25)];
-    UIColor *ctaMainColor = [UIColor colorWithRed:0.20 green:0.80 blue:0.40 alpha:1.0];
-    [actionBtn setTitle:nativeAd.callToAction forState:UIControlStateNormal];
-    [actionBtn setTitleColor:[UIColor whiteColor] forState:UIControlStateNormal];
-    [actionBtn.titleLabel setFont: [UIFont boldSystemFontOfSize:10]];
-    actionBtn.titleLabel.numberOfLines = 1;
-    actionBtn.titleLabel.lineBreakMode = NSLineBreakByTruncatingTail;
-    actionBtn.backgroundColor = ctaMainColor;
-    actionBtn.layer.borderWidth = 1.0f;
-    actionBtn.layer.borderColor = [ctaMainColor CGColor];
-    actionBtn.layer.cornerRadius = 5.0f;
-    actionBtn.titleEdgeInsets = UIEdgeInsetsMake(1.0f, 1.0f, 1.0f, 1.0f);
-
-    UIView *nativeAdView = [[UIView alloc] initWithFrame:CGRectMake(0, 0, 300, 250)];
-    [nativeAdView addSubview:iconImageView];
-    [nativeAdView addSubview:titleLbl];
-    [nativeAdView addSubview:adTextLabel];
-    [nativeAdView addSubview:mainImageView];
-    [nativeAdView addSubview:descriptionLbl];
-    [nativeAdView addSubview:socialLbl];
-    [nativeAdView addSubview:actionBtn];
-
-    // AdChoices位置指定
-    [adChoices updateFrameFromSuperview:UIRectCornerTopRight];
-
-    // クリック領域の指定。詳細はリファレンスのregisterViewForInteractionを参照。
-    // https://developers.facebook.com/docs/reference/ios/current/class/FBNativeAd/
-    NSArray *clickableViews = @[mainImageView, titleLbl , actionBtn , socialLbl];
-    [nativeAd registerViewForInteraction:nativeAdView withViewController:viewController withClickableViews:clickableViews];
-
-    return nativeAdView;
-}
-
-```
-
 ### 実装時の注意事項
+
+> v2.8.0から `ADGManagerViewController#delegateViewManagement:`は非推奨となりました。
+> 代わりに `ADGManagerViewController#setAutomaticallyRemoveOnReload` を使用してください。
 
 - ADGManagerViewControllerクラスは1つの広告枠に対して1つのインスタンスを生成してください。
 
-- `[adgManagerViewController addMediationNativeAdView:nativeAdView]`を呼んでいる場合は、代わりに`[adgManagerViewController delegateViewManagement:nativeAdView]`を呼ぶようにしてください。  
-
-  既に導入されているお客様で、`[adgManagerViewController addMediationNativeAdView:nativeAdView]`を呼んでる場合は、ルートのViewControllerのaddChildViewControllerで、ADGManagerViewControllerのインスタンスを渡すようにしてください。  
+- 既に導入されているお客様で、`[adgManagerViewController addMediationNativeAdView:nativeAdView]`を呼んでる場合は、ルートのViewControllerのaddChildViewControllerで、ADGManagerViewControllerのインスタンスを渡すようにしてください。  
   `[self addChildViewController: _adg]`  
 この指定がない場合、広告クリック時に正しく動作しない場合があります。  
 

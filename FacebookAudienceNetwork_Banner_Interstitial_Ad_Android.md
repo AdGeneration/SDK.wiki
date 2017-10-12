@@ -15,31 +15,22 @@ Android 4.0.3以降
 
 ### 導入の流れ
 
-1. SDKをダウンロードします  
+1. プロジェクトにSDKを追加します  
 ↓  
-2. プロジェクトにSDKを追加します  
+2. AndroidManifest.xmlの設定を行います  
 ↓  
-3. AndroidManifest.xmlの設定を行います  
+3. Google Play Servicesの設定を行います  
 ↓  
-4. Google Play Servicesの設定を行います  
+4. SDK連携時の共通作業を行います  
 ↓  
-5. SDK連携時の共通作業を行います  
+5. Ad Generationのバナー広告/インタースティシャル広告の実装を行います  
 ↓  
-6. Ad Generationのバナー広告/インタースティシャル広告の実装を行います  
-↓  
-7. proguardの設定を行います  
+6. proguardの設定を行います  
 
-## 1. SDKをダウンロードする
+## 1. プロジェクトにSDKを追加する
 
-こちらからダウンロードしてください。
-
-[Ad Generation Android SDK ダウンロード](https://github.com/AdGeneration/ADG-Android-SDK/releases)  
-(Downloads > `ADG-x.x.x.jar` )  
-
-## 2. プロジェクトにSDKを追加する
 ### AdGeneration SDKの追加
 
-`ADG-x.x.x.jar`をプロジェクトに追加してください。  
 追加方法は、[Getting Started / バナー広告](./Banner_Ad_Android)をご参照ください。  
 
 ### Facebook Audience Network SDKの追加
@@ -59,7 +50,7 @@ dependencies {
 > - 既にFacebook Audience Networkを導入済み（バージョンアップ）の場合は、プロジェクト内からFacebookAudienceNetwork.jarを削除をして下さい。
 > - Facebook Audiecne Network側で古いバージョンのSDKを使うと広告が表示されない場合がございます。
 
-## 3. AndroidManifest.xmlを修正する
+## 2. AndroidManifest.xmlを修正する
 
 [Getting Started / バナー広告](./Banner_Ad_Android)をご参照いただき、`AndroidManifest.xml` の修正を行ってください。  
 更に以下のactivityの追加を行ってください。
@@ -70,16 +61,16 @@ dependencies {
   android:configChanges="keyboardHidden|orientation|screenSize" />
 ```
 
-## 4. Google Play Servicesを設定する
+## 3. Google Play Servicesを設定する
 
 [Getting Started / バナー広告](./Banner_Ad_Android)をご参照ください。
 
-## 5. SDK連携時の共通作業を行う
+## 4. SDK連携時の共通作業を行う
 
 こちらをご参照ください。  
 [アドネットワークのSDKと連携する際の注意事項及び共通手順](./SDK_Mediation_Notes)
 
-## 6. Ad Generationのバナー広告/インタースティシャル広告の実装を行う
+## 5. Ad Generationのバナー広告/インタースティシャル広告の実装を行う
 
 [Getting Started / バナー広告](./Banner_Ad_Android)  
 [インタースティシャル広告](./Interstitial_Ad_Android)  
@@ -115,7 +106,7 @@ adg.setAdFrameSize(AdFrameSize.FREE.setSize(320, 50));
 レクタングルサイズ(300×250)はネイティブ広告で実装してください。  
 [Facebook Audience Network ネイティブ広告 SDK連携](./FacebookAudienceNetwork_Banner_Interstitial_Ad_Android)
 
-## 7. proguardの設定をする
+## 6. proguardの設定をする
 
 [Getting Started / バナー広告](./Banner_Ad_Android)をご参照いただき、Ad Generationの設定を追加してください。  
 更にFacebook Audience Networkの設定を行って下さい。

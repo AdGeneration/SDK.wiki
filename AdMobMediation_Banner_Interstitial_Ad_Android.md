@@ -14,43 +14,29 @@ Android 2.3以降
 
 1. SDKをダウンロードします  
 ↓  
-2. プロジェクトにSDKを追加します  
+2. AndroidManifest.xmlの設定を行います  
 ↓  
-3. AndroidManifest.xmlの設定を行います  
+3. AdMobの配信設定を行います  
 ↓  
-4. AdMobの配信設定を行います  
-↓  
-5. proguardの設定を行います  
+4. proguardの設定を行います  
 
 ## 1. SDKをダウンロードする
 
 こちらからダウンロードしてください。  
 
-[Android SDK ダウンロード](https://github.com/AdGeneration/ADG-Android-SDK/releases)  
-(Downloads > `ADG-x.x.x.jar` )
+- Ad Generation SDK  
+  追加方法は、[Getting Started / バナー広告](./Banner_Ad_Android)をご参照ください。  
 
-[AdMobMediation Android SDK ダウンロード](https://github.com/AdGeneration/ADG-AdMobMediation-Android-SDK/releases)  
-(Downloads > `ADGAdMobMediation-x.x.x.jar` )
+- AdMobメディエーション用SDK (ADGAdMobMediation-x.x.x.jar)  
+  [AdMobMediation Android SDK ダウンロード](https://github.com/AdGeneration/ADG-AdMobMediation-Android-SDK/releases)  
+  (Downloads > `ADGAdMobMediation-x.x.x.jar` )
 
-## 2. プロジェクトにSDKを追加する
-
-ダウンロードしたZIPファイルを解凍し、以下のファイルをプロジェクトに追加してください。追加方法は、[Getting Started / バナー広告](./Banner_Ad_Android) をご参照ください。  
-
-```
-ADG_AdMobMediation
-  ├ Android
-  │   └ ADGAdMobMediation-X.X.X.jar
-ADG_AndroidSDK
-  └ ADG-X.X.X.jar
-```
-※ X.X.Xには各ファイルのバージョン番号が入ります。
-
-## 3. AndroidManifest.xmlを修正する
+## 2. AndroidManifest.xmlを修正する
 
 [Getting Started / バナー広告](./Banner_Ad_Android)をご参照いただき、`AndroidManifest.xml` の修正を行ってください。  
 AdMob導入時に設定済みの設定は不要です。
 
-## 4. AdMobの配信設定を行う
+## 3. AdMobの配信設定を行う
 
 1. ヘッダーメニューの「収益化」をクリックする。
 1. 対象のアプリをサイドメニューから選択する。
@@ -93,6 +79,6 @@ Parameterでは枠ID以外にも下記の項目の設定が可能です。
 locationId=XXXXX&backgroundType=3&closeButtonType=3&preventAccident=true
 ```
 
-## 5. proguardの設定をする
+## 4. proguardの設定をする
 
 [Getting Started / バナー広告](./Banner_Ad_Android)をご参照いただき、Ad Generationの設定を追加してください。  

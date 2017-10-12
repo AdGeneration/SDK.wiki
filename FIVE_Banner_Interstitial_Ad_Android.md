@@ -29,16 +29,16 @@ Android 4.0以降
 
 こちらからダウンロードしてください。  
 
-[Ad Generation Android SDK ダウンロード](https://github.com/AdGeneration/ADG-Android-SDK/releases)  
-(Downloads > `ADG-x.x.x.jar` )  
+- Ad Generation SDK  
+  追加方法は、[Getting Started / バナー広告](./Banner_Ad_Android)をご参照ください。  
 
-FIVEのSDKは弊社サポートより配付しております。サポートまでお問い合せください。  
-[お問い合わせ](<mailto:adg-info@supership.jp>)
+- FIVE SDK  
+  FIVEのSDKは弊社サポートより配付しております。サポートまでお問い合せください。  
+  [お問い合わせ](<mailto:adg-info@supership.jp>)
 
 ## 2. プロジェクトにSDKを追加する
 
-`ADG-x.x.x.jar`及び`FiveAd-YYYYMMDD.jar`(※ YYYYMMDDにはリリース年月日が入ります。) をプロジェクトに追加してください。  
-追加方法は、[Getting Started / バナー広告](./Banner_Ad_Android)をご参照ください。
+`FiveAd-YYYYMMDD.jar`(※ YYYYMMDDにはリリース年月日が入ります。) をプロジェクトに追加してください。  
 
 ## 3. AndroidManifest.xmlを修正する
 

@@ -34,7 +34,7 @@
 (Downloads > `ADG.framework.zip` )  
 
 [Android SDK ダウンロード](https://github.com/AdGeneration/ADG-Android-SDK/releases)  
-(Downloads > `ADG-x.x.x.jar` )
+(Downloads > `adg-x.x.x.aar` )
 
 [Cocos2d-x Plugin ダウンロード](https://github.com/AdGeneration/ADG-Cocos2d-x-Plugin/releases)  
 (Downloads > `ADG-Cocos2d-x.zip` )  
@@ -69,12 +69,12 @@ cocos2d-xのルート/projects/アプリ名
   - ADGConnectionForAndroid.h
   - ADGConnectionForAndroid.cpp
 
-2. SDKのADG_Cocos2dxPlugin/android/libsフォルダ内の`ADGCocos2dx-x.x.x.jar`をAPP/proj.android/libsフォルダに配置してください。  
+2. SDKのADG_Cocos2dxPlugin/android/libsフォルダ内の`adgcocos2dx-x.x.x.aar`をAPP/proj.android/libsフォルダに配置してください。  
 
   ※ x.x.xにはcocos2d-xプラグインのバージョン番号が入ります。  
   ※ libsフォルダがない場合はlibsフォルダを作った上で配置してください。  
 
-3. ADG_AndroidSDKフォルダの中の`ADG-x.x.x.jar`をAPP/proj.android/libsフォルダに配置してください。
+3. ADG_AndroidSDKフォルダの中の`adg-x.x.x.aar`をAPP/proj.android/libsフォルダに配置してください。
 
   ※ x.×.xにはAndroid向けSDKのバージョン番号が入ります。
 

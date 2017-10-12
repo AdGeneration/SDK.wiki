@@ -3,7 +3,6 @@
 ## はじめに
 
 - 開発環境にXcodeを使用することを前提とします。  
-- [サンプルアプリはこちらです。](https://github.com/AdGeneration/ADG-iOS-SDK)
 
 ### 対応バージョン
 
@@ -27,7 +26,6 @@ iOS 7.0以降
 ```objective-c
 self.adg = [[ADGManagerViewController alloc] initWithAdParams:adgparam adView:_adView]; // バナー広告と併用する場合は、adViewに配置するviewを指定してください
 self.adg.delegate = self;
-[self.adg setFillerRetry:NO];
 [self.adg setUsePartsResponse:YES]; // ネイティブ広告オブジェクトを取得する
 [self.adg loadRequest];
 ```
@@ -62,123 +60,198 @@ id型から`ADGNativeAd`へキャストし、クラス判定を行ってから�
 
 ### 実装例
 
-アプリに応じてカスタマイズください（画像ロード処理の非同期化など）。
+```objc
+#import "NativeAdsObjCViewController.h"
+#import "ADGNativeAdView.h"
+#import <ADG/ADGManagerViewController.h>
+#import <ADG/ADGNativeAd.h>
 
-作成される広告イメージ  
-<img src="./img/sdk_ios_img002.png" width="300px" style="border: 1px solid #dddddd"></img>
+@interface NativeAdsObjCViewController () <ADGManagerViewControllerDelegate>
 
-```objective-c
-- (void)ADGManagerViewControllerReceiveAd:(ADGManagerViewController *)adgManagerViewController mediationNativeAd:(id)mediationNativeAd {
+@property (weak, nonatomic) IBOutlet UIView *adView;
+@property (nonatomic) ADGManagerViewController *adg;
 
-    if ([mediationNativeAd isKindOfClass:[ADGNativeAd class]]) {
-        ADGNativeAd *nativeAd = (ADGNativeAd *)mediationNativeAd;
+@end
 
-        // インフォメーションアイコンのデフォルト表示OFF
-        // デフォルト表示しない場合は必ずADGInformationIconViewの設置を実装してください
-        adgManagerViewController.informationIconViewDefault = false;
+@implementation NativeAdsObjCViewController
 
-        UIView *nativeAdView = [self createAdView:nativeAd];
+- (void)viewDidLoad {
+    [super viewDidLoad];
 
-        // クリックやローテーションの制御に必要なため必ず記述してください
-        [_adg delegateViewManagement:nativeAdView nativeAd:nativeAd];
+    /*
+     locationid:  管理画面から払い出された広告枠ID
+     adtype:      枠サイズ kADG_AdType_Free:自由設定
+     w:           広告枠横幅
+     h:           広告枠高さ
+     */
+    NSDictionary *adgparam = @{
+       @"locationid" : @"48635",
+       @"adtype" : @(kADG_AdType_Free),
+       @"w" : @300,
+       @"h" : @250
+    };
 
-        [_adView addSubview:nativeAdView];
+    // HTMLテンプレートを使用したネイティブ広告を表示のためにはadViewを指定する必要があります
+    self.adg = [[ADGManagerViewController alloc] initWithAdParams:adgparam
+                                                           adView:self.adView];
+    self.adg.delegate = self;
+
+    // ネイティブ広告パーツ取得を有効
+    self.adg.usePartsResponse = YES;
+
+    // インフォメーションアイコンのデフォルト表示
+    // デフォルト表示しない場合は必ずADGInformationIconViewの設置を実装してください
+    self.adg.informationIconViewDefault = false;
+
+}
+
+- (IBAction)didTapLoadRequestButton:(id)sender {
+    // 広告リクエスト
+    [self.adg loadRequest];
+}
+
+- (void)ADGManagerViewControllerReceiveAd:(ADGManagerViewController *)adgManagerViewController
+                        mediationNativeAd:(id)mediationNativeAd {
+    NSLog(@"Received an ad.");
+
+    UIView *nativeAdView;
+    if ([mediationNativeAd isKindOfClass: [ADGNativeAd class]]) {
+        ADGNativeAdView *adgNativeAdView = [ADGNativeAdView view];
+        [adgNativeAdView apply:(ADGNativeAd *)mediationNativeAd];
+        nativeAdView = adgNativeAdView;
+    }
+
+    if (nativeAdView) {
+        // ローテーション時に自動的にViewを削除します
+        [adgManagerViewController setAutomaticallyRemoveOnReload:nativeAdView];
+
+        [self.adView addSubview:nativeAdView];
     }
 }
 
-- (UIView *)createAdView:(ADGNativeAd *)nativeAd {
+- (void)ADGManagerViewControllerFailedToReceiveAd:(ADGManagerViewController *)adgManagerViewController
+                                             code:(kADGErrorCode)code {
+    NSLog(@"Failed to receive an ad.");
+    // エラー時のリトライは特段の理由がない限り必ず記述するようにしてください。
+    switch (code) {
+        case kADGErrorCodeNeedConnection:   // ネットワーク不通
+        case kADGErrorCodeExceedLimit:      // エラー多発
+        case kADGErrorCodeNoAd:             // 広告レスポンスなし
+            break;
+        default:
+            [adgManagerViewController loadRequest];
+            break;
+    }
+}
+```
+
+ネイティブ広告デザイン例
+- 作成される広告イメージ  
+  <img src="./img/sdk_ios_img002.png" width="300px" style="border: 1px solid #dddddd"></img>
+- アプリに応じてカスタマイズください（画像ロード処理の非同期化など）。
+- XIBはサンプルを参考にしてください。
+  https://github.com/AdGeneration/ADG-iOS-SDK/tree/master/Samples
+
+```objc
+#import "ADGNativeAdView.h"
+#import <ADG/ADGNativeAd.h>
+#import <ADG/ADGInformationIconView.h>
+
+@interface ADGNativeAdView()
+
+@property (weak, nonatomic) IBOutlet UIImageView *iconImageView;
+@property (weak, nonatomic) IBOutlet UILabel *titleLabel;
+@property (weak, nonatomic) IBOutlet UILabel *descriptionLabel;
+@property (weak, nonatomic) IBOutlet UIImageView *mainImageView;
+@property (weak, nonatomic) IBOutlet UILabel *sponsoredLabel;
+@property (weak, nonatomic) IBOutlet UILabel *ctaLabel;
+
+@end
+
+@implementation ADGNativeAdView
+
++ (instancetype)view {
+    NSString *className = NSStringFromClass([self class]);
+    return [[[NSBundle mainBundle] loadNibNamed:className
+                                          owner:nil
+                                        options:0] firstObject];
+}
+
+- (void)awakeFromNib {
+    [super awakeFromNib];
+    self.layer.borderWidth = 1.0f;
+    self.layer.borderColor = UIColor.lightGrayColor.CGColor;
+
+    self.iconImageView.contentMode = UIViewContentModeScaleAspectFit;
+    self.iconImageView.clipsToBounds = YES;
+    self.mainImageView.contentMode = UIViewContentModeScaleAspectFit;
+    self.mainImageView.clipsToBounds = YES;
+
+    self.ctaLabel.backgroundColor = UIColor.whiteColor;
+    self.ctaLabel.clipsToBounds = YES;
+    self.ctaLabel.textColor = self.ctaLabel.tintColor;
+    self.ctaLabel.layer.borderWidth = 1.0f;
+    self.ctaLabel.layer.borderColor = self.ctaLabel.tintColor.CGColor;
+    self.ctaLabel.layer.cornerRadius = 5.0f;
+}
+
+- (void)apply:(ADGNativeAd *)nativeAd {
+    if (!nativeAd) {
+        return;
+    }
+    // タイトル
+    self.titleLabel.text = nativeAd.title ? nativeAd.title.text : @"";
+
+    // リード文
+    self.descriptionLabel.text = nativeAd.desc ? nativeAd.desc.value : @"";
+
     // アイコン画像
-    UIImageView *iconImageView = [[UIImageView alloc] initWithFrame:CGRectMake(4, 4, 30, 30)];
     if (nativeAd.iconImage.url.length > 0) {
         NSURL *iconImageUrl = [NSURL URLWithString:nativeAd.iconImage.url];
         NSData *iconImageData = [NSData dataWithContentsOfURL:iconImageUrl];
-        iconImageView.image = [UIImage imageWithData:iconImageData];
-        iconImageView.contentMode = UIViewContentModeScaleAspectFit;
-    }
-
-    // タイトル
-    UILabel *titleLbl = [[UILabel alloc] initWithFrame:CGRectMake(38, 4, 258, 15)];
-    if (nativeAd.title.text.length > 0) {
-        titleLbl.numberOfLines = 1;
-        titleLbl.font = [titleLbl.font fontWithSize:13];
-        titleLbl.text = nativeAd.title.text;
-    }
-
-    // 広告マーク
-    UILabel *adTextLabel = [[UILabel alloc] initWithFrame:CGRectMake(40, 20, 28, 14)];
-    adTextLabel.textColor = [UIColor lightGrayColor];
-    adTextLabel.font = [adTextLabel.font fontWithSize:11];
-    adTextLabel.text = @"広告";
-
-    // リード文
-    UILabel *descriptionLbl = [[UILabel alloc] initWithFrame:CGRectMake(4, 30, 296, 40)];
-    if (nativeAd.desc.value.length > 0) {
-        descriptionLbl.numberOfLines = 2;
-        descriptionLbl.font = [descriptionLbl.font fontWithSize:11];
-        descriptionLbl.text = nativeAd.desc.value;
-        descriptionLbl.textColor = [UIColor lightGrayColor];
+        self.iconImageView.image = [UIImage imageWithData:iconImageData];
     }
 
     // メイン画像
-    UIImageView *mainImageView = [[UIImageView alloc] initWithFrame:CGRectMake(4, 64, 292, 156)];
     if (nativeAd.mainImage.url.length > 0) {
         NSURL *mainUrl = [NSURL URLWithString:nativeAd.mainImage.url];
         NSData *mainImageData = [NSData dataWithContentsOfURL:mainUrl];
-        mainImageView.image = [UIImage imageWithData:mainImageData];
-        mainImageView.contentMode = UIViewContentModeScaleAspectFit;
-        mainImageView.clipsToBounds = YES;
+        self.mainImageView.image = [UIImage imageWithData:mainImageData];
     }
 
     // インフォメーションアイコン
     ADGInformationIconView *infoIconView = [[ADGInformationIconView alloc] initWithNativeAd:nativeAd];
     if (infoIconView) {
-        [mainImageView addSubview:infoIconView];
+        for (UIView *v in self.mainImageView.subviews) {
+            [v removeFromSuperview];
+        }
+        [self.mainImageView addSubview:infoIconView];
         [infoIconView updateFrameFromSuperview:UIRectCornerTopRight];
     }
 
     // 広告主
-    UILabel *sponsoredLbl = [[UILabel alloc] initWithFrame:CGRectMake(4, 228, 150, 20)];
-    sponsoredLbl.numberOfLines = 1;
-    sponsoredLbl.font = [sponsoredLbl.font fontWithSize:10];
-    sponsoredLbl.textColor = [UIColor colorWithRed:0.7 green:0.7 blue:0.7 alpha:1.0];
-    if (nativeAd.sponsored.value.length > 0) {
-        sponsoredLbl.text = [NSString stringWithFormat:@"sponsored by %@", nativeAd.sponsored.value];
-    } else {
-        sponsoredLbl.text = @"sponsored";
-    }
+    self.sponsoredLabel.text = nativeAd.sponsored.value.length > 0 ?
+        [NSString stringWithFormat:@"sponsored by %@",nativeAd.sponsored.value] :
+        @"sponsored";
 
-    // CTA
-    UIButton *actionBtn = [[UIButton alloc] initWithFrame:CGRectMake(178, 223, 114, 25)];
-    if (nativeAd.ctatext.value.length > 0) {
-        [actionBtn setTitle:nativeAd.ctatext.value forState:UIControlStateNormal];
-        [actionBtn setTitleColor:[UIColor colorWithRed:0.12 green:0.56 blue:1.00 alpha:1.0]
-                        forState:UIControlStateNormal];
-        [actionBtn.titleLabel setFont:[UIFont boldSystemFontOfSize:14]];
-        actionBtn.backgroundColor = [UIColor whiteColor];
-        actionBtn.layer.borderWidth = 1.0f;
-        actionBtn.layer.borderColor = [[UIColor colorWithRed:0.12 green:0.56 blue:1.00 alpha:1.0] CGColor];
-        actionBtn.layer.cornerRadius = 5.0f;
-        actionBtn.titleEdgeInsets = UIEdgeInsetsMake(1.0f, 1.0f, 1.0f, 1.0f);
-        actionBtn.titleLabel.adjustsFontSizeToFitWidth = YES;
-        [nativeAd setTapEvent:actionBtn];  // ボタンへのタップ反応追加
-    }
+    // CTAボタン
+    NSString *ctaText = nativeAd.ctatext.value.length > 0 ?
+                        nativeAd.ctatext.value : @"詳しくはこちら";
+    self.ctaLabel.text = ctaText;
 
-    UIView *nativeAdView = [[UIView alloc] initWithFrame:CGRectMake(0, 0, 300, 250)];
-    [nativeAdView addSubview:iconImageView];
-    [nativeAdView addSubview:titleLbl];
-    [nativeAdView addSubview:adTextLabel];
-    [nativeAdView addSubview:mainImageView];
-    [nativeAdView addSubview:descriptionLbl];
-    [nativeAdView addSubview:sponsoredLbl];
-    [nativeAdView addSubview:actionBtn];
-
-    return nativeAdView;
+    // クリックイベント
+    [nativeAd setTapEvent:self handler:nil];
 }
+
+@end
 ```
 
 ### 注意事項
 
-- 広告破棄のタイミングにて、delegateViewManagementにセットされたUIViewインスタンスに対してremoveFromSuperViewが呼び出されます。
+> v2.8.0から `ADGManagerViewController#delegateViewManagement:`は非推奨となりました。
+> 代わりに `ADGNativeAd#setTapEvent:handler` および `ADGManagerViewController#setAutomaticallyRemoveOnReload` を使用してください。
+
+- 広告破棄のタイミングにて、setAutomaticallyRemoveOnReloadにセットされたUIViewインスタンスに対してremoveFromSuperViewが呼び出されます。
 - 広告の破棄は画面のdealloc等、広告の表示が終わるタイミングで行ってください。
 - テストではタップの確認も行ってください。
 - ADGManagerViewControllerクラスは1つの広告枠に対して1つのインスタンスを生成してください。
@@ -198,7 +271,7 @@ v2.4.2より、ターゲティングを行っている広告の場合にはデ�
 インフォメーションアイコンはタップすることで、DSP事業者が指定したオプトアウトWebサイトページへ遷移します。  
 オプトアウトリンクはユーザーが広告のターゲティングをオプトアウト（拒否）することにより、ユーザーに関する情報の関連付けを防ぐことを可能とし、設置することで配信できるDSP事業者が増加します。  
 
-表示される場所は、`delegateViewManagement:nativeAd:`で指定したViewの右上に設置されます。  
+表示される場所は、`setTapEvent:nativeAd:handler:`で指定したViewの右上に設置されます。  
 デフォルトの表示位置から変更する場合は、`ADGManagerViewController.informationIconViewDefault`を設定し、`ADGInformationIconView`を生成してください。  
 ターゲティングを行っていない広告の場合は、`ADGInformationIconView`を生成してもアイコンは表示されません。  
 

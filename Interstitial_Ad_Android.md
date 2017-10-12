@@ -29,71 +29,86 @@ Android 4.0以降
 ## 5. 広告表示を実装する
 
 ```java
+import com.socdm.d.adgeneration.ADGConsts;
 import com.socdm.d.adgeneration.interstitial.ADGInterstitial;
 import com.socdm.d.adgeneration.interstitial.ADGInterstitialListener;
-import com.socdm.d.adgeneration.ADGConsts.ADGErrorCode;
 
-public class AdDemo extends Activity {
+public class MainActivity extends AppCompatActivity {
 
-  // インスタンス定義
-  private ADGInterstitial adgInterstitial = null;
+    private ADGInterstitial adgInterstitial = null;
 
-  @Override
-  protected void onCreate(Bundle savedInstanceState) {
-    super.onCreate(savedInstanceState);
-    setContentView(R.layout.activity_ad_demo);
-    if(adgInterstitial == null){
-      // インスタンス生成
-      adgInterstitial = new ADGInterstitial(this);
+    @Override
+    protected void onCreate(Bundle savedInstanceState) {
+        super.onCreate(savedInstanceState);
+        setContentView(R.layout.activity_main);
 
-      // 広告枠ID設定
-      adgInterstitial.setLocationId("48549");
+        adgInterstitial = new ADGInterstitial(this);
 
-      // Listner設定
-      adgInterstitial.setAdListener(new ADGInterstitialListener() {
+        // 管理画面から払い出された広告枠ID
+        adgInterstitial.setLocationId("48549");
+
+        // Listenerの設定
+        adgInterstitial.setAdListener(new AdListener());
+
+        findViewById(R.id.btn_preload).setOnClickListener(new View.OnClickListener() {
+            @Override
+            public void onClick(View v) {
+                // 広告リクエスト
+                adgInterstitial.preload();
+            }
+        });
+
+        findViewById(R.id.btn_show).setOnClickListener(new View.OnClickListener() {
+            @Override
+            public void onClick(View v) {
+                // 広告表示
+                adgInterstitial.show();
+            }
+        });
+    }
+
+    @Override
+    protected void onStop() {
+        // 広告非表示
+        adgInterstitial.dismiss();
+        super.onStop();
+    }
+
+    class AdListener extends ADGInterstitialListener {
+        private static final String TAG = "ADGListener";
+
         @Override
         public void onReceiveAd() {
-          adgInterstitial.show(); //表示
-          Log.d("ADG", "onReceiveAd");
+            Log.d(TAG, "Received an ad.");
         }
+
         @Override
-        public void onFailedToReceiveAd(ADGErrorCode code) {
-          Log.d("ADG", "onFailedToReceiveAd");
-          // ネットワーク不通/エラー多発/広告レスポンスなし 以外はリトライしてください
-          // エラー時のリトライは特段の理由がない限り必ず記述するようにしてください。
-          switch (code) {
-              case EXCEED_LIMIT:
-              case NEED_CONNECTION:
-              case NO_AD:
-                break;
-              default:
-                if (adgInterstitial != null) {
-                  adgInterstitial.preload();
-                }
-                break;
-          }
+        public void onFailedToReceiveAd(ADGConsts.ADGErrorCode code) {
+            Log.d(TAG, "Failed to receive an ad.");
+            // ネットワーク不通/エラー多発/広告レスポンスなし 以外はリトライしてください
+            switch (code) {
+                case EXCEED_LIMIT:      // エラー多発
+                case NEED_CONNECTION:   // ネットワーク不通
+                case NO_AD:             // 広告レスポンスなし
+                    break;
+                default:
+                    if (adgInterstitial != null) {
+                        adgInterstitial.preload();
+                    }
+                    break;
+            }
         }
-        @Override
-        public void onCloseInterstitial() {
-          Log.d("ADG", "onCloseInterstitial");
-        }
+
         @Override
         public void onClickAd() {
-        	Log.d(_TAG, "onClickAd");
+            Log.d(TAG, "Did click ad.");
         }
-      });
 
-      // ロード
-      adgInterstitial.preload();
+        @Override
+        public void onCloseInterstitial() {
+            Log.d(TAG, "Did close interstitial ads.");
+        }
     }
-  }
-
-  @Override
-  public void onStop(){
-    //キャンセル
-    adgInterstitial.dismiss();
-    super.onStop();
-  }
 }
 ```
 

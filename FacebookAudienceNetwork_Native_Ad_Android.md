@@ -48,18 +48,6 @@ Android 4.0.3以降
 
 `start()`を行う前に、ネイティブ広告オブジェクトをdelegateメソッドで取得するための`setUsePartsResponse()`の設定を行います。
 
-```java
-adg = new ADG(this);
-adg.setLocationId("28612");
-adg.setAdFrameSize(ADG.AdFrameSize.FREE.setSize(300, 250));
-adg.setAdListener(new AdListener());
-adg.setReloadWithVisibilityChanged(false);
-adg.setFillerRetry(false);
-adg.setUsePartsResponse(true); // ネイティブ広告オブジェクトを取得する
-
-ad_container.addView(adg); // バナー広告と併用する場合はViewに配置してください
-```
-
 ネイティブ広告オブジェクトが取得できた場合、Listenerメソッドの以下が呼び出されます。
 
 ```java
@@ -67,246 +55,233 @@ public void onReceiveAd(Object mediationNativeAd)
 ```
 
 `mediationNativeAd`からFacebook Audience Networkネイティブ広告オブジェクトが取得できます。  
-ネイティブ広告オブジェクトは`NativeAd`クラスです。  
-参照するために、該当クラスのimportに以下を追加してください。  
+ネイティブ広告オブジェクトは`com.facebook.ads.NativeAd`クラスです。  
 
-下記はイメージのような広告を配置するための実装例です。  
-アプリに応じてカスタマイズください（画像ロード処理の非同期化等）。  
-
-作成される広告イメージ  
-<img src="./img/sdk_android_img005.png" width="300px" style="border: 1px solid #dddddd"></img>
-
+### 実装例
 
 ```java
-// AdGeneration
-import com.socdm.d.adgeneration.ADG;
-import com.socdm.d.adgeneration.ADG.AdFrameSize;
-import com.socdm.d.adgeneration.ADGConsts.ADGErrorCode;
-import com.socdm.d.adgeneration.ADGListener;
-// Facebook
-import com.facebook.ads.AdSettings;
-import com.facebook.ads.NativeAd;
-import com.facebook.ads.MediaView;
-import com.facebook.ads.AdChoicesView;
+public class MainActivity extends AppCompatActivity {
 
-// 省略
+    private FrameLayout adContainer;
+    private ADG adg;
 
-@Override
-public void onReceiveAd(Object _nativeAd) {
+    @Override
+    protected void onCreate(Bundle savedInstanceState) {
+        super.onCreate(savedInstanceState);
+        setContentView(R.layout.activity_main);
 
-    if (adg != null && _nativeAd instanceof NativeAd) {
-      NativeAd nativeAd = (NativeAd) _nativeAd;
+        adg = new ADG(this);
 
-      FrameLayout layout = this.createAdView(nativeAd, getApplicationContext());
+        // 管理画面から払い出された広告枠ID
+        adg.setLocationId("28612");
 
-      adg.delegateViewManagement(layout);
-      ad_container.addView(layout, new LinearLayout.LayoutParams(ViewGroup.LayoutParams.MATCH_PARENT, ViewGroup.LayoutParams.WRAP_CONTENT)); // 広告を表示するべきViewにaddView
+        /**
+         * 枠サイズ
+         * AdFrameSize.SP：320x50, AdFrameSize.Large:320x100,
+         * AdFrameSize.Rect:300x250, AdFrameSize.Tablet:728x90,
+         * AdFrameSize.Free:自由設定
+         */
+        adg.setAdFrameSize(ADG.AdFrameSize.FREE.setSize(300, 250));
+
+        // ネイティブ広告パーツ取得を有効
+        adg.setUsePartsResponse(true);
+
+        // インフォメーションアイコンのデフォルト表示
+        // デフォルト表示しない場合は必ずADGInformationIconViewの設置を実装してください
+        adg.setInformationIconViewDefault(false);
+
+        // Listenerの設定
+        adg.setAdListener(new AdListener());
+
+        // HTMLテンプレートを使用したネイティブ広告を表示のためにはaddViewする必要があります
+        adContainer = (FrameLayout) findViewById(R.id.ad_container);
+        adContainer.addView(adg);
+
+        /**
+         * 実機でAudience Networkのテスト広告を表示する場合、
+         * ログに出力されるデバイスハッシュを取得し、addTestDeviceを実行してください
+         * AdSettings.addTestDevice("{device_hash}");
+         */
+
+         findViewById(R.id.btn_stopstart).setOnClickListener(new View.OnClickListener() {
+             @Override
+             public void onClick(View v) {
+                 if (adg != null) {
+                     // 広告表示/ローテーション再開
+                     adg.stop();
+                     adg.start();
+                 }
+             }
+         });
+    }
+
+    @Override
+    protected void onPause() {
+        super.onPause();
+        if (adg != null) {
+            // ローテーション停止
+            adg.pause();
+        }
+    }
+
+    class AdListener extends ADGListener {
+        private static final String TAG = "ADGListener";
+
+        @Override
+        public void onReceiveAd() {
+            Log.d(TAG, "Received an ad.");
+        }
+
+        @Override
+        public void onReceiveAd(Object o) {
+            Log.d(TAG, "Received an ad.");
+
+            View view = null;
+            if (o instanceof ADGNativeAd) {
+                ADGNativeAdView nativeAdView = new ADGNativeAdView(getApplicationContext());
+                nativeAdView.apply((ADGNativeAd) o);
+                view = nativeAdView;
+            } else if (o instanceof NativeAd) {
+                FBNativeAdView nativeAdView = new FBNativeAdView(getApplicationContext());
+                nativeAdView.apply((NativeAd) o);
+                view = nativeAdView;
+            }
+
+            if (view != null) {
+                // ローテーション時に自動的にViewを削除します
+                adg.setAutomaticallyRemoveOnReload(view);
+
+                adContainer.addView(view);
+            }
+        }
+
+        @Override
+        public void onFailedToReceiveAd(ADGConsts.ADGErrorCode code) {
+            Log.d(TAG, "Failed to receive an ad.");
+            // ネットワーク不通/エラー多発/広告レスポンスなし 以外はリトライしてください
+            switch (code) {
+                case EXCEED_LIMIT:      // エラー多発
+                case NEED_CONNECTION:   // ネットワーク不通
+                case NO_AD:             // 広告レスポンスなし
+                    break;
+                default:
+                    if (adg != null) {
+                        adg.start();
+                    }
+                    break;
+            }
+        }
     }
 }
-
-public static FrameLayout createAdView(NativeAd nativeAd, Context context) {
-    final int FMP = FrameLayout.LayoutParams.MATCH_PARENT;
-    final int LMP = LinearLayout.LayoutParams.MATCH_PARENT;
-    final int LWC = LinearLayout.LayoutParams.WRAP_CONTENT;
-    List<View> clickableViews = new ArrayList<>();
-
-    // 広告枠の設定
-    FrameLayout layout = new FrameLayout(context);
-    layout.setLayoutParams(new ViewGroup.LayoutParams(FMP, FMP));
-    layout.setBackgroundColor(Color.WHITE);
-
-    FrameLayout nativeAdContainer = new FrameLayout(context);
-    nativeAdContainer.setLayoutParams(new FrameLayout.LayoutParams(
-            Utilities.convertDpToPixel(context, 300),
-            Utilities.convertDpToPixel(context, 250)));
-    layout.addView(nativeAdContainer);
-
-    // 広告枠のレイアウト
-    LinearLayout nativeAdFrame = new LinearLayout(context);
-    nativeAdFrame.setLayoutParams(new LinearLayout.LayoutParams(LMP, LMP));
-    nativeAdFrame.setOrientation(LinearLayout.VERTICAL);
-    nativeAdContainer.addView(nativeAdFrame);
-
-    // Headerの設定
-    LinearLayout headerWrapper = new LinearLayout(context);
-    headerWrapper.setLayoutParams(new LinearLayout.LayoutParams(LMP, Utilities.convertDpToPixel(context, 30)));
-    headerWrapper.setOrientation(LinearLayout.HORIZONTAL);
-    headerWrapper.setPadding(0, 0, 0, Utilities.convertDpToPixel(context, 5));
-    headerWrapper.setGravity(Gravity.LEFT);
-    nativeAdFrame.addView(headerWrapper);
-
-    // アイコンの設定
-    ImageView nativeIcon = new ImageView(context);
-    NativeAd.Image icon = nativeAd.getAdIcon();
-    NativeAd.downloadAndDisplayImage(icon, nativeIcon);
-    headerWrapper.addView(nativeIcon, new LinearLayout.LayoutParams(Utilities.convertDpToPixel(context, 30), LWC));
-    clickableViews.add(nativeIcon);
-
-    // タイトルの設定
-    LinearLayout nativeAdTitle = new LinearLayout(context);
-    nativeAdTitle.setLayoutParams(new LinearLayout.LayoutParams(LMP, LMP));
-    TextView titleView = new TextView(context);
-    titleView.setTextColor(Color.BLACK);
-    titleView.setTextSize(16);
-    titleView.setLayoutParams(new LinearLayout.LayoutParams(LMP, LMP));
-    titleView.setGravity(Gravity.CENTER_VERTICAL);
-    titleView.setPadding(Utilities.convertDpToPixel(context, 3), 0, 0, Utilities.convertDpToPixel(context, 3));
-    titleView.setSingleLine(true);
-    titleView.setEllipsize(TextUtils.TruncateAt.END);
-    String title = nativeAd.getAdTitle();
-    titleView.setText(title);
-    clickableViews.add(titleView);
-
-    nativeAdTitle.addView(titleView);
-    headerWrapper.addView(nativeAdTitle);
-
-    // 画像または動画のViewを設定
-    FrameLayout nativeAdImage = new FrameLayout(context);
-    nativeAdImage.setLayoutParams(new FrameLayout.LayoutParams(
-            Utilities.convertDpToPixel(context, 300),
-            Utilities.convertDpToPixel(context, 157)));
-    nativeAdFrame.addView(nativeAdImage);
-    MediaView mediaView = new MediaView(context);
-    // 動画/静止画兼用のとき
-    mediaView.setLayoutParams(new ViewGroup.LayoutParams(
-            ViewGroup.LayoutParams.MATCH_PARENT,
-            ViewGroup.LayoutParams.MATCH_PARENT));
-    mediaView.setNativeAd(nativeAd);
-    nativeAdImage.addView(mediaView, new LinearLayout.LayoutParams(
-            Utilities.convertDpToPixel(context, 300),
-            Utilities.convertDpToPixel(context, 157)));
-
-    // 本文をセット
-    TextView nativeAdBody = new TextView(context);
-    nativeAdBody.setLayoutParams(new LinearLayout.LayoutParams(LMP, Utilities.convertDpToPixel(context, 32)));
-    nativeAdBody.setTextSize(12);
-    nativeAdBody.setTextColor(Color.BLACK);
-    nativeAdBody.setText(nativeAd.getAdBody());
-    nativeAdBody.setLines(2);
-    nativeAdBody.setEllipsize(TextUtils.TruncateAt.END);
-    nativeAdFrame.addView(nativeAdBody);
-    clickableViews.add(nativeAdBody);
-
-    // footerの設定
-    LinearLayout footerWrapper = new LinearLayout(context);
-    footerWrapper.setLayoutParams(new LinearLayout.LayoutParams(LMP, LMP));
-    footerWrapper.setOrientation(LinearLayout.HORIZONTAL);
-    nativeAdFrame.addView(footerWrapper);
-
-    LinearLayout footerLeftWrapper = new LinearLayout(context);
-    footerLeftWrapper.setLayoutParams(new LinearLayout.LayoutParams(LMP, LMP, 1.0f));
-    footerLeftWrapper.setGravity(Gravity.CENTER_VERTICAL | Gravity.LEFT);
-    footerWrapper.addView(footerLeftWrapper);
-
-    LinearLayout footerRightWrapper = new LinearLayout(context);
-    footerRightWrapper.setLayoutParams(new LinearLayout.LayoutParams(LMP, LMP, 1.0f));
-    footerRightWrapper.setGravity(Gravity.CENTER_VERTICAL | Gravity.RIGHT);
-    footerWrapper.addView(footerRightWrapper);
-
-    // 広告マークの設定
-    TextView prTextView = new TextView(context);
-    prTextView.setText("AD");
-    prTextView.setTextColor(Color.WHITE);
-    prTextView.setTextSize(12);
-    prTextView.setLayoutParams(new ViewGroup.LayoutParams(
-            Utilities.convertDpToPixel(context, 37),
-            LWC));
-    prTextView.setBackgroundColor(Color.rgb(254, 144, 0));
-    prTextView.setGravity(Gravity.CENTER);
-    footerLeftWrapper.addView(prTextView);
-
-    // ソーシャルコンテキストの設定
-    TextView nativeSocialContext = new TextView(context);
-    nativeSocialContext.setTextColor(Color.BLACK);
-    nativeSocialContext.setWidth(Utilities.convertDpToPixel(context, 130));
-    nativeSocialContext.setTextSize(11);
-    nativeSocialContext.setPadding(Utilities.convertDpToPixel(context, 3), 0, 0, 0);
-    Utilities.setOneLineAndEllipsisForTextView(nativeSocialContext);
-    //〇〇人が利用中ですorドメインが表示される
-    nativeSocialContext.setText(nativeAd.getAdSocialContext() != null ? nativeAd.getAdSocialContext() : "");
-    footerLeftWrapper.addView(nativeSocialContext);
-    clickableViews.add(nativeSocialContext);
-
-    // ボタンの設定
-    LinearLayout nativeAdButtonArea = new LinearLayout(context);
-    nativeAdButtonArea.setLayoutParams(new LinearLayout.LayoutParams(LMP, LMP));
-    nativeAdButtonArea.setGravity(Gravity.CENTER);
-
-    TextView nativeAdButton = new TextView(context);
-    nativeAdButton.setLayoutParams(new LinearLayout.LayoutParams(
-            Utilities.convertDpToPixel(context, 130),
-            Utilities.convertDpToPixel(context, 25)));
-    nativeAdButton.setTextColor(Color.WHITE);
-    nativeAdButton.setTextSize(10);
-    nativeAdButton.setBackgroundColor(Color.rgb(51, 204, 102));
-    nativeAdButton.setGravity(Gravity.CENTER);
-
-    // ボタンにborderや角丸を設定
-    GradientDrawable borders = new GradientDrawable();
-    borders.setColor(Color.rgb(51, 204, 102));
-    borders.setCornerRadius(10);
-    borders.setStroke(3, Color.rgb(51, 204, 102));
-    // setBackgroundDrawableはDeprecatedですが、古いバージョンの端末サポートのため使用しています
-    nativeAdButton.setBackgroundDrawable(borders);
-    Utilities.setOneLineAndEllipsisForTextView(nativeAdButton);
-    nativeAdButton.setText(nativeAd.getAdCallToAction());
-    nativeAdButtonArea.addView(nativeAdButton);
-    footerRightWrapper.addView(nativeAdButtonArea);
-    clickableViews.add(nativeAdButton);
-
-    // AdChoiceの設定
-    LinearLayout adChoiceContainer = new LinearLayout(context);
-    adChoiceContainer.setGravity(Gravity.RIGHT);
-    nativeAdImage.addView(adChoiceContainer, new LinearLayout.LayoutParams(LMP, LWC));
-    AdChoicesView adChoicesView = new AdChoicesView(context, nativeAd, true);
-    adChoiceContainer.addView(adChoicesView);
-
-    //広告をclickした時のイベントを追加
-    nativeAd.registerViewForInteraction(layout, clickableViews);
-
-    return layout;
-}
-
-
 ```
 
-Utilities.java
+ネイティブ広告デザイン例
+- 作成される広告イメージ  
+  <img src="./img/sdk_android_img005.png" width="300px" style="border: 1px solid #dddddd"></img>
+- アプリに応じてカスタマイズください（画像ロード処理の非同期化等）。  
+- レイアウトファイルはサンプルを参照してください。  https://github.com/AdGeneration/ADG-Android-SDK/tree/master/Samples
+
 ```java
-import android.content.Context;
-import android.text.TextUtils;
-import android.widget.TextView;
+public class FBNativeAdView extends RelativeLayout {
 
-public class Utilities {
-    /**
-     * DPをピクセルに変換
-     *
-     * @param context Context
-     * @param dp      dp
-     * @return pixel
-     */
-    public static int convertDpToPixel(Context context, int dp) {
-        // density (比率)を取得する
-        float density = context.getResources().getDisplayMetrics().density;
+    private Context mContext;
+    private RelativeLayout mContainer;
+    private ImageView mIconImageView;
+    private TextView mTitleLabel;
+    private TextView mBodyLabel;
+    private RelativeLayout mMediaViewContainer;
+    private TextView mSocialContextLabel;
+    private TextView mCTALabel;
 
-        // 50 dp を pixel に変換する ( dp × density + 0.5f（四捨五入) )
-        int px = (int) (dp * density + 0.5f);
-        return px;
+    public FBNativeAdView(Context context) {
+        this(context, null);
     }
 
-    /**
-     * TextViewの末尾に...を設置
-     *
-     * @param tv TextView
-     */
-    public static void setOneLineAndEllipsisForTextView(TextView tv) {
-        tv.setHorizontallyScrolling(true);
-        tv.setLines(1);
-        tv.setEllipsize(TextUtils.TruncateAt.END);
+    public FBNativeAdView(Context context, AttributeSet attrs) {
+        this(context, attrs, 0);
+    }
+
+    public FBNativeAdView(Context context, AttributeSet attrs, int defStyleAttr) {
+        super(context, attrs, defStyleAttr);
+        init(context, attrs, defStyleAttr, 0);
+    }
+
+    @TargetApi(21)
+    public FBNativeAdView(Context context, AttributeSet attrs, int defStyleAttr, int defStyleRes) {
+        super(context, attrs, defStyleAttr, defStyleRes);
+        init(context, attrs, defStyleAttr, 0);
+    }
+
+    private void init(Context context, AttributeSet attrs, int defStyleAttr, int defStyleRes) {
+        mContext = context;
+        View layout = LayoutInflater.from(context).inflate(R.layout.fb_nativead_view, this);
+        mContainer = (RelativeLayout) layout.findViewById(R.id.fb_nativead_view_container);
+        mIconImageView = (ImageView) layout.findViewById(R.id.fb_nativead_view_icon);
+        mTitleLabel = (TextView) layout.findViewById(R.id.fb_nativead_view_title);
+        mTitleLabel.setText("");
+        mBodyLabel = (TextView) layout.findViewById(R.id.fb_nativead_view_body);
+        mBodyLabel.setText("");
+        mMediaViewContainer = (RelativeLayout) layout.findViewById(R.id.fb_nativead_view_media_view_container);
+        mSocialContextLabel = (TextView) layout.findViewById(R.id.fb_nativead_view_social_context);
+        mCTALabel = (TextView) layout.findViewById(R.id.fb_nativead_view_cta);
+        mCTALabel.setText("");
+
+        if (mCTALabel.getBackground() instanceof ColorDrawable) {
+            ColorDrawable cd = (ColorDrawable) mCTALabel.getBackground();
+            int colorCode = cd.getColor();
+            GradientDrawable borders = new GradientDrawable();
+            borders.setColor(colorCode);
+            borders.setCornerRadius(10);
+            borders.setStroke(3, colorCode);
+            if (Build.VERSION.SDK_INT >= Build.VERSION_CODES.JELLY_BEAN) {
+                mCTALabel.setBackground(borders);
+            } else {
+                mCTALabel.setBackgroundDrawable(borders);
+            }
+        }
+    }
+
+    public void apply(NativeAd nativeAd) {
+
+        // アイコン画像
+        NativeAd.Image icon = nativeAd.getAdIcon();
+        NativeAd.downloadAndDisplayImage(icon, mIconImageView);
+
+        // タイトル
+        mTitleLabel.setText(nativeAd.getAdTitle());
+
+        // MediaView
+        MediaView mediaView = new MediaView(mContext);
+        mediaView.setNativeAd(nativeAd);
+        mMediaViewContainer.addView(mediaView);
+
+        // 本文
+        mBodyLabel.setText(nativeAd.getAdBody());
+
+        // ソーシャルコンテキスト
+        mSocialContextLabel.setText(nativeAd.getAdSocialContext());
+
+        // CTA
+        mCTALabel.setText(nativeAd.getAdCallToAction());
+
+        // AdChoice
+        AdChoicesView adChoicesView = new AdChoicesView(mContext, nativeAd, true);
+        RelativeLayout.LayoutParams layoutParams = (RelativeLayout.LayoutParams) adChoicesView.getLayoutParams();
+        layoutParams.addRule(ALIGN_PARENT_TOP);
+        layoutParams.addRule(ALIGN_PARENT_RIGHT);
+        mMediaViewContainer.addView(adChoicesView, layoutParams);
+
+        // クリックイベント
+        nativeAd.registerViewForInteraction(mContainer,
+                Arrays.asList(mIconImageView, mTitleLabel, mBodyLabel, mSocialContextLabel, mCTALabel));
     }
 }
 ```
 
 ### 実装時の注意事項
+
+> v2.8.0から `ADG#delegateViewManagement` は非推奨となりました。  
+> 代わりに `ADG#setAutomaticallyRemoveOnReload(View view)` を使用してください。
 
 - ADGクラスは1つの広告枠に対して1つのインスタンスを生成してください。
 

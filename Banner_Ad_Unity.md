@@ -36,7 +36,7 @@ Unityでの開発に必要な環境がインストールされていることを
 (Downloads > `ADG.framework.zip` )  
 
 [Android SDK ダウンロード](https://github.com/AdGeneration/ADG-Android-SDK/releases)  
-(Downloads > `ADG-x.x.x.jar` )
+(Downloads > `adg-x.x.x.aar` )
 
 [Unity Plugin ダウンロード](https://github.com/AdGeneration/ADG-Unity-Plugin/releases)  
 (Downloads > `adg_for_unity.unitypackage` )  
@@ -52,7 +52,7 @@ Assets配下に以下の構成でファイルが格納されます。
 ├ ADGUnitySDK.cs
 ├ ADGMonoBehaviour.cs
 ├・Android
-│├adgni.jar
+│├adgni-x.x.x.aar
 │└AndroidManifest.xml
 └・iOS
 　└ADGNI.mm
@@ -62,7 +62,7 @@ Assets配下に以下の構成でファイルが格納されます。
 
 ## 3. Android用SDKをプロジェクトに追加する
 
-ダウンロードしたADG_AndroidSDKフォルダの中に入っているADG-x.x.x.jarを、UnityプロジェクトのAndroidフォルダ（adgni.jarと同階層）に配置してください。
+ダウンロードしたADG_AndroidSDKフォルダの中に入っているadg-x.x.x.aarを、UnityプロジェクトのAndroidフォルダ（adgni-x.x.x.aarと同階層）に配置してください。
 
 ※ x.x.xにはAndroid向けSDKのバージョン番号が含まれます。  
 ※ ファイルは最新版のみ置いてください。  
@@ -74,11 +74,6 @@ Assets配下に以下の構成でファイルが格納されます。
 
 ```xml
 <meta-data android:name="unityplayer.ForwardNativeEventsToDalvik" android:value="true" />
-```
-
-```xml
-<uses-permission android:name="android.permission.INTERNET" />
-<uses-permission android:name="android.permission.ACCESS_NETWORK_STATE" />
 ```
 
 ## 5. Google Play Servicesを設定する

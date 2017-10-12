@@ -74,6 +74,28 @@ iOS 8.0以降
 [インタースティシャル広告](./Interstitial_Ad_iOS)  
 をご参照ください。
 
+「広告タップ時のアプリ内ブラウザ起動」「動画のインビュー判定」のため、最前面にあるUIViewControllerをセットしてください。
+
+```objc
+@interface ViewController () <ADGManagerViewControllerDelegate>
+
+@property (nonatomic) ADGManagerViewController *adg;
+
+@end
+
+@implementation ViewController
+
+- (void)viewDidLoad {
+
+  // 省略
+
+  self.adg.rootViewController = self;
+
+}
+
+@end
+```
+
 ### 制限事項
 
 以下のプロパティ及びメソッドは利用できません。

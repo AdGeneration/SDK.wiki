@@ -19,7 +19,7 @@ Google Play Servicesは9.4.0で検証しています。
 
 ## 1. Ad Generation SDKをプロジェクトに追加する
 
-- Ad Generation SDK (ADG-x.x.x.jar)  
+- Ad Generation SDK  
   追加方法は、[Getting Started / バナー広告](./Banner_Ad_Android)をご参照ください。  
 
 - AdMobアダプターSDK (ADG-GoogleAds-Extra-x.x.x.jar)  

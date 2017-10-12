@@ -94,7 +94,6 @@ ADGManagerViewControllerの`setAdScale:`に比率を設定してください。
     };
     self.adgManagerViewController = [[ADGManagerViewController alloc] initWithAdParams:adgparam
                                                                                 adView:self.bannerAdView];
-    [self.adgManagerViewController setFillerRetry:NO];
     [self.adgManagerViewController setAdScale:self.bannerAdView.expandRate];
 
     // 省略

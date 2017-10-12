@@ -32,89 +32,80 @@ iOS 7.0以降
 
 ## 3. 広告表示を実装する
 
-### .hファイル
-
 1. 広告を表示するViewやViewController等のヘッダーファイル内で`ADG/ADGInterstitial.h`をインポートします。
-2. ADGManagerViewControllerクラスのプロパティを追加します。
-
-```objective-c
-#import <ADG/ADGInterstitial.h> // 必要なファイルのインポート
-
-@interface ViewController : UIViewController<ADGInterstitialDelegate> // デリゲートの設定
-
-@property(nonatomic , retain) ADGInterstitial *interstitial; // プロパティの宣言
-
-@end
-```
-
-### .mファイル
-
-1. ADGInterstitialクラスを生成します。  
-2. 広告リクエストを行います。  
-3. インスタンスの破棄をします。  
+1. ADGInterstitialクラスのインスタンスを生成します。  
+1. delegateメソッドを実装します。
+1. 任意のタイミングで広告リクエスト`preload`を行います。
+1. `ADGManagerViewControllerReceiveAd`にて広告取得に成功したら広告表示 `show`を行います。
+1. ViewControllerのdeallocで、インスタンスの破棄をします。  
    delegateへのnilセットを忘れないようご注意ください。  
-4. delegateメソッドを実装します
 
-```objective-c
-#import "ViewController.h"
+```objc
+#import "InterstitialAdsObjCViewController.h"
+#import <ADG/ADGInterstitial.h>
 
-@interface ViewController ()
+@interface InterstitialAdsObjCViewController () <ADGInterstitialDelegate>
+
+@property (nonatomic) ADGInterstitial *interstitial;
+
 @end
 
-@implementation ViewController
+@implementation InterstitialAdsObjCViewController
 
-- (void)viewDidLoad
-{
+- (void)viewDidLoad {
     [super viewDidLoad];
-    // Do any additional setup after loading the view, typically from a nib.
 
-    _interstitial = [[ADGInterstitial alloc] init]; // インスタンスの生成
-    _interstitial.delegate = self; // デリゲートの代入
-    [_interstitial setLocationId:@"48549"]; //広告枠IDの設定
-    [_interstitial preload]; //広告ロード
+    self.interstitial = [[ADGInterstitial alloc] init];
+    [self.interstitial setLocationId:@"48549"]; // 管理画面から払い出された広告枠ID
+    self.interstitial.delegate = self;
 }
 
-
-- (void) dealloc
-{
-	// 画面を離れるより前のタイミングで必ず破棄すること
-	[_interstitial dismiss]; // 動作中の処理のキャンセル
-	[_interstitial setDelegate:nil];
-	[_interstitial release];
-	_interstitial = nil;
-	[super dealloc];
+- (IBAction)didTapPreloadButton:(id)sender {
+    // 広告リクエスト
+    [self.interstitial preload];
 }
 
-// デリゲート
-- (void)ADGInterstitialClose
-{
-    NSLog(@"%@", @"ADGInterstitialClose");
+- (IBAction)didTapShowButton:(id)sender {
+    // 広告表示
+    [self.interstitial show];
 }
 
-- (void)ADGManagerViewControllerReceiveAd:(ADGManagerViewController *)adgManagerViewController
-{
-    NSLog(@"%@", @"ADGManagerViewControllerReceiveAd");
-    [_interstitial show];
+- (void)viewDidDisappear:(BOOL)animated {
+    [super viewDidDisappear:animated];
+    // 広告非表示
+    [self.interstitial dismiss];
+}
+
+- (void)dealloc {
+    self.interstitial.delegate = nil;
+    self.interstitial = nil;
+}
+
+- (void)ADGManagerViewControllerReceiveAd:(ADGManagerViewController *)adgManagerViewController {
+    NSLog(@"Received an ad.");
 }
 
 - (void)ADGManagerViewControllerFailedToReceiveAd:(ADGManagerViewController *)adgManagerViewController
                                              code:(kADGErrorCode)code {
-    NSLog(@"%@", @"ADGManagerViewControllerFailedToReceiveAd");
-    // ネットワーク不通/エラー多発/広告レスポンスなし 以外はリトライしてください
+    NSLog(@"Failed to receive an ad.");
+    // エラー時のリトライは特段の理由がない限り必ず記述するようにしてください。
     switch (code) {
-      case kADGErrorCodeExceedLimit:
-      case kADGErrorCodeNeedConnection:
-      case kADGErrorCodeNoAd:
+        case kADGErrorCodeNeedConnection:   // ネットワーク不通
+        case kADGErrorCodeExceedLimit:      // エラー多発
+        case kADGErrorCodeNoAd:             // 広告レスポンスなし
             break;
-       default:
-       [_interstitial preload]; //広告ロード
+        default:
+            [adgManagerViewController loadRequest];
             break;
     }
-
 }
 
-- (void)ADGManagerViewControllerDidTapAd:(ADGManagerViewController *)adgManagerViewController{
-    NSLog(@"%@", @"ADGManagerViewControllerDidTapAd");
+- (void)ADGManagerViewControllerDidTapAd:(ADGManagerViewController *)adgManagerViewController {
+    NSLog(@"Did tap ad.");
+}
+
+- (void)ADGInterstitialClose {
+    NSLog(@"Closed interstitial ads.");
 }
 
 @end
@@ -222,58 +213,73 @@ XXXにはパーツ番号を記入してください。
 
 "4. リソースファイルをプロジェクトに追加する"まで行ってください。
 
-プロジェクト直下に以下の一行を書いたhファイルを作成します（ここでは名前をHeader.hとする）。
-
-```objective-c
-#import <ADG/ADGInterstitial.h>
-```
-
-Build Settingsの「SwiftCompiler-Code Generation」内の「Objective-C Bridging Header」にHeader.hを設定します。
-
 広告の呼び出しを実装します。
 
 ```swift
-class ViewController: UIViewController {
+import UIKit
+import ADG
 
-    fileprivate var adgInterstitial: ADGInterstitial?
+class InterstitialAdsSwiftViewController: UIViewController {
+
+    private var interstitial: ADGInterstitial?
 
     override func viewDidLoad() {
         super.viewDidLoad()
 
-        adgInterstitial = ADGInterstitial()
-        adgInterstitial?.setLocationId("48549") // 広告枠ID
-        adgInterstitial?.delegate = self
-        adgInterstitial?.show() // 広告表示
-    }
-
-    override func viewDidDisappear(_ animated: Bool) {
-        super.viewDidDisappear(animated)
-        adgInterstitial?.dismiss()
-        adgInterstitial?.delegate = nil
+        interstitial = ADGInterstitial()
+        interstitial?.setLocationId("48549")    // 管理画面から払い出された広告枠ID
+        interstitial?.delegate = self
     }
 
     override func didReceiveMemoryWarning() {
         super.didReceiveMemoryWarning()
+        // Dispose of any resources that can be recreated.
+    }
+
+    @IBAction func didTapPreloadButton(_ sender: Any) {
+        // 広告リクエスト
+        interstitial?.preload()
+    }
+
+    @IBAction func didTapShowButton(_ sender: Any) {
+        // 広告表示
+        interstitial?.show()
+    }
+
+    override func viewDidDisappear(_ animated: Bool) {
+        super.viewDidDisappear(animated)
+        // 広告非表示
+        interstitial?.dismiss()
     }
 
 }
 
-extension ViewController: ADGInterstitialDelegate {
+extension InterstitialAdsSwiftViewController: ADGInterstitialDelegate {
 
     func adgManagerViewControllerReceiveAd(_ adgManagerViewController: ADGManagerViewController!) {
         print("Received an ad.")
     }
 
     func adgManagerViewControllerFailed(toReceiveAd adgManagerViewController: ADGManagerViewController!, code: kADGErrorCode) {
-        print("Failed to receive an ad.(\(code.rawValue))")
+        print("Failed to receive an ad.")
+        // エラー時のリトライは特段の理由がない限り必ず記述するようにしてください。
+        switch code {
+        case .adgErrorCodeNeedConnection, // ネットワーク不通
+            .adgErrorCodeExceedLimit, // エラー多発
+            .adgErrorCodeNoAd: // 広告レスポンスなし
+            break
+        default:
+            adgManagerViewController.loadRequest()
+        }
     }
 
     func adgManagerViewControllerDidTapAd(_ adgManagerViewController: ADGManagerViewController!) {
-        print("The user clicked an ad.")
+        print("Did tap ad.")
     }
 
     func adgInterstitialClose() {
-        print("Closed an ad.")
+        print("Closed interstitial ads")
     }
+
 }
 ```

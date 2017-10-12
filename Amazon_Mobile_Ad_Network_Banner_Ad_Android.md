@@ -30,15 +30,15 @@ Android 4.0以降
 
 SDKはこちらからダウンロードしてください。  
 
-[Ad Generation Android SDK ダウンロード](https://github.com/AdGeneration/ADG-Android-SDK/releases)  
-(Downloads > `ADG-x.x.x.jar` )  
+- Ad Generation SDK  
+  追加方法は、[Getting Started / バナー広告](./Banner_Ad_Android)をご参照ください。  
 
-[Amazon Mobile Ad Network SDK (5.7.1.1) ダウンロード](https://s3-ap-northeast-1.amazonaws.com/ad-generation-adg/files/sdk/aman_sdk_android_5.7.1.1.zip)
+- Amazon Mobile Ad Network SDK  
+  [Amazon Mobile Ad Network SDK (5.7.1.1) ダウンロード](https://s3-ap-northeast-1.amazonaws.com/ad-generation-adg/files/sdk/aman_sdk_android_5.7.1.1.zip)
 
 ## 2. プロジェクトにSDKを追加する
 
-`ADG-x.x.x.jar`及び`amazon-ads-x.x.x.x.jar`(※ x.x.x.xにはバージョンが入ります) をプロジェクトに追加してください。  
-追加方法は、[Getting Started / バナー広告](./Banner_Ad_Android)をご参照ください。
+`amazon-ads-x.x.x.x.jar`(※ x.x.x.xにはバージョンが入ります) をプロジェクトに追加してください。  
 
 ## 3. AndroidManifest.xmlを修正する
 

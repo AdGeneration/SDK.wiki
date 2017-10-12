@@ -10,56 +10,62 @@ Android 4.0以降
 
 ### 導入の流れ
 
-1. SDKをダウンロードします  
+1. プロジェクトにSDKを追加します  
 ↓  
-2. プロジェクトにSDKを追加します  
+2. AndroidManifest.xmlを修正します  
 ↓  
-3. AndroidManifest.xmlの設定を行います  
+3. Google Play Servicesの設定を行います  
 ↓  
-4. Google Play Servicesの設定を行います  
+4. 例を参考に広告表示の実装を行います  
 ↓  
-5. 例を参考に広告表示の実装を行います  
-↓  
-6. proguardの設定を行います  
+5. proguardの設定を行います  
 
-## 1. SDKをダウンロードする
+## 1. プロジェクトにSDKを追加する
 
-こちらからダウンロードしてください。  
-[ダウンロード](https://github.com/AdGeneration/ADG-Android-SDK/releases)  
-(Downloads > `ADG-x.x.x.jar` )
+> **注意**  
+> 前バージョンでjarファイルのSDKを使用している方は削除してください。
 
-## 2. プロジェクトにSDKを追加する
+### Gradleを使用する場合
 
-ダウンロードしたZIPファイルを解凍し、ADG_AndroidSDKフォルダの中に入っている`ADG-x.x.x.jar`をAndroid Studioのプロジェクトツールウィンドウ（Projectビュー）のlibsディレクトリにコピー&ペーストしてください（libsディレクトリがない場合は作成してください）。
+プロジェクトレベルのbuild.gradleファイルを開き、allprojects.repositories配下に以下のステートメントを追加します。
 
-![img](./img/sdk_android_img004.png)
-
-Androidアプリケーションモジュール(app)配下のbuild.gradleのdependenciesに以下を追加してください。
-
-- libsディレクトリのjarファイルを全て依存関係に含める場合
-
-  ```
-  compile fileTree(dir: 'libs', include: ['*.jar'])
-  ```
-
-- 明示的に依存ライブラリを指定する場合(x.x.xはバージョンを指定)
-
-  ```
-  compile files('libs/ADG-x.x.x.jar')
-  ```
-
-## 3. AndroidManifest.xmlを修正する
-
-#### Permissionの設定
-以下の設定をAndroidManifest.xmlにpermissionの設定を追加します。
-
-```xml
-<uses-permission android:name="android.permission.INTERNET" />
-<uses-permission android:name="android.permission.ACCESS_NETWORK_STATE" />
+```
+allprojects {
+    repositories {
+        // 以下を追加
+        maven { url 'https://adgeneration.github.io/ADG-Android-SDK/repository' }
+    }
+}
 ```
 
-#### ハードウェアアクセラレーションを有効にしてください。
+アプリレベルのbuild.gradleファイルを開き、dependencies配下に以下のステートメントを追加します。
 
+```
+dependencies {
+    // 以下を追加
+    compile 'com.socdm.d.adgeneration:adg:+'
+}
+```
+
+### 手動でインストールする場合
+
+##### ダウンロード
+こちらからダウンロードしてください。  
+[ダウンロード](https://github.com/AdGeneration/ADG-Android-SDK/releases)  
+(Downloads > `adg-x.x.x.aar` )
+
+##### プロジェクトにSDKを追加
+
+1. File > New > New Module > Import.JAR/.AAR Package を選択する
+2. ダウンロードした `adg-x.x.x.aar` を選択する
+3. プロジェクトツールウィンドウ（Projectビュー）で、追加したモジュールを選択し、右クリック > `Open Module Settings` を選択する
+4. アプリモジュールを選択し、`Dependencies`タブから「+」ボタンを押し、`Module Dependency`を選択する
+5. `:adg-x.x.x` を選択する  
+  <img src="./img/sdk_android_img007.png" width="70%" height="70%"></img>
+
+### 2. AndroidManifest.xmlを修正する
+
+ハードウェアアクセラレーションを有効にしてください。  
 ハードウェアアクセラレーションを有効にするには、AndroidManifest.xmlで”android:hardwareAccelerated“属性の値をtrueに設定します。 以下設定例です。
 ```xml
 <application
@@ -69,7 +75,7 @@ Androidアプリケーションモジュール(app)配下のbuild.gradleのdepen
 ```
 
 
-## 4. Google Play Servicesを設定する
+## 3. Google Play Servicesを設定する
 
 本SDKでは提携DSPの追跡型広告を表示するためGoogle Advertising IDを使用します。
 Google Advertising IDを利用するにはGoogle Play Servicesの導入が必須となります。
@@ -104,7 +110,7 @@ Androidアプリケーションモジュール(app)配下にあるbuild.gradle�
 compile 'com.google.android.gms:play-services-base:+'
 ```
 
-## 5. 広告表示を実装する
+## 4. 広告表示を実装する
 
 広告を配置するViewを作成します。以下の例では下部中央を指定しています。  
 レイアウトサイズは広告のサイズに合わせて設定してください。
@@ -121,89 +127,91 @@ compile 'com.google.android.gms:play-services-base:+'
 </FrameLayout>
 ```
 
-1. ADGクラスのインスタンスを生成します
-2. LocationIDをセットします
-3. サイズを指定します
-4. 広告表示をリクエストします
-5. ローテーションの停止と再開を指定します
-6. Listenerの設定をします
+Activityに以下のように実装します。
 
 ```java
 import com.socdm.d.adgeneration.ADG;
-import com.socdm.d.adgeneration.ADG.AdFrameSize;
+import com.socdm.d.adgeneration.ADGConsts;
 import com.socdm.d.adgeneration.ADGListener;
-import com.socdm.d.adgeneration.ADGConsts.ADGErrorCode;
 
-public class AdDemo extends Activity {
+public class MainActivity extends AppCompatActivity {
 
-  private ADG adg;
+    private ADG adg;
 
-  @Override
-  protected void onCreate(Bundle savedInstanceState) {
-    super.onCreate(savedInstanceState);
-    setContentView(R.layout.activity_ad_demo);
-    FrameLayout ad_container = (FrameLayout) findViewById(R.id.ad_container);
-    adg = new ADG(this); // インスタンス生成
-    adg.setLocationId("48547"); // LocationIDセット
-
-    adg.setAdFrameSize(AdFrameSize.SP); // サイズ指定
-    adg.setAdListener(new AdListener()); // Listener定義
-
-    // 推奨の設定
-    adg.setReloadWithVisibilityChanged(false);
-    adg.setFillerRetry(false);
-
-    // 表示
-    ad_container.addView(adg);
-  }
-
-  @Override
-  protected void onResume() {
-    super.onResume();
-    // 広告表示/ローテーション再開
-    if (adg != null) {
-      adg.start();
-    }
-  }
-
-  @Override
-  protected void onPause() {
-    super.onPause();
-    // ローテーション停止
-    if (adg != null) {
-      adg.pause();
-    }
-  }
-
-  // Listener定義
-  class AdListener extends ADGListener {
-    private static final String _TAG = "ADGListener";
     @Override
-    public void onReceiveAd() {
-      Log.d(_TAG, "onReceiveAd");
+    protected void onCreate(Bundle savedInstanceState) {
+        super.onCreate(savedInstanceState);
+        setContentView(R.layout.activity_main);
+
+        adg = new ADG(this);
+
+        // 管理画面から払い出された広告枠ID
+        adg.setLocationId("48547");
+
+        /**
+         * 枠サイズ
+         * AdFrameSize.SP：320x50, AdFrameSize.Large:320x100,
+         * AdFrameSize.Rect:300x250, AdFrameSize.Tablet:728x90,
+         * AdFrameSize.Free:自由設定
+         */
+        adg.setAdFrameSize(ADG.AdFrameSize.SP);
+
+        // Listenerの設定
+        adg.setAdListener(new AdListener());
+
+        // 配置
+        FrameLayout ad_container = (FrameLayout) findViewById(R.id.ad_container);
+        ad_container.addView(adg);
     }
+
     @Override
-    public void onFailedToReceiveAd(ADGErrorCode code) {
-      Log.d(_TAG, "onFailedToReceiveAd");
-      // ネットワーク不通/エラー多発/広告レスポンスなし 以外はリトライしてください
-      // エラー時のリトライは特段の理由がない限り必ず記述するようにしてください。
-      switch (code) {
-        case EXCEED_LIMIT:
-        case NEED_CONNECTION:
-        case NO_AD:
-          break;
-        default:
-          if (adg != null) {
+    protected void onResume() {
+        super.onResume();
+        if (adg != null) {
+            // 広告表示/ローテーション再開
             adg.start();
-          }
-          break;
-      }
+        }
     }
+
     @Override
-    public void onClickAd() {
-      Log.d(_TAG, "onClickAd");
+    protected void onPause() {
+        super.onPause();
+        if (adg != null) {
+            // ローテーション停止
+            adg.pause();
+        }
     }
-  }
+
+    class AdListener extends ADGListener {
+        private static final String TAG = "ADGListener";
+
+        @Override
+        public void onReceiveAd() {
+            Log.d(TAG, "Received an ad.");
+        }
+
+        @Override
+        public void onFailedToReceiveAd(ADGConsts.ADGErrorCode code) {
+            Log.d(TAG, "Failed to receive an ad.");
+            // ネットワーク不通/エラー多発/広告レスポンスなし 以外はリトライしてください
+            switch (code) {
+                case EXCEED_LIMIT:      // エラー多発
+                case NEED_CONNECTION:   // ネットワーク不通
+                case NO_AD:             // 広告レスポンスなし
+                    break;
+                default:
+                    if (adg != null) {
+                        adg.start();
+                    }
+                    break;
+            }
+        }
+
+        @Override
+        public void onClickAd() {
+            Log.d(TAG, "Did click ad.");
+        }
+    }
 }
 ```
 
@@ -247,7 +255,7 @@ public void onClickAd()
 広告がタップされた際に呼び出されます。  
 （ブラウザやストア起動の成否は問いません）
 
-## 6. proguardの設定をする
+## 5. proguardの設定をする
 SDKを導入したアプリを難読化する際は以下の設定値をproguardの設定ファイルに追加して下さい。
 
 ```
