@@ -101,7 +101,7 @@ id型から`ADGNativeAd`へキャストし、クラス判定を行ってから�
 
     // インフォメーションアイコンのデフォルト表示
     // デフォルト表示しない場合は必ずADGInformationIconViewの設置を実装してください
-    self.adg.informationIconViewDefault = false;
+    self.adg.informationIconViewDefault = NO;
 
 }
 
