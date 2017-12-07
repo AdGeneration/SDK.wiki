@@ -56,6 +56,14 @@ Xcodeのプロジェクトナビゲータからプロジェクトファイルを
 
 ![img](./img/sdk_ios_img004.png)
 
+#### リソースファイルをプロジェクトに追加する
+
+`ADG.framework/Resources`にある`ADG-Resources.bundle`をXcodeのプロジェクトナビゲータの任意の場所にドラッグ&ドロップするか、`右クリック > Add Files to ...` を選択し、"Copy items if needed"にチェックがついていることを確認して、Finishを押します。
+
+![img](./img/sdk_ios_img005.png)
+
+![img](./img/sdk_ios_img006.png)
+
 ## 2. 広告表示を実装する
 
 広告を配置するViewを作成します。以下の例では下部中央を指定しています。  
@@ -269,15 +277,15 @@ class BannerAdsSwiftViewController: UIViewController {
         adg?.loadRequest() // 広告リクエスト
     }
 
-    override func didReceiveMemoryWarning() {
-        super.didReceiveMemoryWarning()
-        // Dispose of any resources that can be recreated.
-    }
-
     override func viewDidAppear(_ animated: Bool) {
         super.viewDidAppear(animated)
         // 画面復帰時のローテーション再開
         adg?.resumeRefresh()
+    }
+
+    deinit {
+        // インスタンスの破棄
+        adg = nil
     }
 }
 

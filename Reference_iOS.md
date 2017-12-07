@@ -491,6 +491,13 @@ NSObject
 ```
 CTA(Call To Action)のテキストを取得します。ボタンのキャプションなどに使用します。
 
+---
+#### canLoadMedia
+```objective-c
+@property (nonatomic, assign, readonly, getter=canLoadMedia) BOOL canLoadMedia;
+```
+メイン画像または動画がロードできるかどうかを返します。
+
 ### Methods
 #### [Deprecated] setTapEvent:
 ```objective-c
@@ -593,68 +600,28 @@ UIView
 - kADGInformationIconViewBackgroundTypeBlack……黒背景
 
 
-## ADGVideoView
+## ADGMediaView
 UIView  
-└ ADGVideoView
+└ ADGMediaView
 
 ### Properties
 
-#### video
+#### nativeAd
 ```objective-c
-@property (nonatomic, setter=setVideo:) ADGVideo *video;
+@property (nonatomic, nonnull) ADGNativeAd *nativeAd;
 ```
-ADGVideoオブジェクト
+ADGNativeAdオブジェクト
+
+#### viewController
+```objective-c
+@property (nonatomic, nonnull) UIViewController *viewController;
+```
+UIViewControllerオブジェクト
 
 ### Methods
 
-#### setVideo:
+#### load
 ```objective-c
-- (void)setVideo:(ADGVideo*)video;
+- (void)load;
 ```
-ADGVideoオブジェクトを設定します。
-
-**Parameters**  
-- *video*  
-  ADGVideoオブジェクト
-
----
-#### setVideo:autoPlay:
-```objective-c
-- (void)setVideo:(ADGVideo*)video autoPlay:(BOOL)autoPlay;
-```
-ADGVideoオブジェクトを設定します。
-
-**Parameters**  
-- *video*  
-  ADGVideoオブジェクト
-- *autoPlay*  
-  自動再生をしない場合はNO
-
----
-#### play
-```objective-c
-- (void)play;
-```
-動画を再生します。
-
----
-#### pause
-```objective-c
-- (void)pause;
-```
-動画を停止します。
-
----
-#### releasePlayer
-```objective-c
-- (void)releasePlayer;
-```
-動画プレイヤーを破棄します
-
-## ADGVideo
-
-### Properties
-```objective-c
-@property (nonatomic, assign, readonly, getter=isValid) BOOL isValid;
-```
-動画広告の配置が有効かどうかを取得します。
+メディアファイルの読み込みを開始します。

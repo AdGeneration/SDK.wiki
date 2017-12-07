@@ -101,7 +101,7 @@ id型から`ADGNativeAd`へキャストし、クラス判定を行ってから�
 
     // インフォメーションアイコンのデフォルト表示
     // デフォルト表示しない場合は必ずADGInformationIconViewの設置を実装してください
-    self.adg.informationIconViewDefault = NO;
+    self.adg.informationIconViewDefault = false;
 
 }
 
@@ -117,7 +117,7 @@ id型から`ADGNativeAd`へキャストし、クラス判定を行ってから�
     UIView *nativeAdView;
     if ([mediationNativeAd isKindOfClass: [ADGNativeAd class]]) {
         ADGNativeAdView *adgNativeAdView = [ADGNativeAdView view];
-        [adgNativeAdView apply:(ADGNativeAd *)mediationNativeAd];
+        [adgNativeAdView apply:(ADGNativeAd *)mediationNativeAd viewController:self];
         nativeAdView = adgNativeAdView;
     }
 
@@ -155,6 +155,7 @@ id型から`ADGNativeAd`へキャストし、クラス判定を行ってから�
 ```objc
 #import "ADGNativeAdView.h"
 #import <ADG/ADGNativeAd.h>
+#import <ADG/ADGMediaView.h>
 #import <ADG/ADGInformationIconView.h>
 
 @interface ADGNativeAdView()
@@ -162,7 +163,7 @@ id型から`ADGNativeAd`へキャストし、クラス判定を行ってから�
 @property (weak, nonatomic) IBOutlet UIImageView *iconImageView;
 @property (weak, nonatomic) IBOutlet UILabel *titleLabel;
 @property (weak, nonatomic) IBOutlet UILabel *descriptionLabel;
-@property (weak, nonatomic) IBOutlet UIImageView *mainImageView;
+@property (weak, nonatomic) IBOutlet UIView *mediaViewContainerView;
 @property (weak, nonatomic) IBOutlet UILabel *sponsoredLabel;
 @property (weak, nonatomic) IBOutlet UILabel *ctaLabel;
 
@@ -181,12 +182,10 @@ id型から`ADGNativeAd`へキャストし、クラス判定を行ってから�
     [super awakeFromNib];
     self.layer.borderWidth = 1.0f;
     self.layer.borderColor = UIColor.lightGrayColor.CGColor;
-
+    
     self.iconImageView.contentMode = UIViewContentModeScaleAspectFit;
     self.iconImageView.clipsToBounds = YES;
-    self.mainImageView.contentMode = UIViewContentModeScaleAspectFit;
-    self.mainImageView.clipsToBounds = YES;
-
+    
     self.ctaLabel.backgroundColor = UIColor.whiteColor;
     self.ctaLabel.clipsToBounds = YES;
     self.ctaLabel.textColor = self.ctaLabel.tintColor;
@@ -195,50 +194,56 @@ id型から`ADGNativeAd`へキャストし、クラス判定を行ってから�
     self.ctaLabel.layer.cornerRadius = 5.0f;
 }
 
-- (void)apply:(ADGNativeAd *)nativeAd {
+- (void)apply:(ADGNativeAd *)nativeAd viewController:(UIViewController *)viewController {
     if (!nativeAd) {
         return;
     }
     // タイトル
     self.titleLabel.text = nativeAd.title ? nativeAd.title.text : @"";
-
+    
     // リード文
     self.descriptionLabel.text = nativeAd.desc ? nativeAd.desc.value : @"";
-
+    
     // アイコン画像
     if (nativeAd.iconImage.url.length > 0) {
         NSURL *iconImageUrl = [NSURL URLWithString:nativeAd.iconImage.url];
         NSData *iconImageData = [NSData dataWithContentsOfURL:iconImageUrl];
         self.iconImageView.image = [UIImage imageWithData:iconImageData];
     }
-
-    // メイン画像
-    if (nativeAd.mainImage.url.length > 0) {
-        NSURL *mainUrl = [NSURL URLWithString:nativeAd.mainImage.url];
-        NSData *mainImageData = [NSData dataWithContentsOfURL:mainUrl];
-        self.mainImageView.image = [UIImage imageWithData:mainImageData];
+    
+    // メイン画像・動画
+    for (UIView *v in self.mediaViewContainerView.subviews) {
+        [v removeFromSuperview];
     }
-
+    
+    if (nativeAd.canLoadMedia) {
+        CGRect mediaViewFrame = CGRectMake(0, 0,
+                                           self.mediaViewContainerView.bounds.size.width,
+                                           self.mediaViewContainerView.bounds.size.height);
+        ADGMediaView *mediaView = [[ADGMediaView alloc] initWithFrame:mediaViewFrame];
+        mediaView.nativeAd = nativeAd;
+        mediaView.viewController = viewController;
+        [self.mediaViewContainerView addSubview:mediaView];
+        [mediaView load];
+    }
+    
     // インフォメーションアイコン
     ADGInformationIconView *infoIconView = [[ADGInformationIconView alloc] initWithNativeAd:nativeAd];
     if (infoIconView) {
-        for (UIView *v in self.mainImageView.subviews) {
-            [v removeFromSuperview];
-        }
-        [self.mainImageView addSubview:infoIconView];
+        [self.mediaViewContainerView addSubview:infoIconView];
         [infoIconView updateFrameFromSuperview:UIRectCornerTopRight];
     }
-
+    
     // 広告主
     self.sponsoredLabel.text = nativeAd.sponsored.value.length > 0 ?
         [NSString stringWithFormat:@"sponsored by %@",nativeAd.sponsored.value] :
         @"sponsored";
-
+    
     // CTAボタン
     NSString *ctaText = nativeAd.ctatext.value.length > 0 ?
                         nativeAd.ctatext.value : @"詳しくはこちら";
     self.ctaLabel.text = ctaText;
-
+    
     // クリックイベント
     [nativeAd setTapEvent:self handler:nil];
 }
@@ -275,34 +280,32 @@ v2.4.2より、ターゲティングを行っている広告の場合にはデ�
 デフォルトの表示位置から変更する場合は、`ADGManagerViewController.informationIconViewDefault`を設定し、`ADGInformationIconView`を生成してください。  
 ターゲティングを行っていない広告の場合は、`ADGInformationIconView`を生成してもアイコンは表示されません。  
 
-### 動画広告の実装について(iOS: v2.7.0~ (ADG.framework))
-```objective-c
-/*
-nativeAdは
-ADGManagerViewControllerReceiveAd:(ADGManagerViewController *)adgManagerViewController mediationNativeAd:(id)mediationNativeAd
-から取得できるADGNativeAdオブジェクトです。
-必ず下記の様にisValidを呼び出し、動画広告が有効かどうかチェックしてください。
-*/
-if (nativeAd.video && nativeAd.video.isValid) {
-    ADGVideoView *videoView = [[ADGVideoView alloc] initWithFrame:CGRectMake(0, 0 , 300 , 157)];
-    videoView.video = nativeAd.video;
-    [adView addSubview:videoView];
+### 動画広告の実装について(iOS: v2.9.0~ (ADG.framework))
+
+ADGMediaViewを利用することで、動画広告を配置することができます。  
+
+```objc
+// メイン画像または動画が利用できるかどうかをチェックします。
+if (nativeAd.canLoadMedia) {
+    // ADGMediaViewを生成します。
+    ADGMediaView *mediaView = [[ADGMediaView alloc] 
+                                initWithFrame:CGRectMake(0, 0, width, height)];
+    
+    // 必ずADGNativeAdとUIViewControllerの参照を追加してください。
+    mediaView.nativeAd = nativeAd;
+    mediaView.viewController = viewController;
+
+    // Viewへ配置します。
+    [self.mediaViewContainerView addSubview:mediaView];
+
+    // メイン画像または動画のロードを開始します。
+    [mediaView load];
 }
 ```
-#### ViewControllerにおける画面遷移時の実装
-- viewDidAppearでADGVideoViewのplayを呼んでください
-- viewDidDisappearでADGVideoViewのpauseを呼んでください
 
-#### 動画広告実装時注意事項
-- 動画広告は必ずしも配信されるわけではありません。動画案件が出ない場合は、静止画を配置するような実装をする必要があります。
-- 動画広告は自動で再生されます。任意のタイミングで再生したい場合はAPIリファレンスを参照下さい。
-
-#### 動画広告開始について
-- 現在動画を使ったネイティブ広告用のテスト用IDを公開しておりません。
-- 実際に動画広告配信するまでには、本番広告枠を作成し、
-アプリから広告リクエストを行う必要があります。
-詳細についてはサポートまでご連絡ください。
-
+#### ADGMediaView注意事項
+- 動画と静止画が利用できる場合は、動画が優先されます。
+- 動画や静止画は配信案件によるため、必ずしも配信されるわけではありません。
 
 ### テスト用ID
 

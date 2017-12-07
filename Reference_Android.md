@@ -529,6 +529,15 @@ CTA(Call To Action)のテキストを取得します。ボタンのキャプシ�
 CTA
 
 ---
+#### canLoadMedia()
+```java
+public boolean canLoadMedia()
+```
+メイン画像または動画が利用できるかどうかを取得します。  
+**Return**  
+メイン画像または動画が利用できる場合はtrueを返します。  
+
+---
 #### [Deprecated] setClickEvent(View v)
 ```java
 public void setClickEvent(View v)
@@ -655,66 +664,82 @@ public String getOptOutUrl()
 - WHITE
 - BLACK
 
-## ADGVideoView
-FrameLayout  
-└ ADGVideoView
+## ADGMediaView
+RelativeLayout  
+└ ADGVideoView  
+
+### Constructors
+
+#### ADGMediaView(Activity activity)
+```java
+public ADGMediaView(Activity activity)
+```
+
+コンストラクタ  
+**Parameters**  
+- *activity*  
+  Activity  
+
+--- 
+#### ADGMediaView(Activity activity, AttributeSet attr)
+```java
+public ADGMediaView(Activity activity, AttributeSet attr)
+```
+
+コンストラクタ  
+**Parameters**  
+- *activity*  
+  Activity  
+- *attr*  
+  The attributes of the XML tag  
+
+---
+#### ADGMediaView(Activity activity, AttributeSet attr, int defStyleAttr)
+```java
+public ADGMediaView(Activity activity, AttributeSet attr, int defStyleAttr)
+```
+
+コンストラクタ  
+**Parameters**  
+- *activity*  
+  Activity  
+- *attr*  
+  The attributes of the XML tag  
+- *defStyleAttr*  
+  An attribute in the current theme
+
+---
+#### ADGMediaView(Activity activity, AttributeSet attr, int defStyleAttr, int defStyleRes)
+```java
+public ADGMediaView(Activity activity, AttributeSet attr, int defStyleAttr, int defStyleRes)
+```
+
+コンストラクタ  
+**Parameters**  
+- *activity*  
+  Activity  
+- *attr*  
+  The attributes of the XML tag  
+- *defStyleAttr*  
+  An attribute in the current theme  
+- *defStyleRes*  
+  A resource identifier of a style resource
 
 ### Methods
 
-#### setVideo(ADGVideo video)
+#### setAdgNativeAd(ADGNativeAd nativeAd)
 ```java
-public void setVideo(ADGVideo video)
+public void setAdgNativeAd(ADGNativeAd nativeAd)
 ```
-ADGVideoオブジェクトを設定します。
+ADGNativeAdオブジェクトを設定します。
 
 **Parameters**  
-- *video*  
-  ADGVideoオブジェクト  
+- *nativeAd*  
+  ADGNativeAdオブジェクト  
 
 ---
-#### setVideo(ADGVideo video, boolean autoStart)
+#### load()
 ```java
-public void setVideo(ADGVideo video, boolean autoStart)
+public void load()
 ```
-ADGVideoオブジェクトを設定します。
-
-**Parameters**  
-- *video*  
-  ADGVideoオブジェクト  
-- *autoStart*  
-  自動再生をしない場合はfalse
-
----
-#### getVideo()
-```java
-public ADGVideo getVideo()
-```
-ADGVideoオブジェクトを取得します。
-
----
-#### start()
-```java
-public void start()
-```
-動画を再生します。
-
----
-#### pause()
-```java
-public void pause()
-```
-動画を停止します。
-
-
-
-## ADGVideo
-Object  
-└ ADGVideo
-
-### Methods
-
-#### isValid()
-```java
-public Boolean isValid()
-```
-動画広告の配置が有効かどうかを取得します。
+メイン画像または動画のロードを開始します。

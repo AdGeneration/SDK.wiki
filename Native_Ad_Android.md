@@ -129,7 +129,7 @@ public class MainActivity extends AppCompatActivity {
 
             View view = null;
             if (o instanceof ADGNativeAd) {
-                ADGNativeAdView nativeAdView = new ADGNativeAdView(getApplicationContext());
+                ADGNativeAdView nativeAdView = new ADGNativeAdView(MainActivity.this);
                 nativeAdView.apply((ADGNativeAd) o);
                 view = nativeAdView;
             }
@@ -171,13 +171,12 @@ public class MainActivity extends AppCompatActivity {
 ```java
 public class ADGNativeAdView extends RelativeLayout {
 
-    private Context mContext;
+    private Activity mActivity;
     private RelativeLayout mContainer;
     private ImageView mIconImageView;
     private TextView mTitleLabel;
     private TextView mDescLabel;
-    private FrameLayout mMainImageViewContainer;
-    private ImageView mMainImageView;
+    private FrameLayout mMediaViewContainer;
     private TextView mSponsoredLabel;
     private TextView mCTALabel;
 
@@ -201,7 +200,9 @@ public class ADGNativeAdView extends RelativeLayout {
     }
 
     private void init(Context context, AttributeSet attrs, int defStyleAttr, int defStyleRes) {
-        mContext = context;
+        if (context instanceof Activity) {
+            mActivity = (Activity)context;
+        }
         View layout = LayoutInflater.from(context).inflate(R.layout.adg_nativead_view, this);
         mContainer = (RelativeLayout) layout.findViewById(R.id.adg_nativead_view_container);
         mIconImageView = (ImageView) layout.findViewById(R.id.adg_nativead_view_icon);
@@ -209,8 +210,7 @@ public class ADGNativeAdView extends RelativeLayout {
         mTitleLabel.setText("");
         mDescLabel = (TextView) layout.findViewById(R.id.adg_nativead_view_desc);
         mDescLabel.setText("");
-        mMainImageViewContainer = (FrameLayout) layout.findViewById(R.id.adg_nativead_view_main_image_container);
-        mMainImageView = (ImageView) layout.findViewById(R.id.adg_nativead_view_main_image);
+        mMediaViewContainer = (FrameLayout) layout.findViewById(R.id.adg_nativead_view_mediaview_container);
         mSponsoredLabel = (TextView) layout.findViewById(R.id.adg_nativead_view_sponsored);
         mCTALabel = (TextView) layout.findViewById(R.id.adg_nativead_view_cta);
         mCTALabel.setText("");
@@ -245,15 +245,17 @@ public class ADGNativeAdView extends RelativeLayout {
             mDescLabel.setText(desc);
         }
 
-        // メイン画像
-        if (nativeAd.getMainImage() != null) {
-            String url = nativeAd.getMainImage().getUrl();
-            new DownloadImageAsync(mMainImageView).execute(url);
+        // メイン画像・動画
+        if (nativeAd.canLoadMedia()) {
+            ADGMediaView mediaView = new ADGMediaView(mActivity);
+            mediaView.setAdgNativeAd(nativeAd);
+            mMediaViewContainer.addView(mediaView, new LayoutParams(ViewGroup.LayoutParams.MATCH_PARENT, ViewGroup.LayoutParams.MATCH_PARENT));
+            mediaView.load();
         }
 
         // インフォメーションアイコン
-        ADGInformationIconView infoIcon = new ADGInformationIconView(mContext, nativeAd);
-        mMainImageViewContainer.addView(infoIcon);
+        ADGInformationIconView infoIcon = new ADGInformationIconView(getContext(), nativeAd);
+        mMediaViewContainer.addView(infoIcon);
 
         // 広告主
         if (nativeAd.getSponsored() != null) {
@@ -270,7 +272,7 @@ public class ADGNativeAdView extends RelativeLayout {
         }
 
         // クリックイベント
-        nativeAd.setClickEvent(mContext, mContainer, null);
+        nativeAd.setClickEvent(getContext(), mContainer, null);
     }
 
     /**
@@ -334,40 +336,33 @@ v2.4.2より、ターゲティングを行っている広告の場合にはデ�
 
 インフォメーションアイコンの表示確認は、テストID`44941`を使用してください。  
 
-### 動画広告の実装について(Android: v2.7.0~(ADG-2.7.0.jar))
+### 動画広告の実装について(Android: v2.9.0~(adg-2.9.0.aar))
+
+ADGMediaViewを利用することで、動画広告を配置することができます。
 ```java
-/*
-nativeAdは、
-onReceiveAd(Object mediationNativeAd)
-から取得できるADGNativeAdオブジェクトです。
-必ずisValid()を呼び出し、動画配置が有効かどうかチェックしてください。
-*/
-ADGVideo video = nativeAd.getVideo();
-if (video != null && video.isValid()) {
-  ADGVideoView videoView = new ADGVideoView(context);
-  videoView.setVideo(video);
-  nativeAdImage.addView(
-    videoView,
-    ViewGroup.LayoutParams.MATCH_PARENT,
-    ViewGroup.LayoutParams.MATCH_PARENT);
+// メイン画像または動画が利用できるかどうかをチェックします。
+if (nativeAd.canLoadMedia()) {
+    // ADGMediaViewを生成します。
+    ADGMediaView mediaView = new ADGMediaView(mActivity);
+    
+    // 必ずADGNativeAdの参照を追加してください。
+    mediaView.setAdgNativeAd(nativeAd);
+
+    // Viewを配置します。
+    mMediaViewContainer.addView(mediaView, 
+        new LayoutParams(
+            ViewGroup.LayoutParams.MATCH_PARENT,
+            ViewGroup.LayoutParams.MATCH_PARENT));
+
+    // メイン画像または動画のロードを開始します。
+    mediaView.load();
 }
 ```
-#### Activityにおける画面遷移時の実装
 
-- onResumeでADGVideoViewのstartを呼んでください
-- onPauseでADGVideoViewのpauseを呼んでください
-
-#### 動画広告実装時注意事項
-- 動画広告は必ずしも配信されるわけではありません。動画案件が出ない場合は、静止画を配置するような実装をする必要があります。
-- 動画広告は自動で再生されます。任意のタイミングで再生したい場合はAPIリファレンスを参照下さい。
+#### ADGMediaView注意事項
+- 動画と静止画が利用できる場合は、動画が優先されます。
+- 動画や静止画は配信案件によるため、必ずしも配信されるわけではありません。
 - `android:hardwareAccelerated` がfalseの場合は`true`にして下さい。
-
-#### 動画広告開始について
-- 現在動画を使ったネイティブ広告用のテストIDを公開しておりません。
-- 実際に動画広告配信するまでには、本番広告枠を作成し、
-アプリから広告リクエストを行う必要があります。
-詳細についてはサポートまでご連絡ください。
-
 
 
 ### テスト用ID
