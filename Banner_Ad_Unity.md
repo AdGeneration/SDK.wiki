@@ -311,23 +311,17 @@ MESSAGEOBJNAMEにGameObject名を指定した場合、イベント発生時に�
 
 ## 7. iOS用frameworkの追加
 
-  iOSアプリでは書き出し後、Xcodeにて以下が必要です。
+1. `Assets/plugins/iOS/` に`ADG.framework`を追加してください。
+2. `Assets/plugins/iOS/` に`ADG.framework/Resources/ADG-Resources.bundle`を追加してください。
 
-  ダウンロードしたADG_iOSSDKフォルダの中に入っているADG.frameworkをXcodeにて追加してください。
+    ![img](./img/sdk_unity_img001.png)
 
-  また、下記のFrameworkを追加もしてください。
+3. Unity上でSDKを選択し、Platform settings > Framework dependencies から必要なFrameworkにチェックしてください。
 
-  - SystemConfiguration.framework
-  - CoreTelephony.framework
-  - CoreLocation.framework
-  - AVFoundation.framework
-  - CoreMedia.framework
-  - MediaPlayer.framework
-  - AdSupport.framework (※)
+    必要なFrameworkは[iOS SDK Getting Started / バナー広告](./Banner_Ad_iOS)からご確認ください。
 
-  (※)はOptionalで追加
+    ![img](./img/sdk_unity_img002.png)
 
-  **FrameworkによってはUnityからの書き出し時に追加済みのものもあります。**
 
 ## Unity5でのARCについて
 
