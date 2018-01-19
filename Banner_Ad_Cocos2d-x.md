@@ -61,6 +61,7 @@ cocos2d-xのルート/projects/アプリ名
 3. SDKのADG_iOSSDKフォルダ内の`ADG.framework`をAPP/proj.ios（3.0以降ではAPP/proj.ios_macフォルダ）配下に配置してください。
 
 すべてXcode上での追加も行ってください。
+詳しくは[iOS SDK Getting Started / バナー広告](./Banner_Ad_iOS)をご確認ください。
 
 ## 3. Android用SDKをプロジェクトに追加する
 
