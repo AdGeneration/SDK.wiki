@@ -26,7 +26,7 @@ App Transport Security(ATS)対応については「[iOS SDK導入時のApp Trans
 
 ### 手動でインストールする
 
-#### ダウンロードする
+#### ⅰ. ダウンロードする
 こちらからダウンロードしてください。  
 [ダウンロード](https://github.com/AdGeneration/ADG-iOS-SDK/releases)  
 (Downloads > `ADG.framework.zip` )
@@ -38,7 +38,7 @@ App Transport Security(ATS)対応については「[iOS SDK導入時のApp Trans
 
 ![img](./img/sdk_ios_img003.png)
 
-#### Ad Generation SDKが参照しているframeworkを追加する
+#### ⅱ. Ad Generation SDKが参照しているframeworkを追加する
 
 Xcodeのプロジェクトナビゲータからプロジェクトファイルを選択し、
 "TARGETS" > アプリケーションスキーマ > "General"タブ > "Linked Frameworks and Libraries"
@@ -56,13 +56,21 @@ Xcodeのプロジェクトナビゲータからプロジェクトファイルを
 
 ![img](./img/sdk_ios_img004.png)
 
-#### リソースファイルをプロジェクトに追加する
+#### ⅲ. リソースファイルをプロジェクトに追加する
 
 `ADG.framework/Resources`にある`ADG-Resources.bundle`をXcodeのプロジェクトナビゲータの任意の場所にドラッグ&ドロップするか、`右クリック > Add Files to ...` を選択し、"Copy items if needed"にチェックがついていることを確認して、Finishを押します。
 
 ![img](./img/sdk_ios_img005.png)
 
 ![img](./img/sdk_ios_img006.png)
+
+#### ⅳ. Other Linker Flagsの設定
+
+Xcodeのプロジェクトナビゲータからプロジェクトファイルを選択し、  
+"TARGETS" > アプリケーションスキーマ > "Build Settings"タブ > "Linking" > "Other Linker Flags"に"-ObjC"を追加してください。
+
+![IMG](./img/sdk_ios_img001.png)
+
 
 ## 2. 広告表示を実装する
 

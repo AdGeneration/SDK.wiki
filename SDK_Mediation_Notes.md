@@ -4,13 +4,7 @@
 
 ## iOS​
 
-### 1. Other Linker Flagsの設定
-
-Xcodeのプロジェクトナビゲータからプロジェクトファイルを選択し、  
-"TARGETS" > アプリケーションスキーマ > "Build Settings"タブ > "Linking" > "Other Linker Flags"に"-ObjC"を追加してください。
-![IMG](./img/sdk_ios_img001.png)
-
-### 2. rootViewControllerの設定
+### 1. rootViewControllerの設定
 
 「広告タップ時のアプリ内ブラウザ起動」「動画のインビュー判定」のため、最前面にある`UIRootViewController`を`ADGManagerViewController.rootViewController`にセットしてください。
 
@@ -25,7 +19,7 @@ _adg.rootViewController = self;
     _adg.rootViewController = nil;
 ```
 
-### 3. 失敗時の再リクエスト
+### 2. 失敗時の再リクエスト
 
 広告のロードに失敗した場合は再リクエストや非表示等の処理を必ず実装し、在庫切れエラー時の再リクエストが行われることをご確認ください。
 
