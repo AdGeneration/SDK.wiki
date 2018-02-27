@@ -670,54 +670,54 @@ RelativeLayout
 
 ### Constructors
 
-#### ADGMediaView(Activity activity)
+#### ADGMediaView(Context context)
 ```java
-public ADGMediaView(Activity activity)
+public ADGMediaView(Context context)
 ```
 
 コンストラクタ  
 **Parameters**  
-- *activity*  
-  Activity  
+- *context*  
+  Context  
 
 --- 
-#### ADGMediaView(Activity activity, AttributeSet attr)
+#### ADGMediaView(Context context, AttributeSet attr)
 ```java
-public ADGMediaView(Activity activity, AttributeSet attr)
+public ADGMediaView(Context context, AttributeSet attr)
 ```
 
 コンストラクタ  
 **Parameters**  
-- *activity*  
-  Activity  
+- *context*  
+  Context  
 - *attr*  
   The attributes of the XML tag  
 
 ---
-#### ADGMediaView(Activity activity, AttributeSet attr, int defStyleAttr)
+#### ADGMediaView(Context context, AttributeSet attr, int defStyleAttr)
 ```java
-public ADGMediaView(Activity activity, AttributeSet attr, int defStyleAttr)
+public ADGMediaView(Context context, AttributeSet attr, int defStyleAttr)
 ```
 
 コンストラクタ  
 **Parameters**  
-- *activity*  
-  Activity  
+- *context*  
+  Context  
 - *attr*  
   The attributes of the XML tag  
 - *defStyleAttr*  
   An attribute in the current theme
 
 ---
-#### ADGMediaView(Activity activity, AttributeSet attr, int defStyleAttr, int defStyleRes)
+#### ADGMediaView(Context context, AttributeSet attr, int defStyleAttr, int defStyleRes)
 ```java
-public ADGMediaView(Activity activity, AttributeSet attr, int defStyleAttr, int defStyleRes)
+public ADGMediaView(Context context, AttributeSet attr, int defStyleAttr, int defStyleRes)
 ```
 
 コンストラクタ  
 **Parameters**  
-- *activity*  
-  Activity  
+- *context*  
+  Context  
 - *attr*  
   The attributes of the XML tag  
 - *defStyleAttr*  

@@ -360,6 +360,7 @@ if (nativeAd.canLoadMedia()) {
 ```
 
 #### ADGMediaView注意事項
+- 動画を再生するにはコンストラクタの引数にActivityを渡してください。
 - 動画と静止画が利用できる場合は、動画が優先されます。
 - 動画や静止画は配信案件によるため、必ずしも配信されるわけではありません。
 - `android:hardwareAccelerated` がfalseの場合は`true`にして下さい。

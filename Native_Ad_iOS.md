@@ -110,6 +110,16 @@ id型から`ADGNativeAd`へキャストし、クラス判定を行ってから�
     [self.adg loadRequest];
 }
 
+- (void)dealloc {
+    // インスタンスの破棄
+    self.adg.delegate = nil;
+    self.adg = nil;
+}
+
+- (void)ADGManagerViewControllerReceiveAd:(ADGManagerViewController *)adgManagerViewController {
+    NSLog(@"Received an ad.");
+}
+
 - (void)ADGManagerViewControllerReceiveAd:(ADGManagerViewController *)adgManagerViewController
                         mediationNativeAd:(id)mediationNativeAd {
     NSLog(@"Received an ad.");
