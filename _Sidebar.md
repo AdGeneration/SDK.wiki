@@ -5,7 +5,6 @@
 - [Android](./Banner_Ad_Android)
 - [Unity](./Banner_Ad_Unity)
 - [Cocos2d-x](./Banner_Ad_Cocos2d-x)
-- [Titanium](./Banner_Ad_Titanium)
 - [Monaca](./Banner_Ad_Monaca)
 - [AMP(Accelerated-Mobile-Pages)](./Banner_Ad_AMP)
 
@@ -18,7 +17,6 @@
 - [Android](./Interstitial_Ad_Android)
 - [Unity](./Interstitial_Ad_Unity)
 - [Cocos2d-x](./Interstitial_Ad_Cocos2d-x)
-- [Titanium](./Interstitial_Ad_Titanium)
 
 ## ネイティブ広告
 - [Web](./BrowserSDK導入ガイド)

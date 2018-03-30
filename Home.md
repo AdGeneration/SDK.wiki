@@ -3,7 +3,7 @@
 ## Getting Started / バナー広告
 一般的なバナー広告をアプリやWebサイトに組み込むことが出来ます。
 
-> [Web](./Banner_Ad_Web) / [iOS](./Banner_Ad_iOS) / [Android](./Banner_Ad_Android) / [Unity](./Banner_Ad_Unity) / [Cocos2d-x](./Banner_Ad_Cocos2d-x) / [Titanium](./Banner_Ad_Titanium) / [Monaca](./Banner_Ad_Monaca) / [AMP(Accelerated-Mobile-Pages)](./Banner_Ad_AMP)
+> [Web](./Banner_Ad_Web) / [iOS](./Banner_Ad_iOS) / [Android](./Banner_Ad_Android) / [Unity](./Banner_Ad_Unity) / [Cocos2d-x](./Banner_Ad_Cocos2d-x) / [Monaca](./Banner_Ad_Monaca) / [AMP(Accelerated-Mobile-Pages)](./Banner_Ad_AMP)
 
 ###### ※ 端末いっぱいまでバナー広告を拡大するには
 > [iOS](./Banner_Ad_iOS_expand) / [Android](./Banner_Ad_Android_expand)
@@ -13,7 +13,7 @@
 
 アプリの画面が切り替わるタイミングなどの使用に適しています。
 
-> [iOS](./Interstitial_Ad_iOS) / [Android](./Interstitial_Ad_Android) / [Unity](./Interstitial_Ad_Unity) / [Cocos2d-x](./Interstitial_Ad_Cocos2d-x) / [Titanium](./Interstitial_Ad_Titanium)
+> [iOS](./Interstitial_Ad_iOS) / [Android](./Interstitial_Ad_Android) / [Unity](./Interstitial_Ad_Unity) / [Cocos2d-x](./Interstitial_Ad_Cocos2d-x)
 
 ## ネイティブ広告
 ネイティブ広告は、広告を他のコンテンツと同様に機能させることで、より統一感のあるユーザー体験を提供出来ます。
