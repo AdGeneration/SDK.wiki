@@ -30,31 +30,29 @@
 [アドネットワークのSDKと連携する際の注意事項及び共通手順](./SDK_Mediation_Notes)
 
 #### Facebook Audience Network(FAN)との連携方法
-「[Audience Network](https://developers.facebook.com/products/app-monetization/audience-network/)」は、Facebook 上でユーザーに表示している広告を Facebook 以外のモバイルアプリ上でも表示出来る広告配信システムです。
+「[Audience Network](https://developers.facebook.com/products/app-monetization/audience-network/)」は、Facebook 上でユーザーに表示している広告を Facebook 以外のモバイルアプリ上でも表示出来るアドネットワークです。
 
-##### バナー/インターステシャル広告の表示方法
+- バナー広告/インターステシャル広告
 
-> [iOS](./FacebookAudienceNetwork_Banner_Interstitial_Ad_iOS) / [Android](./FacebookAudienceNetwork_Banner_Interstitial_Ad_Android)  
+  > [iOS](./FacebookAudienceNetwork_Banner_Interstitial_Ad_iOS) / [Android](./FacebookAudienceNetwork_Banner_Interstitial_Ad_Android)  
 
+- ネイティブ広告
 
-##### ネイティブ広告の表示方法
-
-> [iOS](./FacebookAudienceNetwork_Native_Ad_iOS) / [Android](./FacebookAudienceNetwork_Native_Ad_Android)  
+  > [iOS](./FacebookAudienceNetwork_Native_Ad_iOS) / [Android](./FacebookAudienceNetwork_Native_Ad_Android)  
 
 #### AppVadorとの連携方法
-「[AppVador](http://www.appvador.com/)」は、モバイルアプリ向け動画広告を配信するサービスです。　
+「[AppVador](http://www.appvador.com/)」は、モバイルアプリ向け動画広告アドネットワークです。　
 
-> [Web](./Banner_Ad_Web) / [iOS](./AppVador_Banner_Interstitial_Ad_iOS) / [Android](./AppVador_Banner_Interstitial_Ad_Android)
-
+> [Web](./Banner_Ad_Web) / [iOS](./AppVador_Banner_Interstitial_Ad_iOS) / [Android](./AppVador_Banner_Interstitial_Ad_Android)  
 > (※ Webはバナー広告と同様の実装方法になります)
 
 #### FIVEとの連携方法
-「[FIVE](https://www.five-corp.com/)」は、モバイルアプリ向け動画広告を配信するサービスです。　
+「[FIVE](https://www.five-corp.com/)」は、モバイルアプリ向け動画広告アドネットワークです。　
 
 > [iOS](./FIVE_Banner_Interstitial_Ad_iOS) / [Android](./FIVE_Banner_Interstitial_Ad_Android)  
 
 #### Amazon Mobile Ad Networkとの連携方法
-「[Amazon Mobile Ad Network](https://developer.amazon.com/public/ja/apis/earn/mobile-ads)」は、Amazonの提供するモバイルアプリ向けに広告を配信するサービスです。
+「[Amazon Mobile Ad Network](https://developer.amazon.com/public/ja/apis/earn/mobile-ads)」は、Amazonの提供するモバイルアプリ向けアドネットワークです。
 
 > [iOS](./Amazon_Mobile_Ad_Network_Banner_Ad_iOS) / [Android](./Amazon_Mobile_Ad_Network_Banner_Ad_Android)  
 

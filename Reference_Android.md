@@ -738,8 +738,17 @@ ADGNativeAdオブジェクトを設定します。
   ADGNativeAdオブジェクト  
 
 ---
-#### load()
+#### load()
 ```java
 public void load()
 ```
 メイン画像または動画のロードを開始します。
+
+---
+### destroy()
+```java
+public void destroy()
+```
+メイン画像または動画をViewから破棄します。  
+特に、複数の動画を配置する場合や、アプリ側でMediaPlayerを扱い、動画や音声を再生している場合、不要になったものから適宜破棄を行う必要があります。  
+破棄されないままMediaPlayerの生成を繰り返すとクラッシュを引き起こす場合があります。
