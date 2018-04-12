@@ -262,3 +262,9 @@ SDKを導入したアプリを難読化する際は以下の設定値をproguard
 -keep public class com.socdm.d.adgeneration.** { *; }
 -keep public interface com.socdm.d.adgeneration.** { *; }
 ```
+
+### 注意事項
+
+##### 位置情報の扱いについて
+
+詳しくはこちらを御覧ください。「[位置情報の扱いについて](./Location)」
