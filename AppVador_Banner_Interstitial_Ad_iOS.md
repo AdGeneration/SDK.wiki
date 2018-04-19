@@ -29,7 +29,7 @@ iOS 7.0以降
 
 #### AppVador SDK ダウンロード
 
-[AppVador SDK (3.08) ダウンロード](https://github.com/appvador/AppVadorSample-3.0-iOS/blob/master/SDK/AppVadorSDK.framework.3.08.zip?raw=true)
+[AppVador SDK (3.12) ダウンロード](https://github.com/appvador/AppVadorSample-3.0-iOS/blob/master/SDK/AppVadorSDK.framework.3.12.zip?raw=true)
 
 ## 2. プロジェクトにSDKを追加する
 

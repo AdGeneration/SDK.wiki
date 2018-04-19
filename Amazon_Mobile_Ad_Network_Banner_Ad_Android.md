@@ -34,7 +34,7 @@ SDKはこちらからダウンロードしてください。
   追加方法は、[Getting Started / バナー広告](./Banner_Ad_Android)をご参照ください。  
 
 - Amazon Mobile Ad Network SDK  
-  [Amazon Mobile Ad Network SDK (5.7.1.1) ダウンロード](https://s3-ap-northeast-1.amazonaws.com/ad-generation-adg/files/sdk/aman_sdk_android_5.7.1.1.zip)
+  [Amazon Mobile Ad Network SDK (5.8.2) ダウンロード](https://s3-ap-northeast-1.amazonaws.com/ad-generation-adg/files/sdk/aman_sdk_android_5.8.2.zip)
 
 ## 2. プロジェクトにSDKを追加する
 
