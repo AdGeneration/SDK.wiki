@@ -57,6 +57,11 @@
 > [iOS](./Amazon_Mobile_Ad_Network_Banner_Ad_iOS) / [Android](./Amazon_Mobile_Ad_Network_Banner_Ad_Android)  
 
 
+#### Amazon Publisher Servicesとの連携方法
+[Amazon Publisher Services](https://aps.amazon.com/aps/index.html)は、Amazonによるパブリッシャー向けマネタイズソリューションです。  
+
+> [iOS](./Amazon_PublisherServices_iOS) / [Android](./Amazon_PublisherServices_Android)
+
 #### AdMobとの連携方法
 「[AdMob](https://www.google.co.jp/admob/)」は、Googleの運営する広告配信プラットフォームです。
 

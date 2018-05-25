@@ -27,13 +27,10 @@
 - [注意事項及び共通手順](./SDK_Mediation_Notes)
 
 ### Facebook Audience Network
-  - バナー広告/インターステシャル広告
-    - [iOS](./FacebookAudienceNetwork_Banner_Interstitial_Ad_iOS)
-    - [Android](./FacebookAudienceNetwork_Banner_Interstitial_Ad_Android)
-
-  - ネイティブ広告
-    - [iOS](./FacebookAudienceNetwork_Native_Ad_iOS)
-    - [Android](./FacebookAudienceNetwork_Native_Ad_Android)
+- [iOS バナー広告/インターステシャル広告](./FacebookAudienceNetwork_Banner_Interstitial_Ad_iOS)
+- [iOS ネイティブ広告](./FacebookAudienceNetwork_Native_Ad_iOS)
+- [Android バナー広告/インターステシャル広告](./FacebookAudienceNetwork_Banner_Interstitial_Ad_Android)
+- [Android ネイティブ広告](./FacebookAudienceNetwork_Native_Ad_Android)
 
 ### AppVador
 - [Web](./Banner_Ad_Web)
@@ -47,6 +44,10 @@
 ### Amazon Mobile Ad Network
 - [iOS](./Amazon_Mobile_Ad_Network_Banner_Ad_iOS)
 - [Android](./Amazon_Mobile_Ad_Network_Banner_Ad_Android)
+
+### Amazon Publisher Services
+- [iOS](./Amazon_PublisherServices_iOS)
+- [Android](./Amazon_PublisherServices_Android)
 
 ### AdMob
 - [iOS](./AdMobAdapter_iOS_Manual)
