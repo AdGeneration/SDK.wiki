@@ -11,21 +11,20 @@ Android 4.0以降
 
 ### 導入の流れ
 
-1. SDKをダウンロードします  
+1. プロジェクトにSDKを追加します  
 ↓  
-2. プロジェクトにSDKを追加します  
+2. AndroidManifest.xmlの設定を行います  
 ↓  
-3. AndroidManifest.xmlの設定を行います  
+3. Google Play Servicesの設定を行います  
 ↓  
-4. Google Play Servicesの設定を行います  
+4. SDK連携時の共通作業を行います  
 ↓  
-5. SDK連携時の共通作業を行います  
+5. Ad Generationのバナー広告/インタースティシャル広告の実装を行います  
 ↓  
-6. Ad Generationのバナー広告/インタースティシャル広告の実装を行います  
-↓  
-7. proguardの設定を行います  
+6. proguardの設定を行います  
 
-## 1. SDKをダウンロードする
+## 1. プロジェクトにSDKを追加する  
+### SDKをダウンロードする
 
 こちらからダウンロードしてください。  
 
@@ -35,7 +34,7 @@ Android 4.0以降
 - AppVador SDK  
   [AppVador SDK (3.05) ダウンロード](https://github.com/appvador/AppVadorSample-3.0-Android/blob/4ff4da1d12f57f0b7e6b05e3e87c13322d4093c4/SDK/AppVadorSDK-3.05.jar?raw=true)
 
-## 2. プロジェクトにSDKを追加する
+### プロジェクトにSDKを追加する
 
 `AppVadorSDK-x.xx.jar`をプロジェクトに追加してください。  
 
@@ -65,7 +64,7 @@ Android 4.0以降
 
 ## 4. Google Play Servicesを設定する
 
-[Getting Started / バナー広告](./Banner_Ad_Android)をご参照ください。
+[Getting Started / バナー広告](./Banner_Ad_Android#3-google-play-servicesを設定する)をご参照ください。
 
 ## 5. SDK連携時の共通作業を行う
 

@@ -29,9 +29,13 @@ iOS 7.0以降
 
 [iOS SDK Getting Started / バナー広告](./Banner_Ad_iOS)をご確認ください。
 
+#### Ad Generation Amazon Mobile Ad Network Adapter ダウンロード
+
+[Ad Generation Amazon Mobile Ad Network Adapter ダウンロード](https://github.com/AdGeneration/ADG-iOS-Adapters/raw/master/AmazonMobileAdNetwork/ADGAmazonAd.framework.zip)
+
 #### Amazon Mobile Ad Network SDK ダウンロード
 
-[Amazon Mobile Ad Network SDK (2.2.15.1) ダウンロード](https://s3-ap-northeast-1.amazonaws.com/ad-generation-adg/files/sdk/aman_sdk_ios_2.2.15.1.zip)  
+[Amazon Mobile Ad Network SDK (2.2.15.1) ダウンロード](https://github.com/AdGeneration/ADG-iOS-Adapters/raw/master/AmazonMobileAdNetwork/AmazonAd.framework.zip)  
 
 ## 2. プロジェクトにSDKを追加する
 

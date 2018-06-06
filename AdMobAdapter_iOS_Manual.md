@@ -22,8 +22,8 @@ GoogleMobileAds.frameworkはv7.15で検証しています。
 - Ad Generation SDK (ADG.framework)  
   追加方法は、[Getting Started / バナー広告](./Banner_Ad_iOS) をご参照ください。  
 
-- AdMobアダプターSDK (ADGAdMob.framework)  
-  [ADG-AdMobAdapter-iOS-SDK/releases](https://github.com/AdGeneration/ADG-AdMobAdapter-iOS-SDK/releases)よりダウンロードし、プロジェクトに追加してください。
+- Ad Generation AdMob Adapter (ADGAdMob.framework)  
+  [AdMob Adapter ダウンロード](https://github.com/AdGeneration/ADG-iOS-Adapters/raw/master/AdMob/ADGAdMob.framework.zip)よりダウンロードし、プロジェクトに追加してください。
 
 ## 2. AdMob SDKをプロジェクトに追加する
 

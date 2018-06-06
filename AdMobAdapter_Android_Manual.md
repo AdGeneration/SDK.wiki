@@ -22,8 +22,8 @@ Google Play Servicesは9.4.0で検証しています。
 - Ad Generation SDK  
   追加方法は、[Getting Started / バナー広告](./Banner_Ad_Android)をご参照ください。  
 
-- AdMobアダプターSDK (ADG-GoogleAds-Extra-x.x.x.jar)  
-  [ADG-AdMobAdapter-Android-SDK/releases](https://github.com/AdGeneration/ADG-AdMobAdapter-Android-SDK/releases)よりダウンロードし、プロジェクトに追加してください。
+- Ad Generation AdMob Adapter (ADG-GoogleAds-Extra-x.x.x.jar)  
+  [AdMob Adapter ダウンロード](https://github.com/AdGeneration/ADG-Android-Adapters/raw/master/AdMob/ADG-GoogleAds-Extra-1.0.1.jar)よりダウンロードし、プロジェクトに追加してください。
 
 
 ## 2. Gradleを設定する
