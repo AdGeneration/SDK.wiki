@@ -305,3 +305,12 @@ class AdListener extends ADGInterstitialListener {
     }
 }
 ```
+## テストモード
+
+テストモードを有効にするには、以下のコードを広告リクエストより前に実行してください。
+
+```java
+AdRegistration.enableTesting(true); 
+```
+
+> 注: テスト広告は属性の資格がないため、本番ではテストコードを忘れずに削除してください。

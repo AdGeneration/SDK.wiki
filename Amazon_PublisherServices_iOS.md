@@ -279,3 +279,13 @@ DTBAdLoader *adLoader = [DTBAdLoader new];
     NSLog(@"Closed interstitial ads.");
 }
 ```
+
+## テストモード
+
+テストモードを有効にするには、以下のコードを広告リクエストより前に実行してください。
+
+```objc
+[[DTBAds sharedInstance] setTestMode:YES];
+```
+
+> 注: テスト広告は属性の資格がないため、本番ではテストコードを忘れずに削除してください。
