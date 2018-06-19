@@ -29,7 +29,7 @@
 
 [アドネットワークのSDKと連携する際の注意事項及び共通手順](./SDK_Mediation_Notes)
 
-#### Facebook Audience Network(FAN)との連携方法
+### Facebook Audience Networkとの連携方法
 「[Audience Network](https://developers.facebook.com/products/app-monetization/audience-network/)」は、Facebook 上でユーザーに表示している広告を Facebook 以外のモバイルアプリ上でも表示出来るアドネットワークです。
 
 - バナー広告/インターステシャル広告
@@ -40,38 +40,48 @@
 
   > [iOS](./FacebookAudienceNetwork_Native_Ad_iOS) / [Android](./FacebookAudienceNetwork_Native_Ad_Android)  
 
-#### AppVadorとの連携方法
+### AppVadorとの連携方法
 「[AppVador](http://www.appvador.com/)」は、モバイルアプリ向け動画広告アドネットワークです。　
 
 > [Web](./Banner_Ad_Web) / [iOS](./AppVador_Banner_Interstitial_Ad_iOS) / [Android](./AppVador_Banner_Interstitial_Ad_Android)  
 > (※ Webはバナー広告と同様の実装方法になります)
 
-#### FIVEとの連携方法
+### FIVEとの連携方法
 「[FIVE](https://www.five-corp.com/)」は、モバイルアプリ向け動画広告アドネットワークです。　
 
 > [iOS](./FIVE_Banner_Interstitial_Ad_iOS) / [Android](./FIVE_Banner_Interstitial_Ad_Android)  
 
-#### Amazon Mobile Ad Networkとの連携方法
+### Amazon Mobile Ad Networkとの連携方法
 「[Amazon Mobile Ad Network](https://developer.amazon.com/public/ja/apis/earn/mobile-ads)」は、Amazonの提供するモバイルアプリ向けアドネットワークです。
 
 > [iOS](./Amazon_Mobile_Ad_Network_Banner_Ad_iOS) / [Android](./Amazon_Mobile_Ad_Network_Banner_Ad_Android)  
 
 
-#### Amazon Publisher Servicesとの連携方法
+### Amazon Publisher Servicesとの連携方法
 [Amazon Publisher Services](https://aps.amazon.com/aps/index.html)は、Amazonによるパブリッシャー向けマネタイズソリューションです。  
 
 > [iOS](./Amazon_PublisherServices_iOS) / [Android](./Amazon_PublisherServices_Android)
 
-#### AdMobとの連携方法
+### AdMobとの連携方法
 「[AdMob](https://www.google.co.jp/admob/)」は、Googleの運営する広告配信プラットフォームです。
 
 > [iOS](./AdMobAdapter_iOS_Manual) / [Android](./AdMobAdapter_Android_Manual)
 
-## AdMobメディエーションでAd Generationを配信する
+#### AdMobメディエーションでAd Generationを配信する場合
 
-AdMobから他社の配信元の広告をアプリに配信できる「AdMobメディエーション」の機能を使用してAd Generationの広告を表示する手順です。
+AdMobから他社の配信元の広告をアプリに配信できる「AdMobメディエーション(カスタムイベント)」の機能を使用してAd Generationを連携させる場合はこちらを参照ください。
 
 > [iOS](./AdMobMediation_Banner_Interstitial_Ad_iOS) / [Android](./AdMobMediation_Banner_Interstitial_Ad_Android)  
+
+### AppLovinとの連携方法
+「[AppLovin](https://www.applovin.com/)」は、AppLovin社によるモバイルアプリに特化した広告配信プラットフォームです。
+
+> [iOS](./AppLovin_Interstitial_Ad_iOS) / [Android](./AppLovin_Interstitial_Ad_Android)
+
+### UnityAdsとの連携方法
+「[UnityAds](https://unityads.jp/)」は、モバイルゲームに特化した動画広告サービスです。
+
+> [iOS](./UnityAds_Interstitial_Ad_iOS) / [Android](./UnityAds_Interstitial_Ad_Android)
 
 
 ## リファレンス

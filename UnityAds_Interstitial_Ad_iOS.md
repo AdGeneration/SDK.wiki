@@ -1,0 +1,61 @@
+# UnityAds iOS SDK連携
+
+## はじめに
+
+UnityAdsのSDKと連携し、UnityAdsで配信されている広告を表示することができます。
+開発環境にXcodeを使用することを前提とします。
+
+### 対応バージョン
+
+iOS 8.0以降
+
+### 導入の流れ
+
+1. プロジェクトにSDKを追加します  
+↓  
+2. SDK連携時の共通作業を行います  
+↓  
+3. 広告表示の実装を行います
+
+## 1. プロジェクトにSDKを追加する
+
+#### Ad Generation SDKの追加
+
+[Getting Started / バナー広告](./Banner_Ad_iOS)をご確認ください。
+
+#### UnityAds Adapterの追加
+
+[Ad Generation Adapter ダウンロード](https://github.com/AdGeneration/ADG-iOS-Adapters/archive/master.zip)  
+こちらからダウンロードして頂き、 `ADGUnityAds.framework` をプロジェクトに追加してください。
+
+#### UnityAds iOS SDKの追加
+
+[UnityAds SDK ダウンロード](https://github.com/Unity-Technologies/unity-ads-ios/releases/tag/2.2.1)
+
+ダウンロード後プロジェクトに追加してください。
+
+## 2. SDK連携時の共通作業を行う
+
+こちらをご参照ください。
+[アドネットワークのSDKと連携する際の注意事項及び共通手順](./SDK_Mediation_Notes)
+
+## 3. 広告表示の実装を行う
+
+[インタースティシャル広告](./Interstitial_Ad_iOS)  
+をご参照ください。
+
+### テストID
+
+テスト広告の表示に使用するAd Generationの広告枠IDです。   
+このIDをセットしたままアプリをリリースしないようご注意ください。  
+
+- 65630
+
+### 制限事項
+
+以下のプロパティ及びメソッドは利用できません。
+
+##### ADGInterstitial
+
+- adScale
+- preventAccidentClick
