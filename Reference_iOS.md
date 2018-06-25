@@ -318,6 +318,17 @@ NSObject
 ```objective-c
 @property (nonatomic, assign, setter=setRootViewController:) UIViewController *rootViewController
 ```
+画面上の一番基底となるViewControllerを取得・設定します。
+
+---
+#### isFullscreen
+```objective-c
+@property (nonatomic, assign, setter=setIsFullscreen:) BOOL isFullscreen;
+```
+広告枠タイプが「全画面インタースティシャル」の場合は、YESを設定してください。  
+> RTBのクリエイティブが画面全体に広がるタイプの広告を配信するために必要になります。  
+> 標準の「インタースティシャル」タイプでは300x250のレクタングルサイズのバナー広告が表示されます。  
+
 ### Methods
 
 #### setLocationId:

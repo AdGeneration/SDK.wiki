@@ -446,6 +446,15 @@ public void setPreventAccidentalClick(boolean prevent)
 - *prevent*  
   有効の場合はtrue  
 
+---
+#### setFullScreen(boolean isFullScreen)
+```java
+public void setFullScreen(boolean isFullScreen)
+```
+広告枠タイプが「全画面インタースティシャル」の場合は、trueを設定してください。  
+> RTBのクリエイティブが画面全体に広がるタイプの広告を配信するために必要になります。  
+> 標準の「インタースティシャル」タイプでは300x250のレクタングルサイズのバナー広告が表示されます。  
+
 ## ADGInterstitialListener
 ADGListener  
 └ ADGInterstitialListener
