@@ -77,9 +77,13 @@ dependencies {
 [アドネットワークのSDKと連携する際の注意事項及び共通手順](./SDK_Mediation_Notes)
 
 ## 5. Ad Generationのインタースティシャル広告の実装を行う
-[インタースティシャル広告](./Interstitial_Ad_Android)  
-をご参照ください。
+[インタースティシャル広告](./Interstitial_Ad_Android)をご参照ください。
 
+また、RTBによる広告配信時の全画面インタースティシャルの表示を行う場合、`ADGInterstitial`の`setFullScreen`メソッドを呼び出し`true`のセットが必要となります。
+
+```java
+adgInterstitial.setFullScreen(true);
+```
 
 ### 制限事項
 

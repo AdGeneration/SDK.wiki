@@ -66,8 +66,13 @@ pod 'AppLovinSDK'
 
 ## 3. 広告表示の実装を行う
 
-[インタースティシャル広告](./Interstitial_Ad_iOS)  
-をご参照ください。
+[インタースティシャル広告](./Interstitial_Ad_iOS)をご参照ください。
+
+また、RTBによる広告配信時の全画面インタースティシャルの表示を行う場合、`ADGInterstitial`の`isFullScreen`プロパティに`YES`のセットが必要となります。
+
+```objc
+adgInterstitial.isFullscreen = YES;
+```
 
 ### 制限事項
 
