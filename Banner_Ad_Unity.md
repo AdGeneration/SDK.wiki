@@ -267,7 +267,7 @@ ADGUnitySDK.finishADG();
 
 ### メッセージの受け取り
 
-MESSAGEOBJNAMEにGameObject名を指定した場合、イベント発生時に以下のメソッドが呼び出されます。
+MessageObjNameにGameObject名を指定した場合、イベント発生時に以下のメソッドが呼び出されます。
 
 * 広告受信時
 

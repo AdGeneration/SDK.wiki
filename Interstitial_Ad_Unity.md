@@ -75,6 +75,11 @@ ADGUnitySDK.MessageObjName = "MainCamera";
 
   trueを指定した場合、広告をタップした際にブラウザへ遷移するかどうかの確認アラートを表示します。
 
+- IsInterstitialFullScreen
+
+  広告枠タイプが「全画面インタースティシャル」の場合、trueを設定してください。  
+  RTBによって配信される広告において、全画面表示のクリエイティブを表示するために必要となります。
+
 ### 広告の表示と終了
 
 - インタースティシャル広告オブジェクトの作成
@@ -116,7 +121,7 @@ ADGUnitySDK.MessageObjName = "MainCamera";
 
 ### メッセージの受け取り
 
-MESSAGEOBJNAMEにGameObject名を指定した場合、イベント発生時に以下のメソッドが呼び出されます。
+MessageObjNameにGameObject名を指定した場合、イベント発生時に以下のメソッドが呼び出されます。
 
 - 広告受信時
 
