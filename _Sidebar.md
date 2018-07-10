@@ -65,6 +65,10 @@
 - [iOS](./UnityAds_Interstitial_Ad_iOS)
 - [Android](./UnityAds_Interstitial_Ad_Android)
 
+### Maio
+- [iOS](./Maio_Interstitial_Ad_iOS)
+- [Android](./Maio_Interstitial_Ad_Android)
+
 ## リファレンス
 - [iOS](./Reference_iOS)
 - [Android](./Reference_Android)
