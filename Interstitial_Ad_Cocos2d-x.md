@@ -40,6 +40,8 @@ ADGConnectionForIOS.hをincludeします。
 #include "ADGConnectionForIOS.h"
 ```
 
+#### 初期化
+
 initInterADGメソッドで広告の生成を行います。  
 一度呼び出せば全画面共通で広告が表示されます。
 
@@ -64,6 +66,16 @@ initInterADGメソッドの引数は以下の通りです。
 - イベント受け取りメソッド  
   イベント受け取りメソッドは、イベント受け取りが不要であればNULLを指定します（詳細は後述）。
 
+#### 全画面インタースティシャル広告の場合
+
+広告枠タイプが「全画面インタースティシャル」の場合、以下の設定を行ってください。  
+RTBによって配信される広告において、全画面表示のクリエイティブを表示するために必要となります。
+
+```cpp
+ADGConnectionForIOS::setFullScreenInterADG(true);
+```
+
+#### 広告ロード
 
 広告のロードを行います。
 
@@ -71,13 +83,15 @@ initInterADGメソッドの引数は以下の通りです。
 ADGConnectionForIOS::loadInterADG();
 ```
 
+#### 広告表示
+
 広告の表示を行います。
 
 ```cpp
 ADGConnectionForIOS::showInterADG();
 ```
 
-##### イベント
+#### イベント
 
 イベントを受け取る場合はさらに以下の手順も必要となります。
 
@@ -119,6 +133,8 @@ ADGConnectionForAndroid.hをincludeします。
 #include "ADGConnectionForAndroid.h"
 ```
 
+#### 初期化
+
 initInterADGメソッドで広告の生成を行います。
 ```cpp
 ADGConnectionForAndroid::initInterADG((char*)"48549" , 0 , 0 , 0 , false , false);
@@ -139,11 +155,24 @@ initInterADGメソッドの引数は以下の通りです。
 - 誤タップ防止  
   この値にtrueを指定した場合、広告をタップした際にブラウザへ遷移するかどうかの確認アラートを表示します。
 
+#### 全画面インタースティシャル広告の場合
+
+広告枠タイプが「全画面インタースティシャル」の場合、以下の設定を行ってください。  
+RTBによって配信される広告において、全画面表示のクリエイティブを表示するために必要となります。
+
+```cpp
+ADGConnectionForAndroid::setFullScreenInterADG(true);
+```
+
+#### 広告ロード
+
 広告のロードを行います。
 
 ```cpp
 ADGConnectionForAndroid::loadInterADG();
 ```
+
+#### 広告表示
 
 広告の表示を行います。
 
@@ -151,7 +180,7 @@ ADGConnectionForAndroid::loadInterADG();
 ADGConnectionForAndroid::showInterADG();
 ```
 
-##### イベント
+#### イベント
 
 イベントを受け取る場合はさらに以下の手順も必要となります。
 
