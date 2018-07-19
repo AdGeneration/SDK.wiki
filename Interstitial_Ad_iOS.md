@@ -153,20 +153,13 @@ iOS 7.0以降
 
 `setBackgroundType`および`setCloseButtonType`で指定できるデフォルトのデザインは以下の通りです。
 
-- BackgroundType:0 CloseButtonType:0  
-  ![](./img/sdk_ios_img_inter0.png)
-
-- BackgroundType:1 CloseButtonType:1  
-  ![](./img/sdk_ios_img_inter1.png)
-
-- BackgroundType:2 CloseButtonType:2  
-  ![](./img/sdk_ios_img_inter2.png)
-
-- BackgroundType:3 CloseButtonType:3  
-  ![](./img/sdk_ios_img_inter3.png)
-
-- BackgroundType:4 CloseButtonType:4  
-  ![](./img/sdk_ios_img_inter4.png)
+|BackgroundType|CloseButtonType|Design|
+|:----:|:----:|:----:|
+|0|0|<img src="./img/sdk_inter0.png" width="300px">|
+|1|1|<img src="./img/sdk_inter1.png" width="300px">|
+|2|2|<img src="./img/sdk_inter2.png" width="300px">|
+|3|3|<img src="./img/sdk_inter3.png" width="300px">|
+|4|4|<img src="./img/sdk_inter4.png" width="300px">|
 
 
 ### カスタムデザイン
