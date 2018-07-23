@@ -6,7 +6,7 @@
 
 ### 1. rootViewControllerの設定
 
-「広告タップ時のアプリ内ブラウザ起動」「動画のインビュー判定」のため、最前面にある`UIRootViewController`を`ADGManagerViewController.rootViewController`にセットしてください。
+「広告タップ時のアプリ内ブラウザ起動」「動画のインビュー判定」のため、最前面にある`UIViewController`を`ADGManagerViewController.rootViewController`にセットしてください。
 
 ```objective-c
 _adg.rootViewController = self;
