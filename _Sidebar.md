@@ -46,8 +46,9 @@
 - [Android](./Amazon_Mobile_Ad_Network_Banner_Ad_Android)
 
 ### Amazon Publisher Services
-- [iOS](./Amazon_PublisherServices_iOS)
-- [Android](./Amazon_PublisherServices_Android)
+- [iOS](./Amazon_Publisher_Services_iOS)
+- [Android](./Amazon_Publisher_Services_Android)
+- [Web](./Amazon_Publisher_Services_Web)
 
 ### AdMob
 - [iOS](./AdMobAdapter_iOS_Manual)
