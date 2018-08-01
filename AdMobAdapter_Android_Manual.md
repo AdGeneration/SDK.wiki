@@ -51,10 +51,6 @@ dependencies {
 
 [アドネットワークのSDKと連携する際の注意事項及び共通手順](https://github.com/AdGeneration/SDK/wiki/SDK_Mediation_Notes)
 
-## ネイティブ広告（エクスプレス）について
-
-Ad Generationの実装手順はバナー広告と同様です。
-
 ## ネイティブ広告（アドバンス）について
 
 `onReceiveAd(Object nativeAd)`のListenerのメソッドにて、
@@ -111,7 +107,6 @@ proguardを設定する場合は設定ファイルに以下を追加して下さ
 |----|----|
 |43469|バナー|
 |43250|インタースティシャル|
-|46518|ネイティブ（Express）|
 |46155|ネイティブ（Advanced/Contents）|
 |46156|ネイティブ（Advanced/AppInstall）|
 |46471|ネイティブ（Advanced/AppInstall,Contents）|

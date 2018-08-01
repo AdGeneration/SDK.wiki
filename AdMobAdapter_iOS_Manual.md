@@ -54,10 +54,6 @@ AdMob SDK (GoogleMobileAds.framework) をプロジェクトに追加してくだ
 
 [アドネットワークのSDKと連携する際の注意事項及び共通手順](https://github.com/AdGeneration/SDK/wiki/SDK_Mediation_Notes)
 
-## ネイティブ広告（エクスプレス）について
-
-Ad Generationの実装手順はバナー広告と同様です。
-
 ## ネイティブ広告（アドバンス）について
 
 `ADGManagerViewControllerReceiveAd:mediationNativeAd:`のDelegateのメソッドにて、
@@ -102,7 +98,6 @@ ADGManagerViewController *adgvc = [[ADGManagerViewController alloc] initWithAdPa
 |----|----|
 |43468|バナー|
 |43249|インタースティシャル|
-|46517|ネイティブ（Express）|
 |46153|ネイティブ（Advanced/Contents）|
 |46154|ネイティブ（Advanced/AppInstall）|
 |46470|ネイティブ（Advanced/AppInstall,Contents）|
