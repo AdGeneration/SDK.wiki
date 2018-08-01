@@ -218,6 +218,8 @@ DTBAdLoader *adLoader = [DTBAdLoader new];
 
 - DTBSDKが生成するbid情報（DTBAdResponse）の有効期間は10分となります。
 - DTBAdResponseパラメータの付与以外は通常のAd Genrationの広告リクエストと同様です。
+- Amazon Publisher Servicesのインタースティシャルは全画面に表示されるインタースティシャルとなります。  
+RTBによる広告配信時も全画面インタースティシャルの表示を行うために、`ADGInterstitial`の`isFullScreen`プロパティに`YES`のセットが必要となります。
 
 ```objc
 // Amazon広告リクエスト成功時
@@ -244,6 +246,7 @@ DTBAdLoader *adLoader = [DTBAdLoader new];
     self.interstitial = [[ADGInterstitial alloc] init];
     [self.interstitial setLocationId:@"your_adgeneration_ad_id"];
     self.interstitial.delegate = self;
+    self.interstitial.isFullscreen = YES;
     
     // Amazon広告パラメータのセット
     if(adResponse){

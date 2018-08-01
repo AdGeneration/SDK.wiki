@@ -134,7 +134,7 @@ public void loadADG(DTBAdResponse dtbAdResponse) {
     adg.setLocationId("YOUR_ADGENERATION_AD_ID"); // 広告枠ID指定
     adg.setAdFrameSize(ADG.AdFrameSize.FREE.setSize(320, 50)); // サイズ指定
     adg.setAdListener(new AdListener()); // Listener定義
-
+    
     if(dtbAdResponse != null) {
         adg.addHeaderBiddingParamsWithAmznAdResponse(dtbAdResponse);
     }
@@ -233,13 +233,16 @@ loader.loadAd(new DTBAdCallback() {
 
 ### Ad Generationの呼び出し
 
-DTBAdResponseパラメータの付与以外は通常のAd Genrationの広告リクエストと同様です。
+DTBAdResponseパラメータの付与以外は通常のAd Genrationの広告リクエストと同様です。  
+また、Amazon Publisher Servicesのインタースティシャルは全画面に表示されるインタースティシャルとなります。  
+RTBによる広告配信時も全画面インタースティシャルの表示を行うために、`ADGInterstitial`の`setFullScreen`メソッドを呼び出し`true`のセットが必要となります。
 
 ```java
 public void loadADG(DTBAdResponse dtbAdResponse) {
     adgInterstitial = new ADGInterstitial(this); // adgInterstitialはADGInterstitialクラスのインスタンスとする
     adgInterstitial.setLocationId("YOUR_ADGENERATION_AD_ID"); // 広告枠ID指定
     adgInterstitial.setAdListener(new AdListener());
+    adgInterstitial.setFullScreen(true);
     if (dtbAdResponse != null) {
         adgInterstitial.addHeaderBiddingParamsWithAmznAdResponse(dtbAdResponse);
     }
