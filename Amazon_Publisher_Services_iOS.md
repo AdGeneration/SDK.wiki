@@ -6,6 +6,9 @@ Amazon Publisher ServicesとAd Generation SDKをiOSで連携するためのマ�
 > 本連携については、Amazon Publisher Servicesの登録がお済みのうえ、行って頂くようお願いいたします。  
 > Amazon Publisher Servicesのドキュメント等、公式サイトよりご確認お願いいたいます。
 
+> #### 対応バージョン
+> iOS 9.0 以降
+
 > #### 注意
 > - 広告のリフレッシュ（ローテーション）を行う場合はAmazon Publisher Servicesの機能を用いて実装してください。Ad Generationのローテーション設定はOFFにしてください。
 > - Amazon Publisher Services(DTB SDK)とAmazon Mobile Ad Network SDKの併用はサポート対象外となります。
