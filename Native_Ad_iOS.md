@@ -24,10 +24,23 @@ iOS 7.0以降
 `loadRequest`を行う前に、ネイティブ広告オブジェクトをdelegateメソッドで取得するための`setUsePartsResponse`の設定を行います。
 
 ```objective-c
-self.adg = [[ADGManagerViewController alloc] initWithAdParams:adgparam adView:_adView]; // バナー広告と併用する場合は、adViewに配置するviewを指定してください
+/*
+locationID:  管理画面から払い出された広告枠ID
+adType:      枠サイズ kADG_AdType_Free:自由設定
+rootViewController: 広告を配置するViewController
+*/
+self.adg = [[ADGManagerViewController alloc] initWithLocationID:@"48635"
+                                                            adType:kADG_AdType_Free
+                                                rootViewController:self];
+
+// HTMLテンプレートを使用したネイティブ広告を表示するためには以下のように配置するViewを指定します
+self.adg.adSize = CGSizeMake(300, 250);
+[self.adg addAdContainerView:self.adView];
+
 self.adg.delegate = self;
-[self.adg setUsePartsResponse:YES]; // ネイティブ広告オブジェクトを取得する
-[self.adg loadRequest];
+
+// ネイティブ広告パーツ取得を有効
+self.adg.usePartsResponse = YES;
 ```
 
 ネイティブ広告オブジェクトが取得できた場合、delegateメソッドの以下が呼び出されます。
@@ -79,21 +92,18 @@ id型から`ADGNativeAd`へキャストし、クラス判定を行ってから�
     [super viewDidLoad];
 
     /*
-     locationid:  管理画面から払い出された広告枠ID
-     adtype:      枠サイズ kADG_AdType_Free:自由設定
-     w:           広告枠横幅
-     h:           広告枠高さ
+     locationID:  管理画面から払い出された広告枠ID
+     adType:      枠サイズ kADG_AdType_Free:自由設定
+     rootViewController: 広告を配置するViewController
      */
-    NSDictionary *adgparam = @{
-       @"locationid" : @"48635",
-       @"adtype" : @(kADG_AdType_Free),
-       @"w" : @300,
-       @"h" : @250
-    };
+    self.adg = [[ADGManagerViewController alloc] initWithLocationID:@"48635"
+                                                             adType:kADG_AdType_Free
+                                                 rootViewController:self];
+    
+    // HTMLテンプレートを使用したネイティブ広告を表示するためには以下のように配置するViewを指定します
+    self.adg.adSize = CGSizeMake(300, 250);
+    [self.adg addAdContainerView:self.adView];
 
-    // HTMLテンプレートを使用したネイティブ広告を表示のためにはadViewを指定する必要があります
-    self.adg = [[ADGManagerViewController alloc] initWithAdParams:adgparam
-                                                           adView:self.adView];
     self.adg.delegate = self;
 
     // ネイティブ広告パーツ取得を有効

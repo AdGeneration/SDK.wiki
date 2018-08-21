@@ -5,10 +5,6 @@
 Facebook Audience NetworkのSDKと連携し、Facebook Audience Networkで配信されている広告を表示することができます。
 開発環境としてAndroid Studioを利用し、インストール後の各種設定は準備されていることを前提とした手順となります。
 
-> 既にAudience Networkを導入済みのお客様は、**2017年11月1日までに、Audience Network SDKを、v4.23以上にアップデートしてください。**  
-> 上記対応が行われていないアプリについてはAudience Networkの広告配信が停止されます。  
-> ([Audience Networkのパブリッシャーと開発者の皆様へ。必要な変更について](https://www.facebook.com/audiencenetwork/news-and-insights/required-changes-for-audience-network-publishers))  
-
 ### 対応バージョン
 
 Android 4.0.3以降
@@ -33,18 +29,19 @@ Android 4.0.3以降
 
 ### Facebook Audience Network SDKの追加
 
-アプリレベルのbuild.gradleのdependenciesに `compile 'com.facebook.android:audience-network-sdk:4.24.0'`を追記して下さい。
+アプリレベルのbuild.gradleのdependenciesに `compile 'com.facebook.android:audience-network-sdk:4.28.2'`を追記して下さい。
 
 ```
 dependencies {
   .
   .
   .
-  compile 'com.facebook.android:audience-network-sdk:4.24.0'
+  compile 'com.facebook.android:audience-network-sdk:4.28.2'
 }
 ```
 > - Facebook Audience Network Android SDKの手動インストールはアプリケーション実行時にクラッシュする可能性があるため、行わないでください。
-> - Ad Generation Android SDK v2.5.1以降は、Facebook Audience Network Android SDKのv4.12以降に対応します。4.11以前は連携できません。  
+> - Ad Generation Android SDK v2.5.1以降は、Facebook Audience Network Android SDKのv4.12以降に対応します。4.11以前は連携できません。
+> - Facebook Audience Network SDK v4.99以降は、Ad Generation SDK v2.13以降を使用してください。v2.12以前は一部広告が表示されません。
 > - 既にFacebook Audience Networkを導入済み（バージョンアップ）の場合は、プロジェクト内からFacebookAudienceNetwork.jarを削除をして下さい。
 > - Facebook Audiecne Network側で古いバージョンのSDKを使うと広告が表示されない場合がございます。
 

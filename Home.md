@@ -40,6 +40,10 @@
 
   > [iOS](./FacebookAudienceNetwork_Native_Ad_iOS) / [Android](./FacebookAudienceNetwork_Native_Ad_Android)  
 
+- ネイティブバナー広告
+
+  > [iOS](./FacebookAudienceNetwork_NativeBanner_Ad_iOS) / [Android](./FacebookAudienceNetwork_NativeBanner_Ad_Android)  
+
 ### AppVadorとの連携方法
 「[AppVador](http://www.appvador.com/)」は、モバイルアプリ向け動画広告アドネットワークです。　
 

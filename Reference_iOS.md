@@ -25,6 +25,44 @@ UIViewController
 画面上の一番基底となるViewControllerを取得・設定します。
 
 ---
+#### adType
+```objc
+@property (nonatomic, assign, setter=setAdType:) ADGAdType adType;
+```
+広告種別を指定します。  
+
+---
+#### adSize
+```objc
+@property (nonatomic, assign, setter=setAdSize:) CGSize adSize;
+```
+広告サイズを指定します。
+
+---
+#### adOrigin
+```objc
+@property (nonatomic, assign, setter=setAdOrigin:) CGPoint adOrigin;
+```
+広告の表示位置を設定します。  
+
+---
+#### adScale
+```objc
+@property (nonatomic, assign, setter=setAdScale:) float adScale;
+```
+広告の拡大縮小比率を設定します。  
+adScaleはloadRequestよりも先に設定してください。  
+例：横320×縦50の広告を2.0倍に拡大する場合
+```objc
+self.adg = [[ADGManagerViewController alloc] initWithLocationID:@"xxxxxx"
+                                                         adType:kADG_AdType_Free
+                                             rootViewController:self];
+[self.adg addAdContainerView:self.adView];
+self.adg.adSize = CGSizeMake(600, 100);
+self.adg.adScale = 2.0;
+```
+
+---
 #### usePartsResponse
 ```objective-c
 @property (nonatomic, assign) BOOL usePartsResponse
@@ -43,7 +81,25 @@ YES:ネイティブ広告を優先する NO:HTMLタグ広告を優先する
 
 ### Methods
 
-#### initWithAdParams:adView:
+#### initWithLocationID:adType:rootViewController:
+```objc
+- (instancetype)initWithLocationID:(NSString *)locationID adType:(ADGAdType)adType rootViewController:(nullable UIViewController *)rootViewController;
+```
+イニシャライザ  
+
+**Parameters**  
+- *locationID*  
+  広告枠ID  
+- *adType*  
+  広告種別  
+- *rootViewController*  
+  広告を配置するViewController
+
+**Return**  
+ADGManagerViewControllerのインスタンス
+
+---
+#### [Deprecated] initWithAdParams:adView:
 ```objective-c
 - (id)initWithAdParams:(NSDictionary *)params adView:(UIView *)parentView
 ```
@@ -57,51 +113,6 @@ YES:ネイティブ広告を優先する NO:HTMLタグ広告を優先する
 
 **Return**  
 ADGManagerViewControllerのインスタンス
-
----
-#### setAdType:
-```objective-c
-- (void)setAdType:(ADGAdType)type
-```
-広告種別を指定します。  
-**Parameters**  
-- *type*  
-  広告種別
-
----
-#### setAdOrigin:
-```objective-c
-- (void)setAdOrigin:(CGPoint)origin
-```
-広告の表示位置を設定します。  
-**Parameters**  
-- *origin*  
-  広告表示位置
-
----
-#### setAdScale:
-```objective-c
-- (void)setAdScale:(float)scale
-```
-広告の拡大縮小を設定します。
-
-**Parameters**  
-- *scale*  
-  倍率の値  
-
-
-setAdScaleはloadRequestよりも先に呼ぶようにしてください。  
-例：横320×縦50の広告を2.0倍に拡大する場合
-```objective-c
-
-//・・・省略・・・
-@"adtype" : @(kADG_AdType_Free),
-@"w" : @(640),
-@"h" : @(100)
-//・・・省略・・・
-
-[self.adg setAdScale:2.0];
-```
 
 ---
 #### setFrame:
@@ -138,11 +149,11 @@ setAdScaleはloadRequestよりも先に呼ぶようにしてください。
   有効の場合はYES  
 
 ---
-#### setFillerRetry:
+#### [Deprecated] setFillerRetry:
 ```objective-c
 - (void)setFillerRetry:(BOOL)retry;
 ```
-表示した広告がフィラー（白板）だった場合に自動リトライを行うかどうかを設定します。  
+表示した広告が白板だった場合に自動リトライを行うかどうかを設定します。  
 **Parameters** 　
 - *retry*  
   自動:YES 手動:NO
@@ -152,7 +163,7 @@ NOを指定した場合、HTMLタグによる広告配信の場合において�
 また、HTMLタグ以外の他社アドネットワークSDKとのメディエーション連携により配信される広告などの場合は、この設定に関係なく`kADGErrorCodeCommunicationError`を受け取りますので、同様にリトライ処理を実装してください。  
 
 ---
-#### setPreLoad:
+#### [Deprecated] setPreLoad:
 ```objective-c
 - (void)setPreLoad:(BOOL)preLoad
 ```
@@ -162,6 +173,18 @@ NOを指定した場合、HTMLタグによる広告配信の場合において�
 **Parameters**  
 - *preLoad*  
   有効にする場合はYES  
+
+---
+#### addAdContainerView:
+```objc
+- (void)addAdContainerView:(nonnull UIView *)adContainerView;
+```
+広告Viewを設置するViewを設定します。  
+
+**Parameters**  
+- *adContainerView*  
+  バナー広告の場合はここで渡したViewの上に広告Viewが配置されます。  
+  ネイティブ広告の場合はHTMLテンプレートを使用したネイティブ広告を表示するためのViewを指定します。
 
 ---
 #### loadRequest
@@ -181,6 +204,13 @@ NOを指定した場合、HTMLタグによる広告配信の場合において�
 #### resumeRefresh
 ```objective-c
 - (void)resumeRefresh
+```
+広告をリロードしてローテーションを再開します。
+
+---
+#### resumeRefreshTimer
+```objc
+- (void)resumeRefreshTimer;
 ```
 広告のローテーションを再開します。
 
@@ -636,3 +666,36 @@ UIViewControllerオブジェクト
 - (void)load;
 ```
 メディアファイルの読み込みを開始します。
+
+## ADGSettings
+NSObject  
+└ ADGSettings
+
+### Properties
+
+#### videoAudioType
+```objc
+@property (class, nonatomic) ADGVideoAudioType videoAudioType;
+```
+動画広告の音声の設定をします。
+- ADGVideoAudioTypeMix: バックグラウンド音声再生中は、バックグラウンド音声に混ざって広告音声が再生されます。
+- ADGVideoAudioTypeSolo: バックグラウンド音声再生中は、バックグラウンド音声を停止して広告音声が再生されます。
+- ADGVideoAudioTypeSoloForce: バックグラウンド音声再生中は、バックグラウンド音声を停止して広告音声が再生されます。サイレントモード中も、音声が流れます。
+
+### Methods
+
+#### isGeolocationEnabled
+```objc
++ (BOOL)isGeolocationEnabled;
+```
+位置情報取得が有効かどうか取得します。
+
+#### setGeolocationEnabled:
+```objc
++ (void)setGeolocationEnabled:(BOOL)enable;
+```
+位置情報取得を有効にするかどうか設定します。  
+
+**Parameters**  
+- *enable*  
+  位置情報取得を有効にするかどうか設定します。

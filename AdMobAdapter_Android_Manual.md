@@ -6,7 +6,7 @@ Ad Generationの「カスタムタグ」設定にて、Ad Generation SDKからAd
 
 ## 前提条件
 - Android Studio 2.0以降
-- Android API Level 14以降
+- Android API Level 15以降
 
 Google Play Servicesは9.4.0で検証しています。
 

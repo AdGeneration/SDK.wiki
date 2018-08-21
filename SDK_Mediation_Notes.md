@@ -6,17 +6,12 @@
 
 ### 1. rootViewControllerの設定
 
-「広告タップ時のアプリ内ブラウザ起動」「動画のインビュー判定」のため、最前面にある`UIViewController`を`ADGManagerViewController.rootViewController`にセットしてください。
+「広告タップ時のアプリ内ブラウザ起動」「動画のインビュー判定」のため、最前面にある`UIViewController`をinit時にセットしてください。
 
-```objective-c
-_adg.rootViewController = self;
-```
-
-合わせて広告破棄のタイミングでnilをセットしてください。
-
-```objective-c
-- (void) dealloc {
-    _adg.rootViewController = nil;
+```objc
+self.adg = [[ADGManagerViewController alloc] initWithLocationID:@"48547"
+                                                        adType:kADG_AdType_Sp
+                                            rootViewController:self];
 ```
 
 ### 2. 失敗時の再リクエスト

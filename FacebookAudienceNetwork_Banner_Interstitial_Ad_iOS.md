@@ -5,10 +5,6 @@
 Facebook Audience NetworkのSDKと連携し、Facebook Audience Networkで配信されている広告を表示することができます。
 開発環境にXcodeを使用することを前提とします。
 
-> 既にAudience Networkを導入済みのお客様は、**2017年11月1日までに、Audience Network SDKを、v4.23以上にアップデートしてください。**  
-> 上記対応が行われていないアプリについてはAudience Networkの広告配信が停止されます。  
-> ([Audience Networkのパブリッシャーと開発者の皆様へ。必要な変更について](https://www.facebook.com/audiencenetwork/news-and-insights/required-changes-for-audience-network-publishers))  
-
 ### 対応バージョン
 
 iOS 9.0以降
@@ -33,7 +29,7 @@ iOS 9.0以降
 
 #### Facebook Audience Network SDK ダウンロード
 
-[Facebook Audience Network SDK (4.24.0) ダウンロード](https://origincache.facebook.com/developers/resources/?id=FacebookSDKs-iOS-4.24.0.zip)
+[Facebook Audience Network SDK (4.28.1) ダウンロード](https://origincache.facebook.com/developers/resources/?id=FBAudienceNetwork-4.28.1.zip)
 
 ## 2. プロジェクトにSDKを追加する
 
@@ -74,26 +70,12 @@ iOS 9.0以降
 [インタースティシャル広告](./Interstitial_Ad_iOS)  
 をご参照ください。
 
-「広告タップ時のアプリ内ブラウザ起動」「動画のインビュー判定」のため、最前面にあるUIViewControllerをセットしてください。
+「広告タップ時のアプリ内ブラウザ起動」「動画のインビュー判定」のため、最前面にある`UIViewController`をinit時にセットしてください。
 
 ```objc
-@interface ViewController () <ADGManagerViewControllerDelegate>
-
-@property (nonatomic) ADGManagerViewController *adg;
-
-@end
-
-@implementation ViewController
-
-- (void)viewDidLoad {
-
-  // 省略
-
-  self.adg.rootViewController = self;
-
-}
-
-@end
+self.adg = [[ADGManagerViewController alloc] initWithLocationID:@"48547"
+                                                        adType:kADG_AdType_Sp
+                                            rootViewController:self];
 ```
 
 ### 制限事項
@@ -117,13 +99,11 @@ iOS 9.0以降
 横は自由です（320以外を指定した場合はFacebook Audience Network側で自動調整が行われます）。
 
 ※ フリーサイズ指定方法
-```objective-c
-NSDictionary *adgparam = @{
-  @"locationid" : @"xxxxx",
-  @"adtype" : @(kADG_AdType_Free),
-  @"w" : @(320),
-  @"h" :@(50)
-};
+```objc
+self.adg = [[ADGManagerViewController alloc] initWithLocationID:@"xxxxx"
+                                                          adType:kADG_AdType_Free
+                                              rootViewController:self];
+self.adg.adSize = CGSizeMake(320, 50);
 ```
 
 レクタングルサイズ(300×250)はネイティブ広告で実装してください。  

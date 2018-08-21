@@ -29,8 +29,10 @@
 ### Facebook Audience Network
 - [iOS バナー広告/インターステシャル広告](./FacebookAudienceNetwork_Banner_Interstitial_Ad_iOS)
 - [iOS ネイティブ広告](./FacebookAudienceNetwork_Native_Ad_iOS)
+- [iOS ネイティブバナー広告](./FacebookAudienceNetwork_NativeBanner_Ad_iOS)
 - [Android バナー広告/インターステシャル広告](./FacebookAudienceNetwork_Banner_Interstitial_Ad_Android)
 - [Android ネイティブ広告](./FacebookAudienceNetwork_Native_Ad_Android)
+- [Android ネイティブバナー広告](./FacebookAudienceNetwork_NativeBanner_Ad_Android)
 
 ### AppVador
 - [Web](./Banner_Ad_Web)

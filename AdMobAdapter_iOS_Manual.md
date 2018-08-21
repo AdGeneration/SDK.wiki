@@ -80,14 +80,7 @@ Ad Generation SDKからスマートバナーを有効にするには以下のよ
 また、 広告を表示する`adView`にしているViewは、水平方向が中央に配置されるよう実装してください。  
 
 ```objective-c
-NSDictionary *adgparam = @{
-    @"locationid" : @"43468",
-    @"adtype" : @(kADG_AdType_Sp),
-    @"originx" : @(0),
-    @"originy" : @(0),
-    @"expandframe": @(YES)
-};
-ADGManagerViewController *adgvc = [[ADGManagerViewController alloc] initWithAdParams:adgparam adView:self.adgview];
+self.adg.expandFrame = YES;
 ```
 
 ## テスト広告の表示について

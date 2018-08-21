@@ -8,56 +8,38 @@
 この方法では、バナー広告のアスペクト比を変えず端末幅まで幅と高さを等倍率で拡大させます。  
 端末サイズにより高さが可変となりますので、それらを考慮した画面実装が必要になります。  
 
+(Swiftの例のみ記載しています)
+
 ## 1. バナー広告のサイズを計算する
 
-以下はバナー広告のサイズを計算するUIViewを拡張したクラスの実装例です。
+以下はバナー広告のサイズを計算するUIViewを拡張したクラスの実装例です。  
 
-```objective-c
-/**
- * BannerAdContainerView.h
- */
-@interface BannerAdContainerView : UIView
+```swift
+class BannerAdContainerView: UIView {
 
-@property (nonatomic, readonly)CGFloat expandRate;
-
-- (void)matchWithScreenWidth:(NSLayoutConstraint *)heightConstraint;
-
-@end
-
-////////////////////////////////////////////////////////
-
-/**
- * BannerAdContainerView.m
- */
-@interface BannerAdContainerView()
-
-@property (nonatomic, weak)NSLayoutConstraint *heightConstraint;
-
-@end
-
-@implementation BannerAdContainerView
-
-static CGFloat const BANNER_BASE_WIDTH = 320;
-static CGFloat const BANNER_BASE_HEIGHT = 50;
-
-- (void)matchWithScreenWidth:(NSLayoutConstraint *)heightConstraint {
-    self.heightConstraint = heightConstraint;
-
-    CGSize windowSize = [[UIScreen mainScreen] bounds].size;
-    CGFloat windowWidth = windowSize.width;
-    _expandRate = windowWidth / BANNER_BASE_WIDTH;
-    CGFloat height = BANNER_BASE_HEIGHT * self.expandRate;
-    self.frame = CGRectMake(self.frame.origin.x, self.frame.origin.y, windowWidth, height);
-
-    [self setNeedsUpdateConstraints];
+    private(set) var expandRate: Float = 1.0
+    private let MIN_WIDTH: CGFloat = 320
+    private let MAX_WIDTH: CGFloat = 414
+    
+    override func updateConstraints() {
+        super.updateConstraints()
+        let widthConstraint = self.constraints.first{ $0.firstAttribute == NSLayoutAttribute.width }
+        let heightConstraint = self.constraints.first{ $0.firstAttribute == NSLayoutAttribute.height }
+        guard let wConstraint = widthConstraint, let hConstraint = heightConstraint else {
+            return
+        }
+        let screenWidth = UIScreen.main.bounds.size.width
+        if (screenWidth < MIN_WIDTH || screenWidth > MAX_WIDTH) {
+            return
+        }
+        let expandRate = screenWidth / wConstraint.constant
+        let height = hConstraint.constant * expandRate
+        widthConstraint?.constant = screenWidth
+        heightConstraint?.constant = height
+        self.expandRate = Float(expandRate)
+    }
+    
 }
-
-- (void)updateConstraints {
-    self.heightConstraint.constant = self.frame.size.height;
-    [super updateConstraints];
-}
-
-@end
 ```
 
 ## 2. AutoLayoutを設定する
@@ -66,37 +48,29 @@ static CGFloat const BANNER_BASE_HEIGHT = 50;
 
 ## 3. 広告サイズと拡大率を指定する
 
-ADGManagerViewControllerの`initWithAdParams:adView:`で渡す幅(w)と高さ(h)及び、
-ADGManagerViewControllerの`setAdScale:`に比率を設定してください。
+`adType` をFreeに設定し、`adSize`で渡す幅と高さ、及び`adScale`に比率を設定してください。
 
-```objective-c
-@interface ViewController ()
+```swift
+class ViewController: UIViewController {
 
-@property (nonatomic, weak) IBOutlet BannerAdContainerView *bannerAdView;
-@property (nonatomic, weak) IBOutlet NSLayoutConstraint *bannerAdHeightConstraint;
-@property (nonatomic, strong) ADGManagerViewController *adgManagerViewController;
+    @IBOutlet weak var bannerAdContainerView: BannerAdContainerView! {
+        didSet {
+            // 広告リクエストより前にframeを更新してください
+            self.bannerAdContainerView.layoutIfNeeded()
+        }
+    }
+    private var adgManagerViewController: ADGManagerViewController?
 
-@end
-
-@implementation ViewController
-
-- (void)viewDidLoad {
-
-    // 省略
-
-    [self.bannerAdView matchWithScreenWidth:_bannerAdHeightConstraint];
-
-    NSDictionary *adgparam = @{
-       @"locationid" : @"xxxxx",
-       @"adtype" : @(kADG_AdType_Free),
-       @"w" : @(self.bannerAdView.frame.size.width),
-       @"h" : @(self.bannerAdView.frame.size.height)
-    };
-    self.adgManagerViewController = [[ADGManagerViewController alloc] initWithAdParams:adgparam
-                                                                                adView:self.bannerAdView];
-    [self.adgManagerViewController setAdScale:self.bannerAdView.expandRate];
-
-    // 省略
+    override func viewDidLoad() {
+        super.viewDidLoad()
+        
+        adgManagerViewController = ADGManagerViewController(locationID: "48547", adType: .adType_Free, rootViewController: self)
+        adgManagerViewController?.addAdContainerView(bannerAdContainerView)
+        adgManagerViewController?.adSize = CGSize(width: bannerAdContainerView.frame.width, height: bannerAdContainerView.frame.height)
+        adgManagerViewController?.adScale = bannerAdContainerView.expandRate
+        adgManagerViewController?.delegate = self
+        adgManagerViewController?.loadRequest()
+    }
 }
 ```
 

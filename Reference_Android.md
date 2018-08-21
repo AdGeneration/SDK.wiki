@@ -761,3 +761,38 @@ public void destroy()
 メイン画像または動画をViewから破棄します。  
 特に、複数の動画を配置する場合や、アプリ側でMediaPlayerを扱い、動画や音声を再生している場合、不要になったものから適宜破棄を行う必要があります。  
 破棄されないままMediaPlayerの生成を繰り返すとクラッシュを引き起こす場合があります。
+
+
+## ADGSettings
+
+### Methods
+
+#### isGeolocationEnabled()
+```java
+public static boolean isGeolocationEnabled()
+```
+位置情報取得が有効かどうか取得します。
+
+#### setGeolocationEnabled(boolean enable)
+```java
+public static void setGeolocationEnabled(boolean enable)
+```
+位置情報取得を有効にするかどうか設定します。  
+
+**Parameters**  
+- *enable*  
+  位置情報取得を有効にするかどうか設定します。
+
+#### getVideoAudioType()
+```java
+public static VideoAudioType getVideoAudioType()
+```
+動画広告の音声の設定を取得をします。
+
+#### setVideoAudioType(VideoAudioType type)
+```java
+public static void setVideoAudioType(VideoAudioType type)
+```
+動画広告の音声の設定をします。  
+- VideoAudioType.MIX: バックグラウンド音声再生中は、バックグラウンド音声に混ざって広告音声が再生されます。
+- VideoAudioType.SOLO: バックグラウンド音声再生中は、バックグラウンド音声を停止して広告音声が再生されます。

@@ -113,15 +113,12 @@ DTBAdLoader *adLoader = [DTBAdLoader new];
 }
 
 - (void)loadAdg: (DTBAdResponse *)adResponse {
-    NSDictionary *adgparam = @{
-        @"locationid" : @"YOUR_ADGENERATION_AD_ID",
-        @"adtype" : @(kADG_AdType_Sp)
-    };
-    
     // ADGManagerViewControllerクラスのインスタンスとしてself.adgが定義されているものとする
     // self.adViewが広告表示領域であるとする。
-    self.adg = [[ADGManagerViewController alloc] initWithAdParams:adgparam
-                                                           adView:self.adView];
+    self.adg = [[ADGManagerViewController alloc] initWithLocationID:@"YOUR_ADGENERATION_AD_ID"
+                                                             adType:kADG_AdType_Sp
+                                                 rootViewController:self];
+    [self.adg addAdContainerView:self.adView]; // 広告Viewを配置するViewを指定
     
     // Amazon広告パラメータのセット
     if (adResponse) {

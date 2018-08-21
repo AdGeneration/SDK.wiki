@@ -5,11 +5,6 @@
 Facebook Audience NetworkのSDKと連携し、Facebook Audience Networkで配信されている広告を表示することができます。
 開発環境としてAndroid Studioを利用し、インストール後の各種設定は準備されていることを前提とした手順となります。  
 
-> 既にAudience Networkを導入済みのお客様は、**2017年11月1日までに**、以下の対応が行われていることを確認してください。  
-> **- Audience Network SDKを、v4.23以上にアップデートしてください。**  
-> **- 広告をキャッシュする場合は、60分以内としてください。**  
-> 上記対応が行われていないアプリについてはAudience Networkの広告配信が停止されます。  
-> ([Audience Networkのパブリッシャーと開発者の皆様へ。必要な変更について](https://www.facebook.com/audiencenetwork/news-and-insights/required-changes-for-audience-network-publishers))  
 
 ### 対応バージョン
 
@@ -181,6 +176,9 @@ public class MainActivity extends AppCompatActivity {
 - アプリに応じてカスタマイズください（画像ロード処理の非同期化等）。  
 - レイアウトファイルはサンプルを参照してください。  https://github.com/AdGeneration/ADG-Android-SDK/tree/master/Samples
 
+<details>
+<summary>Facebook Audience Network SDK 4.28以前</summary>
+
 ```java
 public class FBNativeAdView extends RelativeLayout {
 
@@ -278,6 +276,112 @@ public class FBNativeAdView extends RelativeLayout {
 }
 ```
 
+</details>
+
+<details open>
+<summary>Facebook Audience Network SDK 4.99以降</summary>
+
+```java
+public class FBNativeAdView extends RelativeLayout {
+
+    private Context mContext;
+    private View mContainer;
+    private AdIconView mIconImageView;
+    private RelativeLayout mMediaViewContainer;
+    private TextView mSocialContextLabel;
+    private TextView mCTALabel;
+    private TextView mBodyLabel;
+    private TextView mTitleLabel;
+
+    public FBNativeAdView(Context context) {
+        this(context, null);
+    }
+
+    public FBNativeAdView(Context context, AttributeSet attrs) {
+        this(context, attrs, 0);
+    }
+
+    public FBNativeAdView(Context context, AttributeSet attrs, int defStyleAttr) {
+        super(context, attrs, defStyleAttr);
+        init(context, attrs, defStyleAttr, 0);
+    }
+
+    @TargetApi(21)
+    public FBNativeAdView(Context context, AttributeSet attrs, int defStyleAttr, int defStyleRes) {
+        super(context, attrs, defStyleAttr, defStyleRes);
+        init(context, attrs, defStyleAttr, 0);
+    }
+
+    private void init(Context context, AttributeSet attrs, int defStyleAttr, int defStyleRes) {
+        mContext = context;
+
+        View layout         = LayoutInflater.from(context).inflate(R.layout.fb_nativead_view, this);
+        mContainer          = layout.findViewById(R.id.fb_nativead_view_container);
+        mIconImageView      = (AdIconView) layout.findViewById(R.id.fb_nativead_view_icon);
+        mMediaViewContainer = (RelativeLayout) layout.findViewById(R.id.fb_nativead_view_media_view_container);
+        mTitleLabel         = (TextView) layout.findViewById(R.id.fb_nativead_view_title);
+        mBodyLabel          = (TextView) layout.findViewById(R.id.fb_nativead_view_body);
+        mSocialContextLabel = (TextView) layout.findViewById(R.id.fb_nativead_view_social_context);
+        mCTALabel           = (TextView) layout.findViewById(R.id.fb_nativead_view_cta);
+
+        mTitleLabel.setText("");
+        mBodyLabel.setText("");
+        mSocialContextLabel.setText("");
+        mCTALabel.setText("");
+
+        if (mCTALabel.getBackground() instanceof ColorDrawable) {
+            ColorDrawable cd = (ColorDrawable) mCTALabel.getBackground();
+            int colorCode = cd.getColor();
+            GradientDrawable borders = new GradientDrawable();
+            borders.setColor(colorCode);
+            borders.setCornerRadius(10);
+            borders.setStroke(3, colorCode);
+            if (Build.VERSION.SDK_INT >= Build.VERSION_CODES.JELLY_BEAN) {
+                mCTALabel.setBackground(borders);
+            } else {
+                mCTALabel.setBackgroundDrawable(borders);
+            }
+        }
+    }
+
+    public void apply(NativeAd nativeAd) {
+        // MediaView
+        MediaView mediaView = new MediaView(mContext);
+        mMediaViewContainer.addView(mediaView);
+
+        // タイトル
+        mTitleLabel.setText(nativeAd.getAdHeadline());
+
+        // 本文
+        mBodyLabel.setText(nativeAd.getAdBodyText());
+
+        // ソーシャルコンテキスト
+        mSocialContextLabel.setText(nativeAd.getAdSocialContext());
+
+        // CTA
+        mCTALabel.setVisibility(nativeAd.hasCallToAction() ? View.VISIBLE : View.INVISIBLE);
+        mCTALabel.setText(nativeAd.getAdCallToAction());
+
+        // AdChoice
+        AdChoicesView adChoicesView = new AdChoicesView(mContext, nativeAd, true);
+        RelativeLayout.LayoutParams layoutParams = (RelativeLayout.LayoutParams) adChoicesView.getLayoutParams();
+        layoutParams.addRule(ALIGN_PARENT_TOP);
+        layoutParams.addRule(ALIGN_PARENT_RIGHT);
+        mMediaViewContainer.addView(adChoicesView, layoutParams);
+
+        //クリックイベント
+        List<View> clickableViews = new ArrayList<>();
+        clickableViews.add(mTitleLabel);
+        clickableViews.add(mCTALabel);
+        clickableViews.add(mBodyLabel);
+        clickableViews.add(mSocialContextLabel);
+
+        nativeAd.registerViewForInteraction(mContainer, mediaView, mIconImageView, clickableViews);
+    }
+}
+```
+</details>
+
 ### 実装時の注意事項
 
 > v2.8.0から `ADG#delegateViewManagement` は非推奨となりました。  
@@ -374,7 +478,7 @@ Facebook Audience Networkの広告タップ時の動作をカスタマイズす�
 
 ### 参考
 
-- [NativeAdクラスリファレンス](https://developers.facebook.com/docs/reference/android/current/class/NativeAd/)
+- [NativeAdクラスリファレンス](https://developers.facebook.com/docs/audience-network/reference/android/?version=v4.99.1)
 - [FacebookAudienceNetwork 実装ガイドライン](https://developers.facebook.com/docs/audience-network/guidelines/native-ads?locale=ja_JP)
-- [FacebookAudiecneNetwork NativeAd実装サンプル](https://developers.facebook.com/docs/android/downloads)
+- [FacebookAudiecneNetwork NativeAd実装サンプル](https://developers.facebook.com/docs/audience-network/android-native)
 - [オーディエンスネットワークのよくある質問](https://developers.facebook.com/docs/audience-network/faq?locale=ja_JP)

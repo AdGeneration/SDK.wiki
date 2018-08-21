@@ -7,7 +7,7 @@ AppVadorのSDKと連携し、AppVadorで配信されている動画広告を表�
 
 ### 対応バージョン
 
-Android 4.0以降
+Android 4.0.3以降
 
 ### 導入の流れ
 
