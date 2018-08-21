@@ -201,34 +201,32 @@ SDKからの広告リクエストが成功したタイミングで呼び出さ�
 
 ### 注意事項
 
-##### originx / originyについて
+##### バナー広告Viewの配置位置について
 
-originx / oroginyは広告表示領域となるCGRectクラスのx, yに相当します。
+`adOrigin`に広告Viewを配置する際の親Viewに対する相対位置を指定してください。
 
-##### w / hについて
+##### フリーサイズについて
 
-adtypeにkADG_AdType_Freeを指定した場合のみ有効となります。
-
-##### 審査完了前の稼働確認について
-
-審査完了前に広告の掲載イメージをご確認頂く際は、locationIdに"48547"を設定してください。
+`adtype`に`kADG_AdType_Free`を指定し、`adSize`に表示サイズを指定してください。  
 
 ##### 広告の拡大縮小について
 
-表示領域はパラメータ指定をする場合のadtype並びにwとhの値で決まります。  
-※wとhが有効となるのはadtypeにkADG_AdType_Freeを指定したときのみです。
+`adtype`に`kADG_AdType_Free`を指定し、`adSize`に表示サイズを指定してください。  
+`adScale`に拡大倍率を指定してください。  
+以下は300x250を1.2倍に指定した場合の例です。
 
+```objc
+self.adg = [[ADGManagerViewController alloc] initWithLocationID:@"xxxxx"
+                                                         adType:kADG_AdType_Free
+                                             rootViewController:self];
+[self.adg addAdContainerView:self.adView];
+self.adg.adSize = CGSizeMake(360, 300);
+self.adg.adScale = 1.2;
 ```
-//例：横640×縦100の指定
-@"adtype" : @(kADG_AdType_Free),
-@"w" : @(640),
-@"h" : @(100)
-```
 
-表示領域の指定は広告の拡大を意味するものではありません。  
+##### 審査完了前の稼働確認について
 
-横320×縦50の広告を横640×縦100の領域で表示したとしても、広告自体の大きさに変更はありません。
-領域の確保のみが行われます。
+審査完了前に広告の掲載イメージをご確認頂く際は、広告枠IDに`48547`を設定してください。
 
 ##### 位置情報の扱いについて
 
