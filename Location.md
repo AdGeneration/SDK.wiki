@@ -6,7 +6,7 @@ Ad Generation SDKにて位置データ付与の設定をONにしている場合�
 
 iOS SDK、Android SDKの v2.13.0〜以降、位置データ付与の設定がデフォルトOFFに変更になりました。  
 位置情報サービスを使用される場合には、マーケットの規約に従い、ユーザーへの通知及び同意をお願いいたします。  
-（詳しくはこちらをご参照ください [位置情報を利用した広告配信について](https://ad-generation.jp/support/help/faqs/geo)）  
+（詳しくはこちらをご参照ください [位置情報を利用した広告配信について](https://ad-generation.jp/support/help/faqs/location)）  
 
 
 > ※ご注意：SDKバージョンによるデフォルト設定の違い  

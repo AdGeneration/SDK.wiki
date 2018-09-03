@@ -219,7 +219,7 @@ Facebook Audience Networkの広告タップ時の動作をカスタマイズす�
 
 ## 参考
 
-- [FBNativeAdクラスリファレンス](https://developers.facebook.com/docs/audience-network/reference/ios/classes/fbnativeadtableviewcellprovider.html?version=v4.99.1)
+- [FBNativeBannerAdクラスリファレンス](https://developers.facebook.com/docs/audience-network/reference/ios/classes/fbnativebannerad.html?version=v4.99.1)
 - [FacebookAudienceNetwork 実装ガイドライン](https://developers.facebook.com/docs/audience-network/guidelines/native-ads?locale=ja_JP)
 - [FacebookAudiecneNetwork NativeBannerAd実装サンプル](https://developers.facebook.com/docs/audience-network/ios-native-banner)
 - [オーディエンスネットワークのよくある質問](https://developers.facebook.com/docs/audience-network/faq?locale=ja_JP)
