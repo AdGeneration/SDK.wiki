@@ -1,6 +1,6 @@
 # Amazon Publisher Services - Ad Generation Integration [Web]
 
-Amazon Publisher ServicesとAd Generation SDKをWebで連携するためのマニュアルとなります。
+Amazon Publisher Services(APS)とAd Generation SDKをWebで連携するためのマニュアルとなります。
 
 > #### サービスご利用にあたって
 > 本連携については、Amazon Publisher Servicesの登録がお済みのうえ、行って頂くようお願いいたします。  
@@ -21,75 +21,73 @@ Amazon Publisher ServicesとAd Generation SDKをWebで連携するためのマ�
 
 ```html
 <head>
-  ...
-  <script>
-    /* ----- Begin Step 1 ----- */
-    // Load the APS JavaScript Library
-    !function(a9,a,p,s,t,A,g){if(a[a9])return;function q(c,r){a[a9]._Q.push([c,r])}a[a9]={init:function(){q("i",arguments)},fetchBids:function(){q("f",arguments)},setDisplayBids:function(){},targetingKeys:function(){return[]},_Q:[]};A=p.createElement(s);A.async=!0;A.src=t;g=p.getElementsByTagName(s)[0];g.parentNode.insertBefore(A,g)}("apstag",window,document,"script","//c.amazon-adsystem.com/aax2/apstag.js");
-    
-    // Initialize the Library
-    apstag.init({
-      pubID: '<pubID>',
-      bidTimeout: 2e3
-    });
-    /* ----- End Step 1 ----- */
-    
-    /* ----- Begin Step 2 ----- */
-    apstag.fetchBids({
-      slots: [{
-        slotID: '<ad-generation-adID>', // Ad Generation Ad ID
-        slotName: '<ad-name>', // Ad name
-        sizes: [[300, 250]]
-      }], 
-      timeout: 2e3
-    }, function(bids) {
-      /* ----- Begin Step 3 ----- */
-      // Get bid response
-      for (var i in bids) {
-        switch (bids[i].slotID) {
-          case '<ad-generation-adID>':
-            // Create script element, then append it to under the target.
-            var adgscript = document.createElement('script');
-            adgscript.src = 'https://i.socdm.com/sdk/js/adg-script-loader.js?' +
-              'id='+ bids[i].slotID +
-              '&targetID=adg_' + bids[i].slotID + 
-              '&adType=' + 'RECT' + // SP(320x50), BIG(320x100), TABLET(728×90), RECTANGLE(300x250)
-              '&displayid=' + '1' + // 1:inline 9:overlay
-              '&apsamznbid=' + bids[i].amznbid +
-              '&apsamzniid=' + bids[i].amzniid +
-              '&async=true&flexibleOL=true&tagver=2.0.0';
-            document.getElementById('<ad-name>').appendChild(adgscript);
-            break;
-          default:
-            break;
-        }
+...
+<script>
+  // APSのJavaScriptライブラリをロード
+  !function(a9,a,p,s,t,A,g){if(a[a9])return;function q(c,r){a[a9]._Q.push([c,r])}a[a9]={init:function(){q("i",arguments)},fetchBids:function(){q("f",arguments)},setDisplayBids:function(){},targetingKeys:function(){return[]},_Q:[]};A=p.createElement(s);A.async=!0;A.src=t;g=p.getElementsByTagName(s)[0];g.parentNode.insertBefore(A,g)}("apstag",window,document,"script","//c.amazon-adsystem.com/aax2/apstag.js");
+  
+  // APS初期化
+  apstag.init({
+    pubID: '<pubID>',
+    bidTimeout: 2e3
+  });
+  
+  // APS bidリクエスト
+  apstag.fetchBids({
+    slots: [{
+      slotID: '<ad-generation-adID>', // 広告枠ID
+      slotName: '<ad-name>', // 任意の広告枠名
+      sizes: [[300, 250]]
+    }], 
+    timeout: 2e3
+  }, function(bids) {
+    if (!bids || bids.length === 0) {
+      // bidレスポンスが空になる場合を考慮し、適宜処理を行ってください。
+      return;
+    }
+    bids.forEach(function(bid) {
+      switch (bid.slotID) {
+        case '<ad-generation-adID>':
+          // scriptタグを生成
+          var adgscript = document.createElement('script');
+          adgscript.src = 'https://i.socdm.com/sdk/js/adg-script-loader.js?' +
+            'id='+ bid.slotID +
+            '&targetID=adg_' + bid.slotID + 
+            '&adType=' + 'RECT' + // SP(320x50), BIG(320x100), TABLET(728×90), RECTANGLE(300x250)
+            '&displayid=' + '1' + // 1:inline 9:overlay
+            '&apsamznbid=' + bid.amznbid +
+            '&apsamzniid=' + bid.amzniid +
+            '&async=true&flexibleOL=true&autoPadding=true&tagver=2.0.0';
+          
+          // // scriptタグを挿入
+          document.getElementById('aps-div').appendChild(adgscript);
+          break;
+        default:
+          break;
       }
-      /* ----- End Step 3 ----- */
     });
-    /* ----- End Step 2 ----- */
-  </script>
-  ...
+  });
+</script>
+...
 </head>
-```
-
-4. 広告を配置する場所に以下のようにdiv要素を定義します。
-```html
-<div id="<ad-name>"></div>
+<body>
+...
+<!-- 広告を配置する場所にdiv要素を追加 -->
+<div id="aps-div"></div>
+...
+</body>
 ```
 
 ## Google Ad Managerとの併用
 
-`apstag.fetchBids()` の実行までは同様で、`apstag.fetchBids()`のリクエストパラメータにGoogle Ad Manager用のパラメータを追加し、コールバックは`slotID`を使用し、リクエスト先を分岐してください。
+`apstag.fetchBids()` の実行までは同様で、リクエストパラメータにGoogle Ad Manager用のパラメータを追加し、コールバック内の任意のタイミングでGoogle Ad Manager用のコードを実行してください。
 
 ```js
 apstag.fetchBids({
   slots: [
-    {
-      slotID: '<ad-generation-adID>',
-      slotName: '<ad-name>',
-      sizes: [[300, 250]]
-    },
-    /* ----- Add Google Ad Manager parameters ----- */
+
+    ...
+
     {
         slotID: 'div-gpt-ad-1475102693815-0',
         slotName: '12345/box-1',
@@ -100,36 +98,26 @@ apstag.fetchBids({
         slotName: '12345/leaderboard-1',
         sizes: [[728 ,90]]
     },
-    /* --------------------------------------------- */
+
+    ...
+
   ], 
   timeout: 2e3
 }, function(bids) {
-  for (var i in bids) {
-      switch (bids[i].slotID) {
-        case '<ad-generation-adID>':
-          var adgscript = document.createElement('script');
-          adgscript.src = 'https://i.socdm.com/sdk/js/adg-script-loader.js?' +
-            'id='+ bids[i].slotID +
-            '&targetID=adg_' + bids[i].slotID + 
-            '&adType=' + 'RECT' +
-            '&displayid=' + '1' +
-            '&apsamznbid=' + bids[i].amznbid +
-            '&apsamzniid=' + bids[i].amzniid +
-            '&async=true&flexibleOL=true&tagver=2.0.0';
-          document.getElementById('<ad-name>').appendChild(adgscript);
-          break;
-        default:
-          /* ----- 
-             Set apstag targeting on googletag, 
-             then trigger the first googletag request 
-             in googletag's disableInitialLoad integration ----- */
-          googletag.cmd.push(function(){
-              apstag.setDisplayBids();
-              googletag.pubads().refresh();
-          });
-          /* ----------------------------------------- */
-          break;
-      }
-    }
+
+  ...
+
+  /* 
+    Set apstag targeting on googletag, 
+    then trigger the first googletag request 
+    in googletag's disableInitialLoad integration
+  */
+  googletag.cmd.push(function(){
+      apstag.setDisplayBids();
+      googletag.pubads().refresh();
+  });
+
+  ...
+
 });
 ```
