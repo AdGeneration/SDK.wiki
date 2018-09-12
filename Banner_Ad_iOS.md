@@ -50,6 +50,7 @@ Xcodeのプロジェクトナビゲータからプロジェクトファイルを
 - AVFoundation.framework
 - CoreMedia.framework
 - MediaPlayer.framework
+- SafariServices.framework
 - AdSupport.framework (※)
 
 (※)はOptionalで追加
