@@ -6,7 +6,7 @@
 
 |platform|version|
 |----|----|
-|Cocos2d-x|3.2/3.0/2.2.1(動作確認済)|
+|Cocos2d-x|3.17(動作確認済)|
 |iOS|7.0+|
 |Android|4.0.3+|
 
@@ -51,7 +51,7 @@ cocos2d-xのルート/projects/アプリ名
   - ADGConnectionForIOS.h
   - ADGConnectionForIOS.mm
 
-2. SDKのios/wrapperフォルダをAPP/proj.ios（3.0以降ではAPP/proj.ios_mac）配下に配置してください。  
+2. SDKのios/wrapperフォルダをAPP/proj.ios_mac配下に配置してください。  
 下記3ファイルがあります。
 
   - ADGConnectionObjC.h
@@ -70,19 +70,19 @@ cocos2d-xのルート/projects/アプリ名
   - ADGConnectionForAndroid.h
   - ADGConnectionForAndroid.cpp
 
-2. SDKのADG_Cocos2dxPlugin/android/libsフォルダ内の`adgcocos2dx-x.x.x.aar`をAPP/proj.android/libsフォルダに配置してください。  
+2. SDKのADG_Cocos2dxPlugin/android/libsフォルダ内の`adgcocos2dx-x.x.x.aar`をAPP/proj.android/app/libsフォルダに配置してください。
 
   ※ x.x.xにはcocos2d-xプラグインのバージョン番号が入ります。  
   ※ libsフォルダがない場合はlibsフォルダを作った上で配置してください。  
 
-3. ADG_AndroidSDKフォルダの中の`adg-x.x.x.aar`をAPP/proj.android/libsフォルダに配置してください。
+3. ADG_AndroidSDKフォルダの中の`adg-x.x.x.aar`をAPP/proj.android/app/libsに配置してください。
 
   ※ x.×.xにはAndroid向けSDKのバージョン番号が入ります。
 
-4. APP/proj.android/jniフォルダのAndroid.mkのLOCAL_SRC_FILES :=に以下を指定してください。
+4. APP/proj.android/app/jniフォルダのAndroid.mkのLOCAL_SRC_FILES :=に以下を指定してください。
 
   ```
-  ../../Classes/ADGConnectionForAndroid.cpp
+  $(LOCAL_PATH)/../../../Classes/ADGConnectionForAndroid.cpp
   ```
   ※ 改行に注意してください。
 
@@ -97,9 +97,10 @@ Xcodeにて以下のフレームワークをプロジェクトに追加する。
 - AVFoundation.framework
 - CoreMedia.framework
 - MediaPlayer.framework
+- SafariService.framework
 - AdSupport.framework (※)
 
-(※)はOptionalで追加  
+(※)はOptionalで追加
 
 ※*FrameworkによってはCocos2d-xでの書き出し時に追加済みのものもあります。*
 
@@ -117,7 +118,7 @@ APP/proj.androidフォルダのAndroidManifest.xmlで権限の追加を行って
 本SDKでは提携DSPの追跡型広告を表示するためGoogle Advertising IDを使用します。
 Google Advertising IDを利用するにはAndroid Studio上でのGoogle Play Servicesの導入が必須となります。
 
-導入方法はこちらからご確認ください。  
+導入方法はこちらからご確認ください。
 [Getting Started / バナー広告](./Banner_Ad_Android)
 
 ## 7. 広告表示を実装する
