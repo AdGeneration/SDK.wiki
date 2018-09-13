@@ -22,7 +22,7 @@ iOS 8.0以降
 [Getting Started / バナー広告](./Banner_Ad_iOS)をご確認ください。
 
 #### MoPub Adapterの追加
-[MoPub Adapter ダウンロード](https://s3-ap-northeast-1.amazonaws.com/ad-generation-adg/files/sdk/ADGMoPubAdapter.zip)  
+[MoPub Adapter ダウンロード](https://github.com/AdGeneration/ADG-iOS-Adapters/archive/master.zip)  
 
 ダウンロード後プロジェクトに追加してください。
 

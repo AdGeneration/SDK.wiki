@@ -61,8 +61,8 @@
 > [iOS](./Amazon_Mobile_Ad_Network_Banner_Ad_iOS) / [Android](./Amazon_Mobile_Ad_Network_Banner_Ad_Android)  
 
 
-### Amazon Publisher Servicesとの連携方法
-[Amazon Publisher Services](https://aps.amazon.com/aps/index.html)は、Amazonによるパブリッシャー向けマネタイズソリューションです。  
+### Amazon Publisher Servicesとの連携方法
+「[Amazon Publisher Services](https://aps.amazon.com/aps/index.html)」は、Amazonによるパブリッシャー向けマネタイズソリューションです。  
 
 > [iOS](./Amazon_Publisher_Services_iOS) / [Android](./Amazon_Publisher_Services_Android) / [Web](./Amazon_Publisher_Services_Web)
 
@@ -73,9 +73,19 @@
 
 #### AdMobメディエーションでAd Generationを配信する場合
 
-AdMobから他社の配信元の広告をアプリに配信できる「AdMobメディエーション(カスタムイベント)」の機能を使用してAd Generationを連携させる場合はこちらを参照ください。
+AdMobから他社の配信元の広告をアプリに配信できる「AdMobメディエーション(カスタムイベント)」の機能を使用してAd Generationを連携させる場合はこちらを参照ください。
 
 > [iOS](./AdMobMediation_Banner_Interstitial_Ad_iOS) / [Android](./AdMobMediation_Banner_Interstitial_Ad_Android)  
+
+### MoPubとの連携方法
+
+「[MoPub](https://www.mopub.com/)」は、Twitterの運営する広告配信プラットフォームです。
+
+- バナー広告/インタースティシャル広告
+> [iOS](./MoPub-Banner_Interstitial_Ad_iOS) / [Android](./MoPub-Banner_Interstitial_Ad_Android) / [Unity](./MoPub-Banner_Interstitial_Ad_Unity)
+
+- ネイティブ広告
+> [iOS](./MoPub-Native_Ad_iOS) / [Android](./MoPub-Native_Ad_Android)
 
 ### AppLovinとの連携方法
 「[AppLovin](https://www.applovin.com/)」は、AppLovin社によるモバイルアプリに特化した広告配信プラットフォームです。
