@@ -118,6 +118,10 @@ adidには枠IDが、msgにはイベント内容が格納されます。
 - ADGCloseInterstitial；インタースティシャル広告を閉じたとき（表示されなかったとき）
 - ADGOpenUrl：広告タップでのURL遷移時
 - ADGNeedConnection：不通の検知時
+- ADGExceedErrorLimit：エラー多発時
+
+> `ADGOpenUrl`は一部SDK連携や広告フォーマットによっては、呼び出せない場合もあるため、
+> すべてのケースにおける広告タップ時のコールバックを保証するものではありません。
 
 広告表示メソッドの最終引数にreceiveAdMessageを指定します。
 
@@ -215,7 +219,13 @@ extern "C" {
 
 - ADGReceiveAd：広告受信時
 - ADGFailedToReceiveAd：広告受信失敗時
-- ADGInterstitialClose；インタースティシャル広告を閉じたとき（表示されなかったとき）
+- ADGCloseInterstitial：インタースティシャル広告を閉じたとき（表示されなかったとき）
+- ADGOpenUrl：広告タップでのURL遷移時
+- ADGNeedConnection：不通の検知時
+- ADGExceedErrorLimit：エラー多発時
+
+> `ADGOpenUrl`は一部SDK連携や広告フォーマットによっては、呼び出せない場合もあるため、
+> すべてのケースにおける広告タップ時のコールバックを保証するものではありません。
 
 ### iOSとAndroidの併用例
 

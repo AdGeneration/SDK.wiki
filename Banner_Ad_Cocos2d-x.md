@@ -274,6 +274,9 @@ adidには枠IDが、msgにはイベント内容が格納されます。
 - ADGNeedConnection：ネットワーク不通検知時
 - ADGExceedErrorLimit：エラー多発時
 
+> `ADGOpenUrl`は一部SDK連携や広告フォーマットによっては、呼び出せない場合もあるため、
+> すべてのケースにおける広告タップ時のコールバックを保証するものではありません。
+
 広告表示メソッドの最終引数にreceiveAdMessageを指定する。
 
 ```cpp
@@ -417,6 +420,9 @@ extern "C" {
 - ADGOpenUrl：広告タップでのURL遷移時
 - ADGNeedConnection：ネットワーク不通検知時
 - ADGExceedErrorLimit：エラー多発時
+
+> `ADGOpenUrl`は一部SDK連携や広告フォーマットによっては、呼び出せない場合もあるため、
+> すべてのケースにおける広告タップ時のコールバックを保証するものではありません。
 
 ## 複数広告の設置について
 

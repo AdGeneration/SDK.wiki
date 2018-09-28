@@ -127,15 +127,39 @@ MessageObjNameにGameObject名を指定した場合、イベント発生時に�
 
   ```csharp
   void ADGReceiveAd(string msg){
-      //広告受信時の処理を記述する
+    //広告受信時の処理を記述する
   }
   ```
 
-- 広告受信失敗時
+- 広告レスポンス取得失敗
+
+  SDK連携で在庫切れが多いアドネットワークを接続する場合はこの中で広告のリロードを実装してください。
 
   ```csharp
   void ADGFailedToReceiveAd(string msg){
-      //広告受信失敗時の処理を記述する
+    ADGUnitySDK.loadADG();
+  }
+  ```
+
+- エラー多発
+
+  エラーが多発した場合に発生します。
+  表示可能なアドネットワークがない状況のため、本エラーから一定間隔おいて再度広告の取得をしてください。
+
+  ```csharp
+  void ADGExceedErrorLimit(string msg){
+    //エラー時の処理を記述する
+  }
+  ```
+
+- ネットワーク不通
+
+  機内モード等でネットワーク接続されていないときに発生します。
+  本エラーから一定間隔おいて再度広告の取得をしてください。
+
+  ```csharp
+  void ADGNeedConnection(string msg){
+    //エラー時の処理を記述する
   }
   ```
 

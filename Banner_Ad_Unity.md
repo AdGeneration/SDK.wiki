@@ -100,17 +100,17 @@ ADGUnitySDK.Margin = new int[]{0,10,0,0};
 ADGUnitySDK.MessageObjName = "MainCamera";
 ```
 
-* IOSLocationID
+- IOSLocationID
 
   管理画面から発行されたiOSアプリ向けのIDを設定します。  
   "48547"を設定すると掲載イメージが確認できます。
 
-* AndroidLocationID
+- AndroidLocationID
 
   管理画面から発行されたAndroidアプリ向けのIDを設定します。  
   "48547"を設定すると掲載イメージが確認できます。
 
-* AdType
+- AdType
 
   広告のサイズを指定します。  
   管理画面での広告枠の設定に合わせて下さい。  
@@ -119,51 +119,51 @@ ADGUnitySDK.MessageObjName = "MainCamera";
 
   Android（iOS非対応）のアイコン型広告で個数を指定する場合はFREEとし、WidthとHeightの指定が必要となります。
 
-* X
+- X
 
   広告のx座標です。iOSのみ有効です。  
   単位はiOSにおける座標系に従います。
 
-* Y
+- Y
 
   広告のy座標です。iOSのみ有効です。  
   単位はiOSにおける座標系に従います。
 
-* IsIOSEasyPosition
+- IsIOSEasyPosition
 
   iOSにおいてHorizontal、Verticalでの位置指定を行う場合はこれにtrueを設定してください。  
   ※iOSのHorizontal、Verticalによる位置指定は「現在の画面向き」での指定のため、回転の際に自動で調整はされません。
 
-* Horizontal
+- Horizontal
 
   広告の横位置です。  
   LEFT、CENTER、RIGHTのいずれかの値となります。  
   IsIOSEasyPositionを設定しない場合はAndroidのみ有効です。
 
-* Vertical
+- Vertical
 
   広告の縦位置です。  
-  AndroidではTOP、BOTTOMのいずれかの値となります。iOSではCENTERも設定可能です。  
+  TOP、BOTTOM、CENTERのいずれかの値となります。  
   IsIOSEasyPositionを設定しない場合はAndroidのみ有効です。
 
-* Scale
+- Scale
 
   広告の表示倍率です（1.0：等倍）。  
   表示領域自体はAdTypeで指定した値となります。
 
-* MessageObjName
+- MessageObjName
 
   イベント発生時にメッセージを受け取るGameObject名を指定します。  
   メッセージを受け取らない場合は空のままにしておいてください。
 
-* Margin
+- Margin
 
   広告に余白をpx値で指定します。Androidのみ有効です。  
   配列に左、上、右、下の順で格納してください。
 
   ※縦横ともに「広告幅＋余白」が画面幅よりも大きいと表示の崩れが発生します。ご注意ください。
 
-* Width/Height
+- Width/Height
 
   AdTypeにFREEを指定した場合は設定してください。
 
@@ -193,7 +193,7 @@ ADGUnitySDK.finishADG();
 
 ### その他メソッド
 
-* canCallADG
+- canCallADG
 
   init処理が正常に完了しているかどうかをtrue/falseで返します。  
   falseの場合、ADGUnitySDKクラスへのメソッド呼び出しは無効となります。
@@ -202,7 +202,7 @@ ADGUnitySDK.finishADG();
   ADGUnitySDK.canCallADG();
   ```
 
-* loadADG
+- loadADG
 
   広告のロードを行います。
 
@@ -210,7 +210,7 @@ ADGUnitySDK.finishADG();
   ADGUnitySDK.loadADG();
   ```
 
-* pauseADG
+- pauseADG
 
   広告の更新を一時停止する。
 
@@ -218,7 +218,7 @@ ADGUnitySDK.finishADG();
   ADGUnitySDK.pauseADG();
   ```
 
-* resumeADG
+- resumeADG
 
   広告の更新の一時停止を解除する。
 
@@ -226,7 +226,7 @@ ADGUnitySDK.finishADG();
   ADGUnitySDK.resumeADG();
   ```
 
-* hideADG
+- hideADG
 
   広告を非表示とする。
 
@@ -234,7 +234,7 @@ ADGUnitySDK.finishADG();
   ADGUnitySDK.hideADG();
   ```
 
-* showADG
+- showADG
 
   広告の非表示を解除する。
 
@@ -242,7 +242,7 @@ ADGUnitySDK.finishADG();
     ADGUnitySDK.showADG();
     ```
 
-* changeLocationADG
+- changeLocationADG
 
   広告の位置を変更する。  
   引数の一つ目が横位置、二つ目が縦位置となります。  
@@ -257,7 +257,7 @@ ADGUnitySDK.finishADG();
   }
   ```
 
-* setDefaultLocationADG
+- setDefaultLocationADG
 
   広告を初期位置に戻す。
 
@@ -269,25 +269,25 @@ ADGUnitySDK.finishADG();
 
 MessageObjNameにGameObject名を指定した場合、イベント発生時に以下のメソッドが呼び出されます。
 
-* 広告受信時
+- 広告受信時
 
   ```csharp
   void ADGReceiveAd(string msg){
-  	//広告受信時の処理を記述する
+    //広告受信時の処理を記述する
   }
   ```
 
-* 広告レスポンス取得失敗
+- 広告レスポンス取得失敗
 
   SDK連携で在庫切れが多いアドネットワークを接続する場合はこの中で広告のリロードを実装してください。
 
   ```csharp
   void ADGFailedToReceiveAd(string msg){
-  	ADGUnitySDK.loadADG();
+    ADGUnitySDK.loadADG();
   }
   ```
 
-* エラー多発
+- エラー多発
 
   エラーが多発した場合に発生します。  
   表示可能なアドネットワークがない状況のため、本エラーから一定間隔おいて再度広告の取得をしてください。
@@ -298,7 +298,7 @@ MessageObjNameにGameObject名を指定した場合、イベント発生時に�
   }
   ```
 
-* ネットワーク不通
+- ネットワーク不通
 
   機内モード等でネットワーク接続されていないときに発生します。  
   本エラーから一定間隔おいて再度広告の取得をしてください。
@@ -327,10 +327,10 @@ MessageObjNameにGameObject名を指定した場合、イベント発生時に�
 
   Unity5でiOS Pluginを導入した場合はXcodeにて下記設定が必要となります（ARCをOFFとするため）。
 
-  * TARGETSを選択
-  * Build Phasesを選択
-  * Compile Sourcesを選択
-  * ADGNI.mmを選択しCompiler Flagsに-fno-objc-arcを設定する。
+  - TARGETSを選択
+  - Build Phasesを選択
+  - Compile Sourcesを選択
+  - ADGNI.mmを選択しCompiler Flagsに-fno-objc-arcを設定する。
 
 
 ## 同一アプリ内での複数広告の表示について
@@ -339,10 +339,10 @@ MessageObjNameにGameObject名を指定した場合、イベント発生時に�
 
 1アプリ内で複数広告の表示をする場合はお手数ですが以下の手順を踏んでください。
 
-* ADGUnitySDK.csを同一フォルダ内で複製し、適当な名前をつける。
-* 複製したファイルを開いてクラス名をファイル名と合わせる。
+- ADGUnitySDK.csを同一フォルダ内で複製し、適当な名前をつける。
+- 複製したファイルを開いてクラス名をファイル名と合わせる。
 たとえば新しいファイル名がADGUnitySDK2.csの場合は「ADGUnitySDK」を「ADGUnitySDK2」に一括置換する。
-* 新しいクラス名で通常通りに呼び出す。
+- 新しいクラス名で通常通りに呼び出す。
 
   ```csharp
   //パラメータ設定省略
