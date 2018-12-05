@@ -131,8 +131,6 @@ DTBAdLoader *adLoader = [DTBAdLoader new];
 
 - (void)viewDidAppear:(BOOL)animated {
     [super viewDidAppear:animated];
-    // 画面復帰時のローテーション再開
-    [self.adg resumeRefresh];
 }
 
 - (void)dealloc {

@@ -19,7 +19,6 @@
 - [Cocos2d-x](./Interstitial_Ad_Cocos2d-x)
 
 ## ネイティブ広告
-- [Web](./BrowserSDK導入ガイド)
 - [iOS](./Native_Ad_iOS)
 - [Android](./Native_Ad_Android)
 

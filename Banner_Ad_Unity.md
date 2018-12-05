@@ -322,6 +322,11 @@ MessageObjNameにGameObject名を指定した場合、イベント発生時に�
 
     ![img](./img/sdk_unity_img002.png)
 
+4. Xcodeのプロジェクトナビゲータからプロジェクトファイルを選択し、  
+TARGETS > アプリケーションスキーマ > Build Settings > Linking > Other Linker Flagsに-ObjCを追加してください。
+
+    ![img](./img/sdk_ios_img001.png)
+
 
 ## Unity5でのARCについて
 
