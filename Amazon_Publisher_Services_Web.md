@@ -42,7 +42,19 @@ Amazon Publisher Services(APS)とAd Generation SDKをWebで連携するための
     timeout: 2e3
   }, function(bids) {
     if (!bids || bids.length === 0) {
-      // bidレスポンスが空になる場合を考慮し、適宜処理を行ってください。
+      // bigが空の場合の処理をここに記述ください。記述がない場合は広告が表示されません。
+
+      // Ad Generationでの実装例
+      // var adgscript = document.createElement('script');
+      //   adgscript.src = 'https://i.socdm.com/sdk/js/adg-script-loader.js?' +
+      //   'id=' + '<ad-generation-adID>' +
+      //   '&targetID=adg_' + '<ad-generation-adID>' + 
+      //   '&adType=' + 'RECT' + // SP(320x50), BIG(320x100), TABLET(728×90), RECT(300x250)
+      //   '&displayid=' + '1' + // 1:inline 9:overlay
+      //   '&async=true&flexibleOL=true&autoPadding=true&tagver=2.0.0';
+          
+      // document.getElementById('aps-div').appendChild(adgscript);
+
       return;
     }
     bids.forEach(function(bid) {
@@ -53,13 +65,13 @@ Amazon Publisher Services(APS)とAd Generation SDKをWebで連携するための
           adgscript.src = 'https://i.socdm.com/sdk/js/adg-script-loader.js?' +
             'id='+ bid.slotID +
             '&targetID=adg_' + bid.slotID + 
-            '&adType=' + 'RECT' + // SP(320x50), BIG(320x100), TABLET(728×90), RECTANGLE(300x250)
+            '&adType=' + 'RECT' + // SP(320x50), BIG(320x100), TABLET(728×90), RECT(300x250)
             '&displayid=' + '1' + // 1:inline 9:overlay
             '&apsamznbid=' + bid.amznbid +
             '&apsamzniid=' + bid.amzniid +
             '&async=true&flexibleOL=true&autoPadding=true&tagver=2.0.0';
           
-          // // scriptタグを挿入
+          // scriptタグを挿入
           document.getElementById('aps-div').appendChild(adgscript);
           break;
         default:
@@ -77,6 +89,7 @@ Amazon Publisher Services(APS)とAd Generation SDKをWebで連携するための
 ...
 </body>
 ```
+
 
 ## Google Ad Managerとの併用
 

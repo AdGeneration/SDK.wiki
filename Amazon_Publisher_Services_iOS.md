@@ -57,6 +57,10 @@ AppDelegate.mのdidFinishLaunchingWithOptionsにて初期設定を行います�
 - (BOOL)application:(UIApplication *)application didFinishLaunchingWithOptions:(NSDictionary *)launchOptions {
     // アプリケーションキーを設定する
     [[DTBAds sharedInstance] setAppKey: @"YOUR_APP_KEY"];
+
+    //下記二つはDTB SDKのバージョンが2.1.2以降は記述が必須です。
+    [DTBAds sharedInstance].mraidPolicy = CUSTOM_MRAID;
+    [DTBAds sharedInstance].mraidCustomVersions = @ [@"1.0", @"2.0"];
     
     // 位置情報の取得を許容する 
     // [[DTBAds sharedInstance] setUseGeoLocation:YES]; 

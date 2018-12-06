@@ -11,44 +11,8 @@ MoPubのSDKと連携し、MoPubで配信されている広告を表示するこ�
 
 MoPubのGitHubページからソースコードをダウンロードしてください。  
 https://github.com/mopub/mopub-unity-sdk
-```
-git clone https://github.com/mopub/mopub-unity-sdk
-git submodule init
-git submodule update
-```
 
-### iOS
-
-`mopub-unity-sdk/unity/MoPubUnityPlugin/Assets/Plugins/iOS/mopub` にある静的ライブラリ(.a)と、bundleファイルを取得します。
-```
-MoPub.bundle
-libMoPubSDK.a
-```
-
-次に `mopub-unity-sdk/mopub-ios-sdk/MoPubSDK` からヘッダーファイル(.h)を全て取得します。
-
-各ファイルをプロジェクトに追加してください。
-```
-Assets/plugins/iOS/MoPubSDK
-├── libMoPubSDK.a
-├── MoPub.bundle
-├── MoPub.h
-...
-└── MP*.h
-```
-
-### Android
-
-`mopub/mopub-unity-sdk/unity/MoPubUnityPlugin/Assets/Plugins/Android/mopub/libs` にある以下のjarファイルをプロジェクトに追加してください。
-```
-Assets/plugins/Android
-├── mopub-sdk-banner.jar
-├── mopub-sdk-base.jar
-├── mopub-sdk-interstitial.jar
-├── mopub-sdk-rewardedvideo.jar
-├── mopub-unity-plugins.jar
-└── mopub-volley-1.1.0.jar
-```
+`mopub-unity-plugin` にある`MoPubUnity.unitypackage`から全てのファイルをimportして下さい。
 
 ## Ad Generation MoPub アダプターの導入
 
