@@ -98,7 +98,7 @@ DTB SDKが生成するbid情報（DTBAdResponse）の有効期間は10分とな�
 ```java
 AdRegistration.getInstance(APP_KEY, this);
 
-//下記二つはDTB SDKのバージョンが7.4.3以降は記述が必須です。
+// 下記二つはDTB SDKのバージョンが7.4.3以降の場合、記述が必須です
 AdRegistration.setMRAIDSupportedVersions(new String[] {"1.0", "2.0"});
 AdRegistration.setMRAIDPolicy(MRAIDPolicy.CUSTOM);
 

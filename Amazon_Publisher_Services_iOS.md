@@ -58,7 +58,7 @@ AppDelegate.mのdidFinishLaunchingWithOptionsにて初期設定を行います�
     // アプリケーションキーを設定する
     [[DTBAds sharedInstance] setAppKey: @"YOUR_APP_KEY"];
 
-    //下記二つはDTB SDKのバージョンが2.1.2以降は記述が必須です。
+    // 下記二つはDTB SDKのバージョンが2.1.2以降の場合、記述が必須です
     [DTBAds sharedInstance].mraidPolicy = CUSTOM_MRAID;
     [DTBAds sharedInstance].mraidCustomVersions = @ [@"1.0", @"2.0"];
     
