@@ -29,7 +29,7 @@ iOS 9.0以降
 
 #### Facebook Audience Network SDK ダウンロード
 
-[Facebook Audience Network SDK (4.28.1) ダウンロード](https://origincache.facebook.com/developers/resources/?id=FBAudienceNetwork-4.28.1.zip)
+[Facebook Audience Network SDK (5.0.1) ダウンロード](https://origincache.facebook.com/developers/resources/?id=FBAudienceNetwork-5.0.1.zip)
 
 ## 2. プロジェクトにSDKを追加する
 

@@ -478,7 +478,7 @@ Facebook Audience Networkの広告タップ時の動作をカスタマイズす�
 
 ### 参考
 
-- [NativeAdクラスリファレンス](https://developers.facebook.com/docs/audience-network/reference/android/com/facebook/ads/nativead.html/?version=v4.99.1)
+- [NativeAdクラスリファレンス](https://developers.facebook.com/docs/audience-network/reference/android/com/facebook/ads/nativead.html/?version=v5.0.1)
 - [FacebookAudienceNetwork 実装ガイドライン](https://developers.facebook.com/docs/audience-network/guidelines/native-ads?locale=ja_JP)
 - [FacebookAudiecneNetwork NativeAd実装サンプル](https://developers.facebook.com/docs/audience-network/android-native)
 - [オーディエンスネットワークのよくある質問](https://developers.facebook.com/docs/audience-network/faq?locale=ja_JP)

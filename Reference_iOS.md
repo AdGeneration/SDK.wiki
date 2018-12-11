@@ -699,3 +699,25 @@ NSObject
 **Parameters**  
 - *enable*  
   位置情報取得を有効にするかどうか設定します。
+
+#### enableInAppBrowser
+```objc
++ (BOOL)enableInAppBrowser;
+```
+広告がタップされた際にアプリ内ブラウザで表示されるかどうか取得します。
+
+- YES の場合も全ケースでアプリ内ブラウザが使われるわけではありません。
+- NO の場合もSDK連携ではアプリ内ブラウザが使用されるケースがあります。
+
+#### setEnableInAppBrowser
+```objc
++ (void)setEnableInAppBrowser:(BOOL)enable;
+```
+広告がタップされた際にアプリ内ブラウザで表示するかどうか設定します。
+
+- YES にしても全ケースでアプリ内ブラウザが使われるわけではありません。
+- NO にしてもSDK連携では場合によってアプリ内ブラウザが使用されます。
+
+**Parameters**
+- *enable*  
+  アプリ内ブラウザで表示にするかどうか設定します。
