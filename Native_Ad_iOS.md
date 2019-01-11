@@ -168,7 +168,7 @@ id型から`ADGNativeAd`へキャストし、クラス判定を行ってから�
 ネイティブ広告デザイン例
 - 作成される広告イメージ  
   <img src="./img/sdk_ios_img002.png" width="300px" style="border: 1px solid #dddddd"></img>
-- アプリに応じてカスタマイズください（画像ロード処理の非同期化など）。
+- アプリに応じてカスタマイズしてください（画像ロード処理の非同期化など）。
 - XIBはサンプルを参考にしてください。
   https://github.com/AdGeneration/ADG-iOS-SDK/tree/master/Samples
 
@@ -235,15 +235,24 @@ id型から`ADGNativeAd`へキャストし、クラス判定を行ってから�
     for (UIView *v in self.mediaViewContainerView.subviews) {
         [v removeFromSuperview];
     }
-    
-    if (nativeAd.canLoadMedia) {
+
+   // メイン画像または動画が利用できるかどうかをチェックします。
+   if (nativeAd.canLoadMedia) {
         CGRect mediaViewFrame = CGRectMake(0, 0,
                                            self.mediaViewContainerView.bounds.size.width,
                                            self.mediaViewContainerView.bounds.size.height);
-        ADGMediaView *mediaView = [[ADGMediaView alloc] initWithFrame:mediaViewFrame];
+
+       // ADGMediaViewを生成します。
+       ADGMediaView *mediaView = [[ADGMediaView alloc] initWithFrame:mediaViewFrame];
+
+        // 必ずADGNativeAdとUIViewControllerの参照を追加してください。
         mediaView.nativeAd = nativeAd;
         mediaView.viewController = viewController;
+
+        // Viewへ配置します。
         [self.mediaViewContainerView addSubview:mediaView];
+
+        // メイン画像または動画のロードを開始します。
         [mediaView load];
     }
     
@@ -276,6 +285,8 @@ id型から`ADGNativeAd`へキャストし、クラス判定を行ってから�
 > v2.8.0から `ADGManagerViewController#delegateViewManagement:`は非推奨となりました。
 > 代わりに `ADGNativeAd#setTapEvent:handler` および `ADGManagerViewController#setAutomaticallyRemoveOnReload` を使用してください。
 
+- **画像は、アスペクト比を変えず、必ず切れることのないようしてください。**　万が一、縦横比が正常ではない表示になっている場合、レギュレーションに反してしまう恐れがございます。
+- 画像のアスペクト比に関しましては、ADGMediaViewを利用することで正しいアスペクト比を保持して表示がおこなえますので実装例をご参考にしてください。その際は下部に記載の「ADGMediaView注意事項」につきましてもお目通しください。
 - 広告破棄のタイミングにて、setAutomaticallyRemoveOnReloadにセットされたUIViewインスタンスに対してremoveFromSuperViewが呼び出されます。
 - 広告の破棄は画面のdealloc等、広告の表示が終わるタイミングで行ってください。
 - テストではタップの確認も行ってください。
@@ -283,7 +294,6 @@ id型から`ADGNativeAd`へキャストし、クラス判定を行ってから�
 - **広告枠の設定によっては各ネイティブ広告オブジェクトのパラメータの値がnilになる場合があります。**
   例えば、GunosyAdsではCTA取得できません。画像の縦横サイズも含め、すべてがoptionalな値です。画像の縦横サイズも含め、すべてがoptionalな値です。
 - PR表記をつける等して広告であることを示してください。
-- **画像は、アスペクト比を変えず、切れることのないようしてください。**
   **(UIImageViewのcontentModeをScaleAspectFitに設定)**
 - レスポンスにSponsoredがある場合は表示してください。
 - Facebook Audience Networkも併用配信したい場合は、別途SDK連携が必要になります。[Facebook Audience Network ネイティブ広告 SDK連携 iOS](./FacebookAudienceNetwork_Native_Ad_iOS)
