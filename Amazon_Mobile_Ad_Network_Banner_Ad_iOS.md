@@ -7,7 +7,7 @@ Amazon Mobile Ad NetworkのSDKと連携し、Amazon Mobile Ad Networkで配信�
 
 ### 対応バージョン
 
-iOS 7.0以降
+iOS 8.0以降
 
 ### 導入の流れ
 

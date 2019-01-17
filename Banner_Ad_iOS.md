@@ -6,7 +6,7 @@
 
 ### 対応バージョン
 
-iOS 7.0以降
+iOS 8.0以降
 
 ### 導入の流れ
 
@@ -51,6 +51,7 @@ Xcodeのプロジェクトナビゲータからプロジェクトファイルを
 - CoreMedia.framework
 - MediaPlayer.framework
 - SafariServices.framework
+- WebKit.framework
 - AdSupport.framework (※)
 
 (※)はOptionalで追加

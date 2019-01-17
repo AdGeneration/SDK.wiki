@@ -53,7 +53,7 @@ pod 'AppLovinSDK'
 - CoreTelephony.framework( * )
 - StoreKit.framework
 - SystemConfiguration.framework( * )
-- WebKit.framework
+- WebKit.framework( * )
 - libz.tbd
 
 
