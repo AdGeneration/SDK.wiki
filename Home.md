@@ -117,4 +117,4 @@ AdMobから他社の配信元の広告をアプリに配信できる「AdMobメ�
 動画リワード広告とは、ユーザーに15秒～30秒ほどの動画広告を完全視聴してもらい、その報酬（インセンティブ）を与える広告フォーマットです。
 
 SDKの導入手順はこちらをご確認ください。
-> [iOS](https://github.com/AdGeneration/VAMP-iOS-SDK/wiki) / [Android](https://github.com/AdGeneration/VAMP-Android-SDK/wiki) / [Unity](https://github.com/AdGeneration/VAMP-Unity-Plugin/wiki/Integration-Guide)
+> [iOS](https://github.com/AdGeneration/VAMP-iOS-SDK/wiki) / [Android](https://github.com/AdGeneration/VAMP-Android-SDK/wiki) / [Unity](https://github.com/AdGeneration/VAMP-Unity-Plugin/wiki/Integration-Guide) / [Cocos2d-x](https://github.com/AdGeneration/VAMP-Cocos2d-x-Plugin/wiki/Integration-Guide)

@@ -90,3 +90,5 @@
 ## 動画リワード広告
   - [iOS](https://github.com/AdGeneration/VAMP-iOS-SDK/wiki)
   - [Android](https://github.com/AdGeneration/VAMP-Android-SDK/wiki)
+  - [Unity](https://github.com/AdGeneration/VAMP-Unity-Plugin/wiki/Integration-Guide)
+  - [Cocos2d-x](https://github.com/AdGeneration/VAMP-Cocos2d-x-Plugin/wiki/Integration-Guide)
