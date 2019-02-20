@@ -8,8 +8,8 @@ Amazon Publisher Services(APS)とAd Generation SDKをWebで連携するための
 
 ## Ad Generation管理画面での広告枠設定
 
-1. 対象枠でカスタムタグを作成する。
-2. カスタムタグ認証情報として「Amazon Header Bidding」を選択する。
+1. 対象枠でカスタムタグを作成します。
+2. カスタムタグ認証情報として「Amazon Header Bidding」を選択します。
 3. アドネットワーク名を入力する。こちらは表示にのみ使用されます。
 4. Key/CPMを設定します。
 
