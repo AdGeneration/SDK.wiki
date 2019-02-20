@@ -171,7 +171,7 @@ DTBAdLoader *adLoader = [DTBAdLoader new];
 ### オートリフレッシュ（ローテーション）の実装
 
 - 広告のオートリフレッシュ（ローテーション）はAd Generationの機能を使わずにDTB SDKの機能であるAutoRefreshを用います。  
-Ad Generationのローテーション設定はOFFにしてください。
+Ad Generationのローテーション及び、連携SDKのアドネットワークのローテーション設定はOFFにしてください。
 
     ```objc
     [adLoader setAutoRefresh:45]; // 45秒毎にリフレッシュを行う
