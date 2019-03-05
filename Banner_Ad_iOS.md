@@ -82,7 +82,9 @@ AutoLayoutの制約は、広告のサイズに合わせて設定して下さい�
 ![img](./img/sdk_ios_img008.png)
 
 1. 広告を表示するViewやViewController等で`ADG/ADGManagerViewController.h`をインポートします。
-1. ADGManagerViewControllerクラスのインスタンスを生成し、広告リクエストを行います。  
+1. 広告表示用のView(サンプルコードだと self.adView が該当します)をself.viewにaddSubViewして追加 または StoryBoardにて追加していただき、広告リクエストをする前に配置させておきます。
+1. ADGManagerViewControllerクラスのインスタンスを生成します。
+1. 広告リクエストを行います。  
 1. viewDidAppearで広告のローテーション再開を行います。  
    画面切り替えで本処理を走らせたくない場合はバックグラウンドからの復帰時に行ってください。  
 1. ViewControllerのdeallocで、インスタンスの破棄をします。  
