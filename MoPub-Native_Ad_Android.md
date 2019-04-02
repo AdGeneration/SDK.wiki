@@ -25,7 +25,7 @@ Android 4.2以降
 追加方法は、[Getting Started / バナー広告](./Banner_Ad_Android)をご参照ください。
 
 #### Ad Generation Android MoPub Adapter ダウンロード
-[Ad Generation Android MoPub Adapter ダウンロード](https://s3-ap-northeast-1.amazonaws.com/ad-generation-adg/files/sdk/ADGMoPubAdapter.zip)  
+[Ad Generation Android MoPub Adapter ダウンロード](https://github.com/AdGeneration/ADG-Android-Adapters/archive/master.zip)
 
 #### MoPub Android SDKの追加
 

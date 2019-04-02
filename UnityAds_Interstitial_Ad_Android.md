@@ -38,7 +38,7 @@ Android 5.0以降
 
 ### UnityAds SDK  
 
-[UnityAds SDK ダウンロード](https://github.com/Unity-Technologies/unity-ads-android/releases/download/2.2.1/unity-ads.aar)  
+[UnityAds SDK ダウンロード](https://github.com/Unity-Technologies/unity-ads-android/releases/download/3.0.3/unity-ads.aar)  
 こちらからダウンロードしてください。
 
 ## 2. AndroidManifest.xmlを修正する

@@ -23,6 +23,7 @@ iOS 8.0以降
 1. 広告を表示するViewやViewController等のヘッダーファイル内で`ADG/ADGInterstitial.h`をインポートします。
 1. ADGInterstitialクラスのインスタンスを生成します。  
 1. delegateメソッドを実装します。
+1. 最前面にあるUIViewControllerをrootViewControllerにセットします。
 1. 任意のタイミングで広告リクエスト`preload`を行います。
 1. `ADGManagerViewControllerReceiveAd`にて広告取得に成功したら広告表示 `show`を行います。
 1. ViewControllerのdeallocで、インスタンスの破棄をします。  
@@ -46,6 +47,7 @@ iOS 8.0以降
     self.interstitial = [[ADGInterstitial alloc] init];
     [self.interstitial setLocationId:@"48549"]; // 管理画面から払い出された広告枠ID
     self.interstitial.delegate = self;
+    self.interstitial.rootViewController = self;
 }
 
 - (IBAction)didTapPreloadButton:(id)sender {
