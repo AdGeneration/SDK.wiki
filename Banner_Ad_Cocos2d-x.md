@@ -60,7 +60,7 @@ cocos2d-xのルート/projects/アプリ名
 
 3. SDKのADG_iOSSDKフォルダ内の`ADG.framework`をAPP/proj.ios（3.0以降ではAPP/proj.ios_macフォルダ）配下に配置してください。
 
-すべてXcode上での追加も行ってください。
+すべてXcode上でプロジェクトナビゲータの任意の場所にドラッグ&ドロップするか、`右クリック > Add Files to ...` を選択し、"Copy items if needed"にチェックがついていることを確認して、Finishを押し、追加を行ってください。
 詳しくは[iOS SDK Getting Started / バナー広告](./Banner_Ad_iOS)をご確認ください。
 
 ## 3. Android用SDKをプロジェクトに追加する
@@ -97,7 +97,8 @@ Xcodeにて以下のフレームワークをプロジェクトに追加する。
 - AVFoundation.framework
 - CoreMedia.framework
 - MediaPlayer.framework
-- SafariService.framework
+- SafariServices.framework
+- WebKit.framework
 - AdSupport.framework (※)
 
 (※)はOptionalで追加

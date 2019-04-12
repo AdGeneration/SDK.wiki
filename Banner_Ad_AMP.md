@@ -22,7 +22,7 @@ Ad Generationは以下のパラメータを使用できます。
 | type ＊ | 広告タイプ | "adgeneration" | 広告を識別するために"adgeneration"と指定してください。 |
 | data-id ＊ | 広告枠ID | "12345" | 管理画面で発行されたIDを使用してください |
 | data-targetid | 対象要素id | "adg-ad" | Ad Generationの広告枠div要素のidを指定します。|
-| data-adtype | 広告種別 | "FREE" | 広告の大きさの種別を指定します。<br />SP: 320×50<br />TABLET: 728×90<br />BIG: 320×100<br />RECT: 300×250<br />FREE: width×height(デフォルト) |
+| data-adtype | 広告種別 | "FREE" | 広告の大きさの種別を指定します。<br />SP: 320×50<br />TABLET: 728×90<br />LARGE: 320×100<br />RECT: 300×250<br />FREE: width×height(デフォルト) |
 | data-option | オプション | "key1=value1&key2=value2" | 任意のパラメータを指定します。現状使用していません。 |
 ＊必須パラメータ
 
