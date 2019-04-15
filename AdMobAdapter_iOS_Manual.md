@@ -14,8 +14,9 @@ GoogleMobileAds.frameworkはv7.15で検証しています。
 
 1. Ad Generation SDKをプロジェクトに追加します。
 2. AdMob SDKをプロジェクトに追加します。
-3. Ad Generationの広告表示の実装をします。
-4. SDK連携にあたっての共通作業を行います。
+3. Info.plistの設定を行います。
+4. Ad Generationの広告表示の実装をします。
+5. SDK連携にあたっての共通作業を行います。
 
 ## 1. Ad Generation SDKをプロジェクトに追加する
 
@@ -42,13 +43,19 @@ AdMob SDK (GoogleMobileAds.framework) をプロジェクトに追加してくだ
 - CoreMotion
 - CoreVideo
 
-## 3. Ad Generationの広告表示の実装をする
+## 3. Info.plistの設定を行う
+
+Google Mobile Ads SDKのv7.42.0以降はInfo.plistに以下を追加してください。
+- [GADApplicationIdentifier](https://developers.google.com/admob/ios/quick-start#update_your_infoplist)
+- [GADIsAdManagerApp](https://developers.google.com/ad-manager/mobile-ads-sdk/ios/quick-start#update_your_infoplist)
+
+## 4. Ad Generationの広告表示の実装をする
 
 - [バナー広告](https://github.com/AdGeneration/SDK/wiki/Banner_Ad_iOS)
 - [インターステシャル広告](https://github.com/AdGeneration/SDK/wiki/Interstitial_Ad_iOS)
 - [ネイティブ広告](https://github.com/AdGeneration/sdk/wiki/Native_Ad_iOS)
 
-## 4. SDK連携にあたっての共通作業を行う
+## 5. SDK連携にあたっての共通作業を行う
 
 アドネットワークのSDKと連携するための注意事項や共通して行って頂く必要がある作業がございます。各アドネットワークのSDKを導入する前に以下をご確認ください。
 

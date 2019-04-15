@@ -14,8 +14,9 @@ Google Play Servicesは9.4.0で検証しています。
 
 1. Ad Generation SDKをプロジェクトに追加します。
 2. Gradleを設定し、Google Play Servicesを導入します。
-3. Ad Generationの広告表示の実装をします。
-4. SDK連携にあたっての共通作業を行います。
+3. AndroidManifest.xmlの設定を行います。
+4. Ad Generationの広告表示の実装をします。
+5. SDK連携にあたっての共通作業を行います。
 
 ## 1. Ad Generation SDKをプロジェクトに追加する
 
@@ -39,13 +40,19 @@ dependencies {
 }
 ```
 
-## 3. Ad Generationの広告表示の実装をする
+## 3. AndroidManifest.xmlの設定をする
+Google Mobile Ads SDKのv17.0.0以降はAndroidManifest.xmlに以下を追加してください。
+
+- [APPLICATION_ID](https://developers.google.com/admob/android/quick-start#update_your_androidmanifestxml)
+- [AD_MANAGER_APP](https://developers.google.com/ad-manager/mobile-ads-sdk/android/quick-start#update_your_androidmanifestxml)
+
+## 4. Ad Generationの広告表示の実装をする
 
 - [バナー広告](https://github.com/AdGeneration/sdk/wiki/Banner_Ad_Android)
 - [インターステシャル広告](https://github.com/AdGeneration/sdk/wiki/Interstitial_Ad_Android)
 - [ネイティブ広告](https://github.com/AdGeneration/sdk/wiki/Native_Ad_Android)
 
-## 4. SDK連携にあたっての共通作業を行う
+## 5. SDK連携にあたっての共通作業を行う
 
 アドネットワークのSDKと連携するための注意事項や共通して行って頂く必要がある作業がございます。各アドネットワークのSDKを導入する前に以下をご確認ください。
 
