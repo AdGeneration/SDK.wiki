@@ -109,6 +109,7 @@ AdMobから他社の配信元の広告をアプリに配信できる「AdMobメ�
 
 - [テスト用の広告枠ID一覧](./Test_ID)
 - [iOS SDK導入時のApp Transport Security(ATS)対応について](./iOS_ATS)
+- [Androidアプリにて　targetSDKVersionが28以上でビルドする場合の SDK導入時の対応について](./Android_http_block)
 - [位置情報の扱いについて](./Location)
 
 ---

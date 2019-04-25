@@ -20,6 +20,9 @@ Android 4.0.3以降
 ↓  
 5. proguardの設定を行います  
 
+targetSDKVersionが28以上のアプリでビルドする場合の対応については
+「[Androidアプリにて　targetSDKVersionが28以上でビルドする場合の SDK導入時の対応について](./Android_http_block)」を御覧ください。
+
 ## 1. プロジェクトにSDKを追加する
 
 > **注意**  
