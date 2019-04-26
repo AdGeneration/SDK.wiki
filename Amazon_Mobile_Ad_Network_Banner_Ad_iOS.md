@@ -35,7 +35,7 @@ iOS 8.0以降
 
 #### Amazon Mobile Ad Network SDK ダウンロード
 
-[Amazon Mobile Ad Network SDK (2.2.15.1) ダウンロード](https://github.com/AdGeneration/ADG-iOS-Adapters/raw/master/AmazonMobileAdNetwork/AmazonAd.framework.zip)  
+[Amazon Mobile Ad Network SDK (2.2.17.0) ダウンロード](https://github.com/AdGeneration/ADG-iOS-Adapters/raw/master/AmazonMobileAdNetwork/AmazonAd.framework.zip)  
 
 ## 2. プロジェクトにSDKを追加する
 

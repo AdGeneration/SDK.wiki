@@ -28,3 +28,9 @@ cleartextTrafficPermittedをtrueに変更してhttp通信を許可していた�
     <base-config cleartextTrafficPermitted="true">
 </network-security-config>
 ```
+
+### Ad Generation Android SDK を導入した新規Androidアプリを GooglePlay へリリースする場合について
+Google社から新規アプリについては 2019 年 8 月 1 日から、アプリのtargetSDKVersionを28以上にご指定いただくことが必須となることが発表されております。
+
+### Ad Generation Android SDK を導入した既存Androidアプリを GooglePlay へアップデートする場合について
+Google社からアプリのアップデートについては 2019 年 11 月 1 日から、アプリのtargetSDKVersionを28以上にご指定いただくことが必須となることが発表されております。 

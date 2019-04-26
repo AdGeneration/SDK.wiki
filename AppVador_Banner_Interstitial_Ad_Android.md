@@ -32,7 +32,7 @@ Android 4.0.3以降
   追加方法は、[Getting Started / バナー広告](./Banner_Ad_Android)をご参照ください。  
 
 - AppVador SDK  
-  [AppVador SDK (3.05) ダウンロード](https://github.com/appvador/AppVadorSample-3.0-Android/blob/4ff4da1d12f57f0b7e6b05e3e87c13322d4093c4/SDK/AppVadorSDK-3.05.jar?raw=true)
+  [AppVador SDK (3.11) ダウンロード](https://github.com/appvador/AppVadorSample-3.0-Android/raw/ec9141f9c6f8f811a8f872bb884cfec3835e9908/SDK/AppVadorSDK-3.11.jar)
 
 ### プロジェクトにSDKを追加する
 

@@ -34,7 +34,7 @@ Android 4.1以降
 
 ### Ad Generation Maio Adapter
 [Ad Generation Adapter ダウンロード](https://github.com/AdGeneration/ADG-Android-Adapters/archive/master.zip)  
-こちらからダウンロードして頂き、 `adg-maioadapter-1.0.0.aar` をプロジェクトに追加してください。  
+こちらからダウンロードして頂き、 `adg-maioadapter-1.0.1.aar` をプロジェクトに追加してください。  
 
 ### Maio SDK  
 
@@ -54,7 +54,7 @@ repositories {
 ```
 dependencies {
     (省略)
-    compile 'com.maio:android-sdk:1.1.1@aar'
+    compile 'com.maio:android-sdk:1.1.7@aar'
 }
 ```
 
