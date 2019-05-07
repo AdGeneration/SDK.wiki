@@ -25,67 +25,87 @@ Amazon Publisher Services(APS)とAd Generation SDKをWebで連携するための
 <script>
   // APSのJavaScriptライブラリをロード
   !function(a9,a,p,s,t,A,g){if(a[a9])return;function q(c,r){a[a9]._Q.push([c,r])}a[a9]={init:function(){q("i",arguments)},fetchBids:function(){q("f",arguments)},setDisplayBids:function(){},targetingKeys:function(){return[]},_Q:[]};A=p.createElement(s);A.async=!0;A.src=t;g=p.getElementsByTagName(s)[0];g.parentNode.insertBefore(A,g)}("apstag",window,document,"script","//c.amazon-adsystem.com/aax2/apstag.js");
-  
+
   // APS初期化
   apstag.init({
     pubID: '<pubID>',
     bidTimeout: 2e3
   });
-  
-  // APS bidリクエスト
-  apstag.fetchBids({
-    slots: [{
+
+  // 広告情報
+  ads = [{
+    slots: {
       slotID: '<ad-generation-adID>', // 広告枠ID
       slotName: '<ad-name>', // 任意の広告枠名
       sizes: [[300, 250]]
-    }], 
+    },
+    adid: '<ad-generation-adID>',
+    targetid: '<adgeneration-targetID>', // 広告枠のコンテナ(divタグ)のID
+    adType: 'RECT', // SP(320x50), LARGE(320x100), TABLET(728×90), RECT(300x250)
+    elementid: 'aps-div', // 広告を設置するdivのID
+    displayid: '1', // 1:inline 9:overlay
+  },
+  // {
+  //   複数のbidリクエストを送信する場合、その数だけslotsを追加してください。
+  //   slots: {
+  //     slotID: '<ad-generation-adID2>',
+  //     slotName: '<ad-name2>',
+  //     sizes: [[300, 250]]
+  //   },
+  //   adid: '<ad-generation-adID2>',
+  //   targetid: '<adgeneration-targetID2>',
+  //   adType: 'RECT',
+  //   elementid: 'aps-div2',
+  //   displayid: '1',
+  // }
+  ]
+
+  // APS bidリクエストの情報を抽出
+  var apsSlots = ads.filter(function (ad) {
+    return ad.slots;
+  }).map(function (ad) {
+    return ad.slots;
+  })
+
+  // APS bidリクエスト
+  apstag.fetchBids({
+    slots: apsSlots
     timeout: 2e3
-  }, function(bids) {
-    if (!bids || bids.length === 0) {
-      // bidが空の場合の処理をここに記述ください。記述がない場合は広告が表示されません。
+  }, function (bids) {
+    // scriptタグを生成
+    ads.forEach(function (ad) {
+      var adgScript = document.createElement('script');
+      var adgJS = 'https://i.socdm.com/sdk/js/adg-script-loader.js' +
+        '?async=true&flexibleOL=true&autoPadding=true&tagver=2.0.0';
 
-      // Ad Generationでの実装例
-      // var adgscript = document.createElement('script');
-      //   adgscript.src = 'https://i.socdm.com/sdk/js/adg-script-loader.js?' +
-      //   'id=' + '<ad-generation-adID>' +
-      //   '&targetID=adg_' + '<ad-generation-adID>' + 
-      //   '&adType=' + 'RECT' + // SP(320x50), LARGE(320x100), TABLET(728×90), RECT(300x250)
-      //   '&displayid=' + '1' + // 1:inline 9:overlay
-      //   '&async=true&flexibleOL=true&autoPadding=true&tagver=2.0.0';
-          
-      // document.getElementById('aps-div').appendChild(adgscript);
-
-      return;
-    }
-    bids.forEach(function(bid) {
-      switch (bid.slotID) {
-        case '<ad-generation-adID>':
-          // scriptタグを生成
-          var adgscript = document.createElement('script');
-          adgscript.src = 'https://i.socdm.com/sdk/js/adg-script-loader.js?' +
-            'id='+ bid.slotID +
-            '&targetID=adg_' + bid.slotID + 
-            '&adType=' + 'RECT' + // SP(320x50), LARGE(320x100), TABLET(728×90), RECT(300x250)
-            '&displayid=' + '1' + // 1:inline 9:overlay
-            '&apsamznbid=' + bid.amznbid +
-            '&apsamzniid=' + bid.amzniid +
-            '&async=true&flexibleOL=true&autoPadding=true&tagver=2.0.0';
-          
-          // scriptタグを挿入
-          document.getElementById('aps-div').appendChild(adgscript);
-          break;
-        default:
-          break;
+      if (ad.slots) {
+        var bid = bids.find(function (bid) {
+          return bid.slotID === ad.slots.slotID;
+        })
+        if (bid) {
+          adgJS += '&apsamznbid=' + bid.amznbid +
+            '&apsamzniid=' + bid.amzniid;
+        }
       }
-    });
-  });
+      // scriptタグを生成
+      adgJS += '&id=' + ad.adid +
+        '&targetID=adg_' + ad.targetid +
+        '&adType=' + ad.adType +
+        '&displayid=' + ad.displayid;
+      // scriptタグを挿入
+      adgScript.src = adgJS;
+      document.getElementById(ad.elementid).appendChild(adgScript);
+      return;
+    })
+  })
 </script>
 ...
 </head>
 <body>
 ...
 <!-- 広告を配置する場所にdiv要素を追加 -->
-<div id="aps-div"></div>
+<div id='aps-div'></div>
+<!-- <div id='aps-div2'></div> -->
 ...
 </body>
 ```
