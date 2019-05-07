@@ -386,3 +386,15 @@ ADGUnitySDK.addFANTestDevice ("<android-device-hash>");
 ```
 
 `<ios-device-hash>`および`<android-device-hash>`は実際はランダムな英数字が入ります。
+
+## 広告ローテーションに関する注意事項
+
+- バナー広告のローテーションを行なっている場合は、インタースティシャル、動画リワード広告を閉じた際のメッセージを取得したタイミングで `ADGUnitySDK.resumeADG`を実行してください。
+
+- バナー広告のローテーションを行なっている場合は、画面復帰時、 `ADGUnitySDK.resumeADG`を実行してください。
+```csharp
+  private void OnApplicationFocus(bool hasFocus)
+  {
+      if (hasFocus) ADGUnitySDK.resumeADG();
+  }
+```
