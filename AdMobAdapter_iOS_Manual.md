@@ -90,14 +90,15 @@ Ad Generation SDKからスマートバナーを有効にするには以下のよ
 self.adg.expandFrame = YES;
 ```
 
-## テスト広告の表示について
+## テスト用ID
 
-以下を使用してテスト広告の表示確認が行えます。
+テスト広告の表示に使用するAd Genrationの広告枠IDです。   
+このIDをセットしたままアプリをリリースしないようご注意ください。   
 
-|広告枠ID|種類|
-|----|----|
-|43468|バナー|
-|43249|インタースティシャル|
-|46153|ネイティブ（Advanced/Contents）|
-|46154|ネイティブ（Advanced/AppInstall）|
-|46470|ネイティブ（Advanced/AppInstall,Contents）|
+| サイズ | テストID | 配信広告1 | 配信広告2 |
+|:------|:------:|:------:|------:|
+| バナー | 43468 | AdMob | テスト広告 |
+| インタースティシャル | 43249 | AdMob | テスト広告 |
+| ネイティブ（Advanced/Content） | 46153 | AdMob | テスト広告 |
+| ネイティブ（Advanced/AppInstall） | 46154 | AdMob | テスト広告 |
+| ネイティブ（Advanced/AppInstall,Contents） | 46470 | AdMob | テスト広告 |

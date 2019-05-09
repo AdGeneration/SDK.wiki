@@ -115,6 +115,4 @@ AppLovinのManual内に公開されているパフォーマンスを上げる方
     android:name="android.permission.WRITE_EXTERNAL_STORAGE"
     android:maxSdkVersion="18" />
 <uses-permission android:name="android.permission.ACCESS_NETWORK_STATE" />
-
 ```
-

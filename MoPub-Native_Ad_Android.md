@@ -289,10 +289,11 @@ adg.setAdFrameSize(ADG.AdFrameSize.FREE.setSize(300, 250));
 ```
 ※ MoPub Android SDK の proguardの詳細は[こちら](https://github.com/mopub/mopub-android-sdk/blob/master/mopub-sample/proguard.cfg)です。
 
-## テスト広告の表示について
+## テスト用ID
 
-以下を使用してテスト広告の表示確認が行えます。
+テスト広告の表示に使用するAd Genrationの広告枠IDです。   
+このIDをセットしたままアプリをリリースしないようご注意ください。   
 
-|広告枠ID|種類|
-|----|----|
-|66922|ネイティブ|
+| サイズ | テストID | 配信広告1 | 配信広告2 |
+|:------|:------:|:------:|------:|
+| ネイティブ | 66922 | MoPub | テスト広告 |

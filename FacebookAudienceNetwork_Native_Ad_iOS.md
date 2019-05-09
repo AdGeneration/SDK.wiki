@@ -323,11 +323,10 @@ Facebook Audience Networkの広告が配信されるためには以下の様な�
 テスト広告の表示に使用するAd Generationの広告枠IDです。   
 このIDをセットしたままアプリをリリースしないようご注意ください。   
 
-|ID|説明|
-|----|----|
-|32781|FacebookAudienceNetworkが設定されています|
-|28613|FacebookAudienceNetwork / Zucks(バナー)が設定されています|
-|32792|FacebookAudienceNetwork / GunosyAds / Zucks(バナー)が設定されています|
+| サイズ | テストID | 配信広告1 | 配信広告2 |
+|:------|:------:|:------:|------:|
+| 300×250 ネイティブ広告 | 28613 | FAN |  テスト広告 |
+| ネイティブ | 32792 | FAN | テスト広告 |
 
 #### テスト広告の表示
 

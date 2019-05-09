@@ -114,11 +114,10 @@ Facebook Audience Networkの広告が配信されるためには以下の様な�
 テスト広告の表示に使用するAd Generationの広告枠IDです。   
 このIDをセットしたままアプリをリリースしないようご注意ください。   
 
-|ID|説明|配信広告|
-|----|----|----|
-|26807|横320 x 縦50|Facebook Audience Network / Zucks|
-|26160|インタースティシャル|Facebook Audience Network|
-|26808|インタースティシャル|Facebook Audience Network / Zucks|
+| サイズ | テストID | 配信広告1 | 配信広告2 |
+|:------|:------:|:------:|------:|
+| 320×50 | 26807 | FAN | テスト広告 |
+| インタースティシャル | 26808 | FAN | テスト広告 |
 
 #### テスト広告の表示
 

@@ -89,7 +89,11 @@ adgInterstitial.setFullScreen(true);
 [Getting Started / バナー広告](./Banner_Ad_Android)をご参照いただき、Ad Generationの設定を追加してください。  
 
 
-## テスト用ID
-テスト広告の表示に使用するAd Generationの広告枠IDです。  
-このIDをセットしたままアプリをリリースしないようご注意ください。  
-65631
+### テスト用ID
+
+テスト広告の表示に使用するAd Genrationの広告枠IDです。   
+このIDをセットしたままアプリをリリースしないようご注意ください。   
+
+| サイズ | テストID | 配信広告1 |
+|:------|:------:|------:|
+| 全画面インタースティシャル | 65631 | UnityAds |
