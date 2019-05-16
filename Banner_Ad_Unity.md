@@ -158,8 +158,9 @@ ADGUnitySDK.MessageObjName = "MainCamera";
 
 - Margin
 
-  広告に余白をpx値で指定します。Androidのみ有効です。  
+  広告に余白をpx値で指定します。
   配列に左、上、右、下の順で格納してください。
+  iOSは `isIOSEasyPosition`が `true`の場合のみ適用されます。
 
   ※縦横ともに「広告幅＋余白」が画面幅よりも大きいと表示の崩れが発生します。ご注意ください。
 
@@ -263,6 +264,16 @@ ADGUnitySDK.finishADG();
 
   ```csharp
   ADGUnitySDK.setDefaultLocationADG();
+  ```
+
+- changeMarginADG
+- 
+    広告の余白を変更します。
+    配列に左、上、右、下の順で格納してください。
+    iOSは `isIOSEasyPosition`が `true`の場合のみ適用されます。
+  
+  ```csharp
+  ADGUnitySDK.changeMarginADG(new int[] {0, 0, 0, 30});
   ```
 
 ### メッセージの受け取り
