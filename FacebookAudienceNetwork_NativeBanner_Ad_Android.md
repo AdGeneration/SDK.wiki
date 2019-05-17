@@ -238,9 +238,43 @@ Facebook Audience Networkの広告タップ時の動作をカスタマイズす�
 - Facebookアプリにログインしていない端末でFacebook Audience Network以外の広告がスムーズに表示されること
 - 広告のタップによる遷移が正常に行われること
 
+#### targetSDKVersionが28以上のアプリでご利用される場合について
+
+Facebook Audience Network SDK内では、メディアファイルをキャッシュするためにローカルアドレスへの通信をおこなっており、
+targetSDKVersionが28以上のアプリでは、Android Pie(9.0)での動作環境においてHTTP通信がデフォルトで制限されてしまうため、
+Facebook Audience Network SDKのメディアキャッシュ機能に影響してしまうことが案内されています。
+
+こちらの回避策として、下記を記述いただくことが公式の手法となります。
+
+1. AndroidManifest.xmlで、次のようにアプリケーション属性に設定を追加します。
+```xml
+<?xml version="1.0" encoding="utf-8"?>
+<manifest ... >
+    <application android:networkSecurityConfig="@xml/network_security_config"
+                    ... >
+        ...
+    </application>
+</manifest>
+```
+
+2. res/xml/network_security_config.xmlファイルに以下を追加することでメディアキャッシュが正常に機能いたします。
+```xml
+<?xml version="1.0" encoding="utf-8"?>
+<network-security-config>
+    ...
+    <domain-config cleartextTrafficPermitted="true">
+        <domain includeSubdomains="true">127.0.0.1</domain>
+    </domain-config>
+    ...
+</network-security-config>
+```
+
+詳細は[Androidネットワークセキュリティ設定](https://developers.facebook.com/docs/audience-network/android-network-security-config) をご覧ください。
+
 ### 参考
 
 - [NativeBannerAdクラスリファレンス](https://developers.facebook.com/docs/audience-network/reference/android/com/facebook/ads/nativebannerad.html/?version=v5.0.1)
 - [FacebookAudienceNetwork 実装ガイドライン](https://developers.facebook.com/docs/audience-network/guidelines/native-ads)
 - [FacebookAudiecneNetwork NativeBannerAd実装サンプル](https://developers.facebook.com/docs/audience-network/android-native-banner)
 - [オーディエンスネットワークのよくある質問](https://developers.facebook.com/docs/audience-network/faq)
+- [Androidネットワークセキュリティ設定](https://developers.facebook.com/docs/audience-network/android-network-security-config)
