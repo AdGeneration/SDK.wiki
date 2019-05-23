@@ -41,8 +41,21 @@ dependencies {
 ```
 
 ## 3. AndroidManifest.xmlの設定をする
-Google Mobile Ads SDKのv17.0.0以降はAndroidManifest.xmlに以下を追加してください。
+Google Mobile Ads SDKのv17.0.0以降はAndroidManifest.xmlに以下を追加してください。  
+この手順はv17.0.0以降必須になります。  
+下記をAndroidManifest.xmlに記述していない場合、アプリ起動時にクラッシュが発生いたしますのでご注意ください。
 
+- APPLICATION_ID
+```xml
+<meta-data android:name="com.google.android.gms.ads.APPLICATION_ID"
+           android:value="[YOUR_ADMOB_APP_ID]"/>
+```
+- AD_MANAGER_APP
+```xml
+<meta-data android:name="com.google.android.gms.ads.AD_MANAGER_APP"
+            android:value="true"/>
+```
+詳細はこちらを確認してください。
 - [APPLICATION_ID](https://developers.google.com/admob/android/quick-start#update_your_androidmanifestxml)
 - [AD_MANAGER_APP](https://developers.google.com/ad-manager/mobile-ads-sdk/android/quick-start#update_your_androidmanifestxml)
 
