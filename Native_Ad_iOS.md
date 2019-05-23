@@ -310,6 +310,8 @@ v2.4.2より、ターゲティングを行っている広告の場合にはデ�
 デフォルトの表示位置から変更する場合は、`ADGManagerViewController.informationIconViewDefault`を設定し、`ADGInformationIconView`を生成してください。  
 ターゲティングを行っていない広告の場合は、`ADGInformationIconView`を生成してもアイコンは表示されません。  
 
+インフォメーションアイコンの表示確認は、テストID`48635`を使用してください。
+
 ### 動画広告の実装について(iOS: v2.9.0~ (ADG.framework))
 
 ADGMediaViewを利用することで、動画広告を配置することができます。  

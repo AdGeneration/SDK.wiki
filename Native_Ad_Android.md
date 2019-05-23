@@ -70,7 +70,7 @@ public class MainActivity extends AppCompatActivity {
         adg = new ADG(this);
 
         // 管理画面から払い出された広告枠ID
-        adg.setLocationId("48636");
+        adg.setLocationId("48635");
 
         /**
          * 枠サイズ
@@ -334,7 +334,7 @@ v2.4.2より、ターゲティングを行っている広告の場合にはデ�
 デフォルトの表示位置から変更する場合は、`ADG.setInformationIconViewDefault(boolean b)`を設定し、`ADGInformationIconView`を生成してください。  
 ターゲティングを行っていない広告の場合は、`ADGInformationIconView`を生成してもアイコンは表示されません。  
 
-インフォメーションアイコンの表示確認は、テストID`44941`を使用してください。  
+インフォメーションアイコンの表示確認は、テストID`48635`を使用してください。
 
 ### 動画広告の実装について(Android: v2.9.0~(adg-2.9.0.aar))
 
