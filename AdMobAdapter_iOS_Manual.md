@@ -29,7 +29,13 @@ GoogleMobileAds.frameworkはv7.15で検証しています。
 ## 2. AdMob SDKをプロジェクトに追加する
 
 AdMob SDK (GoogleMobileAds.framework) をプロジェクトに追加してください。  
-追加方法は、[AdMobドキュメント](https://firebase.google.com/docs/admob/ios/quick-start)をご参照ください。
+Google Mobile Ads SDKのv7.42.0以降は下記もあわせて追加が必要となります。
+
+- GoogleAppMeasurement.framework
+- GoogleUtilities.framework
+- nanopb.framework
+
+追加方法は、[AdMobドキュメント](https://developers.google.com/admob/ios/quick-start?hl=ja)をご参照ください。
 
 手動で追加する場合は、以下のframeworkの参照追加が必要になります。
 
@@ -45,7 +51,23 @@ AdMob SDK (GoogleMobileAds.framework) をプロジェクトに追加してくだ
 
 ## 3. Info.plistの設定を行う
 
-Google Mobile Ads SDKのv7.42.0以降はInfo.plistに以下を追加してください。
+Google Mobile Ads SDKのv7.42.0以降はInfo.plistに以下を追加してください。  
+この手順はv7.42.0以降必須になります。  
+下記をInfo.plistに記述していない場合、アプリ起動時にクラッシュが発生いたしますのでご注意ください。
+
+- GADApplicationIdentifier
+```objective-c
+<key>GADApplicationIdentifier</key>
+<string>ca-app-pub-3940256099942544~1458002511</string>
+```
+※上記の例に表示されているAdMobアプリIDではなく、実際のAdMobアプリIDを使用してください。
+
+- GADIsAdManagerApp
+```objective-c
+<key>GADIsAdManagerApp</key>
+<true/>
+```
+詳細はこちらを確認してください。
 - [GADApplicationIdentifier](https://developers.google.com/admob/ios/quick-start#update_your_infoplist)
 - [GADIsAdManagerApp](https://developers.google.com/ad-manager/mobile-ads-sdk/ios/quick-start#update_your_infoplist)
 
