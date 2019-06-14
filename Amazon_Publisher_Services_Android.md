@@ -195,7 +195,7 @@ class AdListener extends ADGListener {
 
 ### オートリフレッシュ（ローテーション）の実装
 
-- 広告のオートリフレッシュ（ローテーション）はAd Generationの機能を使わずにDTB SDKの機能であるAutoRefreshを用います。  
+- 広告のオートリフレッシュ（ローテーション）はAd Generationの機能を使わずにDTB SDKの `DTBAdRequest`( `DTBAdLoader`)に設定してください。  
 Ad Generationのローテーション及び、連携SDKのアドネットワークのローテーション設定はOFFにしてください。
 
     ```java
@@ -208,8 +208,11 @@ Ad Generationのローテーション及び、連携SDKのアドネットワー�
     loader.stop();	
     ```
 
-- 広告の自動更新処理を停止し、DTBAdLoaderで使用されているリソースを解放することは、重要です。広告の自動更新処理は、明示的に停止しない限り続行されます。その場合、想定外の挙動になり、またインプレッション数が少なくなります。
-- loadAdを呼び出す前に自動更新のプロパティを設定します。loadAdを1回呼び出す際、DTBAdLoaderのインスタンスを1つだけ使用してください。また、stop()が呼び出さるとインスタンスを再使用することはできません。
+> 注意: 
+> - 広告の自動更新処理を停止し、DTBAdLoaderで使用されているリソースを解放することは、重要です。広告の自動更新処理は、明示的に停止しない限り続行されます。その場合、想定外の挙動になり、またインプレッション数が少なくなります。
+> - loadAdを呼び出す前に自動更新のプロパティを設定します。loadAdを1回呼び出す際、DTBAdLoaderのインスタンスを1つだけ使用してください。また、stop()が呼び出さるとインスタンスを再使用することはできません。
+> - `onSuccess`や `onFailure`コールバック等で、Viewの上に重ねてViewを生成しないでください。新しいViewを作る場合、以前のViewをクリアするようにしてください。
+> - オートリフレッシュは60秒がデフォルト値であり、20秒未満で設定した場合、自動的に60秒に上書きされます。
 
 ## インタースティシャル広告
 
@@ -329,3 +332,10 @@ AdRegistration.enableTesting(true);
 ```
 
 > 注: テスト広告は属性の資格がないため、本番ではテストコードを忘れずに削除してください。
+
+### 通信の検証
+
+通信の検証を行う場合は、下記の公式サイトを参考に検証を行ってください。
+
+> [Sending Artifacts to APS for Verification](https://ams.amazon.com/webpublisher/uam/docs/mobile-integration-documentation/sending-artifacts-to-aps-to-check.html)   
+> [Mobile Integration Self-Check Guide](https://ams.amazon.com/webpublisher/uam/docs/mobile-integration-documentation/integration-verification-guide.html)   

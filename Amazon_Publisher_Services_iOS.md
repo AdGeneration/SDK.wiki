@@ -170,7 +170,7 @@ DTBAdLoader *adLoader = [DTBAdLoader new];
 
 ### オートリフレッシュ（ローテーション）の実装
 
-- 広告のオートリフレッシュ（ローテーション）はAd Generationの機能を使わずにDTB SDKの機能であるAutoRefreshを用います。  
+- 広告のオートリフレッシュ（ローテーション）はAd Generationの機能を使わずにDTB SDKの `DTBAdLoader`に設定ください。   
 Ad Generationのローテーション及び、連携SDKのアドネットワークのローテーション設定はOFFにしてください。
 
     ```objc
@@ -186,6 +186,8 @@ Ad Generationのローテーション及び、連携SDKのアドネットワー�
 > 注意: 
 > - 広告の自動更新処理を停止し、DTBAdLoaderで使用されているリソースを解放することは、重要です。広告の自動更新処理は、明示的に停止しない限り続行されます。その場合、想定外の挙動になり、またインプレッション数が少なくなります。
 > - loadAd を呼び出す前に自動更新のプロパティを設定します。loadAdを1回呼び出す際、DTBAdLoader のインスタンスを1つだけ使用してください。また、stop()が呼び出さるとインスタンスを再使用することはできません。
+> - `onSuccess`や `onFailure`コールバック等で、Viewの上に重ねてViewを生成しないでください。新しいViewを作る場合、以前のViewをクリアするようにしてください。
+> - オートリフレッシュは60秒がデフォルトであり、20秒未満に設定した場合、自動的に60秒に上書きされます。
 
 ### DTBAdLoaderの破棄
 
@@ -307,3 +309,10 @@ RTBによる広告配信時も全画面インタースティシャルの表示�
 ```
 
 > 注: テスト広告は属性の資格がないため、本番ではテストコードを忘れずに削除してください。
+
+### 通信の検証
+
+通信の検証を行う場合は、下記の公式サイトを参考に検証を行ってください。
+
+> [Sending Artifacts to APS for Verification](https://ams.amazon.com/webpublisher/uam/docs/mobile-integration-documentation/sending-artifacts-to-aps-to-check.html)   
+> [Mobile Integration Self-Check Guide](https://ams.amazon.com/webpublisher/uam/docs/mobile-integration-documentation/integration-verification-guide.html)   
