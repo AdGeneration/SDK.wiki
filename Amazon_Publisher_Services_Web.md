@@ -69,7 +69,7 @@ Amazon Publisher Services(APS)とAd Generation SDKをWebで連携するための
 
   // APS bidリクエスト
   apstag.fetchBids({
-    slots: apsSlots
+    slots: apsSlots,
     timeout: 2e3
   }, function (bids) {
     // scriptタグを生成
