@@ -85,10 +85,12 @@ Google Mobile Ads SDKのv7.42.0以降はInfo.plistに以下を追加してくだ
 
 ## ネイティブ広告（アドバンス）について
 
-`ADGManagerViewControllerReceiveAd:mediationNativeAd:`のDelegateのメソッドにて、
-コンテンツ広告オブジェクトおよびアプリインストール広告オブジェクトが取得できます。  
-コンテンツ広告、アプリインストール広告の実装方法については、AdMobの公式リファレンスをご参照ください。  
-[AdMob iOS ネイティブ広告](https://firebase.google.com/docs/admob/ios/native?hl=ja)
+`ADGManagerViewControllerReceiveAd:mediationNativeAd:`のDelegateのメソッドにて以下3パターンが取得できます。
+- コンテンツ広告(GADNativeContentAd)
+- アプリインストール広告(GADNativeAppInstallAd)
+- 統合広告(GADUnifiedNativeAd)
+
+### 実装例
 
 ```objective-c
 - (void)ADGManagerViewControllerReceiveAd:(ADGManagerViewController *)adgManagerViewController mediationNativeAd:(id)mediationNativeAd {
@@ -98,9 +100,27 @@ Google Mobile Ads SDKのv7.42.0以降はInfo.plistに以下を追加してくだ
     } else if ([mediationNativeAd isKindOfClass:[GADNativeAppInstallAd class]]) {
         GADNativeAppInstallAd *nativeAppInstallAd = (GADNativeAppInstallAd *)mediationNativeAd;
         // アプリインストール広告の処理
+    } else if ([mediationNativeAd isKindOfClass:[GADUnifiedNativeAd class]]) {
+        GADUnifiedNativeAd *nativeUnifiedNativeAd = (GADUnifiedNativeAd *)mediationNativeAd;
+        // UnifiedNative広告の処理
     }
 }
 ```
+
+### コンテンツ広告(GADNativeContentAd)、アプリインストール広告(GADNativeAppInstallAd)の実装方法
+
+AdMobの公式リファレンスは以下になります。
+[AdMob iOS ネイティブ アドバンス広告](https://developers.google.com/admob/ios/native?hl=ja)
+
+### 統合広告(GADUnifiedNativeAd)の実装方法
+
+AdMobの公式リファレンスは以下になります。
+[AdMob iOS ネイティブ アドバンス広告 (統合)](https://developers.google.com/admob/ios/native-unified?hl=ja)
+
+また、`GADUnifiedNativeAd`を受け取るために以下をご確認いただき、実装をしてください。
+- Google Mobile Ads SDK(GoogleMobileAds.framework)がv7.28.0以降であること
+- Ad Generation AdMob Adapter (ADGAdMob.framework)がv1.0.2以降であること
+- 広告リクエスト(`loadRequest()`)コール前に[`setIsUnifiedNativeAd`フラグ](https://github.com/AdGeneration/SDK/wiki/Reference_iOS#setisunifiednativead)にYESを設定していること
 
 ## スマートバナーについて
 
