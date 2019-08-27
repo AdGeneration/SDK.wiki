@@ -54,7 +54,7 @@ repositories {
 ```
 dependencies {
     (省略)
-    compile 'com.maio:android-sdk:1.1.7@aar'
+    implementation 'com.maio:android-sdk:1.1.7@aar'
 }
 ```
 
