@@ -168,6 +168,19 @@ falseを指定した場合、HTMLタグによる広告配信の場合におい�
 また、HTMLタグ以外の他社アドネットワークSDKとのメディエーション連携により配信される広告などの場合は、この設定に関係なく`COMMUNICATION_ERROR`を受け取りますので、同様にリトライ処理を実装してください。  
 
 ---
+#### setEnableUnifiedNativeAd(boolean enableUnifiedNativeAd)
+```java
+public void setEnableUnifiedNativeAd(boolean enableUnifiedNativeAd)
+```
+AdMob(Google Mobile Ads)を呼び出し時に`UnifiedNativeAd`を利用するかどうかを設定します。   
+**Parameters** 　
+- *enableUnifiedNativeAd*  
+  有効:true 無効:false
+
+trueを設定した場合、AdMob(Google Mobile Ads)にて、`UnifiedNativeAd`を利用可能となります。
+`NativeContentAd`または`NativeAppInstallAd`を利用する場合は、falseに設定をしてください。
+
+---
 #### setUsePartsResponse(boolean usePartsResponse)
 ```java
 public void setUsePartsResponse(boolean usePartsResponse)
