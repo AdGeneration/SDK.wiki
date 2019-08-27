@@ -45,7 +45,7 @@ allprojects {
 ```
 dependencies {
     // 以下を追加
-    compile 'com.socdm.d.adgeneration:adg:+'
+    implementation 'com.socdm.d.adgeneration:adg:+'
 }
 ```
 
@@ -116,7 +116,7 @@ implementation 'com.google.android.gms:play-services-ads-identifier:+'
 
 Google Play Services 12.0.1以前
 ```xml
-compile 'com.google.android.gms:play-services-base:+'
+implementation 'com.google.android.gms:play-services-base:+'
 ```
 
 ## 4. 広告表示を実装する
