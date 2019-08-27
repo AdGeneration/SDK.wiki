@@ -45,7 +45,7 @@ repositories {
 
 ```groovy
 dependencies {
-compile('com.mopub:mopub-sdk:5.6.0@aar') {
+implementation('com.mopub:mopub-sdk:5.6.0@aar') {
         transitive = true
     }
 }
