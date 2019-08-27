@@ -6,7 +6,7 @@ Ad Generationの「カスタムタグ」設定にて、Ad Generation SDKからAd
 
 ## 前提条件
 - Android Studio 2.0以降
-- Android API Level 15以降
+- Android API Level 16以降
 
 Google Play Servicesは9.4.0で検証しています。
 
@@ -34,9 +34,9 @@ Ad Generation SDKがアプリケーションモジュール内のlibsディレ�
 アプリレベルのbuild.gradle(抜粋)
 ```groovy
 dependencies {
-    compile fileTree(dir: 'libs', include: ['*.jar'])
-    compile 'com.android.support:appcompat-v7:xx.x.x'
-    compile 'com.google.android.gms:play-services:+'
+    implementation fileTree(dir: 'libs', include: ['*.jar'])
+    implementation 'com.android.support:appcompat-v7:xx.x.x'
+    implementation 'com.google.android.gms:play-services:+'
 }
 ```
 
@@ -73,11 +73,12 @@ Google Mobile Ads SDKのv17.0.0以降はAndroidManifest.xmlに以下を追加し
 
 ## ネイティブ広告（アドバンス）について
 
-`onReceiveAd(Object nativeAd)`のListenerのメソッドにて、
-コンテンツ広告オブジェクトおよびアプリインストール広告オブジェクトが取得できます。  
-コンテンツ広告、アプリインストール広告の実装方法については、AdMobの公式リファレンスをご参照ください。  
-[AdMob Android ネイティブ広告](https://firebase.google.com/docs/admob/android/native?hl=ja)
+`onReceiveAd(Object nativeAd)`のListenerのメソッドにて、以下3パターンが取得できます。
+- コンテンツ広告(NativeContentAd)
+- アプリインストール広告(NativeAppInstallAd)
+- 統合広告(UnifiedNativeAd)
 
+### 実装例
 
 ```java
 @Override
@@ -90,9 +91,27 @@ public void onReceiveAd(Object nativeAd) {
         NativeAppInstallAd nativeAppInstallAd = (NativeAppInstallAd) nativeAd;
         // アプリインストール広告の処理
     }
+    if (nativeAd instanceof UnifiedNativeAd) {
+        UnifiedNativeAd unifiedNativeAd = (UnifiedNativeAd) nativeAd;
+        // 統合広告の処理
+    }
 }
 
 ```
+
+### コンテンツ広告(NativeContentAd)、アプリインストール広告(NativeAppInstallAd)の実装方法
+
+AdMobの公式リファレンスをご参照ください。
+[AdMob Android ネイティブ広告](https://developers.google.com/admob/android/native?hl=ja)
+
+### 統合広告(GADUnifiedNativeAd)の実装方法
+
+AdMobの公式リファレンスをご参照ください。
+[AdMob Android ネイティブ広告 (統合)](https://developers.google.com/admob/android/native-unified?hl=ja)
+
+また、`GADUnifiedNativeAd`を受け取るために以下をご確認いただき、実装をしてください。
+- Google Mobile Ads SDKがv15.0.0以降であること
+- 広告リクエスト(`start()`)コール前に[`setEnableUnifiedNativeAd`フラグ](https://github.com/AdGeneration/SDK/wiki/Reference_Android#setenableunifiednativeadboolean-enableunifiednativead)にtrueを設定していること
 
 ## スマートバナーについて
 
