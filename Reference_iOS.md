@@ -163,6 +163,20 @@ NOを指定した場合、HTMLタグによる広告配信の場合において�
 また、HTMLタグ以外の他社アドネットワークSDKとのメディエーション連携により配信される広告などの場合は、この設定に関係なく`kADGErrorCodeCommunicationError`を受け取りますので、同様にリトライ処理を実装してください。  
 
 ---
+#### setIsUnifiedNativeAd
+
+```objective-c
+- (void)setIsUnifiedNativeAd:(BOOL)isUnifiedNativeAd
+```
+AdMob(Google Mobile Ads)を呼び出し時に`GADUnifiedNativeAd`を利用するかどうかを設定します。   
+**Parameters**  
+- *isUnifiedNativeAd*  
+  有効にする場合はYES  
+
+YESを設定した場合、AdMob(Google Mobile Ads)にて、`GADUnifiedNativeAd`を利用可能となります。
+`GADNativeContentAd`または`GADNativeAppInstallAd`を利用する場合は、NOに設定をしてください。
+
+---
 #### [Deprecated] setPreLoad:
 ```objective-c
 - (void)setPreLoad:(BOOL)preLoad
