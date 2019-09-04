@@ -115,6 +115,15 @@ public class MainActivity extends AppCompatActivity {
         }
     }
 
+    @Override
+    protected void onDestroy() {
+        super.onDestroy();
+        if (adg != null) {
+            // 広告を破棄する
+            adg.stop();
+        }
+    }
+
     class AdListener extends ADGListener {
         private static final String TAG = "ADGListener";
 

@@ -142,7 +142,7 @@ public void loadADG(DTBAdResponse dtbAdResponse) {
     adg.setLocationId("YOUR_ADGENERATION_AD_ID"); // 広告枠ID指定
     adg.setAdFrameSize(ADG.AdFrameSize.FREE.setSize(320, 50)); // サイズ指定
     adg.setAdListener(new AdListener()); // Listener定義
-    
+
     if(dtbAdResponse != null) {
         adg.addHeaderBiddingParamsWithAmznAdResponse(dtbAdResponse);
     }
@@ -157,6 +157,15 @@ protected void onPause() {
     // Ad Generationの広告ローテーションをオフにし忘れた時のためにpause処理を記述しておく
     if (adg != null) {
         adg.pause();
+    }
+}
+
+@Override
+protected void onDestroy() {
+    super.onDestroy();
+    if (adg != null) {
+        // 広告を破棄する
+        adg.stop();
     }
 }
 ```

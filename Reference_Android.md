@@ -203,6 +203,7 @@ public void start()
 public void stop()
 ```
 各動作中の処理を停止します。
+インスタンス、またはActivityが破棄されるタイミングで必ず呼び出してください。
 
 ---
 #### pause()
@@ -210,6 +211,13 @@ public void stop()
 public void pause()
 ```
 広告のローテーションを停止します。
+
+---
+#### resumeRefreshTimer()
+```java
+public void resumeRefreshTimer()
+```
+広告のローテーションを再開します。
 
 ---
 #### setAutomaticallyRemoveOnReload(View view)
