@@ -106,6 +106,11 @@ mediationNativeAdからMoPubネイティブ広告オブジェクトが取得で�
 ネイティブ広告オブジェクトはMPNativeAdクラスです。
 参照するために、該当クラスにimportを追加してください。
 
+ネイティブ広告オブジェクト取得後、お客様側でレイアウトを構築していただき、
+AD Generation SDKに対して構築したネイティブ広告のViewを登録するために `[ADGManagerViewController getNativeMediationView:]` を実行してください。
+
+その後、画面へのaddなど表示処理を適宜おこなってください。
+
 ### 実装例
 
 ```objc
@@ -120,6 +125,8 @@ mediationNativeAdからMoPubネイティブ広告オブジェクトが取得で�
         nativeAdView.frame = CGRectMake(0, 0, 320, 320);
     }
     if (nativeAdView) {
+        // AD Generation SDKにViewをセットして登録する
+        nativeAdView = [self.adg getNativeMediationView:nativeAdView];
         [self.view addSubview:nativeAdView];
         // ローテーション時に自動的にViewを削除します
         [adgManagerViewController setAutomaticallyRemoveOnReload:nativeAdView];
