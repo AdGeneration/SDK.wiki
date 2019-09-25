@@ -37,6 +37,11 @@ iOS 9.0以降
 
 ネイティブバナー広告オブジェクトは`FBNativeBannerAd`クラスです。  
 
+ネイティブバナー広告オブジェクト取得後、お客様側でレイアウトを構築していただき、
+AD Generation SDKに対して構築したネイティブ広告のViewを登録するために `[ADGManagerViewController getNativeMediationView:]` を実行してください。
+
+その後、画面へのaddなど表示処理を適宜おこなってください。
+
 ```objc
 - (void)ADGManagerViewControllerReceiveAd:(ADGManagerViewController *)adgManagerViewController
                          mediationNativeAd:(id)mediationNativeAd{
@@ -46,6 +51,11 @@ if ([mediationNativeAd isKindOfClass: [FBNativeBannerAd class]]){
     [fbNativeAdView apply:(FBNativeBannerAd *)mediationNativeAd
             viewController:self];
     nativeAdView = fbNativeAdView;
+    }
+//省略
+    if (nativeAdView) {
+        // AD Generation SDKにViewをセットして登録する
+        nativeAdView = [self.adg getNativeMediationView:nativeAdView];
     }
 //省略
 }
