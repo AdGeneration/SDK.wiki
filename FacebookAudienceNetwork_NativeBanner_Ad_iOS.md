@@ -1,6 +1,4 @@
-# Facebook Audience Network ネイティブバナー広告 SDK連携 iOS
-
-> ネイティブバナー広告はFacebook Audience Network 4.99以降のみ使用することができます。
+# Facebook Audience Network ネイティブ広告 SDK連携 iOS
 
 ## はじめに
 
@@ -9,7 +7,7 @@ Facebook Audience NetworkのSDKと連携し、Facebook Audience Networkで配信
 
 ### 対応バージョン
 
-iOS 9.0以降
+iOS 8.0以降
 
 ### 導入の流れ
 
@@ -33,46 +31,110 @@ iOS 9.0以降
 [アドネットワークのSDKと連携する際の注意事項及び共通手順](./SDK_Mediation_Notes)
 
 ## 5. 広告表示の実装を行う
-[Facebook Audience Network ネイティブ広告 SDK連携 iOS](./FacebookAudienceNetwork_Native_Ad_iOS)をご参照ください。
 
-ネイティブバナー広告オブジェクトは`FBNativeBannerAd`クラスです。  
+```objc
+@interface NativeAdsObjCViewController () <ADGManagerViewControllerDelegate>
+
+@property (weak, nonatomic) IBOutlet UIView *adView;
+@property (nonatomic) ADGManagerViewController *adg;
+
+@end
+
+@implementation NativeAdsObjCViewController
+
+- (void)viewDidLoad {
+    [super viewDidLoad];
+
+    /*
+     locationID:  管理画面から払い出された広告枠ID
+     adType:      枠サイズ kADG_AdType_Free:自由設定
+     rootViewController: 広告を配置するViewController
+     */
+    self.adg = [[ADGManagerViewController alloc] initWithLocationID:@"28613"
+                                                             adType:kADG_AdType_Free
+                                                 rootViewController:self];
+    
+    self.adg.delegate = self;
+    
+    // ネイティブ広告パーツ取得を有効
+    self.adg.usePartsResponse = YES;
+
+}
+```
+
+ネイティブ広告オブジェクトが取得できた場合、delegateメソッドの以下が呼び出されます。
+
+```objective-c
+- (void)ADGManagerViewControllerReceiveAd:(ADGManagerViewController *)adgManagerViewController
+                        mediationNativeAd:(id)mediationNativeAd
+```
+
+`mediationNativeAd`からFacebook Audience Networkネイティブ広告オブジェクトが取得できます。  
+ネイティブ広告オブジェクトは`FBNativeAd`クラスです。  
+参照するために、該当クラスにimportを追加してください。
+
+ネイティブ広告オブジェクト取得後、お客様側でレイアウトを構築していただき、
+AD Generation SDKに対して構築したネイティブ広告のViewを登録するために `[ADGManagerViewController getNativeMediationView:]` を実行してください。
+
+その後、画面へのaddなど表示処理を適宜おこなってください。
+
+### 実装例
 
 ```objc
 - (void)ADGManagerViewControllerReceiveAd:(ADGManagerViewController *)adgManagerViewController
-                         mediationNativeAd:(id)mediationNativeAd{
-// 省略
-if ([mediationNativeAd isKindOfClass: [FBNativeBannerAd class]]){
-    FBNativeBannerAdCustomView *fbNativeAdView = [FBNativeBannerAdCustomView view];
-    [fbNativeAdView apply:(FBNativeBannerAd *)mediationNativeAd
-            viewController:self];
-    nativeAdView = fbNativeAdView;
+                        mediationNativeAd:(id)mediationNativeAd {
+    NSLog(@"Received an ad.");
+
+    UIView *nativeAdView;
+    if ([mediationNativeAd isKindOfClass: [ADGNativeAd class]]) {
+        ADGNativeAdView *adgNativeAdView = [ADGNativeAdView view];
+        [adgNativeAdView apply:(ADGNativeAd *)mediationNativeAd];
+        nativeAdView = adgNativeAdView;
+    } else if ([mediationNativeAd isKindOfClass: [FBNativeAd class]]) {
+        FBNativeAdCustomView *fbNativeAdView = [FBNativeAdCustomView view];
+        [fbNativeAdView apply:(FBNativeAd *)mediationNativeAd
+               viewController:self];
+        nativeAdView = fbNativeAdView;
     }
-//省略
+
+    if (nativeAdView) {
+        // AD Generation SDKにViewをセットして登録する
+        nativeAdView = [self.adg getNativeMediationView:nativeAdView];
+        // ローテーション時に自動的にViewを削除します
+        [adgManagerViewController setAutomaticallyRemoveOnReload:nativeAdView];
+
+        [self.adView addSubview:nativeAdView];
+    }
 }
 ```
-を追加することによってNativeBanner広告を取得することができます。
-
 
 ネイティブ広告デザイン例
 - 作成される広告イメージ  
-  <img src="./img/sdk_ios_img009.png" width="300px" style="border: 1px solid #dddddd"></img>
+  <img src="./img/sdk_ios_img007.png" width="320px" style="border: 1px solid #dddddd"></img>
 - アプリに応じてカスタマイズください（画像ロード処理の非同期化など）。  
 - XIBはサンプルを参考にしてください。
   https://github.com/AdGeneration/ADG-iOS-SDK/tree/master/Samples
 
-```objc
-#import "FBNativeBannerAdCustomView.h"
-#import <FBAudienceNetwork/FBNativeBannerAd.h>
+<details>
+<summary>Facebook Audience Network SDK version 4.28以前</summary>
 
-@interface FBNativeBannerAdCustomView()
-@property (weak, nonatomic) IBOutlet UIView *iconViewContainer;
-@property (weak, nonatomic) IBOutlet UILabel *ctaLabel;
-@property (weak, nonatomic) IBOutlet UILabel *socialLabel;
+```objc
+#import "FBNativeAdCustomView.h"
+#import <FBAudienceNetwork/FBNativeAd.h>
+
+@interface FBNativeAdCustomView()
+
+@property (weak, nonatomic) IBOutlet UIImageView *iconImageView;
 @property (weak, nonatomic) IBOutlet UILabel *titleLabel;
+@property (weak, nonatomic) IBOutlet UIView *mediaViewContainer;
+@property (weak, nonatomic) IBOutlet UILabel *bodyLabel;
+@property (weak, nonatomic) IBOutlet UILabel *adLabel;
+@property (weak, nonatomic) IBOutlet UILabel *socialLabel;
+@property (weak, nonatomic) IBOutlet UILabel *ctaLabel;
 
 @end
 
-@implementation FBNativeBannerAdCustomView
+@implementation FBNativeAdCustomView
 
 + (instancetype)view {
     NSString *className = NSStringFromClass([self class]);
@@ -82,11 +144,105 @@ if ([mediationNativeAd isKindOfClass: [FBNativeBannerAd class]]){
 }
 
 - (void)awakeFromNib {
-    [super awakeFromNib]; 
-    self.iconViewContainer.clipsToBounds = YES;
+    [super awakeFromNib];
+    self.layer.borderWidth = 1.0f;
+    self.layer.borderColor = UIColor.lightGrayColor.CGColor;
+
+    self.iconImageView.contentMode = UIViewContentModeScaleAspectFit;
+    self.iconImageView.clipsToBounds = YES;
+
+    self.mediaViewContainer.clipsToBounds = YES;
+
+    self.ctaLabel.layer.cornerRadius = 5.0f;
 }
 
-- (void)apply:(FBNativeBannerAd *)nativeAd viewController:(UIViewController *)viewController {
+- (void)apply:(FBNativeAd *)nativeAd viewController:(UIViewController *)viewController {
+    if (!nativeAd) {
+        return;
+    }
+
+    // アイコン
+    if (nativeAd.icon) {
+        NSData *data = [NSData dataWithContentsOfURL:nativeAd.icon.url];
+        self.iconImageView.image = [UIImage imageWithData:data];
+    }
+
+    // タイトル
+    self.titleLabel.text = nativeAd.title;
+
+    // FBMediaView
+    FBMediaView *mediaView = [[FBMediaView alloc] initWithFrame:CGRectMake(0, 0, self.mediaViewContainer.frame.size.width, self.mediaViewContainer.frame.size.height)];
+    mediaView.nativeAd = nativeAd;
+    [self.mediaViewContainer addSubview:mediaView];
+
+    // AdChoices（AudienceNetworkの広告オプトアウトへの導線です）
+    FBAdChoicesView *adChoices = [[FBAdChoicesView alloc] initWithNativeAd:nativeAd expandable:YES];
+    adChoices.backgroundShown = NO;
+    [self.mediaViewContainer addSubview:adChoices];
+    [adChoices updateFrameFromSuperview:UIRectCornerTopRight];
+
+    // 本文
+    self.bodyLabel.text = nativeAd.body;
+
+    // socialContext
+    self.socialLabel.text = nativeAd.socialContext;
+
+    // CTA
+    self.ctaLabel.text = nativeAd.callToAction;
+
+    // クリック領域
+    NSArray *clickableViews = @[self.titleLabel, self.mediaViewContainer, self.socialLabel, self.ctaLabel];
+    [nativeAd registerViewForInteraction:self
+                      withViewController:viewController
+                      withClickableViews:clickableViews];
+}
+
+@end
+```
+</details>
+
+<details open>
+ <summary>Facebook Audience Network SDK version 4.99以降</summary>
+
+```objc
+#import "FBNativeAdCustomView.h"
+#import <FBAudienceNetwork/FBNativeAd.h>
+
+@interface FBNativeAdCustomView()
+
+@property (weak, nonatomic) IBOutlet FBAdIconView *iconImageView;
+@property (weak, nonatomic) IBOutlet UILabel *titleLabel;
+@property (weak, nonatomic) IBOutlet UIView *mediaViewContainer;
+@property (weak, nonatomic) IBOutlet UILabel *bodyLabel;
+@property (weak, nonatomic) IBOutlet UILabel *adLabel;
+@property (weak, nonatomic) IBOutlet UILabel *socialLabel;
+@property (weak, nonatomic) IBOutlet UILabel *ctaLabel;
+
+@end
+
+@implementation FBNativeAdCustomView
+
++ (instancetype)view {
+    NSString *className = NSStringFromClass([self class]);
+    return [[[NSBundle mainBundle] loadNibNamed:className
+                                          owner:nil
+                                        options:0] firstObject];
+}
+
+- (void)awakeFromNib {
+    [super awakeFromNib];
+    self.layer.borderWidth = 1.0f;
+    self.layer.borderColor = UIColor.lightGrayColor.CGColor;
+    
+    self.iconImageView.contentMode = UIViewContentModeScaleAspectFit;
+    self.iconImageView.clipsToBounds = YES;
+    
+    self.mediaViewContainer.clipsToBounds = YES;
+    
+    self.ctaLabel.layer.cornerRadius = 5.0f;
+}
+
+- (void)apply:(FBNativeAd *)nativeAd viewController:(UIViewController *)viewController {
     if (!nativeAd) {
         return;
     }
@@ -94,16 +250,19 @@ if ([mediationNativeAd isKindOfClass: [FBNativeBannerAd class]]){
     // タイトル
     self.titleLabel.text = nativeAd.headline;
     
-    // アイコン
-    FBAdIconView *iconView = [[FBAdIconView alloc] initWithFrame:CGRectMake(0, 0, self.iconViewContainer.frame.size.width, self.iconViewContainer.frame.size.height)];
-    [self.iconViewContainer addSubview:iconView];
-    
+    // FBMediaView
+    FBMediaView *mediaView = [[FBMediaView alloc] initWithFrame:CGRectMake(0, 0, self.mediaViewContainer.frame.size.width, self.mediaViewContainer.frame.size.height)];
+    [self.mediaViewContainer addSubview:mediaView];
+
     // AdChoices（AudienceNetworkの広告オプトアウトへの導線です）
     FBAdChoicesView *adChoices = [[FBAdChoicesView alloc] initWithNativeAd:nativeAd expandable:YES];
     adChoices.backgroundShown = NO;
-    [self addSubview:adChoices];
-    [adChoices updateFrameFromSuperview:UIRectCornerTopLeft];
-
+    [self.mediaViewContainer addSubview:adChoices];
+    [adChoices updateFrameFromSuperview:UIRectCornerTopRight];
+    
+    // 本文
+    self.bodyLabel.text = nativeAd.bodyText;
+    
     // socialContext
     self.socialLabel.text = nativeAd.socialContext;
     
@@ -111,20 +270,22 @@ if ([mediationNativeAd isKindOfClass: [FBNativeBannerAd class]]){
     self.ctaLabel.text = nativeAd.callToAction;
     
     // クリック領域
-    NSArray *clickableViews = @[self.titleLabel, self.socialLabel, self.ctaLabel];
+    NSArray *clickableViews = @[self.titleLabel, self.mediaViewContainer, self.socialLabel, self.ctaLabel];
     [nativeAd registerViewForInteraction:self
-                                iconView:iconView
+                               mediaView:mediaView
+                                iconView:self.iconImageView
                           viewController:viewController
-                          clickableViews:clickableViews
-     ];
+                          clickableViews:clickableViews];
 }
-
 @end
 ```
 
+</details>
+
 ### 実装時の注意事項
 
-> ローテーション有効時は、`ADGManagerViewController#setAutomaticallyRemoveOnReload`を使用してください。
+> v2.8.0から `ADGManagerViewController#delegateViewManagement:`は非推奨となりました。
+> 代わりに `ADGManagerViewController#setAutomaticallyRemoveOnReload` を使用してください。
 
 - ADGManagerViewControllerクラスは1つの広告枠に対して1つのインスタンスを生成してください。
 
@@ -145,6 +306,14 @@ if ([mediationNativeAd isKindOfClass: [FBNativeBannerAd class]]){
 
 - ADGManagerViewControllerReceiveFiller:
 
+### 広告サイズについて
+
+バナーとの併用する場合などを踏まえ、配置するViewの大きさを指定してください。
+```objective-c
+@"adtype" : @(kADG_AdType_Free),
+@"w" : @(300),
+@"h" :@(250)
+```
 
 ## 配信条件について
 
@@ -163,7 +332,7 @@ Facebook Audience Networkの広告が配信されるためには以下の様な�
 
 | サイズ | テストID | 配信広告1 | 配信広告2 |
 |:------|:------:|:------:|------:|
-| 300×250 ネイティブ広告 | 28613 | FAN | テスト広告 |
+| 300×250 ネイティブ広告 | 28613 | FAN |  テスト広告 |
 | ネイティブ | 32792 | FAN | テスト広告 |
 
 #### テスト広告の表示
@@ -220,7 +389,7 @@ Facebook Audience Networkの広告タップ時の動作をカスタマイズす�
 
 ## 参考
 
-- [FBNativeBannerAdクラスリファレンス](https://developers.facebook.com/docs/audience-network/reference/ios/classes/fbnativebannerad.html?version=v5.0.1)
-- [FacebookAudienceNetwork 実装ガイドライン](https://developers.facebook.com/docs/audience-network/guidelines/native-ads?locale=ja_JP)
-- [FacebookAudiecneNetwork NativeBannerAd実装サンプル](https://developers.facebook.com/docs/audience-network/ios-native-banner)
-- [オーディエンスネットワークのよくある質問](https://developers.facebook.com/docs/audience-network/faq?locale=ja_JP)
+- [FBNativeAdクラスリファレンス](https://developers.facebook.com/docs/audience-network/reference/ios/classes/fbnativead.html?version=v5.0.1)
+- [FacebookAudienceNetwork 実装ガイドライン](https://developers.facebook.com/docs/audience-network/guidelines/native-ads#native)
+- [FacebookAudiecneNetwork NativeAd実装サンプル](https://developers.facebook.com/docs/audience-network/ios-native)
+- [オーディエンスネットワークのよくある質問](https://developers.facebook.com/docs/audience-network/faq)
