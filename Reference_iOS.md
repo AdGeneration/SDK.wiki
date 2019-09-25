@@ -115,6 +115,21 @@ ADGManagerViewControllerのインスタンス
 ADGManagerViewControllerのインスタンス
 
 ---
+#### getNativeMediationView:
+```objective-c
+- (UIView *)getNativeMediationView:(UIView *)view;
+```
+メディア側で構築した他社SDKの連携ネイティブ広告(UIView)を引数として受け取り、
+ADGeneration SDK内の内部処理用にラッピング処理をおこなったUIViewを返却します。
+
+**Parameters**  
+- *view*  
+  メディア側で構築した他社SDKの連携ネイティブ広告
+
+**Return**  
+ネイティブ広告View
+
+---
 #### setFrame:
 ```objective-c
 - (void)setFrame:(CGRect)rect
