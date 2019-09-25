@@ -73,6 +73,11 @@ iOS 8.0以降
 ネイティブ広告オブジェクトは`FBNativeAd`クラスです。  
 参照するために、該当クラスにimportを追加してください。
 
+ネイティブ広告オブジェクト取得後、お客様側でレイアウトを構築していただき、
+AD Generation SDKに対して構築したネイティブ広告のViewを登録するために `[ADGManagerViewController getNativeMediationView:]` を実行してください。
+
+その後、画面へのaddなど表示処理を適宜おこなってください。
+
 ### 実装例
 
 ```objc
@@ -93,6 +98,8 @@ iOS 8.0以降
     }
 
     if (nativeAdView) {
+        // AD Generation SDKにViewをセットして登録する
+        nativeAdView = [self.adg getNativeMediationView:nativeAdView];
         // ローテーション時に自動的にViewを削除します
         [adgManagerViewController setAutomaticallyRemoveOnReload:nativeAdView];
 
