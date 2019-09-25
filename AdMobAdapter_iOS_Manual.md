@@ -85,24 +85,43 @@ Google Mobile Ads SDKのv7.42.0以降はInfo.plistに以下を追加してくだ
 
 ## ネイティブ広告（アドバンス）について
 
-`ADGManagerViewControllerReceiveAd:mediationNativeAd:`のDelegateのメソッドにて以下3パターンが取得できます。
+`ADGManagerViewControllerReceiveAd:mediationNativeAd:`のDelegateのメソッドの`mediationNativeAd`から3パターンのネイティブ広告オブジェクトが取得できます。  
+
 - コンテンツ広告(GADNativeContentAd)
 - アプリインストール広告(GADNativeAppInstallAd)
 - 統合広告(GADUnifiedNativeAd)
+
+ネイティブ広告オブジェクトは`GADNativeContentAd` `GADNativeAppInstallAd` `GADUnifiedNativeAd` クラスです。  
+参照するために、該当クラスに `GoogleMobileAds` のimportを追加してください。
+
+ネイティブ広告オブジェクト取得後、お客様側でレイアウトを構築していただき、
+AD Generation SDKに対して構築したネイティブ広告のViewを登録するために `[ADGManagerViewController getNativeMediationView:]` を実行してください。
+
+その後、画面へのaddなど表示処理を適宜おこなってください。
 
 ### 実装例
 
 ```objective-c
 - (void)ADGManagerViewControllerReceiveAd:(ADGManagerViewController *)adgManagerViewController mediationNativeAd:(id)mediationNativeAd {
+    UIView *nativeAdView;
+
     if ([mediationNativeAd isKindOfClass:[GADNativeContentAd class]]) {
         GADNativeContentAd *nativeContentAd = (GADNativeContentAd *)mediationNativeAd;
         // コンテンツ広告の処理
+        nativeAdView = [self createGADNativeContentAd:nativeAppInstallAd];
     } else if ([mediationNativeAd isKindOfClass:[GADNativeAppInstallAd class]]) {
         GADNativeAppInstallAd *nativeAppInstallAd = (GADNativeAppInstallAd *)mediationNativeAd;
         // アプリインストール広告の処理
+        nativeAdView = [self createGADNativeAppInstallAd:nativeAppInstallAd];
     } else if ([mediationNativeAd isKindOfClass:[GADUnifiedNativeAd class]]) {
         GADUnifiedNativeAd *nativeUnifiedNativeAd = (GADUnifiedNativeAd *)mediationNativeAd;
         // UnifiedNative広告の処理
+        nativeAdView = [self createGADUnifiedNativeAd:nativeAppInstallAd];
+    }
+
+    if (nativeAdView) {
+        // AD Generation SDKにViewをセットして登録する
+        nativeAdView = [self.adg getNativeMediationView:nativeAdView];
     }
 }
 ```
