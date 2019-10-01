@@ -107,6 +107,11 @@ public void onReceiveAd(Object mediationNativeAd)
 mediationNativeAdからMoPubネイティブ広告オブジェクトが取得できます。
 ネイティブ広告オブジェクトはcom.mopub.nativeads.NativeAdクラスです。
 
+ネイティブ広告オブジェクト取得後、お客様側でレイアウトを構築していただいた後、
+AD Generation SDKに対して、構築したネイティブ広告のViewを登録するために `ADG.getNativeMediationView()` を実行してください。
+
+その後、画面へのaddなど表示処理を適宜おこなってください。
+
 ### 実装例
 
 ```java
@@ -143,9 +148,13 @@ class AdListener extends ADGListener {
             View nativeAdLayout = containerLayout.getChildAt(0);
             nativeAd.prepare(nativeAdLayout);
             nativeAd.renderAdView(nativeAdLayout);
-
-            // ローテーション時に自動的にViewを削除します
-            adg.setAutomaticallyRemoveOnReload(nativeAdLayout);
+            
+            if (nativeAdLayout != null) {
+                // AD Generation SDKにViewをセットして登録する
+                nativeAdLayout = adg.getNativeMediationView(nativeAdLayout);
+                // ローテーション時に自動的にViewを削除します
+                adg.setAutomaticallyRemoveOnReload(nativeAdLayout);
+            }
         }
     }
 }
