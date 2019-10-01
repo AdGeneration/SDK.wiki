@@ -47,6 +47,11 @@ Android 4.0.3以降
 
 ネイティブバナー広告オブジェクトは`com.facebook.ads.NativeBannerAd`クラスです。
 
+ネイティブバナー広告オブジェクト取得後、お客様側でレイアウトを構築していただいた後、
+AD Generation SDKに対して、構築したネイティブ広告のViewを登録するために `ADG.getNativeMediationView()` を実行してください。
+
+その後、画面へのaddなど表示処理を適宜おこなってください。
+
 ```java
 @Override
 public void onReceiveAd(Object o) {
@@ -55,6 +60,11 @@ public void onReceiveAd(Object o) {
         FBNativeBannerAdView nativeAdView = new FBNativeBannerAdView(getApplicationContext());
         nativeAdView.apply((NativeBannerAd) o);
         view = nativeAdView;
+    }
+    //省略
+    if (view != null) {
+        // AD Generation SDKにViewをセットして登録する
+        view = adg.getNativeMediationView(view);
     }
     //省略
 }
