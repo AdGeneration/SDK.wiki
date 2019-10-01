@@ -14,6 +14,21 @@ public ADG(Context ct)
   広告を表示する画面のActivity  
 
 ### Methods
+#### getNativeMediationView()
+```java
+public View getNativeMediationView(View view)
+```
+メディア側で構築した他社SDKの連携ネイティブ広告(View)を引数として受け取り、
+ADGeneration SDK内の内部処理用にラッピング処理をおこなったViewを返却します。
+
+**Parameters**  
+- *view*  
+  メディア側で構築した他社SDKの連携ネイティブ広告
+
+**Return**  
+ネイティブ広告View
+
+---
 #### getLocationId()
 ```java
 public String getLocationId()
@@ -798,11 +813,11 @@ public static boolean isGeolocationEnabled()
 ```java
 public static void setGeolocationEnabled(boolean enable)
 ```
-位置情報取得を有効にするかどうか設定します。  
+位置情報取得を有効にするかどうか設定します。
 
 **Parameters**  
 - *enable*  
-  位置情報取得を有効にするかどうか設定します。
+  位置情報取得を有効にする場合はtrue
 
 #### getVideoAudioType()
 ```java
@@ -815,5 +830,18 @@ public static VideoAudioType getVideoAudioType()
 public static void setVideoAudioType(VideoAudioType type)
 ```
 動画広告の音声の設定をします。  
-- VideoAudioType.MIX: バックグラウンド音声再生中は、バックグラウンド音声に混ざって広告音声が再生されます。
-- VideoAudioType.SOLO: バックグラウンド音声再生中は、バックグラウンド音声を停止して広告音声が再生されます。
+
+**Parameters**  
+- *type*  
+  VideoAudioType.MIX: バックグラウンド音声再生中は、バックグラウンド音声に混ざって広告音声が再生されます。
+  VideoAudioType.SOLO: バックグラウンド音声再生中は、バックグラウンド音声を停止して広告音声が再生されます。
+
+#### setIsSSL(boolean ssl)
+```java
+public static void setIsSSL(boolean ssl)
+```
+バナー広告表示の際のリクエスト時のベースURLをhttpsに切り替えます。
+
+**Parameters**  
+- *ssl*  
+  httpsを有効にする場合はtrue
