@@ -8,7 +8,7 @@ Ad Generationの「カスタムタグ」設定にて、Ad Generation SDKからAd
 - Xcode 7以降
 - iOS 8.0以降
 
-GoogleMobileAds.frameworkはv7.15で検証しています。
+GoogleMobileAds.frameworkはv7.49.0で検証しています。
 
 ## 実装の流れ
 
