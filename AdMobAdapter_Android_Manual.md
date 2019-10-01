@@ -6,7 +6,7 @@ Ad Generationの「カスタムタグ」設定にて、Ad Generation SDKからAd
 
 ## 前提条件
 - Android Studio 2.0以降
-- Android API Level 15以降
+- Android API Level 16以降
 
 Google Play Servicesは9.4.0で検証しています。
 
@@ -73,26 +73,66 @@ Google Mobile Ads SDKのv17.0.0以降はAndroidManifest.xmlに以下を追加し
 
 ## ネイティブ広告（アドバンス）について
 
-`onReceiveAd(Object nativeAd)`のListenerのメソッドにて、
-コンテンツ広告オブジェクトおよびアプリインストール広告オブジェクトが取得できます。  
-コンテンツ広告、アプリインストール広告の実装方法については、AdMobの公式リファレンスをご参照ください。  
-[AdMob Android ネイティブ広告](https://firebase.google.com/docs/admob/android/native?hl=ja)
+`onReceiveAd(Object nativeAd)`のListenerのメソッドにて、ネイティブ広告オブジェクトが取得できます。
 
+ネイティブ広告オブジェクトのクラスは下記3パターンです。
+- コンテンツ広告(NativeContentAd) `com.google.android.gms.ads.formats.NativeAppInstallAd`
+- アプリインストール広告(NativeAppInstallAd) `com.google.android.gms.ads.formats.NativeContentAd`
+- 統合広告(UnifiedNativeAd) `com.google.android.gms.ads.formats.UnifiedNativeAd`
+ 
+参照するために、該当クラスにimportを追加してください。
+
+ネイティブ広告オブジェクト取得後、お客様側でレイアウトを構築していただいた後、
+AD Generation SDKに対して、構築したネイティブ広告のViewを登録するために `ADG.getNativeMediationView()` を実行してください。
+
+その後、画面へのaddなど表示処理を適宜おこなってください。
+
+### 実装例
 
 ```java
 @Override
 public void onReceiveAd(Object nativeAd) {
+    View nativeAdView = null;
+
     if (nativeAd instanceof NativeContentAd) {
         NativeContentAd nativeContentAd = (NativeContentAd) nativeAd;
-        // コンテンツ広告の処理
+        // コンテンツ広告のView構築処理
+        nativeAdView = createAdView(nativeContentAd);
     }
     if (nativeAd instanceof NativeAppInstallAd) {
         NativeAppInstallAd nativeAppInstallAd = (NativeAppInstallAd) nativeAd;
-        // アプリインストール広告の処理
+        // アプリインストール広告のView構築処理
+        nativeAdView = createAdView(nativeAppInstallAd);
+    }
+    if (nativeAd instanceof UnifiedNativeAd) {
+        UnifiedNativeAd unifiedNativeAd = (UnifiedNativeAd) nativeAd;
+        // 統合広告のView構築処理
+        nativeAdView = createAdView(unifiedNativeAd);
+    }
+
+    if (nativeAdView != null) {
+        // AD Generation SDKにViewをセットして登録する
+        nativeAdView = adg.getNativeMediationView(nativeAdView);
+        // ローテーション時に自動的にViewを削除します
+        adg.setAutomaticallyRemoveOnReload(nativeAdView);
     }
 }
 
 ```
+
+### コンテンツ広告(NativeContentAd)、アプリインストール広告(NativeAppInstallAd)の実装方法
+
+AdMobの公式リファレンスをご参照ください。
+[AdMob Android ネイティブ広告](https://developers.google.com/admob/android/native?hl=ja)
+
+### 統合広告(GADUnifiedNativeAd)の実装方法
+
+AdMobの公式リファレンスをご参照ください。
+[AdMob Android ネイティブ広告 (統合)](https://developers.google.com/admob/android/native-unified?hl=ja)
+
+また、`GADUnifiedNativeAd`を受け取るために以下をご確認いただき、実装をしてください。
+- Google Mobile Ads SDKがv15.0.0以降であること
+- 広告リクエスト(`start()`)コール前に[`setEnableUnifiedNativeAd`フラグ](https://github.com/AdGeneration/SDK/wiki/Reference_Android#setenableunifiednativeadboolean-enableunifiednativead)にtrueを設定していること
 
 ## スマートバナーについて
 
