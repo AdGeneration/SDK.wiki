@@ -52,6 +52,11 @@ public void onReceiveAd(Object mediationNativeAd)
 `mediationNativeAd`からFacebook Audience Networkネイティブ広告オブジェクトが取得できます。  
 ネイティブ広告オブジェクトは`com.facebook.ads.NativeAd`クラスです。  
 
+ネイティブ広告オブジェクト取得後、お客様側でレイアウトを構築していただいた後、
+AD Generation SDKに対して、構築したネイティブ広告のViewを登録するために `ADG.getNativeMediationView()` を実行してください。
+
+その後、画面へのaddなど表示処理を適宜おこなってください。
+
 ### 実装例
 
 ```java
@@ -152,6 +157,8 @@ public class MainActivity extends AppCompatActivity {
             }
 
             if (view != null) {
+                // AD Generation SDKにViewをセットして登録する
+                view = adg.getNativeMediationView(view);
                 // ローテーション時に自動的にViewを削除します
                 adg.setAutomaticallyRemoveOnReload(view);
 
