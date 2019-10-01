@@ -7,7 +7,7 @@ MoPubのSDKと連携し、MoPubで配信されている広告を表示するこ�
 
 ### 対応バージョン
 
-iOS 8.0以降
+iOS 9.0以降
 
 ### 導入の流れ
 
@@ -31,12 +31,12 @@ iOS 8.0以降
 ##### CocoaPodsを使用する
 
 ```
-pod 'mopub-ios-sdk', '~> 5.6.0'
+pod 'mopub-ios-sdk', '~> 5.8.0'
 ```
 
 ##### 手動でインストールする
 
-[MoPub iOS SDK ダウンロード (5.6.0) ](https://github.com/mopub/mopub-ios-sdk/releases/download/5.6.0/mopub-base-5.6.0.zip)
+[MoPub iOS SDK ダウンロード (5.8.0) ](https://github.com/mopub/mopub-ios-sdk/releases/download/5.8.0/mopub-base-5.8.0.zip)
 
 MoPub iOS SDKをダウンロードして解凍し作成された`MoPubSDK`フォルダーをXcode アプリケーショングループにドラッグドロップしてください。
 
