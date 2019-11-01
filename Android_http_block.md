@@ -37,7 +37,7 @@ cleartextTrafficPermittedをtrueに変更してhttp通信を許可していた�
 
 | ADNW | バージョン | 備考 |
 |:------|:------:|:------:|
-| FIVE | 2018年08月24日以降のjarをご利用ください | |
+| FIVE | 2019年10月30日以降のSDKをご利用ください | |
 | AdMob | 17.0.0 | |
 | Mopub | 5.6.0 | |
 | AppLovin | 8.0.1 | |
@@ -60,3 +60,5 @@ Google社から新規アプリについては 2019 年 8 月 1 日から、ア�
 
 ### Ad Generation Android SDK を導入した既存Androidアプリを GooglePlay へアップデートする場合について
 Google社からアプリのアップデートについては 2019 年 11 月 1 日から、アプリのtargetSDKVersionを28以上にご指定いただくことが必須となることが発表されております。
+
+
