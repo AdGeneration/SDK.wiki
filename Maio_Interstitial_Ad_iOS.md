@@ -32,7 +32,15 @@ iOS 8.0以降
 
 ### Maio iOS SDKの追加
 
-[Maio iOS SDK ダウンロード](https://github.com/imobile-maio/maio-iOS-SDK/releases)
+##### CocoaPodsを使用する
+
+```ruby
+pod 'MaioSDK', '~> 1.4.8'
+```
+
+##### 手動でインストールする  
+
+[Maio iOS SDK ダウンロード](https://github.com/imobile-maio/maio-iOS-SDK/releases/download/v1.4.8/Maio.framework.zip)
 
 ダウンロード後プロジェクトに追加してください。
 
