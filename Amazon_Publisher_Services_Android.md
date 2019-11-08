@@ -7,7 +7,7 @@ Amazon Publisher ServicesとAd Generation SDKをAndroidで連携するための�
 > Amazon Publisher Servicesのドキュメント等、公式サイトよりご確認お願いいたいます。
 
 > #### 対応バージョン
-> Android 4.1 (Jelly Bean API 16) 以降
+> Android 4.4 (KitKat API 19) 以降
 
 > #### 注意
 > - 広告のリフレッシュ（ローテーション）を行う場合はAmazon Publisher Servicesの機能を用いて実装してください。
