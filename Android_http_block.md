@@ -9,7 +9,7 @@ AndroidではtargetSDKVersion 28以降でhttp通信に関する制限が加え�
 
 > 参考：[フレームワーク セキュリティの変更](https://developer.android.com/about/versions/pie/android-9.0-changes-28?hl=JA#framework-security-changes)
 
-(※1) targetSDKVersionを27以下としていただくことで回避可能ですが、今後targetSDKVersionを28以上に必須化されることがGoogleより発表されております。
+(※1) Google社より、アプリの新規リリースおよびアップデートの際にtargetSDKVersionを28以上に指定することが必須化されております。
 
 ### 対応方法について
 
@@ -54,11 +54,3 @@ cleartextTrafficPermittedをtrueに変更してhttp通信を許可していた�
 |:------|:------:|:------:|:------:|
 | AndroidManifest.xml(cleartextTrafficPermitted) の変更 | 有(true) | 有(true) | 無(false) |
 | AD Generation SDK(setIsSSL)の変更 | 無(false) | 無(false) | 有(true) |
-
-### Ad Generation Android SDK を導入した新規Androidアプリを GooglePlay へリリースする場合について
-Google社から新規アプリについては 2019 年 8 月 1 日から、アプリのtargetSDKVersionを28以上にご指定いただくことが必須となることが発表されております。
-
-### Ad Generation Android SDK を導入した既存Androidアプリを GooglePlay へアップデートする場合について
-Google社からアプリのアップデートについては 2019 年 11 月 1 日から、アプリのtargetSDKVersionを28以上にご指定いただくことが必須となることが発表されております。
-
-

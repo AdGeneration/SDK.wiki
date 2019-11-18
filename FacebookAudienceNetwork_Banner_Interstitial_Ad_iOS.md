@@ -29,11 +29,16 @@ iOS 9.0以降
 
 #### Facebook Audience Network SDK ダウンロード
 
-[Facebook Audience Network SDK (5.5.1) ダウンロード](https://origincache.facebook.com/developers/resources/?id=FBAudienceNetwork-5.5.1.zip)
+[Facebook Audience Network SDK (5.5.1) ダウンロード](https://origincache.facebook.com/developers/resources/?id=FBAudienceNetwork-5.5.1.zip)   
+
+`FBSDKCoreKit`または `FBSDKCoreKit_Basics`が必要になります。   
+[facebook-ios-sdk (5.10.0) ダウンロード](https://github.com/facebook/facebook-ios-sdk/releases/tag/v5.10.0)
+
 
 ## 2. プロジェクトにSDKを追加する
 
-`ADG.framework` 及び、 `FBAudienceNetwork.framework` をプロジェクトに追加してください。  
+`ADG.framework` 及び、 `FBAudienceNetwork.framework`, `FBSDKCoreKit.framework`をプロジェクトに追加してください。
+
 追加方法は、[Getting Started / バナー広告](./Banner_Ad_iOS) をご参照ください。  
 
 ※ 対象外バージョンで動作するアプリの場合は、Optionalの指定してください。
