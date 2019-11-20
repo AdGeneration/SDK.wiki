@@ -191,7 +191,7 @@ SDKからの広告リクエストが成功したタイミングで呼び出さ�
 - kADGErrorCodeNoAd……接続先アドネットワーク全て広告在庫切れが返却されました。
 - kADGErrorCodeNeedConnection……デバイスがネットワークに接続されていません。
 - kADGErrorCodeExceedLimit……エラー回数が上限に達しました。
-
+- kADGErrorCodeTemplateFailed……サイズ指定の誤りなどの要因により広告の形成に失敗しました。
 
 ##### 広告タップ
 
