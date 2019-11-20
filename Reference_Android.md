@@ -655,6 +655,7 @@ AdFrameSize
 - NO_AD……接続先アドネットワーク全て広告在庫切れが返却されました。
 - NEED_CONNECTION……デバイスがネットワークに接続されていません。
 - EXCEED_LIMIT……エラー回数が上限に達しました。
+- TEMPLATE_FAILED……サイズ指定の誤りなどの要因により広告の形成に失敗しました。
 
 ## ADGInformationIconView
 LinearLayout
