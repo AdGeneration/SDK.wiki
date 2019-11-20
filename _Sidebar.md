@@ -33,11 +33,6 @@
 - [Android ネイティブ広告](./FacebookAudienceNetwork_Native_Ad_Android)
 - [Android ネイティブバナー広告](./FacebookAudienceNetwork_NativeBanner_Ad_Android)
 
-### AppVador
-- [Web](./Banner_Ad_Web)
-- [iOS](./AppVador_Banner_Interstitial_Ad_iOS)
-- [Android](./AppVador_Banner_Interstitial_Ad_Android)
-
 ### FIVE
 - [iOS](./FIVE_Banner_Interstitial_Ad_iOS)
 - [Android](./FIVE_Banner_Interstitial_Ad_Android)
