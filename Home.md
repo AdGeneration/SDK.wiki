@@ -44,12 +44,6 @@
 
   > [iOS](./FacebookAudienceNetwork_NativeBanner_Ad_iOS) / [Android](./FacebookAudienceNetwork_NativeBanner_Ad_Android)  
 
-### AppVadorとの連携方法
-「[AppVador](http://www.appvador.com/)」は、モバイルアプリ向け動画広告アドネットワークです。　
-
-> [Web](./Banner_Ad_Web) / [iOS](./AppVador_Banner_Interstitial_Ad_iOS) / [Android](./AppVador_Banner_Interstitial_Ad_Android)  
-> (※ Webはバナー広告と同様の実装方法になります)
-
 ### FIVEとの連携方法
 「[FIVE](https://www.five-corp.com/)」は、モバイルアプリ向け動画広告アドネットワークです。　
 
