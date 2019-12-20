@@ -55,7 +55,7 @@ Prebid.jsとAmazon Publisher Services(APS)とAd Generation SDKをWebで連携す
     adid: '<ad-generation-adID>',
     targetid: '<adgeneration-targetID>', // 広告枠のコンテナ(divタグ)のID
     adType: 'RECT', // SP(320x50), LARGE(320x100), TABLET(728×90), RECT(300x250)
-    elementid: 'aps-div', // 広告を設置するdivのID
+    elementid: 'adg-div', // 広告を設置するdivのID
     displayid: '1' // 1:inline 9:overlay
   },{
     // pbjsAdUnits: [{
@@ -80,11 +80,11 @@ Prebid.jsとAmazon Publisher Services(APS)とAd Generation SDKをWebで連携す
     // adid: '<ad-generation-adID2>',
     // targetid: '<adgeneration-targetID2>',
     // adType: 'RECT',
-    // elementid: 'aps-div2',
+    // elementid: 'adg-div2',
     // displayid: '1'
   }];
 
-  var apsResponseBids // APS検索結果を待避させるための領域
+  var apsResponseBids; // APS検索結果を待避させるための領域
 
     function fetchHeaderBids() {
       // Prebid.js bidリクエストの情報を抽出
@@ -124,10 +124,8 @@ Prebid.jsとAmazon Publisher Services(APS)とAd Generation SDKをWebで連携す
         if (requestManager.adserverRequestSent === true) {
           return;
         }
-        if (bidder === 'aps') {
-          requestManager.aps = true;
-        } else if (bidder === 'prebid') {
-          requestManager.prebid = true;
+        if (typeof requestManager[bidder] === 'boolean'){
+          requestManager[bidder] = true;
         }
         if (allBiddersBack()) {
           sendAdserverRequest();
@@ -194,7 +192,7 @@ Prebid.jsとAmazon Publisher Services(APS)とAd Generation SDKをWebで連携す
         apstag.fetchBids({
           slots: apsSlots,
         }, function (bids) {
-          apsResponseBids = bids
+          apsResponseBids = bids;
           headerBidderBack('aps');
         });
       }
@@ -207,8 +205,9 @@ Prebid.jsとAmazon Publisher Services(APS)とAd Generation SDKをWebで連携す
   </script>
 </head>
 <body>
-<!-- 広告を配置する場所にdiv要素を追加 -->
-<div id="adg-div"></div>
+  <!-- 広告を配置する場所にdiv要素を追加 -->
+  <div id="adg-div"></div>
+  <!-- <div id='adg-div2'></div> -->
 </body>
 
 ```

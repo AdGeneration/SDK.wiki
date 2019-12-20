@@ -38,7 +38,7 @@ Prebid.jsとAd Generation SDKをWebで連携するためのマニュアルとな
       adid: '<ad-generation-adID>',
       targetid: '<adgeneration-targetID>', // 広告枠のコンテナ(divタグ)のID
       adType: 'RECT', // SP(320x50), LARGE(320x100), TABLET(728×90), RECT(300x250)
-      elementid: 'aps-div', // 広告を設置するdivのID
+      elementid: 'adg-div', // 広告を設置するdivのID
       displayid: '1' // 1:inline 9:overlay
     },
     {
@@ -56,7 +56,7 @@ Prebid.jsとAd Generation SDKをWebで連携するためのマニュアルとな
       // adid: '<ad-generation-adID2>',
       // targetid: '<adgeneration-targetID2>',
       // adType: 'RECT',
-      // elementid: 'aps-div2',
+      // elementid: 'adg-div2',
       // displayid: '1'
     }];
 
@@ -114,7 +114,7 @@ Prebid.jsとAd Generation SDKをWebで連携するためのマニュアルとな
   ...
   <!-- 広告を配置する場所にdiv要素を追加 -->
   <div id="adg-div"></div>
-  <!-- <div id='aps-div2'></div> -->
+  <!-- <div id='adg-div2'></div> -->
   ...
 </body>
 ```
