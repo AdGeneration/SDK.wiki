@@ -112,7 +112,7 @@ self.adg.adSize = CGSizeMake(320, 50);
 ```
 
 レクタングルサイズ(300×250)はネイティブ広告で実装してください。  
-[Facebook Audience Network ネイティブ広告 SDK連携](./FacebookAudienceNetwork_Banner_Interstitial_Ad_iOS)
+[Facebook Audience Network ネイティブ広告 SDK連携](./FacebookAudienceNetwork_Native_Ad_iOS)
 
 ## 配信条件について
 

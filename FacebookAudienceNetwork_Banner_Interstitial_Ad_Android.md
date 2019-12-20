@@ -90,7 +90,7 @@ adg.setAdFrameSize(AdFrameSize.FREE.setSize(320, 50));
 ```
 
 レクタングルサイズ(300×250)はネイティブ広告で実装してください。  
-[Facebook Audience Network ネイティブ広告 SDK連携](./FacebookAudienceNetwork_Banner_Interstitial_Ad_Android)
+[Facebook Audience Network ネイティブ広告 SDK連携](./FacebookAudienceNetwork_Native_Ad_Android)
 
 ## 5. proguardの設定をする
 
