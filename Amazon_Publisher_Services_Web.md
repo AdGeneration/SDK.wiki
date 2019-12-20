@@ -21,92 +21,91 @@ Amazon Publisher Services(APS)とAd Generation SDKをWebで連携するための
 
 ```html
 <head>
-...
-<script>
-  // APSのJavaScriptライブラリをロード
-  !function(a9,a,p,s,t,A,g){if(a[a9])return;function q(c,r){a[a9]._Q.push([c,r])}a[a9]={init:function(){q("i",arguments)},fetchBids:function(){q("f",arguments)},setDisplayBids:function(){},targetingKeys:function(){return[]},_Q:[]};A=p.createElement(s);A.async=!0;A.src=t;g=p.getElementsByTagName(s)[0];g.parentNode.insertBefore(A,g)}("apstag",window,document,"script","//c.amazon-adsystem.com/aax2/apstag.js");
+  ...
+  <script>
+    // APSのJavaScriptライブラリをロード
+    !function(a9,a,p,s,t,A,g){if(a[a9])return;function q(c,r){a[a9]._Q.push([c,r])}a[a9]={init:function(){q("i",arguments)},fetchBids:function(){q("f",arguments)},setDisplayBids:function(){},targetingKeys:function(){return[]},_Q:[]};A=p.createElement(s);A.async=!0;A.src=t;g=p.getElementsByTagName(s)[0];g.parentNode.insertBefore(A,g)}("apstag",window,document,"script","//c.amazon-adsystem.com/aax2/apstag.js");
 
-  // APS初期化
-  apstag.init({
-    pubID: '<pubID>',
-    bidTimeout: 2e3
-  });
+    // APS初期化
+    apstag.init({
+      pubID: '<pubID>',
+      bidTimeout: 2e3
+    });
 
-  // 広告情報
-  ads = [{
-    slots: {
-      slotID: '<ad-generation-adID>', // 広告枠ID
-      slotName: '<ad-name>', // 任意の広告枠名
-      sizes: [[300, 250]]
+    // 広告情報
+    var ads = [{
+      slot: {
+        slotID: '<ad-generation-adID>', // 広告枠ID
+        slotName: '<ad-name>', // 任意の広告枠名
+        sizes: [[300, 250]]
+      },
+      adid: '<ad-generation-adID>',
+      targetid: '<adgeneration-targetID>', // 広告枠のコンテナ(divタグ)のID
+      adType: 'RECT', // SP(320x50), LARGE(320x100), TABLET(728×90), RECT(300x250)
+      elementid: 'aps-div', // 広告を設置するdivのID
+      displayid: '1' // 1:inline 9:overlay
     },
-    adid: '<ad-generation-adID>',
-    targetid: '<adgeneration-targetID>', // 広告枠のコンテナ(divタグ)のID
-    adType: 'RECT', // SP(320x50), LARGE(320x100), TABLET(728×90), RECT(300x250)
-    elementid: 'aps-div', // 広告を設置するdivのID
-    displayid: '1', // 1:inline 9:overlay
-  },
-  // {
-  //   複数のbidリクエストを送信する場合、その数だけslotsを追加してください。
-  //   slots: {
-  //     slotID: '<ad-generation-adID2>',
-  //     slotName: '<ad-name2>',
-  //     sizes: [[300, 250]]
-  //   },
-  //   adid: '<ad-generation-adID2>',
-  //   targetid: '<adgeneration-targetID2>',
-  //   adType: 'RECT',
-  //   elementid: 'aps-div2',
-  //   displayid: '1',
-  // }
-  ]
+    // {
+    //   複数のbidリクエストを送信する場合、その数だけslotを追加してください。
+    //   slot: {
+    //     slotID: '<ad-generation-adID2>',
+    //     slotName: '<ad-name2>',
+    //     sizes: [[300, 250]]
+    //   },
+    //   adid: '<ad-generation-adID2>',
+    //   targetid: '<adgeneration-targetID2>',
+    //   adType: 'RECT',
+    //   elementid: 'aps-div2',
+    //   displayid: '1'
+    // }
+    ];
 
-  // APS bidリクエストの情報を抽出
-  var apsSlots = ads.filter(function (ad) {
-    return ad.slots;
-  }).map(function (ad) {
-    return ad.slots;
-  })
-
-  // APS bidリクエスト
-  apstag.fetchBids({
-    slots: apsSlots,
-    timeout: 2e3
-  }, function (bids) {
-    // scriptタグを生成
-    ads.forEach(function (ad) {
-      var adgScript = document.createElement('script');
-      var adgJS = 'https://i.socdm.com/sdk/js/adg-script-loader.js' +
-        '?async=true&flexibleOL=true&autoPadding=true&tagver=2.0.0';
-
-      if (ad.slots) {
-        var bid = bids.find(function (bid) {
-          return bid.slotID === ad.slots.slotID;
-        })
-        if (bid) {
-          adgJS += '&apsamznbid=' + bid.amznbid +
-            '&apsamzniid=' + bid.amzniid;
-        }
-      }
-      // scriptタグを生成
-      adgJS += '&id=' + ad.adid +
-        '&targetID=adg_' + ad.targetid +
-        '&adType=' + ad.adType +
-        '&displayid=' + ad.displayid;
-      // scriptタグを挿入
-      adgScript.src = adgJS;
-      document.getElementById(ad.elementid).appendChild(adgScript);
-      return;
+    // APS bidリクエストの情報を抽出
+    var apsSlots = ads.map(function (ad) {
+      return ad.slot;
     })
-  })
-</script>
-...
+    .filter(Boolean);
+
+    // APS bidリクエスト
+    apstag.fetchBids({
+      slots: apsSlots,
+      timeout: 2e3
+    }, function (bids) {
+      ads.forEach(function (ad) {
+        // scriptタグを生成
+        var adgSrc = 'https://i.socdm.com/sdk/js/adg-script-loader.js' +
+          '?id=' + ad.adid +
+          '&targetID=adg_' + ad.targetid +
+          '&adType=' + ad.adType +
+          '&displayid=' + ad.displayid +
+          '&async=true&flexibleOL=true&autoPadding=true&tagver=2.0.0';
+
+        if (ad.slot && ad.slot.slotID) {
+          var bid = bids.find(function (bid) {
+            return bid.slotID === ad.slot.slotID;
+          });
+          if (bid) {
+            adgSrc += 
+              '&apsamznbid=' + bid.amznbid +
+              '&apsamzniid=' + bid.amzniid;
+          }
+        }
+        // scriptタグを挿入
+        var adgScript = document.createElement('script');
+        adgScript.src = adgSrc;
+        document.getElementById(ad.elementid).appendChild(adgScript);
+        return;
+      });
+    });
+  </script>
+  ...
 </head>
 <body>
-...
-<!-- 広告を配置する場所にdiv要素を追加 -->
-<div id='aps-div'></div>
-<!-- <div id='aps-div2'></div> -->
-...
+  ...
+  <!-- 広告を配置する場所にdiv要素を追加 -->
+  <div id='aps-div'></div>
+  <!-- <div id='aps-div2'></div> -->
+  ...
 </body>
 ```
 
@@ -154,3 +153,7 @@ apstag.fetchBids({
 
 });
 ```
+
+## Prebid.jsとの併用
+
+Prebid.jsとの併用については[Prebid.js + Amamzon Publisher Services - Ad Generation Integration](./Prebid_APS_Banner_Ad_Web)をご確認ください。

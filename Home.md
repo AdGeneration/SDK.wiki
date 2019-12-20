@@ -96,6 +96,11 @@ AdMobから他社の配信元の広告をアプリに配信できる「AdMobメ�
 
 > [iOS](./Maio_Interstitial_Ad_iOS) / [Android](./Maio_Interstitial_Ad_Android)
 
+### Prebid.jsとの連携方法
+「[Prebid.js](http://Prebid.org/)」は、パブリッシャーがヘッダービディングを実装するためのオープンソースライブラリです。
+
+> [Web](./Prebid_Web) /  [Web Amazon Publisher Servicesとの併用](./Prebid_APS_Banner_Ad_Web)
+
 ## リファレンス
 > [iOS](./Reference_iOS) / [Android](./Reference_Android)
 
