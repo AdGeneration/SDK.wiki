@@ -5,6 +5,10 @@
 Facebook Audience NetworkのSDKと連携し、Facebook Audience Networkで配信されている広告を表示することができます。
 開発環境としてAndroid Studioを利用し、インストール後の各種設定は準備されていることを前提とした手順となります。
 
+> 既にAudience Networkを導入済みのお客様は、**2020年3月2日までに、Audience Network SDKを、v5.4.0以上にアップデートしてください。**  
+> 上記対応が行われていないアプリについてはAudience Networkの広告配信が停止されます。   
+> [Audience NetworkのSDKのアップグレードが必要です](https://www.facebook.com/audiencenetwork/news-and-insights/required-sdk-upgrade-for-audience-network)
+
 ### 対応バージョン
 
 Android 4.0.3以降
@@ -30,7 +34,7 @@ Android 4.0.3以降
 ### Facebook Audience Network SDKの追加
 
 アプリレベルのbuild.gradleのdependenciesに
-`implementation 'com.facebook.android:audience-network-sdk:5.0.1'`
+`implementation 'com.facebook.android:audience-network-sdk:5.5.0'`
 を追記して下さい。
 
 ```
@@ -38,9 +42,18 @@ dependencies {
   .
   .
   .
-  implementation 'com.facebook.android:audience-network-sdk:5.0.1'
+  implementation 'com.facebook.android:audience-network-sdk:5.5.0'
 }
 ```
+
+Facebook Audience Network SDK 5.3.0以降を利用する場合、 `initialize()`メソッドを呼び出す必要があります。
+```
+if (!AudienceNetworkAds.isInitialized(context)) {
+    AudienceNetworkAds.initialize(context);
+}
+```
+詳細は[Andience Network SDK for Android Initialization](https://developers.facebook.com/docs/audience-network/android-sdk-initialize)をご覧ください。
+
 > - Facebook Audience Network Android SDKの手動インストールはアプリケーション実行時にクラッシュする可能性があるため、行わないでください。
 > - Ad Generation Android SDK v2.5.1以降は、Facebook Audience Network Android SDKのv4.12以降に対応します。4.11以前は連携できません。
 > - Facebook Audience Network SDK v4.99以降は、Ad Generation SDK v2.13以降を使用してください。v2.12以前は一部広告が表示されません。
@@ -196,9 +209,3 @@ Facebook Audience Network SDKのメディアキャッシュ機能に影響して
 ```
 
 詳細は[Androidネットワークセキュリティ設定](https://developers.facebook.com/docs/audience-network/android-network-security-config) をご覧ください。
-
-
-### Facebook Audience Network SDK 5.3.0以降の実装について
-
-Facebook Audience Network SDK 5.3.0以降を利用する場合、 `initialize()`メソッドを呼び出す必要があります。
-詳細は[Andience Network SDK for Android Initialization](https://developers.facebook.com/docs/audience-network/android-sdk-initialize)をご覧ください。

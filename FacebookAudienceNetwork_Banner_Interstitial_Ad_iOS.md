@@ -5,6 +5,10 @@
 Facebook Audience NetworkのSDKと連携し、Facebook Audience Networkで配信されている広告を表示することができます。
 開発環境にXcodeを使用することを前提とします。
 
+> 既にAudience Networkを導入済みのお客様は、**2020年3月2日までに、Audience Network SDKを、v5.4.0以上にアップデートしてください。**  
+> 上記対応が行われていないアプリについてはAudience Networkの広告配信が停止されます。   
+> [Audience NetworkのSDKのアップグレードが必要です](https://www.facebook.com/audiencenetwork/news-and-insights/required-sdk-upgrade-for-audience-network)
+
 ### 対応バージョン
 
 iOS 9.0以降

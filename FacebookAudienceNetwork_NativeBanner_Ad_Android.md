@@ -280,15 +280,9 @@ Facebook Audience Network SDKのメディアキャッシュ機能に影響して
 
 詳細は[Androidネットワークセキュリティ設定](https://developers.facebook.com/docs/audience-network/android-network-security-config) をご覧ください。
 
-
-### Facebook Audience Network SDK 5.3.0以降の実装について
-
-Facebook Audience Network SDK 5.3.0以降を利用する場合、 `initialize()`メソッドを呼び出す必要があります。
-詳細は[Andience Network SDK for Android Initialization](https://developers.facebook.com/docs/audience-network/android-sdk-initialize)をご覧ください。
-
 ### 参考
 
-- [NativeBannerAdクラスリファレンス](https://developers.facebook.com/docs/audience-network/reference/android/com/facebook/ads/nativebannerad.html/?version=v5.0.1)
+- [NativeBannerAdクラスリファレンス](https://developers.facebook.com/docs/audience-network/reference/android/com/facebook/ads/nativebannerad.html/?version=v5.5.0)
 - [FacebookAudienceNetwork 実装ガイドライン](https://developers.facebook.com/docs/audience-network/guidelines/native-ads)
 - [FacebookAudiecneNetwork NativeBannerAd実装サンプル](https://developers.facebook.com/docs/audience-network/android-native-banner)
 - [オーディエンスネットワークのよくある質問](https://developers.facebook.com/docs/audience-network/faq)
