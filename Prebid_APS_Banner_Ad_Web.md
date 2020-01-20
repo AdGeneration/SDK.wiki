@@ -139,42 +139,46 @@ Prebid.jsとAmazon Publisher Services(APS)とAd Generation SDKをWebで連携す
         }
         requestManager.adserverRequestSent = true;
         ads.forEach(function(ad) {
-          // ADG BrowserURL
-          var adgSrc = 'https://i.socdm.com/sdk/js/adg-script-loader.js' +
-            '?id=' + ad.adid +
-            '&targetID=adg_' + ad.targetid +
-            '&adType=' + ad.adType +
-            '&displayid=' + ad.displayid +
-            '&async=true&flexibleOL=true&autoPadding=true&tagver=2.0.0';
+          try {
+            // ADG BrowserURL
+            var adgSrc = 'https://i.socdm.com/sdk/js/adg-script-loader.js' +
+              '?id=' + ad.adid +
+              '&targetID=adg_' + ad.targetid +
+              '&adType=' + ad.adType +
+              '&displayid=' + ad.displayid +
+              '&async=true&flexibleOL=true&autoPadding=true&tagver=2.0.0';
 
-          // Prebid bidder情報取得
-          if (ad.pbjsAdUnit && ad.pbjsAdUnit.code) {
-            var targeting = pbjs.getAdserverTargetingForAdUnitCode(ad.pbjsAdUnit.code);
-            if (targeting && Object.keys(targeting).length) {
-              adgSrc +=
-                '&gp_hb_pb=' + targeting.hb_pb +
-                '&gp_hb_adid=' + targeting.hb_adid +
-                '&gp_hb_bidder=' + targeting.hb_bidder +
-                '&gp_hb_size=' + targeting.hb_size;
+            // Prebid bidder情報取得
+            if (ad.pbjsAdUnit && ad.pbjsAdUnit.code) {
+              var targeting = pbjs.getAdserverTargetingForAdUnitCode(ad.pbjsAdUnit.code);
+              if (targeting && Object.keys(targeting).length) {
+                adgSrc +=
+                  '&gp_hb_pb=' + targeting.hb_pb +
+                  '&gp_hb_adid=' + targeting.hb_adid +
+                  '&gp_hb_bidder=' + targeting.hb_bidder +
+                  '&gp_hb_size=' + targeting.hb_size;
+              }
             }
-          }
 
-          // APS bidder情報取得
-          if (ad.apsSlot && ad.apsSlot.slotID && apsResponseBids) {
-            var bid = apsResponseBids.find(function (bid) {
-              return bid.slotID === ad.apsSlot.slotID;
-            });
-            if (bid) {
-              adgSrc +=
-                '&apsamznbid=' + bid.amznbid +
-                '&apsamzniid=' + bid.amzniid;
+            // APS bidder情報取得
+            if (ad.apsSlot && ad.apsSlot.slotID && apsResponseBids) {
+              var bid = apsResponseBids.find(function (bid) {
+                return bid.slotID === ad.apsSlot.slotID;
+              });
+              if (bid) {
+                adgSrc +=
+                  '&apsamznbid=' + bid.amznbid +
+                  '&apsamzniid=' + bid.amzniid;
+              }
             }
-          }
 
-          // scriptタグを挿入
-          var adgscript = document.createElement('script');
-          adgscript.src = adgSrc;
-          document.getElementById(ad.elementid).appendChild(adgscript);
+            // scriptタグを挿入
+            var adgscript = document.createElement('script');
+            adgscript.src = adgSrc;
+            document.getElementById(ad.elementid).appendChild(adgscript);
+          } catch (e) {
+            console.log(e);
+          }
         })
       }
 

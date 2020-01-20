@@ -72,29 +72,32 @@ Amazon Publisher Services(APS)とAd Generation SDKをWebで連携するための
       timeout: 2e3
     }, function (bids) {
       ads.forEach(function (ad) {
-        // scriptタグを生成
-        var adgSrc = 'https://i.socdm.com/sdk/js/adg-script-loader.js' +
-          '?id=' + ad.adid +
-          '&targetID=adg_' + ad.targetid +
-          '&adType=' + ad.adType +
-          '&displayid=' + ad.displayid +
-          '&async=true&flexibleOL=true&autoPadding=true&tagver=2.0.0';
+        try {
+          // scriptタグを生成
+          var adgSrc = 'https://i.socdm.com/sdk/js/adg-script-loader.js' +
+            '?id=' + ad.adid +
+            '&targetID=adg_' + ad.targetid +
+            '&adType=' + ad.adType +
+            '&displayid=' + ad.displayid +
+            '&async=true&flexibleOL=true&autoPadding=true&tagver=2.0.0';
 
-        if (ad.slot && ad.slot.slotID) {
-          var bid = bids.find(function (bid) {
-            return bid.slotID === ad.slot.slotID;
-          });
-          if (bid) {
-            adgSrc += 
-              '&apsamznbid=' + bid.amznbid +
-              '&apsamzniid=' + bid.amzniid;
+          if (ad.slot && ad.slot.slotID) {
+            var bid = bids.find(function (bid) {
+              return bid.slotID === ad.slot.slotID;
+            });
+            if (bid) {
+              adgSrc +=
+                '&apsamznbid=' + bid.amznbid +
+                '&apsamzniid=' + bid.amzniid;
+            }
           }
+          // scriptタグを挿入
+          var adgScript = document.createElement('script');
+          adgScript.src = adgSrc;
+          document.getElementById(ad.elementid).appendChild(adgScript);
+        } catch (e) {
+          console.log(e);
         }
-        // scriptタグを挿入
-        var adgScript = document.createElement('script');
-        adgScript.src = adgSrc;
-        document.getElementById(ad.elementid).appendChild(adgScript);
-        return;
       });
     });
   </script>

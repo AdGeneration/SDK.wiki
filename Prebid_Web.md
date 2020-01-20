@@ -79,29 +79,33 @@ Prebid.jsとAd Generation SDKをWebで連携するためのマニュアルとな
       if (pbjs.initAdserverSet) return;
       pbjs.initAdserverSet = true;
       ads.forEach(function(ad) {
-        // scriptタグを生成
-        var adgSrc =
-          'https://i.socdm.com/sdk/js/adg-script-loader.js' +
-          '?id=' + ad.adid +
-          '&targetID=adg_' + ad.targetid +
-          '&adType=' + ad.adType +
-          '&displayid=' + ad.displayid +
-          '&async=true&flexibleOL=true&autoPadding=true&tagver=2.0.0';
+        try {
+          // scriptタグを生成
+          var adgSrc =
+            'https://i.socdm.com/sdk/js/adg-script-loader.js' +
+            '?id=' + ad.adid +
+            '&targetID=adg_' + ad.targetid +
+            '&adType=' + ad.adType +
+            '&displayid=' + ad.displayid +
+            '&async=true&flexibleOL=true&autoPadding=true&tagver=2.0.0';
 
-        if (ad.pbjsAdUnit && ad.pbjsAdUnit.code) {
-          var targeting = pbjs.getAdserverTargetingForAdUnitCode(ad.pbjsAdUnit.code);
-          if (targeting && Object.keys(targeting).length) {
-            adgSrc +=
-              '&gp_hb_pb=' + targeting.hb_pb +
-              '&gp_hb_adid=' + targeting.hb_adid +
-              '&gp_hb_bidder=' + targeting.hb_bidder +
-              '&gp_hb_size=' + targeting.hb_size;
+          if (ad.pbjsAdUnit && ad.pbjsAdUnit.code) {
+            var targeting = pbjs.getAdserverTargetingForAdUnitCode(ad.pbjsAdUnit.code);
+            if (targeting && Object.keys(targeting).length) {
+              adgSrc +=
+                '&gp_hb_pb=' + targeting.hb_pb +
+                '&gp_hb_adid=' + targeting.hb_adid +
+                '&gp_hb_bidder=' + targeting.hb_bidder +
+                '&gp_hb_size=' + targeting.hb_size;
+            }
           }
-        }
-        // scriptタグを挿入
-        var adgscript = document.createElement('script');
-        adgscript.src = adgSrc;
-        document.getElementById(ad.elementid).appendChild(adgscript);
+          // scriptタグを挿入
+          var adgscript = document.createElement('script');
+          adgscript.src = adgSrc;
+          document.getElementById(ad.elementid).appendChild(adgscript);
+        } catch (e) {
+            console.log(e);
+          }
       });
     }
     setTimeout(function() {
