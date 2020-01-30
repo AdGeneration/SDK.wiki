@@ -23,10 +23,30 @@ Amazon Publisher ServicesとAd Generation SDKをAndroidで連携するための�
 
 ## Amazon Publisher Services SDKの導入
 
-### aarファイルのプロジェクトへの追加
+### Gradleを使用する (推奨)
+
+`Build.Gradle`ファイルを開き、 `repositories`と `dependencies`に以下を追記してください。
+```
+repositories {
+
+    ...
+
+    jcenter()
+}
+```
+```
+dependencies {
+
+    ...
+
+    implementation 'com.amazon.android:aps-sdk:x.x.x@aar'
+}
+```
+
+### 手動でインストールする
 
 1. [File] > [New] > [New Module] の順にクリックし、ポップアップダイアログボックスで[Import .JAR/.AAR Package] をクリックします。
-2. 新しいダイアログボックスが開くので、DTBAndroidSDK­x.x.aarをインポートします。
+2. 新しいダイアログボックスが開くので、 `aps-sdk.aar`または `DTBAndroidSDK­x.x.aar`をインポートします。
 3. [File] > [Project Structure] > [app] > [Dependencies] と進み、対象のaar ファイルを依存関係として追加します。
 
 ### アクセス権限とActivityのマニフェストへの追加

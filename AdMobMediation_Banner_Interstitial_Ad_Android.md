@@ -72,6 +72,7 @@ Parameterでは枠ID以外にも下記の項目の設定が可能です。
 |背景|backgroundType|デザイン番号|デザインは、[Android インタースティシャル広告](./Interstitial_Ad_Android) からご確認ください。|
 |閉じるボタン|closeButtonType|デザイン番号|デザインは、[Android インタースティシャル広告](./Interstitial_Ad_Android) からご確認ください。|
 |誤タップ検知|preventAccident|true/false|trueを指定した場合、広告をタップした際にブラウザへ遷移するかどうかの確認アラートを表示します。|
+|全画面|fullScreen|true/false|trueを指定した場合、RTBでの全画面インタースティシャル広告を全画面表示に設定します。|
 
 以下は、デザイン番号3、並びに、誤タップ検知を設定した場合の例です。
 

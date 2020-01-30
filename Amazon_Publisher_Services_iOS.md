@@ -23,22 +23,21 @@ Amazon Publisher ServicesとAd Generation SDKをiOSで連携するためのマ�
 
 ## Amazon Publisher Services SDKの導入
 
-### frameworkのプロジェクトへの追加
+### CocoaPodを使用する（推奨）
 
-- DTBiOSSDK.frameworkを追加する。
-- 標準フレームワークを追加する
+1. 以下の行をプロジェクトのPodfileに追加します。  
+`pod 'AmazonPublisherServicesSDK'`  
+2. `pod install`を実行します
+
+### 手動でインストールする
+
+- 下記のフレームワークを追加してください。
+    - DTBiOSSDK.framework
     - AdSupport
-    - AudioToolbox
-    - AVFoundation
     - CoreGraphics
-    - CoreMedia
     - CoreTelephony
-    - EventKit
-    - EventKitUI
-    - MediaPlayer
-    - MessageUI
-    - StoreKit
     - SystemConfiguration
+    - CoreLocation
 
 ## Ad Generation SDKの導入
 
