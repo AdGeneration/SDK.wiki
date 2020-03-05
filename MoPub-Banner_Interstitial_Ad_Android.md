@@ -155,7 +155,7 @@ implementation('com.mopub:mopub-sdk:5.10.0@aar') {
     public static final ** CREATOR;
 }
 ```
-※ MoPub Android SDK の proguardの詳細は[こちら](https://github.com/mopub/mopub-android-sdk/blob/master/mopub-sample/proguard.cfg)です。
+※ MoPub Android SDK の proguardの詳細は[こちら](https://github.com/mopub/mopub-android-sdk/blob/master/mopub-sdk/proguard.txt)です。
 
 ## テスト用ID
 
