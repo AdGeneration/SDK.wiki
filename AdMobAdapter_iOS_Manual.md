@@ -126,6 +126,8 @@ AD Generation SDKに対して構築したネイティブ広告のViewを登録�
 }
 ```
 
+※UnifiedNative広告をご利用の場合は、GADUnifiedNativeAdクラス以外の返却はございませんので、コンテンツ広告の処理、アプリインストール広告の処理は省略いただいてかまいません。
+
 ### コンテンツ広告(GADNativeContentAd)、アプリインストール広告(GADNativeAppInstallAd)の実装方法
 
 AdMobの公式リファレンスは以下になります。
@@ -140,6 +142,11 @@ AdMobの公式リファレンスは以下になります。
 - Google Mobile Ads SDK(GoogleMobileAds.framework)がv7.28.0以降であること
 - Ad Generation AdMob Adapter (ADGAdMob.framework)がv1.0.2以降であること
 - 広告リクエスト(`loadRequest()`)コール前に[`setIsUnifiedNativeAd`フラグ](https://github.com/AdGeneration/SDK/wiki/Reference_iOS#setisunifiednativead)にYESを設定していること
+
+### 広告View構築時の注意
+広告のレイアウトにつきまして、AdMobのレギュレーションがございます。
+公式の[ネイティブ広告のポリシーとガイドライン](https://support.google.com/admob/answer/6329638?ref_topic=7384666?ref_topic=7384666)にて、
+広告レイアウトやタップ領域についての記述がございますので、ご確認ください。
 
 ## スマートバナーについて
 
@@ -160,6 +167,8 @@ self.adg.expandFrame = YES;
 |:------|:------:|:------:|------:|
 | バナー | 43468 | AdMob | テスト広告 |
 | インタースティシャル | 43249 | AdMob | テスト広告 |
-| ネイティブ（Advanced/Content） | 46153 | AdMob | テスト広告 |
-| ネイティブ（Advanced/AppInstall） | 46154 | AdMob | テスト広告 |
-| ネイティブ（Advanced/AppInstall,Contents） | 46470 | AdMob | テスト広告 |
+| ネイティブ（Advanced/Content/Unified ※1） | 46153 | AdMob | テスト広告 |
+| ネイティブ（Advanced/AppInstall/Unified ※1） | 46154 | AdMob | テスト広告 |
+| ネイティブ（Advanced/Contents/AppInstall/Unified ※1） | 46470 | AdMob | テスト広告 |
+
+※1:[`setIsUnifiedNativeAd`フラグ](https://github.com/AdGeneration/SDK/wiki/Reference_iOS#setisunifiednativead)をYESに設定していればUnifiedNative広告が返却されます
