@@ -108,13 +108,19 @@ Google Advertising IDを利用することにより収益の向上が見込ま�
 
 Androidアプリケーションモジュール(app)配下にあるbuild.gradleのdependenciesに以下を追加します。
 
-Google Play Services 15.0.0以降
+##### AndroidXに移行済みプロジェクトでGoogle Play Services 15.0.0以降
 ```xml
 implementation 'com.google.android.gms:play-services-base:+'
 implementation 'com.google.android.gms:play-services-ads-identifier:+'
 ```
 
-Google Play Services 12.0.1以前
+##### AndroidXに移行していないプロジェクトでGoogle Play Services 15.0.0以降
+```xml
+implementation 'com.google.android.gms:play-services-base:16.1.0'
+implementation 'com.google.android.gms:play-services-ads:17.2.0'
+```
+
+##### Google Play Services 12.0.1以前
 ```xml
 implementation 'com.google.android.gms:play-services-base:+'
 ```
