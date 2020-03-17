@@ -117,22 +117,27 @@ public void onReceiveAd(Object nativeAd) {
         adg.setAutomaticallyRemoveOnReload(nativeAdView);
     }
 }
-
 ```
+
+※統合広告をご利用の場合は、UnifiedNativeAdクラス以外の返却はございませんので、コンテンツ広告のView構築処理、アプリインストール広告のView構築処理は省略いただいてかまいません。
 
 ### コンテンツ広告(NativeContentAd)、アプリインストール広告(NativeAppInstallAd)の実装方法
 
 AdMobの公式リファレンスをご参照ください。
 [AdMob Android ネイティブ広告](https://developers.google.com/admob/android/native?hl=ja)
 
-### 統合広告(GADUnifiedNativeAd)の実装方法
+### 統合広告(UnifiedNativeAd)の実装方法
 
 AdMobの公式リファレンスをご参照ください。
 [AdMob Android ネイティブ広告 (統合)](https://developers.google.com/admob/android/native-unified?hl=ja)
 
-また、`GADUnifiedNativeAd`を受け取るために以下をご確認いただき、実装をしてください。
+また、`UnifiedNativeAd`を受け取るために以下をご確認いただき、実装をしてください。
 - Google Mobile Ads SDKがv15.0.0以降であること
 - 広告リクエスト(`start()`)コール前に[`setEnableUnifiedNativeAd`フラグ](https://github.com/AdGeneration/SDK/wiki/Reference_Android#setenableunifiednativeadboolean-enableunifiednativead)にtrueを設定していること
+
+### 広告View構築時の注意
+広告のレイアウトにつきまして、AdMobのレギュレーションがございます。
+公式の[ネイティブ広告のポリシーとガイドライン](https://support.google.com/admob/answer/6329638?ref_topic=7384666?ref_topic=7384666)にて、広告レイアウトやタップ領域についての記述がございますので、ご確認ください。
 
 ## スマートバナーについて
 
@@ -168,6 +173,8 @@ proguardを設定する場合は設定ファイルに以下を追加して下さ
 |:------|:------:|:------:|------:|
 | バナー | 43469 | AdMob | テスト広告 |
 | インタースティシャル | 43250 | AdMob | テスト広告 |
-| ネイティブ（Advanced/Content） | 46155 | AdMob | テスト広告 |
-| ネイティブ(Advanced/AppInstall) | 46156 | AdMob | テスト広告 |
-| ネイティブ（Advanced/AppInstall,Contents） | 46471 | AdMob | テスト広告 |
+| ネイティブ（Advanced/Content/Unified ※1） | 46155 | AdMob | テスト広告 |
+| ネイティブ(Advanced/AppInstall/Unified ※1) | 46156 | AdMob | テスト広告 |
+| ネイティブ（Advanced/Contents/AppInstall/Unified ※1） | 46471 | AdMob | テスト広告 |
+
+※1:[`setEnableUnifiedNativeAd`フラグ](https://github.com/AdGeneration/SDK/wiki/Reference_Android#setenableunifiednativeadboolean-enableunifiednativead)をtrueにしていれば統合広告が返却されます
