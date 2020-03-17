@@ -118,3 +118,8 @@ AdMobから他社の配信元の広告をアプリに配信できる「AdMobメ�
 
 SDKの導入手順はこちらをご確認ください。
 > [iOS](https://github.com/AdGeneration/VAMP-iOS-SDK/wiki) / [Android](https://github.com/AdGeneration/VAMP-Android-SDK/wiki) / [Unity](https://github.com/AdGeneration/VAMP-Unity-Plugin/wiki/Integration-Guide) / [Cocos2d-x](https://github.com/AdGeneration/VAMP-Cocos2d-x-Plugin/wiki/Integration-Guide)
+
+---
+## お問い合わせ
+広告実装に関することや、その他 Ad Generation(アドジェネ)に関する全般的なお問い合わせはこちらからお願いいたします。
+- [お問い合わせ](https://docs.google.com/forms/d/e/1FAIpQLScYROjUpoEQGERI5T9Ii9pZ-LHlsqZYKJgsPBZcHHCZIO0S8w/viewform)
