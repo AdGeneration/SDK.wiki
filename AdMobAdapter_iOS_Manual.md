@@ -158,6 +158,20 @@ Ad Generation SDKからスマートバナーを有効にするには以下のよ
 self.adg.expandFrame = YES;
 ```
 
+## コンテンツ マッピングの設定
+
+コンテンツ マッピングを導入すると、コンテンツに基づくターゲティングを実施できます。   
+詳細はこちらを確認してください。   
+
+[アプリ向けコンテンツ マッピング](https://support.google.com/admob/answer/6270563?hl=ja)   
+
+Ad Generation SDKからコンテンツマッピングを有効にするには以下のように `setContentUrl`からURLを指定して下さい。
+
+```objective-c
+[self.adg setcontentUrl:@"URL"];
+```
+
+
 ## テスト用ID
 
 テスト広告の表示に使用するAd Genrationの広告枠IDです。   
