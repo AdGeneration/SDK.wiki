@@ -7,7 +7,7 @@ Facebook Audience NetworkのSDKと連携し、Facebook Audience Networkで配信
 
 ### 対応バージョン
 
-iOS 8.0以降
+iOS 9.0以降
 
 ### 導入の流れ
 
