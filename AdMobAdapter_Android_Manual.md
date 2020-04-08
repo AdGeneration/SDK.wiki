@@ -149,6 +149,20 @@ ADG adg = new ADG(MyActivity.this);
 adg.setExpandFrame(true);
 ```
 
+## コンテンツ マッピングの設定
+
+コンテンツ マッピングを導入すると、コンテンツに基づくターゲティングを実施できます。   
+詳細はこちらを確認してください。   
+
+[アプリ向けコンテンツ マッピング](https://support.google.com/admob/answer/6270563?hl=ja)   
+
+Ad Generation SDKからコンテンツマッピングを有効にするには以下のように `setContentUrl()`にURLを指定して下さい。
+
+```java
+ADG adg = new ADG(MyActivity.this);
+adg.setContentUrl("URL");
+```
+
 ## proguardの設定
 
 proguardを設定する場合は設定ファイルに以下を追加して下さい。
