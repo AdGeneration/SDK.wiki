@@ -846,3 +846,14 @@ public static void setIsSSL(boolean ssl)
 **Parameters**  
 - *ssl*  
   httpsを有効にする場合はtrue
+
+#### setChildDirected(boolean enable)
+```java
+public static void setChildDirected(boolean enable)
+```
+childDirectedの設定をします。
+
+**parameters**
+- *enable*
+  childDirectedを有効にする場合はtrue   
+  SDK連携時にchildDirectedを明示的に無効にしたい場合はfalseを設定して下さい。
