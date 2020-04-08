@@ -711,6 +711,7 @@ NSObject
 - ADGVideoAudioTypeMix: バックグラウンド音声再生中は、バックグラウンド音声に混ざって広告音声が再生されます。
 - ADGVideoAudioTypeSolo: バックグラウンド音声再生中は、バックグラウンド音声を停止して広告音声が再生されます。
 - ADGVideoAudioTypeSoloForce: バックグラウンド音声再生中は、バックグラウンド音声を停止して広告音声が再生されます。サイレントモード中も、音声が流れます。
+- ADGVideoAudioTypeDefault: バックグラウンド音声再生中は、バックグラウンド音声を停止して広告音声が再生されます。(iOSのAudioSessionを操作せずデフォルトの挙動をおこないます)
 
 ### Methods
 
@@ -751,3 +752,14 @@ NSObject
 **Parameters**
 - *enable*  
   アプリ内ブラウザで表示にするかどうか設定します。
+
+#### setChildDirected(boolean enable)
+```objc
++ (void)setChildDirected:(boolean enable);
+```
+childDirectedの設定をします。
+
+**parameters**
+- *enable*
+  childDirectedを有効にする場合はtrue   
+  SDK連携時にchildDirectedを明示的に無効にしたい場合はfalseを設定して下さい。
