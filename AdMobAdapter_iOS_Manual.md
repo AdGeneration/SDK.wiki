@@ -85,6 +85,9 @@ Google Mobile Ads SDKのv7.42.0以降はInfo.plistに以下を追加してくだ
 
 ## ネイティブ広告（アドバンス）について
 
+AdMobの公式リファレンスは以下になります。
+[AdMob iOS ネイティブ アドバンス広告](https://developers.google.com/admob/ios/native/start?hl=ja)
+
 `ADGManagerViewControllerReceiveAd:mediationNativeAd:`のDelegateのメソッドの`mediationNativeAd`から3パターンのネイティブ広告オブジェクトが取得できます。  
 
 - コンテンツ広告(GADNativeContentAd)
@@ -128,17 +131,9 @@ AD Generation SDKに対して構築したネイティブ広告のViewを登録�
 
 ※UnifiedNative広告をご利用の場合は、GADUnifiedNativeAdクラス以外の返却はございませんので、コンテンツ広告の処理、アプリインストール広告の処理は省略いただいてかまいません。
 
-### コンテンツ広告(GADNativeContentAd)、アプリインストール広告(GADNativeAppInstallAd)の実装方法
-
-AdMobの公式リファレンスは以下になります。
-[AdMob iOS ネイティブ アドバンス広告](https://developers.google.com/admob/ios/native?hl=ja)
-
 ### 統合広告(GADUnifiedNativeAd)の実装方法
 
-AdMobの公式リファレンスは以下になります。
-[AdMob iOS ネイティブ アドバンス広告 (統合)](https://developers.google.com/admob/ios/native-unified?hl=ja)
-
-また、`GADUnifiedNativeAd`を受け取るために以下をご確認いただき、実装をしてください。
+`GADUnifiedNativeAd`を受け取るために以下をご確認いただき、実装をしてください。
 - Google Mobile Ads SDK(GoogleMobileAds.framework)がv7.28.0以降であること
 - Ad Generation AdMob Adapter (ADGAdMob.framework)がv1.0.2以降であること
 - 広告リクエスト(`loadRequest()`)コール前に[`setIsUnifiedNativeAd`フラグ](https://github.com/AdGeneration/SDK/wiki/Reference_iOS#setisunifiednativead)にYESを設定していること

@@ -73,11 +73,14 @@ Google Mobile Ads SDKのv17.0.0以降はAndroidManifest.xmlに以下を追加し
 
 ## ネイティブ広告（アドバンス）について
 
+AdMobの公式リファレンスは以下になります。
+[AdMob Android ネイティブ広告](https://developers.google.com/admob/android/native/start?hl=ja)
+
 `onReceiveAd(Object nativeAd)`のListenerのメソッドにて、ネイティブ広告オブジェクトが取得できます。
 
 ネイティブ広告オブジェクトのクラスは下記3パターンです。
-- コンテンツ広告(NativeContentAd) `com.google.android.gms.ads.formats.NativeAppInstallAd`
-- アプリインストール広告(NativeAppInstallAd) `com.google.android.gms.ads.formats.NativeContentAd`
+- コンテンツ広告(NativeContentAd) `com.google.android.gms.ads.formats.NativeContentAd`
+- アプリインストール広告(NativeAppInstallAd) `com.google.android.gms.ads.formats.NativeAppInstallAd`
 - 統合広告(UnifiedNativeAd) `com.google.android.gms.ads.formats.UnifiedNativeAd`
  
 参照するために、該当クラスにimportを追加してください。
@@ -121,17 +124,9 @@ public void onReceiveAd(Object nativeAd) {
 
 ※統合広告をご利用の場合は、UnifiedNativeAdクラス以外の返却はございませんので、コンテンツ広告のView構築処理、アプリインストール広告のView構築処理は省略いただいてかまいません。
 
-### コンテンツ広告(NativeContentAd)、アプリインストール広告(NativeAppInstallAd)の実装方法
-
-AdMobの公式リファレンスをご参照ください。
-[AdMob Android ネイティブ広告](https://developers.google.com/admob/android/native?hl=ja)
-
 ### 統合広告(UnifiedNativeAd)の実装方法
 
-AdMobの公式リファレンスをご参照ください。
-[AdMob Android ネイティブ広告 (統合)](https://developers.google.com/admob/android/native-unified?hl=ja)
-
-また、`UnifiedNativeAd`を受け取るために以下をご確認いただき、実装をしてください。
+`UnifiedNativeAd`を受け取るために以下をご確認いただき、実装をしてください。
 - Google Mobile Ads SDKがv15.0.0以降であること
 - 広告リクエスト(`start()`)コール前に[`setEnableUnifiedNativeAd`フラグ](https://github.com/AdGeneration/SDK/wiki/Reference_Android#setenableunifiednativeadboolean-enableunifiednativead)にtrueを設定していること
 
