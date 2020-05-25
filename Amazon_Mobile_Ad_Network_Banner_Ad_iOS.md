@@ -23,35 +23,31 @@ iOS 9.0以降
 ↓  
 6. Ad Generationのバナー広告の実装を行います
 
-## 1. SDKをダウンロードする
+## 1. プロジェクトにSDKを追加する
 
-#### Ad Generation iOS SDK ダウンロード
+### Ad Generation iOS SDK ダウンロード
 
 [iOS SDK Getting Started / バナー広告](./Banner_Ad_iOS)をご確認ください。
 
-#### Ad Generation Amazon Mobile Ad Network Adapter ダウンロード
+### Ad Generation Amazon Mobile Ad Network Adapter ダウンロード
 
 [Ad Generation Amazon Mobile Ad Network Adapter ダウンロード](https://github.com/AdGeneration/ADG-iOS-Adapters/raw/master/AmazonMobileAdNetwork/ADGAmazonAd.framework.zip)
 
-#### Amazon Mobile Ad Network SDK ダウンロード
+### Amazon Mobile Ad Network SDKの追加
 
-[Amazon Mobile Ad Network SDK (2.2.17.0) ダウンロード](https://github.com/AdGeneration/ADG-iOS-Adapters/raw/master/AmazonMobileAdNetwork/AmazonAd.framework.zip)  
+##### CocoaPodsを使用する
 
-## 2. プロジェクトにSDKを追加する
+```ruby
+pod 'AmazonAd', '~> 3.0.0'
+```
 
-`ADG.framework` 、`ADGAmazonAd.framework`、`AmazonAd.framework` をプロジェクトに追加してください。  
-追加方法は、[Getting Started / バナー広告](./Banner_Ad_iOS) をご参照ください。  
+##### 手動でインストールする
 
-※ 対象外バージョンで動作するアプリの場合は、Optionalの指定してください。
+[Amazon Mobile Ad Network SDK (3.0.0) ダウンロード](https://github.com/AdGeneration/ADG-iOS-Adapters/raw/master/AmazonMobileAdNetwork/AmazonAd.framework.zip)  
 
-## 3. Ad Generation SDK及びAmazon Mobile Ad Network SDKが参照しているframeworkを追加する
+ダウンロード後プロジェクトに追加してください。
 
-#### Ad Generation  
-
-[Getting Started / バナー広告](./Banner_Ad_iOS) をご参照ください。
-
-#### Amazon Mobile Ad Network
-
+以下のframeworkをプロジェクトに追加してください。  
 - AdSupport.framework( * )
 - CoreLocation.framework( * )
 - SystemConfiguration.framework( * )
@@ -65,7 +61,8 @@ iOS 9.0以降
 
 ( * ) Ad Generationでも参照しています。AdSupportはOptionalで指定してください。
 
-## 4. info.plistの設定の設定をする
+
+## 2. info.plistの設定の設定をする
 
 iOS10以降、ユーザーデータにアクセスする場合、その使用目的をInfo.plistに記載する必要があります。（[Apple公式ドキュメント](https://developer.apple.com/library/prerelease/content/documentation/General/Reference/InfoPlistKeyReference/Articles/CocoaKeys.html)）
 
@@ -76,12 +73,12 @@ iOS10以降、ユーザーデータにアクセスする場合、その使用目
 |----|----|
 |NSCalendarsUsageDescription<br /> (Privacy - Calendars Usage Description)|インタラクティブな広告制御のために使用します。|
 
-## 5. SDK連携時の共通作業を行う
+## 3. SDK連携時の共通作業を行う
 
 こちらをご参照ください。  
 [アドネットワークのSDKと連携する際の注意事項及び共通手順](./SDK_Mediation_Notes)
 
-## 6. Ad Generationのバナー広告の実装を行う
+## 4. Ad Generationのバナー広告の実装を行う
 
 [Getting Started / バナー広告](./Banner_Ad_iOS)をご参照ください。
 
