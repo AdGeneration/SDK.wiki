@@ -46,7 +46,7 @@ Xcodeのプロジェクトナビゲータからプロジェクトファイルを
 
 - SystemConfiguration.framework
 - CoreTelephony.framework
-- CoreLocation.framework
+- CoreLocation.framework ※こちらの必須Frameworkに関しては[位置情報の扱いについて](./Location)もご参照ください。
 - AVFoundation.framework
 - CoreMedia.framework
 - MediaPlayer.framework
