@@ -18,7 +18,8 @@ iOS SDK、Android SDKの v2.13.0〜以降、位置データ付与の設定がデ
 > 
 > （この機能は iOS 9以降 、Android 4.4以降 で動作します。）
 
-また、この位置データの付与はSDKの設定により有効にすることも可能です。
+### SDKで位置情報を有効化したい場合の実装について
+この位置データの付与はSDKの設定により有効にすることも可能です。
 以下の設定はアプリ起動後から広告リクエストまでの任意タイミングで実行してください。
 
 ### iOS
@@ -59,3 +60,35 @@ ADGConnectionForIOS::setGeolocationEnabled(true);
 ```
 
 **＊ この設定はCocos2d-xプラグイン v2.2.0にて対応しています。**
+
+### iOSでCoreLocation.frameworkをリンクしている影響でAppStore審査時に警告があった場合
+Ad Generation SDKでは、 `CoreLocation.framework` を必須の参照frameworkとしている影響で、
+アプリの Info.plist 内に `NSLocationWhenInUseUsageDescription` のKey/Valueの記述が必要となります。
+
+位置情報の取得が必要ないアプリでも記述が必要となり、記述がない場合はAppStore審査時に下記の警告およびリジェクトリスクが伴う場合がございます。
+```
+ITMS-90683: Missing Purpose String in Info.plist
+```
+
+#### 位置情報の取得が必要ないアプリの場合
+位置情報の取得が必要ないアプリの場合、Xcodeにてアプリの `Info.plist` 設定画面から、
+`+` を押下して、下記をご参考に `NSLocationAlwaysUsageDescription` に対して、位置情報の取得APIを利用していない旨を記述いただければと思います。
+|Key|Value|
+|----|----|
+|Privacy - Location Always Usage Description|`AppName(※)` doesn’t use the Location API.|
+
+※AppName には実際のアプリ名を記述してください
+
+
+##### Info.plistの記入サンプル
+![img](./img/nsLocationWhenInUseUsageDescription.png)
+
+Info.plist内で実際に追加される記述は下記になります。
+```Info.plist
+<key>NSLocationAlwaysUsageDescription</key>
+<string> `AppName` doesn’t use the Location API.</string>
+```
+
+#### 位置情報の取得が必要あるアプリの場合
+位置情報を取得する場合、下記の公式ガイドをご参照のうえ、 `CoreLocation.framework` の利用について `Info.plist` への適切な追加記述を適宜おこなってください。
+https://developer.apple.com/documentation/corelocation/requesting_authorization_for_location_services
