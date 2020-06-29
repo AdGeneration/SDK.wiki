@@ -86,6 +86,7 @@
 - [iOS SDK導入時のApp Transport Security(ATS)対応について](./iOS_ATS)
 - [AndroidアプリにてtargetSDKVersionが28以上でビルドする場合の SDK導入時の対応について](./Android_http_block)
 - [位置情報の扱いについて](./Location)
+- [Supershipポリシー及びオプトアウトリンク掲載について](https://ad-generation.jp/support/adg-help/more/optout)
 
 ## 動画リワード広告
   - [iOS](https://github.com/AdGeneration/VAMP-iOS-SDK/wiki)
