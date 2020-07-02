@@ -117,8 +117,6 @@ ADGUnitySDK.MessageObjName = "MainCamera";
   SP、LARGE、RECT、TABLET、FREEのいずれかの値となります。  
   （SP:320x50、LARGE：320x100、RECT：300x250、TABLET：728×90）
 
-  Android（iOS非対応）のアイコン型広告で個数を指定する場合はFREEとし、WidthとHeightの指定が必要となります。
-
 - X
 
   広告のx座標です。iOSのみ有効です。  
@@ -167,11 +165,6 @@ ADGUnitySDK.MessageObjName = "MainCamera";
 - Width/Height
 
   AdTypeにFREEを指定した場合は設定してください。
-
-  Android（iOS非対応）のアイコン型広告で個数指定した場合  
-  ・テキストあり：Width 80 × 個数 ／ Height 80  
-  ・テキストなし：Width 57 × 個数 ／ Height 57  
-
 
 ### 広告の表示と終了
 
