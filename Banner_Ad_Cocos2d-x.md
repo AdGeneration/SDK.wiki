@@ -323,11 +323,6 @@ ADGConnectionForAndroid::initADGWithWH((char*)"48547" , (char*)"FREE" , (char*)"
 - 横幅
 - 縦幅
 
-アイコン型広告（Androidのみ/iOS非対応）で個数指定した場合は以下の通りとなります。
-
-- テキストあり：横幅 80 × 個数 ／ 縦幅 80
-- テキストなし：横幅 57 × 個数 ／ 縦幅 57
-
 ##### 広告の表示倍率を変更する場合
 
 広告の表示倍率を変更する場合はinitADGWithScaleを使用します。
