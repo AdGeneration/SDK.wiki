@@ -246,6 +246,19 @@ public void setAutomaticallyRemoveOnReload(View view)
   ネイティブ広告を配置しているView
 
 ---
+#### addADGLabelTargetingWithCustomKey (String key, String value)
+```java
+public void addADGLabelTargetingWithCustomKey (String key, String value)
+```
+ラベルターゲティングを利用するためのKey/Valueを広告リクエストに付与します。
+
+**Parameters**  
+- *key*
+  ラベル
+- *value*
+  ラベルに付与するvalue
+
+---
 #### [Deprecated] delegateViewManagement(View view)
 ```java
 public void delegateViewManagement(View view)
@@ -491,6 +504,20 @@ public void setFullScreen(boolean isFullScreen)
 > RTBのクリエイティブが画面全体に広がるタイプの広告を配信するために必要になります。  
 > 標準の「インタースティシャル」タイプでは300x250のレクタングルサイズのバナー広告が表示されます。  
 
+---
+#### addADGLabelTargetingWithCustomKey (String key, String value)
+```java
+public void addADGLabelTargetingWithCustomKey (String key, String value)
+```
+ラベルターゲティングを利用するためのKey/Valueを広告リクエストに付与します。
+
+**Parameters**  
+- *key*
+  ラベル
+- *value*
+  ラベルに付与するvalue
+
+---
 ## ADGInterstitialListener
 ADGListener  
 └ ADGInterstitialListener

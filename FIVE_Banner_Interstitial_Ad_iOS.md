@@ -29,8 +29,8 @@ iOS 9.0以降
 
 #### FIVE iOS SDK ダウンロード
 
-FIVEのSDKは弊社サポートより配付しております。サポートまでお問い合せください。  
-[お問い合わせ](<mailto:adg-info@supership.jp>)
+弊社では v20200427 のFIVESDKをサポートしております。下記よりダウンロードしてください。  
+[DL](https://s3-ap-northeast-1.amazonaws.com/fivecdm-public/release-sdk/ios/20200427/FiveAd.framework-20200427.zip)
 
 ## 2. プロジェクトにSDKを追加する
 
@@ -50,6 +50,9 @@ FIVEのSDKは弊社サポートより配付しております。サポートま�
 - CoreMedia.framework
 - CoreTelephony.framework
 - SystemConfiguration.framework
+- AudioToolbox.framework
+- WebKit.framework
+- StoreKit.framework
 
 ## 4. SDK連携時の共通作業を行う
 

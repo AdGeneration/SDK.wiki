@@ -33,8 +33,8 @@ Android 4.0.3以降
   追加方法は、[Getting Started / バナー広告](./Banner_Ad_Android)をご参照ください。  
 
 - FIVE SDK  
-  FIVEのSDKは弊社サポートより配付しております。サポートまでお問い合せください。  
-  [お問い合わせ](<mailto:adg-info@supership.jp>)
+  弊社では v20200423 のFIVESDKをサポートしております。下記よりダウンロードしてください。  
+  [DL](https://s3-ap-northeast-1.amazonaws.com/fivecdm-public/release-sdk/android/20200423/FiveAd-20200423.jar)
 
 ## 2. プロジェクトにSDKを追加する
 

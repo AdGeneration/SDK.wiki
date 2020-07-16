@@ -331,10 +331,12 @@ TARGETS > アプリケーションスキーマ > Build Settings > Linking > Othe
 
     ![img](./img/sdk_ios_img001.png)
 
+    > Unity 2019.3以降のバージョンでは、上記のフラグを `UnityFramework` のBuild Targetに対して設定を行ってください。
 
-## Unity5でのARCについて
 
-  Unity5でiOS Pluginを導入した場合はXcodeにて下記設定が必要となります（ARCをOFFとするため）。
+## Unity5以降でのARCについて
+
+  Unity5以降でiOS Pluginを導入した場合はXcodeにて下記設定が必要となります（ARCをOFFとするため）。
 
   - TARGETSを選択
   - Build Phasesを選択

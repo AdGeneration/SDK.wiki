@@ -255,6 +255,19 @@ YESを設定した場合、AdMob(Google Mobile Ads)にて、`GADUnifiedNativeAd`
   ネイティブ広告を配置しているView  
 
 ---
+#### addADGLabelTargetingWithCustomKey:value:
+```objc
+- (void)addADGLabelTargetingWithCustomKey:(NSString *)key value:(NSString *)value
+```
+ラベルターゲティングを利用するためのKey/Valueを広告リクエストに付与します。
+
+**Parameters**  
+- *key*
+  ラベル
+- *value*
+  ラベルに付与するvalue
+
+---
 #### [Deprecated] delegateViewManagement:
 ```objective-c
 - (void)delegateViewManagement:(UIView *)view
@@ -491,6 +504,20 @@ NSObject
 広告表示をキャンセルします。  
 viewWillDisappearやdealloc等、広告をキャンセルすべきタイミングで呼び出してください。
 
+---
+#### addADGLabelTargetingWithCustomKey:value:
+```objc
+- (void)addADGLabelTargetingWithCustomKey:(NSString *)key value:(NSString *)value
+```
+ラベルターゲティングを利用するためのKey/Valueを広告リクエストに付与します。
+
+**Parameters**  
+- *key*
+  ラベル
+- *value*
+  ラベルに付与するvalue
+
+---
 ## ADGInterstitialDelegate
 ADGManagerViewControllerDelegate  
 └ ADGInterstitialDelegate  
