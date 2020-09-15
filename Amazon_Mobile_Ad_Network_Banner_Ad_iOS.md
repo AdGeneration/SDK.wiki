@@ -38,12 +38,12 @@ iOS 9.0以降
 ##### CocoaPodsを使用する
 
 ```ruby
-pod 'AmazonAd', '~> 3.0.0'
+pod 'AmazonAd', '~> 3.1.0'
 ```
 
 ##### 手動でインストールする
 
-[Amazon Mobile Ad Network SDK (3.0.0) ダウンロード](https://github.com/AdGeneration/ADG-iOS-Adapters/raw/master/AmazonMobileAdNetwork/AmazonAd.framework.zip)  
+[Amazon Mobile Ad Network SDK (3.1.0) ダウンロード](https://github.com/AdGeneration/ADG-iOS-Adapters/raw/master/AmazonMobileAdNetwork/AmazonAd.framework.zip)  
 
 ダウンロード後プロジェクトに追加してください。
 

@@ -8,7 +8,7 @@ Ad Generationの「カスタムタグ」設定にて、Ad Generation SDKからAd
 - Xcode 7以降
 - iOS 9.0以降
 
-GoogleMobileAds.frameworkはv7.49.0で検証しています。
+GoogleMobileAds.frameworkはv7.65.0で検証しています。
 
 ## 実装の流れ
 
@@ -90,8 +90,8 @@ AdMobの公式リファレンスは以下になります。
 
 `ADGManagerViewControllerReceiveAd:mediationNativeAd:`のDelegateのメソッドの`mediationNativeAd`から3パターンのネイティブ広告オブジェクトが取得できます。  
 
-- コンテンツ広告(GADNativeContentAd)
-- アプリインストール広告(GADNativeAppInstallAd)
+- コンテンツ広告(GADNativeContentAd) ※v7.46.0以降は廃止されております
+- アプリインストール広告(GADNativeAppInstallAd) ※v7.46.0以降は廃止されております
 - 統合広告(GADUnifiedNativeAd)
 
 ネイティブ広告オブジェクトは`GADNativeContentAd` `GADNativeAppInstallAd` `GADUnifiedNativeAd` クラスです。  

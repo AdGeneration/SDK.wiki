@@ -29,8 +29,8 @@ iOS 9.0以降
 
 #### FIVE iOS SDK ダウンロード
 
-弊社では v20200427 のFIVESDKをサポートしております。下記よりダウンロードしてください。  
-[DL](https://s3-ap-northeast-1.amazonaws.com/fivecdm-public/release-sdk/ios/20200427/FiveAd.framework-20200427.zip)
+弊社では v20200909 のFIVESDKをサポートしております。下記よりダウンロードしてください。  
+[DL](https://s3-ap-northeast-1.amazonaws.com/fivecdm-public/release-sdk/ios/20200909/FiveAd.framework-20200909.zip)
 
 ## 2. プロジェクトにSDKを追加する
 

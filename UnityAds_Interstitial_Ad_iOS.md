@@ -32,7 +32,15 @@ iOS 9.0以降
 
 #### UnityAds iOS SDKの追加
 
-[UnityAds SDK ダウンロード](https://github.com/Unity-Technologies/unity-ads-ios/releases/download/3.0.3/UnityAds.framework.zip)
+##### CocoaPodsを使用する
+
+```
+pod 'UnityAds', '~> 3.4.8'
+```
+
+##### 手動でインストールする
+
+[UnityAds SDK ダウンロード](https://github.com/Unity-Technologies/unity-ads-ios/releases/download/3.4.8/UnityAds.framework.zip)
 
 ダウンロード後プロジェクトに追加してください。
 
