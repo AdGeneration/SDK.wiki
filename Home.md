@@ -49,6 +49,9 @@
 
 > [iOS](./FIVE_Banner_Interstitial_Ad_iOS) / [Android](./FIVE_Banner_Interstitial_Ad_Android)  
 
+### LINE広告ネットワーク(LINE Ads Platform)との連携方法
+- [iOS/Android](./LINEAdsNetwork_iOS_Android)
+
 ### Amazon Mobile Ad Networkとの連携方法
 「[Amazon Mobile Ad Network](https://developer.amazon.com/public/ja/apis/earn/mobile-ads)」は、Amazonの提供するモバイルアプリ向けアドネットワークです。
 

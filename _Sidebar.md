@@ -37,6 +37,9 @@
 - [iOS](./FIVE_Banner_Interstitial_Ad_iOS)
 - [Android](./FIVE_Banner_Interstitial_Ad_Android)
 
+### LINE広告ネットワーク(LINE Ads Platform)
+- [iOS/Android](./LINEAdsNetwork_iOS_Android)
+
 ### Amazon Mobile Ad Network
 - [iOS](./Amazon_Mobile_Ad_Network_Banner_Ad_iOS)
 - [Android](./Amazon_Mobile_Ad_Network_Banner_Ad_Android)
