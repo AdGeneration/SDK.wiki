@@ -95,7 +95,6 @@ NSString *js =
 [webView stringByEvaluatingJavaScriptFromString:js];
 ```
 
-
 #### Androidアプリ側
 
 - Advertisig IDはaaidとして、Package NameはpackageNameとして取得済みとする
@@ -152,20 +151,69 @@ appbundle : 実際にはこの変数にBundle IDかPackage Nameがセットさ�
 
 ##### IDFA取得
 
-AdSupport.frameworkを追加する必要があります。
+AppTrackingTransparency.framework(*1) および、AdSupport.framework(*2) を追加する必要があります。
 
-```
-ASIdentifierManager *identifierManager = [ASIdentifierManager sharedManager];
-if ([identifierManager isAdvertisingTrackingEnabled]) {
-    NSString *idfa = identifierManager.advertisingIdentifier.UUIDString;
+> (*1)iOS14以降で有効なIDFAが取得可能であるか判定するために必要です。
+> (*2)IDFAの取得のために必要です。
+
+iOS14以降ではIDFAに関する仕様変更がおこなわれております。
+仕様に関する概要につきましては、Apple社から [ユーザーのプライバシーとデータの使用](https://developer.apple.com/jp/app-store/user-privacy-and-data-use/) にてご案内があります。
+
+また、下記で後述しているサンプルコードでは、
+`ATTrackingManagerAuthorizationStatusAuthorized` および `ATTrackingManagerAuthorizationStatusNotDetermined` のステータスにて、IDFAを取得するように記述しております。
+iOS14の本来の仕様では、 `ATTrackingManagerAuthorizationStatusAuthorized` でのみ有効なIDFAが取得可能ですが、
+IDFAの取得に関する条件の緩和措置が2020年の期間はおこなわれており、
+`ATTrackingManagerAuthorizationStatusNotDetermined` のステータスでも2020年中はIDFAの取得が可能となっているため、その緩和措置の考慮した実装にしております。
+
+IDFA取得に関する延期措置については [Details for app privacy questions now available](https://developer.apple.com/news/?id=hx9s63c5) をご参照ください。
+
+```objective-c
+// IDFAを取得するためのサンプルコード
+#import <AppTrackingTransparency/ATTrackingManager.h>
+#import <AdSupport/AdSupport.h>
+
+~~省略~~
+
+NSString *idfa = @"";
+if (@available(iOS 14, *)) {
+    // iOS14以降ではAppTrackingTransparencyを利用してIDFA取得に関する判定をする
+    switch (ATTrackingManager.trackingAuthorizationStatus) {
+        case ATTrackingManagerAuthorizationStatusAuthorized:
+            // IDFAの取得がユーザーにより許可されている
+            idfa = [ASIdentifierManager sharedManager].advertisingIdentifier.UUIDString;
+            break;
+        case ATTrackingManagerAuthorizationStatusDenied:
+            // IDFAの取得がユーザーにより拒否されている
+            break;
+        case ATTrackingManagerAuthorizationStatusRestricted:
+            // IDFAの取得がユーザーの設定により制限されている
+            break;
+        case ATTrackingManagerAuthorizationStatusNotDetermined:
+            // IDFAの取得に関するリクエストをまだユーザーが受け取っていない
+            idfa = [ASIdentifierManager sharedManager].advertisingIdentifier.UUIDString;
+            /**
+             このステータスで有効なIDFAが取得できるのは2020年中までの想定です
+             2021年以降は無効なIDFAが含まれてしまう可能性があることをご了承ください
+             */
+            break;
+        default:
+            break;
+    }
+} else {
+    // iOS13以前ではAppTrackingTransparencyを利用せずIDFA取得に関する判定をする
+    if ([ASIdentifierManager sharedManager].isAdvertisingTrackingEnabled) {
+        idfa = [ASIdentifierManager sharedManager].advertisingIdentifier.UUIDString;
+    }
 }
 ```
 
+- [AppTrackingTransparency](https://developer.apple.com/documentation/apptrackingtransparency)
 - [ASIdentifierManager](https://developer.apple.com/reference/adsupport/asidentifiermanager)
 
 ##### Bundle ID取得
 
 ```objective-c
+// Bundle IDを取得するためのサンプルコード
 NSString *app_bundle = [NSBundle mainBundle].bundleIdentifier;
 ```
 
@@ -176,7 +224,9 @@ NSString *app_bundle = [NSBundle mainBundle].bundleIdentifier;
 ##### Google Advertising ID取得
 
 Google Play Servicesを追加する必要があります。
+
 ```java
+// Google Advertising IDを取得するためのサンプルコード
 (new Thread(new Runnable() {
     @Override
     public void run() {
@@ -197,6 +247,7 @@ Google Play Servicesを追加する必要があります。
 ##### パッケージ名取得
 
 ```java
+// パッケージ名を取得するためのサンプルコード
 String packageName = context.getPackageName();
 ```
 
