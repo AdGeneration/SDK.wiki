@@ -33,11 +33,20 @@ iOS 9.0以降
 
 #### Facebook Audience Network SDK ダウンロード
 
-[Facebook Audience Network SDK (5.5.1) ダウンロード](https://origincache.facebook.com/developers/resources/?id=FBAudienceNetwork-5.5.1.zip)   
+##### CocoaPodsを使用する
+```
+pod 'FBAudienceNetwork', '~> 6.0.0'
+```
+
+##### 手動でインストールする
+[Facebook Audience Network SDK (6.0.0) ダウンロード](https://origincache.facebook.com/developers/resources/?id=FBAudienceNetwork-6.0.0.zip)   
 
 `FBSDKCoreKit`または `FBSDKCoreKit_Basics`が必要になります。   
-[facebook-ios-sdk (5.10.0) ダウンロード](https://github.com/facebook/facebook-ios-sdk/releases/tag/v5.10.0)
+[facebook-ios-sdk (6.0.0) ダウンロード](https://github.com/facebook/facebook-ios-sdk/releases/tag/v6.0.0)
 
+**6.0.0以降のご利用の場合、iOS14での広告表示において必須の実装が追加されております。**
+
+詳細は[iOS14での広告表示について](#ios14での広告表示について) 項をご参照ください。
 
 ## 2. プロジェクトにSDKを追加する
 
@@ -86,6 +95,30 @@ self.adg = [[ADGManagerViewController alloc] initWithLocationID:@"48547"
                                                         adType:kADG_AdType_Sp
                                             rootViewController:self];
 ```
+
+### iOS14での広告表示について
+`Facebook Audience Network SDK (6.0.0)` 以降より、ユーザーの追跡についての可否によって事前に下記の実装をおこなっていただく必要がございます。
+
+```objectivec
+// ユーザーがトラッキングを許可した場合
+[FBAdSettings setAdvertiserTrackingEnabled:YES];
+ 
+// ユーザーがトラッキングを拒否した場合
+[FBAdSettings setAdvertiserTrackingEnabled:NO];
+```
+
+```swift
+// ユーザーがトラッキングを許可した場合
+FBAdSettings.setAdvertiserTrackingEnabled(true)
+
+// ユーザーがトラッキングを拒否した場合
+FBAdSettings.setAdvertiserTrackingEnabled(false)
+```
+
+詳細は [公式のご案内ページ](https://developers.facebook.com/docs/audience-network/support/faq/advertising-tracking-enabled/)をご参照ください。
+
+併せて、[公式のサンプルコード](https://developers.facebook.com/docs/app-events/getting-started-app-events-ios/) につきましてもご参照ください。
+※ `Get User Consent` 項が該当の箇所となります
 
 ### 制限事項
 
