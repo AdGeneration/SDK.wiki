@@ -11,7 +11,7 @@ Facebook Audience NetworkのSDKと連携し、Facebook Audience Networkで配信
 
 ### 対応バージョン
 
-iOS 9.0以降
+iOS 9.0以降 / Xcode 12以降
 
 ### 導入の流れ
 
@@ -35,14 +35,14 @@ iOS 9.0以降
 
 ##### CocoaPodsを使用する
 ```
-pod 'FBAudienceNetwork', '~> 6.0.0'
+pod 'FBAudienceNetwork', '~> 6.2.1'
 ```
 
-##### 手動でインストールする
-[Facebook Audience Network SDK (6.0.0) ダウンロード](https://origincache.facebook.com/developers/resources/?id=FBAudienceNetwork-6.0.0.zip)   
+<!-- ##### 手動でインストールする
+[Facebook Audience Network SDK (6.2.1) ダウンロード](https://origincache.facebook.com/developers/resources/?id=FBAudienceNetwork-6.2.1.zip)   
 
 `FBSDKCoreKit`または `FBSDKCoreKit_Basics`が必要になります。   
-[facebook-ios-sdk (6.0.0) ダウンロード](https://github.com/facebook/facebook-ios-sdk/releases/tag/v6.0.0)
+[facebook-ios-sdk (8.2.0) ダウンロード](https://github.com/facebook/facebook-ios-sdk/releases/tag/v8.2.0) -->
 
 **6.0.0以降のご利用の場合、iOS14での広告表示において必須の実装が追加されております。**
 
