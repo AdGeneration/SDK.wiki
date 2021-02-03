@@ -6,7 +6,7 @@
 
 ### 対応バージョン
 
-- Xcode 11.0以降 ※Xcode 11.0未満で開発しているアプリの場合は、 弊社SDKは `v2.18.0` をご利用ください
+- Xcode 12.0以降
 - iOS 9.0以降
 
 ### 導入の流れ
@@ -15,7 +15,8 @@
 ↓  
 2. 例を参考に広告表示の実装を行います  
 
-App Transport Security(ATS)対応については「[iOS SDK導入時のApp Transport Security(ATS)対応について](./iOS_ATS)」を御覧ください。
+- App Transport Security(ATS)対応については「[iOS SDK導入時のApp Transport Security(ATS)対応について](./iOS_ATS)」を御覧ください。
+- 【重要】Xcode12以降の環境の場合、あわせて、[AppTrackingTransparency対応について](./iOS14_AppTrackingTransparency) / [SKAdNetwork対応について](./iOS14_SKAdNetwork) を御覧いただき、ご対応をお願いいたします。
 
 ## 1. SDKをダウンロードする
 
@@ -53,6 +54,7 @@ Xcodeのプロジェクトナビゲータからプロジェクトファイルを
 - MediaPlayer.framework
 - SafariServices.framework
 - WebKit.framework
+- StoreKit.framework
 - AdSupport.framework (※)
 
 (※)はOptionalで追加
