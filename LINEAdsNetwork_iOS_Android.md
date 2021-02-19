@@ -5,11 +5,11 @@
 - LINE広告ネットワーク連携の場合は下記のSDKをプロジェクト内に追加してください。
 
   - Ad Generation SDK（[iOS v2.18.4~](https://github.com/AdGeneration/ADG-iOS-SDK/releases), [Android v2.18.1~](https://github.com/AdGeneration/ADG-Android-SDK/releases)）
-  - 検証済みVer(※1)のLINE広告ネットワーク SDK (FIVE SDK) ([iOS v20200909](https://s3-ap-northeast-1.amazonaws.com/fivecdm-public/release-sdk/ios/20200909/FiveAd.framework-20200909.zip), [Android v20200423](https://s3-ap-northeast-1.amazonaws.com/fivecdm-public/release-sdk/android/20200423/FiveAd-20200423.jar))
+  - 検証済みVer(※1)のLINE広告ネットワーク SDK (FIVE SDK) ([iOS v20210122](https://s3-ap-northeast-1.amazonaws.com/fivecdm-public/release-sdk/ios/20210122/FiveAd.framework-20210122.zip), [Android v20200423](https://s3-ap-northeast-1.amazonaws.com/fivecdm-public/release-sdk/android/20200423/FiveAd-20200423.jar))
   - LINE広告ネットワーク連携アダプター(※2) [iOS](https://github.com/AdGeneration/ADG-iOS-Adapters/raw/master/FIVE/ADGFIVE.framework.zip), [Android](https://github.com/AdGeneration/ADG-Android-Adapters/raw/master/FIVE/adg-fiveadapter-1.0.2.aar.zip)
 
   ```
-  (※1) 弊社では iOS:2020年09月09日 / Android:2020年04月23日 のVersionにて検証しております
+  (※1) 弊社では iOS:2021年01月22日 / Android:2020年04月23日 のVersionにて検証しております
   (※2) iOS : ADGFIVE.framework (v1.0.2) / Android : adg-fiveadapter-1.0.2.aar
   ```
 

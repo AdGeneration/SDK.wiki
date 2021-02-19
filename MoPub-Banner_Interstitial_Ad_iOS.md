@@ -31,12 +31,12 @@ iOS 10.0以降
 ##### CocoaPodsを使用する
 
 ```
-pod 'mopub-ios-sdk', '~> 5.14.1'
+pod 'mopub-ios-sdk', '~> 5.16.0'
 ```
 
 ##### 手動でインストールする
 
-[MoPub iOS SDK ダウンロード (5.14.1) ](https://github.com/mopub/mopub-ios-sdk/releases/download/5.14.1/mopub-base-5.14.1.zip)
+[MoPub iOS SDK ダウンロード](https://github.com/mopub/mopub-ios-sdk/releases/download/5.16.0/mopub-base-5.16.0.zip)
 
 MoPub iOS SDKをダウンロードして解凍し作成された`MoPubSDK`フォルダーをXcode アプリケーショングループにドラッグドロップしてください。
 

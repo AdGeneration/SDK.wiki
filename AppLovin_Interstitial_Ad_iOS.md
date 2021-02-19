@@ -35,12 +35,12 @@ iOS 9.0以降
 ##### CocoaPodsを使用する
 
 ```ruby
-pod 'AppLovinSDK', '~> 6.14.2'
+pod 'AppLovinSDK', '~> 6.15.2'
 ```
 
 ##### 手動でインストールする
 
-[AppLovin iOS SDK ダウンロード](https://bintray.com/applovin/iOS/sdk_ios/release_6_14_2)
+[AppLovin iOS SDK ダウンロード](https://bintray.com/applovin/iOS/sdk_ios/release_6_15_2)
 
 ダウンロード後プロジェクトに追加してください。
 

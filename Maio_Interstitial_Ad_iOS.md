@@ -35,12 +35,12 @@ iOS 9.0以降
 ##### CocoaPodsを使用する
 
 ```ruby
-pod 'MaioSDK', '~> 1.5.5'
+pod 'MaioSDK', '~> 1.5.6'
 ```
 
 ##### 手動でインストールする  
 
-[Maio iOS SDK ダウンロード](https://github.com/imobile-maio/maio-iOS-SDK/releases/download/v1.5.5/Maio.framework.zip)
+[Maio iOS SDK ダウンロード](https://github.com/imobile-maio/maio-iOS-SDK/releases/download/v1.5.6/Maio.framework.zip)
 
 ダウンロード後プロジェクトに追加してください。
 
