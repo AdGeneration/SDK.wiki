@@ -26,7 +26,7 @@ Amazon Publisher ServicesとAd Generation SDKをiOSで連携するためのマ�
 ### CocoaPodを使用する（推奨）
 
 1. 以下の行をプロジェクトのPodfileに追加します。  
-`pod 'AmazonPublisherServicesSDK', '~> 3.4.2'`
+`pod 'AmazonPublisherServicesSDK', '~> 3.4.4'`
 
 2. `pod install`を実行します
 
