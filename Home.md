@@ -29,7 +29,7 @@
 
 [アドネットワークのSDKと連携する際の注意事項及び共通手順](./SDK_Mediation_Notes)
 
-### Facebook Audience Networkとの連携方法
+<!-- ### Facebook Audience Networkとの連携方法
 「[Audience Network](https://developers.facebook.com/products/app-monetization/audience-network/)」は、Facebook 上でユーザーに表示している広告を Facebook 以外のモバイルアプリ上でも表示出来るアドネットワークです。
 
 - バナー広告/インターステシャル広告
@@ -42,7 +42,7 @@
 
 - ネイティブバナー広告
 
-  > [iOS](./FacebookAudienceNetwork_NativeBanner_Ad_iOS) / [Android](./FacebookAudienceNetwork_NativeBanner_Ad_Android)  
+  > [iOS](./FacebookAudienceNetwork_NativeBanner_Ad_iOS) / [Android](./FacebookAudienceNetwork_NativeBanner_Ad_Android)   -->
 
 ### FIVEとの連携方法
 「[FIVE](https://www.five-corp.com/)」は、モバイルアプリ向け動画広告アドネットワークです。　

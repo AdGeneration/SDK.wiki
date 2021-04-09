@@ -25,13 +25,13 @@
 ## アドネットワークSDK連携
 - [注意事項及び共通手順](./SDK_Mediation_Notes)
 
-### Facebook Audience Network
+<!-- ### Facebook Audience Network
 - [iOS バナー広告/インターステシャル広告](./FacebookAudienceNetwork_Banner_Interstitial_Ad_iOS)
 - [iOS ネイティブ広告](./FacebookAudienceNetwork_Native_Ad_iOS)
 - [iOS ネイティブバナー広告](./FacebookAudienceNetwork_NativeBanner_Ad_iOS)
 - [Android バナー広告/インターステシャル広告](./FacebookAudienceNetwork_Banner_Interstitial_Ad_Android)
 - [Android ネイティブ広告](./FacebookAudienceNetwork_Native_Ad_Android)
-- [Android ネイティブバナー広告](./FacebookAudienceNetwork_NativeBanner_Ad_Android)
+- [Android ネイティブバナー広告](./FacebookAudienceNetwork_NativeBanner_Ad_Android) -->
 
 ### FIVE
 - [iOS](./FIVE_Banner_Interstitial_Ad_iOS)
