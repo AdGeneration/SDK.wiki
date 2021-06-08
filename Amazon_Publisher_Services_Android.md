@@ -39,7 +39,7 @@ dependencies {
 
     ...
 
-    implementation 'com.amazon.android:aps-sdk:x.x.x@aar'
+    implementation 'com.amazon.android:aps-sdk:9.0.0@aar'
 }
 ```
 

@@ -5,10 +5,9 @@ Ad Generationの「カスタムタグ」設定にて、Ad Generation SDKからAd
 
 ## 前提条件
 
-- Xcode 7以降
+- Xcode 12.0以降
 - iOS 9.0以降
-
-GoogleMobileAds.frameworkはv7.65.0で検証しています。
+- GoogleMobileAds.framework v8.5.0で検証しています。
 
 ## 実装の流れ
 
@@ -56,14 +55,14 @@ Google Mobile Ads SDKのv7.42.0以降はInfo.plistに以下を追加してくだ
 下記をInfo.plistに記述していない場合、アプリ起動時にクラッシュが発生いたしますのでご注意ください。
 
 - GADApplicationIdentifier
-```objective-c
+```xml
 <key>GADApplicationIdentifier</key>
 <string>ca-app-pub-3940256099942544~1458002511</string>
 ```
 ※上記の例に表示されているAdMobアプリIDではなく、実際のAdMobアプリIDを使用してください。
 
 - GADIsAdManagerApp
-```objective-c
+```xml
 <key>GADIsAdManagerApp</key>
 <true/>
 ```
@@ -82,6 +81,9 @@ Google Mobile Ads SDKのv7.42.0以降はInfo.plistに以下を追加してくだ
 アドネットワークのSDKと連携するための注意事項や共通して行って頂く必要がある作業がございます。各アドネットワークのSDKを導入する前に以下をご確認ください。
 
 [アドネットワークのSDKと連携する際の注意事項及び共通手順](https://github.com/AdGeneration/SDK/wiki/SDK_Mediation_Notes)
+
+<details>
+<summary>AdMob SDK version 7.69.0以前のフォーマット</summary>
 
 ## ネイティブ広告（アドバンス）について
 
@@ -138,11 +140,6 @@ AD Generation SDKに対して構築したネイティブ広告のViewを登録�
 - Ad Generation AdMob Adapter (ADGAdMob.framework)がv1.0.2以降であること
 - 広告リクエスト(`loadRequest()`)コール前に[`setIsUnifiedNativeAd`フラグ](https://github.com/AdGeneration/SDK/wiki/Reference_iOS#setisunifiednativead)にYESを設定していること
 
-### 広告View構築時の注意
-広告のレイアウトにつきまして、AdMobのレギュレーションがございます。
-公式の[ネイティブ広告のポリシーとガイドライン](https://support.google.com/admob/answer/6329638?ref_topic=7384666?ref_topic=7384666)にて、
-広告レイアウトやタップ領域についての記述がございますので、ご確認ください。
-
 ## スマートバナーについて
 
 スマートバナーとは、AdMobで提供されているバナー広告の幅を端末幅まで自動で拡大する機能です。  
@@ -152,6 +149,44 @@ Ad Generation SDKからスマートバナーを有効にするには以下のよ
 ```objective-c
 self.adg.expandFrame = YES;
 ```
+</details>
+
+## Google Mobile Ads SDK version 8.0.0以降のネイティブ広告について
+
+ネイティブ広告オブジェクトは`GADNativeAd` クラスです。  
+参照するために、該当クラスに `GoogleMobileAds` のimportを追加してください。
+
+ネイティブ広告オブジェクト取得後、お客様側でレイアウトを構築していただき、
+AD Generation SDKに対してネイティブ広告のViewを登録するために `[ADGManagerViewController getNativeMediationView:]` を実行してください。
+`[ADGManagerViewController getNativeMediationView:]` にて返却されたViewを、画面へaddいただき、広告の表示をおこなってください。
+
+### 実装例
+
+弊社広告枠のカスタム配信設定にて、AdMobのネイティブ広告を設定済みの広告枠IDをセットしてリクエストしていることを前提とし、
+AdMobのネイティブ広告が正常に受信した場合、下記デリゲートに通知されます。
+
+```objective-c
+- (void)ADGManagerViewControllerReceiveAd:(ADGManagerViewController *)adgManagerViewController mediationNativeAd:(id)mediationNativeAd {
+    UIView *nativeAdView = nil;
+
+    if ([mediationNativeAd isKindOfClass:[GADNativeAd class]]) {
+        GADNativeAd *nativeAd = (GADNativeAd *)mediationNativeAd;
+        // ネイティブ広告のレイアウト作成処理
+        nativeAdView = [self createGADNativeAd:nativeAd];
+    }
+
+    if (nativeAdView) {
+        // AD Generation SDKにViewをセットして登録する
+        nativeAdView = [self.adg getNativeMediationView:nativeAdView];
+    }
+}
+```
+
+### 広告View構築時のご注意
+
+広告のレイアウト構築時につきまして、AdMobのレギュレーションがございます。
+公式の[ネイティブ広告のポリシーとガイドライン](https://support.google.com/admob/answer/6329638?ref_topic=7384666?ref_topic=7384666)にて、
+広告レイアウトやタップ領域についての記述がございますので、ご確認ください。
 
 ## コンテンツ マッピングの設定
 
@@ -166,7 +201,6 @@ Ad Generation SDKからコンテンツマッピングを有効にするには以
 [self.adg setcontentUrl:@"URL"];
 ```
 
-
 ## テスト用ID
 
 テスト広告の表示に使用するAd Genrationの広告枠IDです。   
@@ -176,8 +210,6 @@ Ad Generation SDKからコンテンツマッピングを有効にするには以
 |:------|:------:|:------:|------:|
 | バナー | 43468 | AdMob | テスト広告 |
 | インタースティシャル | 43249 | AdMob | テスト広告 |
-| ネイティブ（Advanced/Content/Unified ※1） | 46153 | AdMob | テスト広告 |
+<!-- | ネイティブ（Advanced/Content/Unified ※1） | 46153 | AdMob | テスト広告 |
 | ネイティブ（Advanced/AppInstall/Unified ※1） | 46154 | AdMob | テスト広告 |
-| ネイティブ（Advanced/Contents/AppInstall/Unified ※1） | 46470 | AdMob | テスト広告 |
-
-※1:[`setIsUnifiedNativeAd`フラグ](https://github.com/AdGeneration/SDK/wiki/Reference_iOS#setisunifiednativead)をYESに設定していればUnifiedNative広告が返却されます
+| ネイティブ（Advanced/Contents/AppInstall/Unified ※1） | 46470 | AdMob | テスト広告 | -->
