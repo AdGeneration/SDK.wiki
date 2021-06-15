@@ -4,9 +4,14 @@
 
 開発環境としてAndroid Studioを利用し、インストール後の各種設定は準備されていることを前提とした手順となります。
 
+## 前提条件
+
+- AndroidX移行済みのプロジェクト ※移行がお済みでない方は[コチラ](https://developer.android.com/jetpack/androidx/migrate)をご確認いただきご対応をお願いいたします。
+- Kotlinプラグイン導入済みのプロジェクト ※導入がお済みでない方は[コチラ](https://developer.android.com/kotlin/add-kotlin)をご確認いただきご対応をお願いいたします。
+
 ### 対応バージョン
 
-Android 4.0.3以降
+- Android 4.0.3以降
 
 ### 導入の流れ
 
@@ -108,11 +113,14 @@ Google Advertising IDを利用することにより収益の向上が見込ま�
 
 Androidアプリケーションモジュール(app)配下にあるbuild.gradleのdependenciesに以下を追加します。
 
-##### AndroidXに移行済みプロジェクトでGoogle Play Services 15.0.0以降
+##### AndroidXに移行済みプロジェクトでGoogle Play Services 15.0.0以降をご利用のかた
 ```xml
-implementation 'com.google.android.gms:play-services-base:+'
-implementation 'com.google.android.gms:play-services-ads-identifier:+'
+implementation 'com.google.android.gms:play-services-base:17.6.0'
+implementation 'com.google.android.gms:play-services-ads-identifier:17.0.1'
 ```
+
+<details>
+<summary>AndroidXに移行していないプロジェクトでGoogle Play Services 15.0.0以降をご利用のかた</summary>
 
 ##### AndroidXに移行していないプロジェクトでGoogle Play Services 15.0.0以降
 ```xml
@@ -120,10 +128,17 @@ implementation 'com.google.android.gms:play-services-base:16.1.0'
 implementation 'com.google.android.gms:play-services-ads:17.2.0'
 ```
 
+</details>
+
+<details>
+<summary>Google Play Services 12.0.1以前をご利用のかた</summary>
+
 ##### Google Play Services 12.0.1以前
 ```xml
 implementation 'com.google.android.gms:play-services-base:+'
 ```
+
+</details>
 
 ## 4. 広告表示を実装する
 
