@@ -7,7 +7,7 @@ FIVEのSDKと連携し、FIVEで配信されている動画広告を表示する
 
 ### 対応バージョン
 
-Android 4.0.3以降
+- Android 4.1以降(API Level 16)
 
 ### 導入の流れ
 
