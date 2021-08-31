@@ -738,7 +738,7 @@ NSObject
 - ADGVideoAudioTypeMix: バックグラウンド音声再生中は、バックグラウンド音声に混ざって広告音声が再生されます。
 - ADGVideoAudioTypeSolo: バックグラウンド音声再生中は、バックグラウンド音声を停止して広告音声が再生されます。
 - ADGVideoAudioTypeSoloForce: バックグラウンド音声再生中は、バックグラウンド音声を停止して広告音声が再生されます。サイレントモード中も、音声が流れます。
-- ADGVideoAudioTypeDefault: バックグラウンド音声再生中は、バックグラウンド音声を停止して広告音声が再生されます。(iOSのAudioSessionを操作せずデフォルトの挙動をおこないます)
+- ADGVideoAudioTypeNone: iOSのAudioSessionを操作せずデフォルトの挙動をおこないます
 
 ### Methods
 

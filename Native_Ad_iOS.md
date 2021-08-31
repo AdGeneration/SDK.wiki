@@ -292,7 +292,7 @@ id型から`ADGNativeAd`へキャストし、クラス判定を行ってから�
 - テストではタップの確認も行ってください。
 - ADGManagerViewControllerクラスは1つの広告枠に対して1つのインスタンスを生成してください。
 - **広告枠の設定によっては各ネイティブ広告オブジェクトのパラメータの値がnilになる場合があります。**
-  例えば、GunosyAdsではCTA取得できません。画像の縦横サイズも含め、すべてがoptionalな値です。画像の縦横サイズも含め、すべてがoptionalな値です。
+  例えば、GunosyAdsではCTA取得できません。画像の縦横サイズも含め、すべてがoptionalな値です。
 - PR表記をつける等して広告であることを示してください。
   **(UIImageViewのcontentModeをScaleAspectFitに設定)**
 - レスポンスにSponsoredがある場合は表示してください。
