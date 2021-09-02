@@ -33,16 +33,8 @@
 - [Android ネイティブ広告](./FacebookAudienceNetwork_Native_Ad_Android)
 - [Android ネイティブバナー広告](./FacebookAudienceNetwork_NativeBanner_Ad_Android) -->
 
-### FIVE
-- [iOS](./FIVE_Banner_Interstitial_Ad_iOS)
-- [Android](./FIVE_Banner_Interstitial_Ad_Android)
-
 ### LINE広告ネットワーク(LINE Ads Platform)
 - [iOS/Android](./LINEAdsNetwork_iOS_Android)
-
-### Amazon Mobile Ad Network
-- [iOS](./Amazon_Mobile_Ad_Network_Banner_Ad_iOS)
-- [Android](./Amazon_Mobile_Ad_Network_Banner_Ad_Android)
 
 ### Amazon Publisher Services
 - [iOS](./Amazon_Publisher_Services_iOS)
@@ -56,13 +48,6 @@
 #### AdMobメディエーション
 - [iOS](./AdMobMediation_Banner_Interstitial_Ad_iOS)
 - [Android](./AdMobMediation_Banner_Interstitial_Ad_Android)
-
-### MoPub
-- [iOS バナー広告/インタースティシャル広告](./MoPub-Banner_Interstitial_Ad_iOS)
-- [iOS ネイティブ広告](./MoPub-Native_Ad_iOS)
-- [Android バナー広告/インタースティシャル広告](./MoPub-Banner_Interstitial_Ad_Android)
-- [Android ネイティブ広告](./MoPub-Native_Ad_Android)
-- [Unity バナー広告/インタースティシャル広告](./MoPub-Banner_Interstitial_Ad_Unity)
 
 ### AppLovin
 - [iOS](./AppLovin_Interstitial_Ad_iOS)

@@ -44,19 +44,8 @@
 
   > [iOS](./FacebookAudienceNetwork_NativeBanner_Ad_iOS) / [Android](./FacebookAudienceNetwork_NativeBanner_Ad_Android)   -->
 
-### FIVEとの連携方法
-「[FIVE](https://www.five-corp.com/)」は、モバイルアプリ向け動画広告アドネットワークです。　
-
-> [iOS](./FIVE_Banner_Interstitial_Ad_iOS) / [Android](./FIVE_Banner_Interstitial_Ad_Android)  
-
 ### LINE広告ネットワーク(LINE Ads Platform)との連携方法
 - [iOS/Android](./LINEAdsNetwork_iOS_Android)
-
-### Amazon Mobile Ad Networkとの連携方法
-「[Amazon Mobile Ad Network](https://developer.amazon.com/public/ja/apis/earn/mobile-ads)」は、Amazonの提供するモバイルアプリ向けアドネットワークです。
-
-> [iOS](./Amazon_Mobile_Ad_Network_Banner_Ad_iOS) / [Android](./Amazon_Mobile_Ad_Network_Banner_Ad_Android)  
-
 
 ### Amazon Publisher Servicesとの連携方法
 「[Amazon Publisher Services](https://aps.amazon.com/aps/index.html)」は、Amazonによるパブリッシャー向けマネタイズソリューションです。  
@@ -73,16 +62,6 @@
 AdMobから他社の配信元の広告をアプリに配信できる「AdMobメディエーション(カスタムイベント)」の機能を使用してAd Generationを連携させる場合はこちらを参照ください。
 
 > [iOS](./AdMobMediation_Banner_Interstitial_Ad_iOS) / [Android](./AdMobMediation_Banner_Interstitial_Ad_Android)  
-
-### MoPubとの連携方法
-
-「[MoPub](https://www.mopub.com/)」は、Twitterの運営する広告配信プラットフォームです。
-
-- バナー広告/インタースティシャル広告
-> [iOS](./MoPub-Banner_Interstitial_Ad_iOS) / [Android](./MoPub-Banner_Interstitial_Ad_Android) / [Unity](./MoPub-Banner_Interstitial_Ad_Unity)
-
-- ネイティブ広告
-> [iOS](./MoPub-Native_Ad_iOS) / [Android](./MoPub-Native_Ad_Android)
 
 ### AppLovinとの連携方法
 「[AppLovin](https://www.applovin.com/)」は、AppLovin社によるモバイルアプリに特化した広告配信プラットフォームです。
