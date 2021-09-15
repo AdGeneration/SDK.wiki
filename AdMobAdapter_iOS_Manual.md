@@ -5,7 +5,7 @@ Ad Generationの「カスタムタグ」設定にて、Ad Generation SDKからAd
 
 ## 前提条件
 
-- Xcode 12.0以降
+- Xcode 12系(※Ad Generation SDK 〜v2.20.1 までのバージョンをご利用の方はXcode 13へのアップデートを行わないでください)
 - iOS 9.0以降
 - GoogleMobileAds.framework v8.5.0で検証しています。
 
