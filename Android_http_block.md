@@ -1,4 +1,4 @@
-# Androidアプリにて　targetSDKVersionが28以上でビルドする場合の SDK導入時の対応について
+# targetSDKVersionが28以上のアプリでビルドする場合の対応について
 
 ## Ad Generation Android SDK について
  
