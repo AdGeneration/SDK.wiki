@@ -31,7 +31,7 @@ repositories {
 
     ...
 
-    jcenter()
+    mavenCentral()
 }
 ```
 ```
@@ -39,7 +39,7 @@ dependencies {
 
     ...
 
-    implementation 'com.amazon.android:aps-sdk:9.0.0@aar'
+    implementation ("com.amazon.android:aps-sdk:9.2.2")
 }
 ```
 
