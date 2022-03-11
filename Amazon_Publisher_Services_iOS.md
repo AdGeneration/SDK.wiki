@@ -7,9 +7,10 @@ Amazon Publisher ServicesとAd Generation SDKをiOSで連携するためのマ�
 > Amazon Publisher Servicesのドキュメント等、公式サイトよりご確認お願いいたいます。
 
 > #### 対応バージョン
-> iOS 9.0 以降
-> Ad Generation SDK v2.20.1以降
-> Amazon Publisher Services SDK v4.2.2
+> iOS 10.0+
+> Xcode 12+
+> Ad Generation SDK v2.20.1+
+> Amazon Publisher Services SDK v4.4.0
 
 > #### 注意
 > - 広告のリフレッシュ（ローテーション）を行う場合はAmazon Publisher Servicesの機能を用いて実装してください。
@@ -28,7 +29,7 @@ Amazon Publisher ServicesとAd Generation SDKをiOSで連携するためのマ�
 ### CocoaPodを使用する（推奨）
 
 1. 以下の行をプロジェクトのPodfileに追加します。  
-`pod 'AmazonPublisherServicesSDK', '~> 4.2.2'`
+`pod 'AmazonPublisherServicesSDK', '~> 4.4.0'`
 
 2. `pod install`を実行します
 
@@ -41,6 +42,19 @@ Amazon Publisher ServicesとAd Generation SDKをiOSで連携するためのマ�
     - CoreTelephony
     - SystemConfiguration
     - CoreLocation
+
+### APS向けのSKAdNetworkIDを追加する
+
+`Info.plist` に対して、下記のIDを追加お願いいたします。
+```xml
+<key> SKAdNetworkItems </ key> 
+<array> 
+ <dict> 
+   <key> SKAdNetworkIdentifier </ key> 
+   <string> p78axxw29g.skadnetwork </ string> 
+ </ dict> 
+</ array>
+```
 
 ## Ad Generation SDKの導入
 
@@ -61,14 +75,14 @@ AppDelegate.mのdidFinishLaunchingWithOptionsにて初期設定を行います�
     // アプリケーションキーを設定する
     [[DTBAds sharedInstance] setAppKey: @"YOUR_APP_KEY"];
 
-    // 下記二つはDTB SDKのバージョンが2.1.2以降の場合、記述が必須です
+    // Ad Generationのアドサーバーを利用するために下記を追加してください
     [DTBAds sharedInstance].mraidPolicy = CUSTOM_MRAID;
     [DTBAds sharedInstance].mraidCustomVersions = @ [@"1.0", @"2.0"];
     
-    // 位置情報の取得を許容する 
+    // 位置情報を収集して活用する場合は下記を追加してください
     // [[DTBAds sharedInstance] setUseGeoLocation:YES]; 
     
-    // 下記二つはアプリリリース時は呼び出さないでください
+    // デバッグ時はログレベル変更とテストモードを有効化してください※アプリリリース時は呼び出さないでください
     // [[DTBAds sharedInstance] setLogLevel:DTBLogLevelAll]; // ログレベル
     // [[DTBAds sharedInstance] setTestMode:YES]; // テストモード
     

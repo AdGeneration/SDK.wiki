@@ -7,7 +7,8 @@ Amazon Publisher ServicesとAd Generation SDKをAndroidで連携するための�
 > Amazon Publisher Servicesのドキュメント等、公式サイトよりご確認お願いいたいます。
 
 > #### 対応バージョン
-> Android 4.4 (KitKat API 19) 以降
+> Android 4.4+ (KitKat API 19)
+> Amazon Publisher Services SDK v9.4.2
 
 > #### 注意
 > - 広告のリフレッシュ（ローテーション）を行う場合はAmazon Publisher Servicesの機能を用いて実装してください。
@@ -39,7 +40,7 @@ dependencies {
 
     ...
 
-    implementation ("com.amazon.android:aps-sdk:9.2.2")
+    implementation ("com.amazon.android:aps-sdk:9.4.2")
 }
 ```
 
@@ -52,32 +53,18 @@ dependencies {
 ### アクセス権限とActivityのマニフェストへの追加
 
 - 次のアクセス権限をマニフェストに追加します。  
-  INTERNET および ACCESS_WIFI_STATE は必須です。
+  INTERNET / ACCESS_WIFI_STATE / ACCESS_NETWORK_STATE は必須です。
 
 ```xml
 <uses-permission android:name="android.permission.INTERNET" />
 <uses-permission android:name="android.permission.ACCESS_WIFI_STATE" />
-<uses-permission android:name="android.permission.ACCESS_FINE_LOCATION" />
 <uses-permission android:name="android.permission.ACCESS_NETWORK_STATE" />
 ```
 
-位置情報ターゲティングを行わない場合は、以下の記述を行ってください。
+位置情報ターゲティングをする場合は下記を追加してください
 ```xml
-<uses-permission android:name="android.permission.ACCESS_COARSE_LOCATION" tools:node="remove"/>
-<uses-permission android:name="android.permission.ACCESS_FINE_LOCATION" tools:node="remove"/>
-```
-
-- 次のActivityをマニフェストに追加します。
-
-```xml
-<activity android:name="com.amazon.device.ads.DTBActivity" android:exported="false">
-  <intent-filter>
-    <action android:name="android.intent.action.VIEW" />
-    <category android:name="android.intent.category.DEFAULT" />
-    <category android:name="android.intent.category.BROWSABLE" />
-    <data android:host="intent" android:scheme="amazonmobile" />
-  </intent-filter>
-</activity>
+<uses-permission android：name = "android.permission.ACCESS_COARSE_LOCATION" />
+<uses-permission android：name = "android.permission.ACCESS_FINE_LOCATION" />
 ```
 
 ## Ad Generation SDKの導入
@@ -100,12 +87,16 @@ public static final String SLOT_ID = "YOUR_SLOT_ID";
 
 ```java
 // アプリケーションキーを設定する
-AdRegistration.getInstance(APP_KEY, this);
+AdRegistration.getInstance(APP_KEY, getApplicationContext());
 
-// 位置情報の取得を許容する
+// Ad Generationのアドサーバーを利用するために下記を追加してください
+AdRegistration.setMRAIDSupportedVersions(new String[] {"1.0", "2.0"});
+AdRegistration.setMRAIDPolicy(MRAIDPolicy.CUSTOM);
+
+// 位置情報の取得を許容する場合はコメントアウトを解除してください。
 // AdRegistration.useGeoLocation(true);
 
-// 下記二つはリリース時に呼び出さないようご注意ください
+// デバッグ時はログレベル変更とテストモードを有効化してください※有効にしたままアプリをリリースしないようご注意ください
 // AdRegistration.enableLogging(true); // ログ書き出し
 // AdRegistration.enableTesting(true); // テストモード
 ```
@@ -119,16 +110,16 @@ DTB SDKが生成するbid情報（DTBAdResponse）の有効期間は10分とな�
 ```java
 AdRegistration.getInstance(APP_KEY, this);
 
-// 下記二つはDTB SDKのバージョンが7.4.3以降の場合、記述が必須です
+// Ad Generationのアドサーバーを利用するために下記を追加してください
 AdRegistration.setMRAIDSupportedVersions(new String[] {"1.0", "2.0"});
 AdRegistration.setMRAIDPolicy(MRAIDPolicy.CUSTOM);
 
-// 下記二つはリリース時に呼び出さないようご注意ください
-// AdRegistration.enableLogging(true); // ログ書き出し
-// AdRegistration.enableTesting(true); // テストモード
-
 // 位置情報の取得を許容する場合はコメントアウトを解除してください。
 // AdRegistration.useGeoLocation(true);
+
+// デバッグ時はログレベル変更とテストモードを有効化してください※有効にしたままアプリをリリースしないようご注意ください
+// AdRegistration.enableLogging(true); // ログ書き出し
+// AdRegistration.enableTesting(true); // テストモード
 
 final DTBAdRequest loader = new DTBAdRequest();
 loader.setSizes(new DTBAdSize(320, 50, SLOT_ID)); // 320x50広告の場合
