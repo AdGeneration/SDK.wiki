@@ -25,7 +25,11 @@ Prebid.jsとAd Generation SDKをWebで連携するためのマニュアルとな
     var ads = [{
       pbjsAdUnit: {
         code: '<ad-generation-adID>', // 広告枠ID
-        sizes: [[300, 250]],
+        mediaTypes: {
+        　　banner: {
+          　 sizes: [[300, 250], [300,600]],
+           }
+        },
         bids: [
           {
             bidder: 'Bidder Code', // Bidder Codeを指定
