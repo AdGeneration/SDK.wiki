@@ -27,7 +27,7 @@ Prebid.jsとAd Generation SDKをWebで連携するためのマニュアルとな
         code: '<ad-generation-adID>', // 広告枠ID
         mediaTypes: {
         　　banner: {
-          　 sizes: [[300, 250], [300,600]],
+          　 sizes: [[300, 250]],
            }
         },
         bids: [
@@ -49,7 +49,11 @@ Prebid.jsとAd Generation SDKをWebで連携するためのマニュアルとな
       // 複数のbidリクエストを送信する場合、その数だけAdUnitを追加してください。
       // pbjsAdUnit: {
       //  code: '<ad-generation-adID2>',
-      //  sizes: [[300, 250]],
+      //  mediaTypes: {
+      //    banner: {
+      //      sizes: [[300, 250]],
+      //    }
+      //  },
       //  bids: [{
       //    bidder: 'Bidder Code',
       //    params: {
