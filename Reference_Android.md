@@ -67,6 +67,18 @@ public void setEnableTestMode(boolean enableTestMode)
   有効にする場合はtrue
 
 ---
+#### setEnableAudienceNetworkTestMode(boolean enableTestMode)
+```java
+public void setEnableAudienceNetworkTestMode(boolean enableTestMode)
+```
+AudienceNetworkのBidding方式の広告配信に対してテストモードを有効にします。
+こちらを有効化することにより、AudienceNetworkのテスト広告の表示確認をすることができます。
+配信する広告に収益の発生はございませんので、テストモードのままリリースしないようご注意ください。
+**Parameters**  
+- *enableTestMode*  
+  有効にする場合はtrue
+
+---
 #### getAdListener()
 ```java
 public ADGListener getAdListener()
@@ -257,6 +269,17 @@ public void addADGLabelTargetingWithCustomKey (String key, String value)
   ラベル
 - *value*
   ラベルに付与するvalue
+
+---
+#### addAudienceNetworkBiddingWithBidderToken (String bidderToken)
+```java
+public void addAudienceNetworkBiddingWithBidderToken(String bidderToken)
+```
+AudienceNetworkのBidding方式を利用するために必要なTokenを広告リクエストに付与します。
+
+**Parameters**  
+- *bidderToken*
+  AudienceNetwork　SDKから発行されるBidderToken
 
 ---
 #### [Deprecated] delegateViewManagement(View view)
@@ -463,6 +486,18 @@ public void setEnableTestMode(boolean enableTestMode)
   有効の場合はtrue  
 
 ---
+#### setEnableAudienceNetworkTestMode(boolean enableTestMode)
+```java
+public void setEnableAudienceNetworkTestMode(boolean enableTestMode)
+```
+AudienceNetworkのBidding方式の広告配信に対してテストモードを有効にします。
+こちらを有効化することにより、AudienceNetworkのテスト広告の表示確認をすることができます。
+配信する広告に収益の発生はございませんので、テストモードのままリリースしないようご注意ください。
+**Parameters**  
+- *enableTestMode*  
+  有効にする場合はtrue
+
+---
 #### preload()
 ```java
 public void preload()
@@ -516,6 +551,17 @@ public void addADGLabelTargetingWithCustomKey (String key, String value)
   ラベル
 - *value*
   ラベルに付与するvalue
+
+---
+#### addAudienceNetworkBiddingWithBidderToken (String bidderToken)
+```java
+public void addAudienceNetworkBiddingWithBidderToken(String bidderToken)
+```
+AudienceNetworkのBidding方式を利用するために必要なTokenを広告リクエストに付与します。
+
+**Parameters**  
+- *bidderToken*
+  AudienceNetwork　SDKから発行されるBidderToken
 
 ---
 ## ADGInterstitialListener

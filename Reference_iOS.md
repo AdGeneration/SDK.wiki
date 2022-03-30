@@ -158,10 +158,22 @@ ADGeneration SDK内の内部処理用にラッピング処理をおこなったU
 ```
 テストモードを有効にします。  
 テストモードのままリリースしないようご注意ください。  
-配信する広告にっては収益の発生がない場合があります。  
+配信する広告によっては収益の発生がない場合があります。  
 **Parameters**  
 - *isTest*  
   有効の場合はYES  
+
+---
+#### setEnableAudienceNetworkTestMode:
+```objective-c
+- (BOOL)setEnableAudienceNetworkTestMode:(BOOL)enabled
+```
+AudienceNetworkのBidding方式の広告配信に対してテストモードを有効にします。
+こちらを有効化することにより、AudienceNetworkのテスト広告の表示確認をすることができます。
+配信する広告に収益の発生はございませんので、テストモードのままリリースしないようご注意ください。
+**Parameters**
+- *enabled*
+  有効の場合はYES
 
 ---
 #### [Deprecated] setFillerRetry:
@@ -266,6 +278,17 @@ YESを設定した場合、AdMob(Google Mobile Ads)にて、`GADUnifiedNativeAd`
   ラベル
 - *value*
   ラベルに付与するvalue
+
+---
+#### addAudienceNetworkBiddingWithBidderToken:value:
+```objc
+- (BOOL)addAudienceNetworkBiddingWithBidderToken:(nonnull NSString *)value
+```
+AudienceNetworkのBidding方式を利用するために必要なTokenを広告リクエストに付与します。
+
+**Parameters**  
+- *value*
+  AudienceNetwork　SDKから発行されるBidderToken
 
 ---
 #### [Deprecated] delegateViewManagement:
@@ -478,6 +501,18 @@ NSObject
   有効の場合はYES  
 
 ---
+#### setEnableAudienceNetworkTestMode:
+```objective-c
+- (BOOL)setEnableAudienceNetworkTestMode:(BOOL)enabled
+```
+AudienceNetworkのBidding方式の広告配信に対してテストモードを有効にします。
+こちらを有効化することにより、AudienceNetworkのテスト広告の表示確認をすることができます。
+配信する広告に収益の発生はございませんので、テストモードのままリリースしないようご注意ください。
+**Parameters**
+- *enabled*
+  有効の場合はYES
+
+---
 #### preload
 ```objective-c
 - (void)preload
@@ -516,6 +551,17 @@ viewWillDisappearやdealloc等、広告をキャンセルすべきタイミン�
   ラベル
 - *value*
   ラベルに付与するvalue
+
+---
+#### addAudienceNetworkBiddingWithBidderToken:value:
+```objc
+- (BOOL)addAudienceNetworkBiddingWithBidderToken:(nonnull NSString *)value
+```
+AudienceNetworkのBidding方式を利用するために必要なTokenをを広告リクエストに付与します。
+
+**Parameters**  
+- *value*
+  AudienceNetwork　SDKから発行されるBidderToken
 
 ---
 ## ADGInterstitialDelegate
@@ -790,3 +836,19 @@ childDirectedの設定をします。
 - *enable*
   childDirectedを有効にする場合はtrue   
   SDK連携時にchildDirectedを明示的に無効にしたい場合はfalseを設定して下さい。
+
+#### isHyperIdEnabled
+```objc
++ (BOOL)isHyperIdEnabled;
+```
+HyperIDを生成して利用する状態かどうかを取得します。
+
+#### setHyperIdEnabled:enable:
+```objc
++ (void)setHyperIdEnabled:(BOOL)enable;
+```
+HyperIDを生成して利用する状態かどうかを設定します。
+
+**Parameters**
+- *enable*
+  HyperIDを生成して利用する場合はtrueを指定してください。
