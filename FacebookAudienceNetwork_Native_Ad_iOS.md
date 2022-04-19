@@ -3,7 +3,7 @@
 ## はじめに
 
 Facebook Audience NetworkのSDKと連携し、Facebook Audience Networkで配信されている広告を表示することができます。
-開発環境にXcodeを使用することを前提とします。  
+開発環境にXcodeを使用することを前提とします。
 
 ### 対応バージョン
 
@@ -11,14 +11,14 @@ iOS 9.0以降
 
 ### 導入の流れ
 
-1. SDKをダウンロードします  
-↓  
-2. プロジェクトにSDKを追加します  
-↓  
-3. Ad Generation SDK及びFacebook Audience Network SDKが参照しているframeworkを追加します  
-↓  
-4. SDK連携時の共通作業を行います  
-↓  
+1. SDKをダウンロードします
+↓
+2. プロジェクトにSDKを追加します
+↓
+3. Ad Generation SDK及びFacebook Audience Network SDKが参照しているframeworkを追加します
+↓
+4. SDK連携時の共通作業を行います
+↓
 5. 例を参考に広告表示の実装を行います
 
 ## 1. SDKをダウンロードする ~ 3. 参照しているframeworkを追加する
@@ -27,7 +27,7 @@ iOS 9.0以降
 
 ## 4. SDK連携時の共通作業を行う
 
-こちらをご参照ください。  
+こちらをご参照ください。
 [アドネットワークのSDKと連携する際の注意事項及び共通手順](./SDK_Mediation_Notes)
 
 ## 5. 広告表示の実装を行う
@@ -53,9 +53,9 @@ iOS 9.0以降
     self.adg = [[ADGManagerViewController alloc] initWithLocationID:@"28613"
                                                              adType:kADG_AdType_Free
                                                  rootViewController:self];
-    
+
     self.adg.delegate = self;
-    
+
     // ネイティブ広告パーツ取得を有効
     self.adg.usePartsResponse = YES;
 
@@ -69,12 +69,12 @@ iOS 9.0以降
                         mediationNativeAd:(id)mediationNativeAd
 ```
 
-`mediationNativeAd`からFacebook Audience Networkネイティブ広告オブジェクトが取得できます。  
-ネイティブ広告オブジェクトは`FBNativeAd`クラスです。  
+`mediationNativeAd`からFacebook Audience Networkネイティブ広告オブジェクトが取得できます。
+ネイティブ広告オブジェクトは`FBNativeAd`クラスです。
 参照するために、該当クラスにimportを追加してください。
 
 ネイティブ広告オブジェクト取得後、お客様側でレイアウトを構築していただき、
-AD Generation SDKに対して構築したネイティブ広告のViewを登録するために `[ADGManagerViewController getNativeMediationView:]` を実行してください。
+Ad Generation SDKに対して構築したネイティブ広告のViewを登録するために `[ADGManagerViewController getNativeMediationView:]` を実行してください。
 
 その後、画面へのaddなど表示処理を適宜おこなってください。
 
@@ -98,7 +98,7 @@ AD Generation SDKに対して構築したネイティブ広告のViewを登録�
     }
 
     if (nativeAdView) {
-        // AD Generation SDKにViewをセットして登録する
+        // Ad Generation SDKにViewをセットして登録する
         nativeAdView = [self.adg getNativeMediationView:nativeAdView];
         // ローテーション時に自動的にViewを削除します
         [adgManagerViewController setAutomaticallyRemoveOnReload:nativeAdView];
@@ -109,9 +109,9 @@ AD Generation SDKに対して構築したネイティブ広告のViewを登録�
 ```
 
 ネイティブ広告デザイン例
-- 作成される広告イメージ  
+- 作成される広告イメージ
   <img src="./img/sdk_ios_img007.png" width="320px" style="border: 1px solid #dddddd"></img>
-- アプリに応じてカスタマイズください（画像ロード処理の非同期化など）。  
+- アプリに応じてカスタマイズください（画像ロード処理の非同期化など）。
 - XIBはサンプルを参考にしてください。
   https://github.com/AdGeneration/ADG-iOS-SDK/tree/master/Samples
 
@@ -233,12 +233,12 @@ AD Generation SDKに対して構築したネイティブ広告のViewを登録�
     [super awakeFromNib];
     self.layer.borderWidth = 1.0f;
     self.layer.borderColor = UIColor.lightGrayColor.CGColor;
-    
+
     self.iconImageView.contentMode = UIViewContentModeScaleAspectFit;
     self.iconImageView.clipsToBounds = YES;
-    
+
     self.mediaViewContainer.clipsToBounds = YES;
-    
+
     self.ctaLabel.layer.cornerRadius = 5.0f;
 }
 
@@ -246,10 +246,10 @@ AD Generation SDKに対して構築したネイティブ広告のViewを登録�
     if (!nativeAd) {
         return;
     }
-    
+
     // タイトル
     self.titleLabel.text = nativeAd.headline;
-    
+
     // FBMediaView
     FBMediaView *mediaView = [[FBMediaView alloc] initWithFrame:CGRectMake(0, 0, self.mediaViewContainer.frame.size.width, self.mediaViewContainer.frame.size.height)];
     [self.mediaViewContainer addSubview:mediaView];
@@ -259,16 +259,16 @@ AD Generation SDKに対して構築したネイティブ広告のViewを登録�
     adChoices.backgroundShown = NO;
     [self.mediaViewContainer addSubview:adChoices];
     [adChoices updateFrameFromSuperview:UIRectCornerTopRight];
-    
+
     // 本文
     self.bodyLabel.text = nativeAd.bodyText;
-    
+
     // socialContext
     self.socialLabel.text = nativeAd.socialContext;
-    
+
     // CTA
     self.ctaLabel.text = nativeAd.callToAction;
-    
+
     // クリック領域
     NSArray *clickableViews = @[self.titleLabel, self.mediaViewContainer, self.socialLabel, self.ctaLabel];
     [nativeAd registerViewForInteraction:self
@@ -289,9 +289,9 @@ AD Generation SDKに対して構築したネイティブ広告のViewを登録�
 
 - ADGManagerViewControllerクラスは1つの広告枠に対して1つのインスタンスを生成してください。
 
-- 既に導入されているお客様で、`[adgManagerViewController addMediationNativeAdView:nativeAdView]`を呼んでる場合は、ルートのViewControllerのaddChildViewControllerで、ADGManagerViewControllerのインスタンスを渡すようにしてください。  
-  `[self addChildViewController: _adg]`  
-この指定がない場合、広告クリック時に正しく動作しない場合があります。  
+- 既に導入されているお客様で、`[adgManagerViewController addMediationNativeAdView:nativeAdView]`を呼んでる場合は、ルートのViewControllerのaddChildViewControllerで、ADGManagerViewControllerのインスタンスを渡すようにしてください。
+  `[self addChildViewController: _adg]`
+この指定がない場合、広告クリック時に正しく動作しない場合があります。
 
 ### 制限事項
 
@@ -319,16 +319,16 @@ AD Generation SDKに対して構築したネイティブ広告のViewを登録�
 
 Facebook Audience Networkの広告が配信されるためには以下の様な条件が揃っている必要があります。
  1. Facebookアプリが端末にインストールしてあり、ログインしている
- 2. 端末で広告ターゲティングがオプトアウトされていない  
-   > オプトアウト設定  
+ 2. 端末で広告ターゲティングがオプトアウトされていない
+   > オプトアウト設定
    >「設定」>「プライバシー」>「広告」で「追跡型広告を制限」をオフ
 
 ## テストについて
 
 #### テスト用ID
 
-テスト広告の表示に使用するAd Generationの広告枠IDです。   
-このIDをセットしたままアプリをリリースしないようご注意ください。   
+テスト広告の表示に使用するAd Generationの広告枠IDです。
+このIDをセットしたままアプリをリリースしないようご注意ください。
 
 | サイズ | テストID | 配信広告1 | 配信広告2 |
 |:------|:------:|:------:|------:|
@@ -359,13 +359,13 @@ Facebook Audience Networkの広告が配信されるためには以下の様な�
 
 4. 指示の`[FBAdSettings addTestDevice:@"XXXXXXXXXXXXXXXXXXX"]`の箇所をコード上にペーストする。(アプリのリリース時はペーストしたコードを削除してください)
 
-シミュレータの場合は本番広告は表示されません。  
+シミュレータの場合は本番広告は表示されません。
 
 ## 注意事項
 
 #### 表示速度について
 
-広告クリエイティブによっては読み込みまで時間がかかるケースもございます。  
+広告クリエイティブによっては読み込みまで時間がかかるケースもございます。
 その回避の為、ロードタイミングをできるだけ早めることを推奨いたします。
 
 #### タップ後の挙動について
@@ -378,7 +378,7 @@ Facebook Audience Networkの広告タップ時の動作をカスタマイズす�
 
 #### 広告キャッシュについて
 
-広告をキャッシュする場合はAudience Networkの利用規約に基づき、60分以内としてください。  
+広告をキャッシュする場合はAudience Networkの利用規約に基づき、60分以内としてください。
 
 #### 動作確認について
 

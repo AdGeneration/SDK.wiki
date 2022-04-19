@@ -23,10 +23,10 @@ Ad Generationの「カスタムタグ」設定にて、Ad Generation SDKからAd
 
 ## 1. Ad Generation SDKをプロジェクトに追加する
 
-- Ad Generation SDK  
-  追加方法は、[Getting Started / バナー広告](./Banner_Ad_Android)をご参照ください。  
+- Ad Generation SDK
+  追加方法は、[Getting Started / バナー広告](./Banner_Ad_Android)をご参照ください。
 
-- Ad Generation AdMob Adapter (ADG-GoogleAds-Extra-x.x.x.jar)  
+- Ad Generation AdMob Adapter (ADG-GoogleAds-Extra-x.x.x.jar)
   [AdMob Adapter ダウンロード](https://github.com/AdGeneration/ADG-Android-Adapters/raw/master/AdMob/ADG-GoogleAds-Extra-1.1.0.jar)よりダウンロードし、プロジェクトに追加してください。
   ※ `ADG-GoogleAds-Extra-1.1.0.jar` は必ず、 `play-services-ads:20.1.0` との組み合わせでご利用ください。
 
@@ -45,8 +45,8 @@ dependencies {
 
 ## 3. AndroidManifest.xmlの設定をする
 
-Google Mobile Ads SDKのv17.0.0以降はAndroidManifest.xmlに以下を追加してください。  
-この手順はv17.0.0以降必須になります。  
+Google Mobile Ads SDKのv17.0.0以降はAndroidManifest.xmlに以下を追加してください。
+この手順はv17.0.0以降必須になります。
 下記をAndroidManifest.xmlに記述していない場合、アプリ起動時にクラッシュが発生いたしますのでご注意ください。
 
 - APPLICATION_ID
@@ -89,11 +89,11 @@ AdMobの公式リファレンスは以下になります。
 - コンテンツ広告(NativeContentAd) `com.google.android.gms.ads.formats.NativeContentAd`
 - アプリインストール広告(NativeAppInstallAd) `com.google.android.gms.ads.formats.NativeAppInstallAd`
 - 統合広告(UnifiedNativeAd) `com.google.android.gms.ads.formats.UnifiedNativeAd`
- 
+
 参照するために、該当クラスにimportを追加してください。
 
 ネイティブ広告オブジェクト取得後、お客様側でレイアウトを構築していただいた後、
-AD Generation SDKに対して、構築したネイティブ広告のViewを登録するために `ADG.getNativeMediationView()` を実行してください。
+Ad Generation SDKに対して、構築したネイティブ広告のViewを登録するために `ADG.getNativeMediationView()` を実行してください。
 
 その後、画面へのaddなど表示処理を適宜おこなってください。
 
@@ -121,7 +121,7 @@ public void onReceiveAd(Object nativeAd) {
     }
 
     if (nativeAdView != null) {
-        // AD Generation SDKにViewをセットして登録する
+        // Ad Generation SDKにViewをセットして登録する
         nativeAdView = adg.getNativeMediationView(nativeAdView);
         // ローテーション時に自動的にViewを削除します
         adg.setAutomaticallyRemoveOnReload(nativeAdView);
@@ -139,8 +139,8 @@ public void onReceiveAd(Object nativeAd) {
 
 ## スマートバナーについて
 
-スマートバナーとは、AdMobで提供されているバナー広告の幅を端末幅まで自動で拡大する機能です。  
-Ad Generation SDKからスマートバナーを有効にするには以下のように`setExpandframe()`で`true`に指定してください。  
+スマートバナーとは、AdMobで提供されているバナー広告の幅を端末幅まで自動で拡大する機能です。
+Ad Generation SDKからスマートバナーを有効にするには以下のように`setExpandframe()`で`true`に指定してください。
 
 ```java
 ADG adg = new ADG(MyActivity.this);
@@ -150,11 +150,11 @@ adg.setExpandFrame(true);
 
 ## Google Mobile Ads SDK version 20.0.0以降のネイティブ広告について
 
-ネイティブ広告オブジェクトは`NativeAd` クラスです。  
+ネイティブ広告オブジェクトは`NativeAd` クラスです。
 参照するために、該当クラスに `com.google.android.gms.ads.nativead` のimportを追加してください。
 
 ネイティブ広告オブジェクト取得後、お客様側でレイアウトを構築していただき、
-AD Generation SDKに対してネイティブ広告のViewを登録するために `ADG.java#getNativeMediationView(View view)` を実行してください。
+Ad Generation SDKに対してネイティブ広告のViewを登録するために `ADG.java#getNativeMediationView(View view)` を実行してください。
 `ADG.java#getNativeMediationView(View view)` にて返却されたViewを、画面へaddいただき、広告の表示をおこなってください。
 
 ### 実装例
@@ -174,7 +174,7 @@ public void onReceiveAd(Object nativeAd) {
     }
 
     if (nativeAdView != null) {
-        // AD Generation SDKにViewをセットして登録する
+        // Ad Generation SDKにViewをセットして登録する
         nativeAdView = adg.getNativeMediationView(nativeAdView);
         // ローテーション時に自動的にViewを削除します
         adg.setAutomaticallyRemoveOnReload(nativeAdView);
@@ -189,10 +189,10 @@ public void onReceiveAd(Object nativeAd) {
 
 ## コンテンツ マッピングの設定
 
-コンテンツ マッピングを導入すると、コンテンツに基づくターゲティングを実施できます。   
-詳細はこちらを確認してください。   
+コンテンツ マッピングを導入すると、コンテンツに基づくターゲティングを実施できます。
+詳細はこちらを確認してください。
 
-[アプリ向けコンテンツ マッピング](https://support.google.com/admob/answer/6270563?hl=ja)   
+[アプリ向けコンテンツ マッピング](https://support.google.com/admob/answer/6270563?hl=ja)
 
 Ad Generation SDKからコンテンツマッピングを有効にするには以下のように `setContentUrl()`にURLを指定して下さい。
 
@@ -218,8 +218,8 @@ proguardを設定する場合は設定ファイルに以下を追加して下さ
 
 ## テスト用ID
 
-テスト広告の表示に使用するAd Genrationの広告枠IDです。   
-このIDをセットしたままアプリをリリースしないようご注意ください。   
+テスト広告の表示に使用するAd Genrationの広告枠IDです。
+このIDをセットしたままアプリをリリースしないようご注意ください。
 
 | サイズ | テストID | 配信広告1 | 配信広告2 |
 |:------|:------:|:------:|------:|

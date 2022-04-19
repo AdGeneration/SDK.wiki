@@ -3,7 +3,7 @@
 ## はじめに
 
 Facebook Audience NetworkのSDKと連携し、Facebook Audience Networkで配信されている広告を表示することができます。
-開発環境としてAndroid Studioを利用し、インストール後の各種設定は準備されていることを前提とした手順となります。  
+開発環境としてAndroid Studioを利用し、インストール後の各種設定は準備されていることを前提とした手順となります。
 
 
 ### 対応バージョン
@@ -12,19 +12,19 @@ Facebook Audience NetworkのSDKと連携し、Facebook Audience Networkで配信
 
 ### 導入の流れ
 
-1. SDKをダウンロードします  
-↓  
-2. プロジェクトにSDKを追加します  
-↓  
-3. AndroidManifest.xmlの設定を行います  
-↓  
-4. Google Play Servicesの設定を行います  
-↓  
-5. SDK連携時の共通作業を行います  
-↓  
-6. 例を参考に広告表示の実装を行います  
-↓  
-7. proguardの設定を行います  
+1. SDKをダウンロードします
+↓
+2. プロジェクトにSDKを追加します
+↓
+3. AndroidManifest.xmlの設定を行います
+↓
+4. Google Play Servicesの設定を行います
+↓
+5. SDK連携時の共通作業を行います
+↓
+6. 例を参考に広告表示の実装を行います
+↓
+7. proguardの設定を行います
 
 ## 1. SDKをダウンロードする ~ 3. AndroidManifest.xmlを修正する
 
@@ -36,7 +36,7 @@ Facebook Audience NetworkのSDKと連携し、Facebook Audience Networkで配信
 
 ## 5. SDK連携時の共通作業を行う
 
-こちらをご参照ください。  
+こちらをご参照ください。
 [アドネットワークのSDKと連携する際の注意事項及び共通手順](./SDK_Mediation_Notes)
 
 ## 6. 広告表示の実装を行う
@@ -49,11 +49,11 @@ Facebook Audience NetworkのSDKと連携し、Facebook Audience Networkで配信
 public void onReceiveAd(Object mediationNativeAd)
 ```
 
-`mediationNativeAd`からFacebook Audience Networkネイティブ広告オブジェクトが取得できます。  
-ネイティブ広告オブジェクトは`com.facebook.ads.NativeAd`クラスです。  
+`mediationNativeAd`からFacebook Audience Networkネイティブ広告オブジェクトが取得できます。
+ネイティブ広告オブジェクトは`com.facebook.ads.NativeAd`クラスです。
 
 ネイティブ広告オブジェクト取得後、お客様側でレイアウトを構築していただいた後、
-AD Generation SDKに対して、構築したネイティブ広告のViewを登録するために `ADG.getNativeMediationView()` を実行してください。
+Ad Generation SDKに対して、構築したネイティブ広告のViewを登録するために `ADG.getNativeMediationView()` を実行してください。
 
 その後、画面へのaddなど表示処理を適宜おこなってください。
 
@@ -157,7 +157,7 @@ public class MainActivity extends AppCompatActivity {
             }
 
             if (view != null) {
-                // AD Generation SDKにViewをセットして登録する
+                // Ad Generation SDKにViewをセットして登録する
                 view = adg.getNativeMediationView(view);
                 // ローテーション時に自動的にViewを削除します
                 adg.setAutomaticallyRemoveOnReload(view);
@@ -187,9 +187,9 @@ public class MainActivity extends AppCompatActivity {
 ```
 
 ネイティブ広告デザイン例
-- 作成される広告イメージ  
+- 作成される広告イメージ
   <img src="./img/sdk_android_img005.png" width="300px" style="border: 1px solid #dddddd"></img>
-- アプリに応じてカスタマイズください（画像ロード処理の非同期化等）。  
+- アプリに応じてカスタマイズください（画像ロード処理の非同期化等）。
 - レイアウトファイルはサンプルを参照してください。  https://github.com/AdGeneration/ADG-Android-SDK/tree/master/Samples
 
 <details>
@@ -400,7 +400,7 @@ public class FBNativeAdView extends RelativeLayout {
 
 ### 実装時の注意事項
 
-> v2.8.0から `ADG#delegateViewManagement` は非推奨となりました。  
+> v2.8.0から `ADG#delegateViewManagement` は非推奨となりました。
 > 代わりに `ADG#setAutomaticallyRemoveOnReload(View view)` を使用してください。
 
 - ADGクラスは1つの広告枠に対して1つのインスタンスを生成してください。
@@ -428,16 +428,16 @@ adg.setAdFrameSize(AdFrameSize.FREE.setSize(320, 50));
 
 Facebook Audience Networkの広告が配信されるためには以下の様な条件が揃っている必要があります。
  1. Facebookアプリが端末にインストールしてあり、ログインしている
- 2. 端末で広告ターゲティングがオプトアウトされていない  
-   > オプトアウト設定  
+ 2. 端末で広告ターゲティングがオプトアウトされていない
+   > オプトアウト設定
    >「Google設定」>「広告」で「インタレストベース広告をオプトアウト」しない
 
 ## テストについて
 
 #### テスト用ID
 
-テスト広告の表示に使用するAd Generationの広告枠IDです。   
-このIDをセットしたままアプリをリリースしないようご注意ください。   
+テスト広告の表示に使用するAd Generationの広告枠IDです。
+このIDをセットしたままアプリをリリースしないようご注意ください。
 
 | サイズ | テストID | 配信広告1 | 配信広告2 |
 |:------|:------:|:------:|------:|
@@ -463,13 +463,13 @@ Facebook Audience Networkの広告が配信されるためには以下の様な�
 
 3. 指示の`AdSettings.addTestDevice("XXXXXXXXXXXXXXXXXXX");`の箇所をコード上にペーストする。(アプリのリリース時はペーストしたコードを削除してください)
 
-エミュレータの場合は本番広告は表示されません。  
+エミュレータの場合は本番広告は表示されません。
 
 ## 注意事項
 
 #### 表示速度について
 
-広告クリエイティブによっては読み込みまで時間がかかるケースもございます。  
+広告クリエイティブによっては読み込みまで時間がかかるケースもございます。
 その回避の為、ロードタイミングをできるだけ早めることを推奨いたします。
 
 #### タップ後の挙動について
@@ -482,7 +482,7 @@ Facebook Audience Networkの広告タップ時の動作をカスタマイズす�
 
 #### 広告キャッシュについて
 
-広告をキャッシュする場合はAudience Networkの利用規約に基づき、60分以内としてください。  
+広告をキャッシュする場合はAudience Networkの利用規約に基づき、60分以内としてください。
 
 #### 動作確認について
 

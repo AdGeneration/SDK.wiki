@@ -1,7 +1,7 @@
 # targetSDKVersionが28以上のアプリでビルドする場合の対応について
 
 ## Ad Generation Android SDK について
- 
+
 AndroidではtargetSDKVersion 28以降でhttp通信に関する制限が加えられており、下記のケースでAndroid Pie(9.0)において広告が表示されないことが想定されます。(※1)
 
 - カスタムタグを含むタグ配信でhttpの呼び出しが発生する場合
@@ -32,7 +32,7 @@ cleartextTrafficPermittedをtrueに変更してhttp通信を許可していた�
     <base-config cleartextTrafficPermitted="true">
 </network-security-config>
 ```
-    
+
 (※2) 各社ADNWの弊社ご案内バージョン
 
 | ADNW | バージョン | 備考 |
@@ -53,4 +53,4 @@ cleartextTrafficPermittedをtrueに変更してhttp通信を許可していた�
 | # | targetSDKVersionが28以降のアプリ & タグ配信でhttpの呼び出しが発生する | targetSDKVersionが28以降のアプリ & 各社連携先SDKを弊社ご案内バージョン以外でご利用の場合 | targetSDKVersionが28以降のアプリ & タグ配信でhttpの呼び出しが発生しない & 各社連携先SDKを弊社ご案内バージョンのみご利用の場合 |
 |:------|:------:|:------:|:------:|
 | AndroidManifest.xml(cleartextTrafficPermitted) の変更 | 有(true) | 有(true) | 無(false) |
-| AD Generation SDK(setIsSSL)の変更 | 無(false) | 無(false) | 有(true) |
+| Ad Generation SDK(setIsSSL)の変更 | 無(false) | 無(false) | 有(true) |

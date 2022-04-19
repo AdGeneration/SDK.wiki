@@ -19,15 +19,15 @@ Ad Generationの「カスタムタグ」設定にて、Ad Generation SDKからAd
 
 ## 1. Ad Generation SDKをプロジェクトに追加する
 
-- Ad Generation SDK (ADG.framework)  
-  追加方法は、[Getting Started / バナー広告](./Banner_Ad_iOS) をご参照ください。  
+- Ad Generation SDK (ADG.framework)
+  追加方法は、[Getting Started / バナー広告](./Banner_Ad_iOS) をご参照ください。
 
-- Ad Generation AdMob Adapter (ADGAdMob.framework)  
+- Ad Generation AdMob Adapter (ADGAdMob.framework)
   [AdMob Adapter ダウンロード](https://github.com/AdGeneration/ADG-iOS-Adapters/raw/master/AdMob/ADGAdMob.framework.zip)よりダウンロードし、プロジェクトに追加してください。
 
 ## 2. AdMob SDKをプロジェクトに追加する
 
-AdMob SDK (GoogleMobileAds.framework) をプロジェクトに追加してください。  
+AdMob SDK (GoogleMobileAds.framework) をプロジェクトに追加してください。
 Google Mobile Ads SDKのv7.42.0以降は下記もあわせて追加が必要となります。
 
 - GoogleAppMeasurement.framework
@@ -50,8 +50,8 @@ Google Mobile Ads SDKのv7.42.0以降は下記もあわせて追加が必要と�
 
 ## 3. Info.plistの設定を行う
 
-Google Mobile Ads SDKのv7.42.0以降はInfo.plistに以下を追加してください。  
-この手順はv7.42.0以降必須になります。  
+Google Mobile Ads SDKのv7.42.0以降はInfo.plistに以下を追加してください。
+この手順はv7.42.0以降必須になります。
 下記をInfo.plistに記述していない場合、アプリ起動時にクラッシュが発生いたしますのでご注意ください。
 
 - GADApplicationIdentifier
@@ -90,17 +90,17 @@ Google Mobile Ads SDKのv7.42.0以降はInfo.plistに以下を追加してくだ
 AdMobの公式リファレンスは以下になります。
 [AdMob iOS ネイティブ アドバンス広告](https://developers.google.com/admob/ios/native/start?hl=ja)
 
-`ADGManagerViewControllerReceiveAd:mediationNativeAd:`のDelegateのメソッドの`mediationNativeAd`から3パターンのネイティブ広告オブジェクトが取得できます。  
+`ADGManagerViewControllerReceiveAd:mediationNativeAd:`のDelegateのメソッドの`mediationNativeAd`から3パターンのネイティブ広告オブジェクトが取得できます。
 
 - コンテンツ広告(GADNativeContentAd) ※v7.46.0以降は廃止されております
 - アプリインストール広告(GADNativeAppInstallAd) ※v7.46.0以降は廃止されております
 - 統合広告(GADUnifiedNativeAd)
 
-ネイティブ広告オブジェクトは`GADNativeContentAd` `GADNativeAppInstallAd` `GADUnifiedNativeAd` クラスです。  
+ネイティブ広告オブジェクトは`GADNativeContentAd` `GADNativeAppInstallAd` `GADUnifiedNativeAd` クラスです。
 参照するために、該当クラスに `GoogleMobileAds` のimportを追加してください。
 
 ネイティブ広告オブジェクト取得後、お客様側でレイアウトを構築していただき、
-AD Generation SDKに対して構築したネイティブ広告のViewを登録するために `[ADGManagerViewController getNativeMediationView:]` を実行してください。
+Ad Generation SDKに対して構築したネイティブ広告のViewを登録するために `[ADGManagerViewController getNativeMediationView:]` を実行してください。
 
 その後、画面へのaddなど表示処理を適宜おこなってください。
 
@@ -125,7 +125,7 @@ AD Generation SDKに対して構築したネイティブ広告のViewを登録�
     }
 
     if (nativeAdView) {
-        // AD Generation SDKにViewをセットして登録する
+        // Ad Generation SDKにViewをセットして登録する
         nativeAdView = [self.adg getNativeMediationView:nativeAdView];
     }
 }
@@ -142,9 +142,9 @@ AD Generation SDKに対して構築したネイティブ広告のViewを登録�
 
 ## スマートバナーについて
 
-スマートバナーとは、AdMobで提供されているバナー広告の幅を端末幅まで自動で拡大する機能です。  
-Ad Generation SDKからスマートバナーを有効にするには以下のように`expandframe`を`YES`に指定してください。  
-また、 広告を表示する`adView`にしているViewは、水平方向が中央に配置されるよう実装してください。  
+スマートバナーとは、AdMobで提供されているバナー広告の幅を端末幅まで自動で拡大する機能です。
+Ad Generation SDKからスマートバナーを有効にするには以下のように`expandframe`を`YES`に指定してください。
+また、 広告を表示する`adView`にしているViewは、水平方向が中央に配置されるよう実装してください。
 
 ```objective-c
 self.adg.expandFrame = YES;
@@ -153,11 +153,11 @@ self.adg.expandFrame = YES;
 
 ## Google Mobile Ads SDK version 8.0.0以降のネイティブ広告について
 
-ネイティブ広告オブジェクトは`GADNativeAd` クラスです。  
+ネイティブ広告オブジェクトは`GADNativeAd` クラスです。
 参照するために、該当クラスに `GoogleMobileAds` のimportを追加してください。
 
 ネイティブ広告オブジェクト取得後、お客様側でレイアウトを構築していただき、
-AD Generation SDKに対してネイティブ広告のViewを登録するために `[ADGManagerViewController getNativeMediationView:]` を実行してください。
+Ad Generation SDKに対してネイティブ広告のViewを登録するために `[ADGManagerViewController getNativeMediationView:]` を実行してください。
 `[ADGManagerViewController getNativeMediationView:]` にて返却されたViewを、画面へaddいただき、広告の表示をおこなってください。
 
 ### 実装例
@@ -176,7 +176,7 @@ AdMobのネイティブ広告が正常に受信した場合、下記デリゲー
     }
 
     if (nativeAdView) {
-        // AD Generation SDKにViewをセットして登録する
+        // Ad Generation SDKにViewをセットして登録する
         nativeAdView = [self.adg getNativeMediationView:nativeAdView];
     }
 }
@@ -190,10 +190,10 @@ AdMobのネイティブ広告が正常に受信した場合、下記デリゲー
 
 ## コンテンツ マッピングの設定
 
-コンテンツ マッピングを導入すると、コンテンツに基づくターゲティングを実施できます。   
-詳細はこちらを確認してください。   
+コンテンツ マッピングを導入すると、コンテンツに基づくターゲティングを実施できます。
+詳細はこちらを確認してください。
 
-[アプリ向けコンテンツ マッピング](https://support.google.com/admob/answer/6270563?hl=ja)   
+[アプリ向けコンテンツ マッピング](https://support.google.com/admob/answer/6270563?hl=ja)
 
 Ad Generation SDKからコンテンツマッピングを有効にするには以下のように `setContentUrl`からURLを指定して下さい。
 
@@ -203,8 +203,8 @@ Ad Generation SDKからコンテンツマッピングを有効にするには以
 
 ## テスト用ID
 
-テスト広告の表示に使用するAd Genrationの広告枠IDです。   
-このIDをセットしたままアプリをリリースしないようご注意ください。   
+テスト広告の表示に使用するAd Genrationの広告枠IDです。
+このIDをセットしたままアプリをリリースしないようご注意ください。
 
 | サイズ | テストID | 配信広告1 | 配信広告2 |
 |:------|:------:|:------:|------:|
