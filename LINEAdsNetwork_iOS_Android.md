@@ -24,7 +24,7 @@
 
 - Ad Generation SDK : [v2.20.0~](https://github.com/AdGeneration/ADG-Android-SDK/releases)
 - 弊社検証済みVerのLINE広告ネットワークSDK : [v20220216](https://s3-ap-northeast-1.amazonaws.com/fivecdm-public/release-sdk/android/20220216/FiveAd-20220216.aar)
-- LINE広告ネットワークSDK連携アダプター : [adg-fiveadapter-1.1.0.aar](https://github.com/AdGeneration/ADG-Android-Adapters/raw/master/FIVE/adg-fiveadapter-1.1.0.aar.zip)
+- LINE広告ネットワークSDK連携アダプター : [adg-fiveadapter-1.1.1.aar](https://github.com/AdGeneration/ADG-Android-Adapters/raw/master/FIVE/adg-fiveadapter-1.1.1.aar)
 
 ### iOS
 
