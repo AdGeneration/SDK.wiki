@@ -167,10 +167,10 @@ AdMobのネイティブ広告が正常に受信した場合、下記デリゲー
 public void onReceiveAd(Object nativeAd) {
     View nativeAdView = null;
 
-    if (nativeAd instanceof UnifiedNativeAd) {
-        UnifiedNativeAd unifiedNativeAd = (UnifiedNativeAd) nativeAd;
+    if (nativeAd instanceof com.google.android.gms.ads.NativeAd) {
+        com.google.android.gms.ads.NativeAd googleSdkNativeAd = (com.google.android.gms.ads.NativeAd) nativeAd;
         // ネイティブ広告のレイアウト作成処理
-        nativeAdView = createAdView(unifiedNativeAd);
+        nativeAdView = createAdView(googleSdkNativeAd);
     }
 
     if (nativeAdView != null) {

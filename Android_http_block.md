@@ -32,10 +32,10 @@ cleartextTrafficPermittedをtrueに変更してhttp通信を許可していた�
     <base-config cleartextTrafficPermitted="true">
 </network-security-config>
 ```
+    
+(※2) 各社アドネットワークの弊社ご案内バージョン
 
-(※2) 各社ADNWの弊社ご案内バージョン
-
-| ADNW | バージョン | 備考 |
+| アドネットワーク | バージョン | 備考 |
 |:------|:------:|:------:|
 | FIVE | 2019年10月30日以降のSDKをご利用ください | |
 | AdMob | 17.0.0 | |

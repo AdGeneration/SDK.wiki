@@ -85,6 +85,11 @@ AdMobから他社の配信元の広告をアプリに配信できる「AdMobメ�
 
 > [iOS](./Maio_Interstitial_Ad_iOS) / [Android](./Maio_Interstitial_Ad_Android)
 
+### Pangleとの連携方法
+「[Pangle](https://www.pangleglobal.com/jp/)」は、収益化を目指すアプリ開発会社や配信会社のために、ユーザーの関心を集めながら、アプリのさらなる可能性を広げていくサービスを提供するプラットフォームです。
+
+> [iOS/Android](./Pangle_iOS_Android)
+
 ### Prebid.jsとの連携方法
 「[Prebid.js](http://Prebid.org/)」は、パブリッシャーがヘッダービディングを実装するためのオープンソースライブラリです。
 

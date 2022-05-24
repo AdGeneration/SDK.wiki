@@ -48,7 +48,7 @@
 
 ①Ad Generation（アドジェネ）の広告枠ID
 
-②任意のADNW名（指定なければLAP）
+②任意のアドネットワーク名（指定なければLAP）
 
 ③FIVE Slot ID
 
