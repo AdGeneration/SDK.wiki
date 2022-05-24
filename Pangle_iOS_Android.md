@@ -21,7 +21,7 @@
 
 - Ad Generation SDK : [v2.22.0~](https://github.com/AdGeneration/ADG-Android-SDK/releases)
 - 弊社検証済みVerのPangle SDK : [v4.3.0.4]
-- Pangle SDK連携アダプター : [adg-pangleadapter-1.0.0.aar](https://github.com/AdGeneration/ADG-Android-Adapters/raw/master/Pangle/adg-pangleadapter-1.0.0.aar.zip)
+- Pangle SDK連携アダプター : [adg-pangleadapter-1.0.0.aar](https://github.com/AdGeneration/ADG-Android-Adapters/raw/master/Pangle/adg-pangleadapter-1.0.0.aar)
 
 #### Pangle SDKの導入
 プロジェクトレベルのbuild.gradleファイルを開き、allprojects.repositories配下に以下のステートメントを追加します。
