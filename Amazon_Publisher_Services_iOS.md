@@ -9,8 +9,8 @@ Amazon Publisher ServicesとAd Generation SDKをiOSで連携するためのマ�
 > #### 対応バージョン
 > iOS 10.0+
 > Xcode 12+
-> Ad Generation SDK v2.20.1+
-> Amazon Publisher Services SDK v4.4.0
+> Ad Generation SDK v2.22.0+
+> Amazon Publisher Services SDK v4.4.3
 
 > #### 注意
 > - 広告のリフレッシュ（ローテーション）を行う場合はAmazon Publisher Servicesの機能を用いて実装してください。
@@ -29,7 +29,7 @@ Amazon Publisher ServicesとAd Generation SDKをiOSで連携するためのマ�
 ### CocoaPodを使用する（推奨）
 
 1. 以下の行をプロジェクトのPodfileに追加します。  
-`pod 'AmazonPublisherServicesSDK', '~> 4.4.0'`
+`pod 'AmazonPublisherServicesSDK', '~> 4.4.3'`
 
 2. `pod install`を実行します
 

@@ -8,7 +8,7 @@ Amazon Publisher ServicesとAd Generation SDKをAndroidで連携するための�
 
 > #### 対応バージョン
 > Android 4.4+ (KitKat API 19)
-> Amazon Publisher Services SDK v9.4.2
+> Amazon Publisher Services SDK v9.5.1
 
 > #### 注意
 > - 広告のリフレッシュ（ローテーション）を行う場合はAmazon Publisher Servicesの機能を用いて実装してください。
@@ -40,7 +40,7 @@ dependencies {
 
     ...
 
-    implementation ("com.amazon.android:aps-sdk:9.4.2")
+    implementation ("com.amazon.android:aps-sdk:9.5.1")
 }
 ```
 
