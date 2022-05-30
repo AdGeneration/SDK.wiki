@@ -26,7 +26,20 @@ implementation 'com.facebook.android:audience-network-sdk:6.8.0'
 
 #### Kotlin
 ```kotlin
-var bidderToken = BidderTokenProvider.getBidderToken(applicationContext)
+var bidderToken = ""
+
+// 事前にメインスレッド以外でBidderTokenを取得しておいてください
+Thread {
+    val token = BidderTokenProvider.getBidderToken(applicationContext)
+    if (token != null) {
+        bidderToken = token
+    }
+}.start()
+
+// ...省略...
+
+// ADGオブジェクトを生成後、bidderTokenが存在していれば付与をしてください
+// bidderTokenは別スレッドで取得されるため、ADGオブジェクトへの付与時に取得が完了していないケースがあることを想定した実装をお願いいたします
 if (bidderToken != null && bidderToken.length > 0) {
     // バナー, ネイティブバナー, ネイティブ の場合
     adg.addAudienceNetworkBiddingWithBidderToken(bidderToken)
@@ -37,7 +50,23 @@ if (bidderToken != null && bidderToken.length > 0) {
 
 #### Java
 ```java
-String bidderToken = BidderTokenProvider.getBidderToken(applicationContext);
+String bidderToken = "";
+
+// 事前にメインスレッド以外でBidderTokenを取得しておいてください
+new Thread(new Runnable() {
+    @Override
+    public void run() {
+        final String token = BidderTokenProvider.getBidderToken(context);
+        if (token != null) {
+            bidderToken = token;
+        }
+    }
+}).start();
+
+// ...省略...
+
+// ADGオブジェクトを生成後、bidderTokenが存在していれば付与をしてください
+// bidderTokenは別スレッドで取得されるため、ADGオブジェクトへの付与時に取得が完了していないケースがあることを想定した実装をお願いいたします
 if (bidderToken != null && bidderToken.length > 0) {
     // バナー, ネイティブバナー, ネイティブ の場合
     adg.addAudienceNetworkBiddingWithBidderToken(bidderToken);
